@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Identidad institucional SAR (tomada del logo y del sitio actual).
+   #008D36 verde del logo, #7CC68D verde institucional claro. Tipografías: Barlow y Open Sans. */
+:root {
+  --marca: #007a2f;        /* verde del logo, un tono más oscuro para texto y botones (contraste AA con blanco) */
+  --logo: #008d36;         /* verde exacto del logo, para elementos grandes */
+  --marca-claro: #dcefe0;  /* tinte suave del verde institucional */
+  --profundo: #0d3a21;     /* verde muy oscuro: textos y secciones oscuras */
+  --fondo: #f2f8f3;        /* fondo general, blanco verdoso */
+  --acento: #7cc68d;       /* verde institucional del sitio actual */
+  --gris: #56635a;         /* texto secundario (5,9:1 sobre el fondo) */
+  --linea: #cfe0d3;
+
+  --background: var(--fondo);
+  --foreground: var(--profundo);
+  --primary: var(--marca);
+  --primary-foreground: #ffffff;
+  --secondary: #e3efe6;
+  --secondary-foreground: var(--profundo);
+  --muted-foreground: var(--gris);
+  --accent: var(--marca-claro);
+  --accent-foreground: var(--profundo);
+  --destructive: #b42318;
+  --border: var(--linea);
+  --input: var(--linea);
+  --ring: var(--marca);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-marca: var(--marca);
+  --color-logo: var(--logo);
+  --color-marca-claro: var(--marca-claro);
+  --color-profundo: var(--profundo);
+  --color-fondo: var(--fondo);
+  --color-acento: var(--acento);
+  --color-gris: var(--gris);
+  --color-linea: var(--linea);
+
+  --font-sans: var(--font-texto);
+  --font-display: var(--font-titular);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-texto), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-titular), system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection { background: var(--acento); color: var(--profundo); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes acercar {
+  from { transform: scale(1.15); }
+  to { transform: scale(1); }
+}
+
+/* Sombra sutil para texto sobre fotografías: mejora la lectura sin verse "pegada". */
+.sombra-texto {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 24px rgb(0 0 0 / 0.3);
+}
+
+/* Desplazamiento lento y continuo de la foto de portada */
+@keyframes deriva {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.14) translate3d(-2.5%, -1.5%, 0); }
+}
+
+/* Columna de fotos de la portada: sube en bucle (la lista está duplicada) */
+@keyframes subir {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-50% - 0.5rem)); }
+}

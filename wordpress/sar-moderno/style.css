@@ -1,0 +1,14 @@
+/*
+Theme Name: SAR Moderno
+Theme URI: https://www.institutosar.edu.co/
+Description: Tema del Instituto SAR (Ingeniería & Servicios SAR): catálogo de programas filtrable, una página por programa, portada animada e interactiva, identidad institucional (Barlow, Open Sans, verdes #008D36 y #7CC68D) y endurecimiento básico de seguridad. Los programas, las áreas y los datos de contacto se editan desde el panel.
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.0
+Author: Proyecto de rediseño Instituto SAR
+Text Domain: sar-moderno
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/* Los estilos del tema están en assets/css/sar.css (generado con Tailwind CSS a partir de las plantillas). */

@@ -1,0 +1,94 @@
+/* Fuente de assets/css/sar.css. Compilar con: npm run tema:css (desde proyectos/instituto-sar). */
+@import "tailwindcss" source(none);
+@source "../sar-moderno/**/*.php";
+@source "../sar-moderno/assets/js/sar.js";
+
+/* Identidad institucional SAR (tomada del logo y del sitio actual).
+   #008D36 verde del logo, #7CC68D verde institucional claro. Tipografías: Barlow y Open Sans. */
+@theme {
+  --color-marca: #007a2f;        /* verde del logo, un tono más oscuro (contraste AA con blanco) */
+  --color-logo: #008d36;
+  --color-marca-claro: #dcefe0;
+  --color-profundo: #0d3a21;
+  --color-fondo: #f2f8f3;
+  --color-acento: #7cc68d;
+  --color-gris: #56635a;
+  --color-linea: #cfe0d3;
+  --color-secondary: #e3efe6;
+  --font-sans: "Open Sans", system-ui, sans-serif;
+  --font-display: "Barlow", system-ui, sans-serif;
+}
+
+@layer base {
+  * { border-color: var(--color-linea); }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background: var(--color-fondo);
+    color: var(--color-profundo);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection { background: var(--color-acento); color: var(--color-profundo); }
+  [hidden] { display: none !important; }
+}
+
+/* Sombra sutil para texto sobre fotografías */
+.sombra-texto { text-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 24px rgb(0 0 0 / 0.3); }
+
+@keyframes deriva {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.14) translate3d(-2.5%, -1.5%, 0); }
+}
+@keyframes subir {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-50% - 0.5rem)); }
+}
+@keyframes acercar {
+  from { transform: scale(1.15); }
+  to { transform: scale(1); }
+}
+
+/* Aparición al hacer scroll (solo si hay JavaScript, para no ocultar contenido) */
+.con-js .revelar { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: var(--retraso, 0ms); }
+.con-js .revelar.visible { opacity: 1; transform: none; }
+
+/* Corte geológico de minería: resalta la modalidad elegida */
+.corte .zona { opacity: 0.28; transition: opacity 0.35s ease; }
+.corte .zona .borde { stroke: #0d3a21; transition: stroke 0.35s ease; }
+.corte .zona-subterranea .borde { stroke: #1b2420; }
+[data-activa="cielo"] .corte .zona-cielo,
+[data-activa="subterranea"] .corte .zona-subterranea { opacity: 1; }
+[data-activa="cielo"] .corte .zona-cielo .borde,
+[data-activa="subterranea"] .corte .zona-subterranea .borde { stroke: #7cc68d; }
+
+/* Menú móvil como panel lateral */
+.menu-movil[open] { animation: entrar-menu 0.25s ease-out; }
+@keyframes entrar-menu { from { transform: translateX(100%); } to { transform: none; } }
+
+/* Texto enriquecido del editor (plan de estudios, páginas) */
+.contenido > * + * { margin-top: 1em; }
+.contenido h2 { font-size: 1.75rem; margin-top: 1.6em; }
+.contenido h3 { font-size: 1.35rem; margin-top: 1.4em; }
+.contenido ul { list-style: disc; padding-left: 1.25em; }
+.contenido ol { list-style: decimal; padding-left: 1.25em; }
+.contenido a { color: var(--color-marca); text-decoration: underline; text-underline-offset: 2px; }
+.contenido img { border-radius: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

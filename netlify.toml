@@ -1,0 +1,13 @@
+# Publicación en Netlify como sitio estático (ver next.config.ts: output "export").
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Prototipo: que los buscadores no lo indexen aunque alguien enlace la URL.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
