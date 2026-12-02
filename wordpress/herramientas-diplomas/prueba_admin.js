@@ -8,7 +8,8 @@ const els = {}, listeners = { document: {} };
 const el = id => els[id] || (els[id] = { id, innerHTML: "", textContent: "", disabled: false, checked: false, src: "", _h: {},
   addEventListener(t, f) { this._h[t] = f; }, removeAttribute(a) { this[a] = ""; }, set innerText(v) { this.textContent = v; } });
 ["sar-xls", "sar-summary", "sar-tbl", "sar-prev", "sar-gen", "sar-only-pdf", "sar-status", "sar-pdf", "sar-docx", "sar-upd"].forEach(el);
-els["sar-pdf"].checked = true; els["sar-docx"].checked = true;
+els["sar-pdf"].checked = !process.env.SOLO_GUARDAR; els["sar-docx"].checked = !process.env.SOLO_GUARDAR;
+globalThis.confirm = () => true;
 const descargas = [];
 globalThis.window = globalThis;
 globalThis.document = {
@@ -45,13 +46,14 @@ const txt = h => h.replace(/<\/t[dh]>/g, " | ").replace(/<\/tr>/g, "\n").replace
   const buf = fs.readFileSync(XLS);
   await els["sar-xls"]._h.change({ target: { files: [{ arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length) }] } });
   await espera(500);
-  console.log("RESUMEN:", txt(els["sar-summary"].innerHTML)); console.log(txt(els["sar-tbl"].innerHTML));
+  console.log("RESUMEN:", txt(els["sar-summary"].innerHTML)); const T = txt(els["sar-tbl"].innerHTML).split(String.fromCharCode(10)); console.log(process.env.SOLO_GUARDAR ? T.filter(l => /Error|Revisar/.test(l)).slice(0, 200).join(String.fromCharCode(10)) : T.join(String.fromCharCode(10)));
   console.log("Vista previa:", els["sar-prev"].src ? "sí" : "no", "| botón habilitado:", !els["sar-gen"].disabled);
   for (const vuelta of [1, 2]) {
     await els["sar-gen"]._h.click(); await espera(300);
     while (els["sar-gen"].disabled) await espera(200);
     console.log(`Carga ${vuelta}:`, els["sar-status"].textContent);
   }
+  if (process.env.SOLO_GUARDAR) { console.log("Registros en la base simulada:", DB.size, "| orígenes:", JSON.stringify([...DB.values()].reduce((a, r) => (a[r.origen] = (a[r.origen] || 0) + 1, a), {}))); return; }
   const zipB = descargas.filter(d => /\.zip$/.test(d.name)).pop();
   const z = await JSZip.loadAsync(await zipB.blob.arrayBuffer());
   for (const n of Object.keys(z.files)) { if (z.files[n].dir) continue; const p = path.join(OUT, n); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, await z.file(n).async("nodebuffer")); }

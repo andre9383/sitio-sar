@@ -13,3 +13,12 @@ Sirven para regenerar los archivos del plugin `sar-diplomas` cuando cambie la pl
 5. Pruebas: `node prueba_pdf.js salida.pdf` (un diploma) y `node prueba_admin.js archivo.xlsx carpeta` (carga masiva completa con servidor simulado).
 
 No suba al repositorio la plantilla original con datos de estudiantes reales.
+
+## Migración desde la plataforma antigua (hseqsar)
+
+1. En la plataforma antigua: Certificados › exportar CSV (solo lectura).
+2. `python convertir_antigua.py certificados.csv ../sar-diplomas/plantilla-carga-diplomas.xlsx carga_migracion.xlsx`
+   separa curso, código (4272) y horas, deduce el programa, conserva el código de verificación anterior
+   (los repetidos con punto final quedan como `-2`) y marca `origen = migracion`. La hoja «Revisar» lista lo que no se carga.
+3. En WordPress › Diplomas › Carga masiva: subir el archivo, desmarcar PDF y Word y pulsar «Guardar y generar» (solo guarda).
+   Los diplomas se descargan después, uno a uno, desde Registro.

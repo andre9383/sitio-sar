@@ -169,7 +169,9 @@
 
   async function generar(conGuardar) {
     const good = rows.filter(r => !r.err.length), quiere = { pdf: $("sar-pdf").checked, docx: $("sar-docx").checked };
-    if (!quiere.pdf && !quiere.docx) { status("Marque PDF, Word o ambos."); return; }
+    const soloGuardar = !quiere.pdf && !quiere.docx;
+    if (soloGuardar && !conGuardar) { status("Marque PDF, Word o ambos."); return; }
+    if (!soloGuardar && good.length > 300 && !confirm(`Va a generar ${good.length} diplomas en este navegador; puede tardar varios minutos y el .zip será grande. Para cargas históricas puede desmarcar PDF y Word y solo guardar. ¿Continuar?`)) return;
     $("sar-gen").disabled = $("sar-only-pdf").disabled = true;
     try {
       let msg = "";
@@ -177,6 +179,7 @@
         const g = await guardar(good);
         msg = `Guardados: ${g.nuevos} nuevos, ${g.existentes} ya existían${g.actualizados ? `, ${g.actualizados} actualizados` : ""}${g.errores.length ? `, ${g.errores.length} rechazados (${g.errores.slice(0, 5).join(", ")})` : ""}. `;
       }
+      if (soloGuardar) { status(msg + "No se generaron diplomas (PDF y Word desmarcados); se pueden descargar luego desde Registro."); return; }
       const zip = new JSZip();
       for (let i = 0; i < good.length; i++) {
         const r = registro(good[i]);
@@ -189,7 +192,7 @@
       guardarArchivo(await zip.generateAsync({ type: "blob" }), `diplomas_${ymd(new Date())}.zip`);
       status(msg + `${good.length} diplomas generados.`);
     } catch (e) { status("No se completó: " + e.message); }
-    $("sar-gen").disabled = $("sar-only-pdf").disabled = false;
+    finally { $("sar-gen").disabled = $("sar-only-pdf").disabled = false; }
   }
   $("sar-gen").addEventListener("click", () => generar(true));
   $("sar-only-pdf").addEventListener("click", () => generar(false));
