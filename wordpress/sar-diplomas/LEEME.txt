@@ -21,7 +21,8 @@ Uso (cada vez que haya estudiantes nuevos)
 2. Suba el archivo, revise la tabla (Error / Revisar / Listo) y la vista previa del primer diploma.
 3. Marque PDF y/o Word y pulse "Guardar y generar diplomas". Se descarga un .zip con los diplomas
    y registro_codigos.csv con el código de verificación de cada uno.
-4. Diplomas > Registro: buscar, descargar de nuevo el PDF o Word de cualquier estudiante, exportar todo a Excel.
+4. Diplomas > Generar diploma: escriba el código del certificado (o el documento) y descargue el PDF o Word, como en la pantalla «Diploma» de la plataforma anterior.
+5. Diplomas > Registro: buscar, descargar de nuevo el PDF o Word de cualquier estudiante, exportar todo a Excel.
 
 Columnas del Excel
 nombre_completo*, tipo_documento, numero_documento*, programa, curso*, codigo_curso, intensidad_horas,

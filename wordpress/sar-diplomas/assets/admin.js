@@ -41,6 +41,24 @@
     } catch (err) { alert("No se pudo generar el diploma: " + err.message); }
     b.disabled = false;
   });
+  /* ---------- Página Generar diploma: buscar por código o documento ---------- */
+  const fGen = $("sar-gen-form");
+  if (fGen) fGen.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = $("sar-gen-msg"), res = $("sar-gen-res"); msg.textContent = "Buscando…"; res.innerHTML = "";
+    const fd = new FormData();
+    fd.append("action", "sar_dip_buscar"); fd.append("nonce", SAR_DIP.nonce); fd.append("q", $("sar-gen-codigo").value.trim());
+    try {
+      const r = await fetch(SAR_DIP.ajax, { method: "POST", body: fd, credentials: "same-origin" });
+      const j = await r.json();
+      if (!j.success) throw new Error((j.data && j.data.msg) || "Error " + r.status);
+      if (!j.data.length) { msg.textContent = "No existe un certificado con ese código o documento."; return; }
+      msg.textContent = j.data.length === 1 ? "Certificado encontrado." : j.data.length + " certificados encontrados.";
+      res.innerHTML = '<table class="widefat striped"><thead><tr><th>Código</th><th>Estudiante</th><th>Curso</th><th>Activación</th><th>Vence</th><th>Diploma</th></tr></thead><tbody>' +
+        j.data.map(d => { const a = esc(JSON.stringify(d)); return `<tr><td><code>${esc(d.codigo)}</code></td><td>${esc(d.nombre_completo)}<br><small>${esc(d.tipo_documento + " " + d.numero_documento)}</small></td><td>${esc(d.curso)}${d.codigo_curso ? " " + esc(d.codigo_curso) : ""}${d.intensidad_horas ? " - " + esc(d.intensidad_horas) + " h" : ""}</td><td>${esc(d.fecha_expedicion)}</td><td>${esc(d.fecha_vencimiento || "")}</td><td><button type="button" class="button button-primary sar-dl" data-fmt="pdf" data-r="${a}">PDF</button> <button type="button" class="button sar-dl" data-fmt="docx" data-r="${a}">Word</button></td></tr>`; }).join("") + "</tbody></table>";
+    } catch (err) { msg.textContent = "No se pudo buscar: " + err.message; }
+  });
+
   if (!$("sar-xls")) return; // El resto es solo para la página de carga masiva.
 
   /* ---------- Lectura del Excel ---------- */

@@ -87,13 +87,14 @@ function sar_dip_settings() {
 add_action( 'admin_menu', function () {
 	add_menu_page( 'Diplomas', 'Diplomas', SAR_DIP_CAP, 'sar-diplomas', 'sar_dip_page_carga', 'dashicons-awards', 26 );
 	add_submenu_page( 'sar-diplomas', 'Carga masiva', 'Carga masiva', SAR_DIP_CAP, 'sar-diplomas', 'sar_dip_page_carga' );
+	add_submenu_page( 'sar-diplomas', 'Generar diploma', 'Generar diploma', SAR_DIP_CAP, 'sar-diplomas-generar', 'sar_dip_page_generar' );
 	add_submenu_page( 'sar-diplomas', 'Registro', 'Registro', SAR_DIP_CAP, 'sar-diplomas-registro', 'sar_dip_page_registro' );
 	add_submenu_page( 'sar-diplomas', 'Ajustes', 'Ajustes', 'manage_options', 'sar-diplomas-ajustes', 'sar_dip_page_ajustes' );
 } );
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	$carga    = 'toplevel_page_sar-diplomas' === $hook;
-	$registro = 'diplomas_page_sar-diplomas-registro' === $hook;
+	$registro = in_array( $hook, array( 'diplomas_page_sar-diplomas-registro', 'diplomas_page_sar-diplomas-generar' ), true );
 	if ( ! $carga && ! $registro ) {
 		return;
 	}
@@ -272,6 +273,40 @@ add_action( 'admin_post_sar_dip_exportar', function () {
 	} while ( count( $rows ) === 1000 );
 	fclose( $out ); // phpcs:ignore
 	exit;
+} );
+
+/* ---------- Página: generar diploma por código (como «Diploma» de la plataforma anterior) ---------- */
+function sar_dip_page_generar() {
+	if ( ! current_user_can( SAR_DIP_CAP ) ) {
+		wp_die( 'Sin permiso.' );
+	}
+	?>
+	<div class="wrap sar-dip">
+		<h1>Generar certificado</h1>
+		<div class="sar-card" style="max-width:560px">
+			<form id="sar-gen-form">
+				<p><label for="sar-gen-codigo"><b>Código del certificado</b> (o número de documento)</label><br>
+				<input id="sar-gen-codigo" class="regular-text" maxlength="40" required autocomplete="off"></p>
+				<p><button class="button button-primary">Buscar</button> <span id="sar-gen-msg"></span></p>
+			</form>
+			<div id="sar-gen-res"></div>
+		</div>
+	</div>
+	<?php
+}
+add_action( 'wp_ajax_sar_dip_buscar', function () {
+	check_ajax_referer( 'sar_dip_guardar', 'nonce' );
+	if ( ! current_user_can( SAR_DIP_CAP ) ) {
+		wp_send_json_error( array( 'msg' => 'Sin permiso' ), 403 );
+	}
+	$q = preg_replace( '/[^A-Za-z0-9\-]/', '', sanitize_text_field( wp_unslash( $_POST['q'] ?? '' ) ) );
+	if ( strlen( $q ) < 3 ) {
+		wp_send_json_error( array( 'msg' => 'Escriba el código o el documento.' ), 400 );
+	}
+	global $wpdb;
+	$t    = sar_dip_table();
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT codigo,tipo_documento,numero_documento,nombre_completo,programa,curso,codigo_curso,intensidad_horas,fecha_expedicion,fecha_vencimiento,ciudad,empresa,nit_empresa,arl,sector FROM $t WHERE codigo=%s OR numero_documento=%s ORDER BY fecha_expedicion DESC LIMIT 50", strtoupper( $q ), $q ), ARRAY_A ); // phpcs:ignore
+	wp_send_json_success( $rows );
 } );
 
 /* ---------- Página: registro ---------- */
