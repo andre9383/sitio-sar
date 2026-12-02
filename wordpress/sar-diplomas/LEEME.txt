@@ -1,0 +1,40 @@
+SAR Diplomas 2.0 - instalación y uso
+=====================================
+
+Qué hace
+- Carga masiva de estudiantes desde Excel (se puede repetir: los diplomas ya registrados no se duplican).
+- Guarda cada registro en la base de datos de WordPress (tabla wp_sar_diplomas).
+- Genera el diploma oficial de cada estudiante, idéntico a la plantilla "Alturas y Minería":
+  en Word (.docx, la misma plantilla con los datos) y en PDF (carta horizontal).
+- Página pública de verificación por código o número de documento (documento parcialmente oculto).
+
+Instalación
+1. Haga copia de seguridad del sitio.
+2. WordPress > Plugins > Añadir nuevo > Subir plugin > sar-diplomas.zip > Instalar > Activar.
+   Si ya tenía la versión 1.0, al actualizar se agregan las columnas nuevas sin borrar nada.
+3. Diplomas > Ajustes: prefijo del código y vigencia por defecto (12 meses).
+4. Cree una página "Verificar diploma" con el código corto [sar_verificar_diploma].
+5. (Opcional) Usuarios > rol "Encargado de diplomas" para quien solo carga y descarga diplomas.
+
+Uso (cada vez que haya estudiantes nuevos)
+1. Diplomas > Carga masiva > "Descargar plantilla de Excel" y llénela (una fila por diploma).
+2. Suba el archivo, revise la tabla (Error / Revisar / Listo) y la vista previa del primer diploma.
+3. Marque PDF y/o Word y pulse "Guardar y generar diplomas". Se descarga un .zip con los diplomas
+   y registro_codigos.csv con el código de verificación de cada uno.
+4. Diplomas > Registro: buscar, descargar de nuevo el PDF o Word de cualquier estudiante, exportar todo a Excel.
+
+Columnas del Excel
+nombre_completo*, tipo_documento, numero_documento*, programa, curso*, codigo_curso, intensidad_horas,
+fecha_expedicion* (activación), fecha_vencimiento, ciudad, empresa, nit_empresa, arl, sector, correo, codigo
+(* obligatorias). "codigo" solo se llena para conservar códigos de la plataforma anterior.
+
+Diploma
+- Plantilla Word: assets/plantilla-diploma.docx (marcadores {{NOMBRE}}, {{DOCUMENTO}}, {{LINEA_CURSO}}...).
+- PDF: assets/fondo-diploma.jpg (la plantilla sin los datos) + el texto de cada estudiante con las mismas
+  letras, tamaños y posiciones que Word. Si el nombre o el curso son muy largos, la letra se angosta para que
+  quepan en una línea (igual en Word y PDF).
+- Para cambiar firmas, logos o textos fijos: edite la plantilla .docx original y regenere los dos archivos con
+  las herramientas de la carpeta herramientas-diplomas del repositorio.
+
+Requiere WordPress 5.8+ y PHP 7.4+. La generación de diplomas ocurre en el navegador del encargado
+(no necesita Word ni LibreOffice en el servidor).
