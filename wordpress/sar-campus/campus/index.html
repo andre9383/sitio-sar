@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="assets/logo-sar.png">
+<style>body{margin:0}</style>
+<script>window.SAR_CAMPUS_CONFIG={siteUrl:'/'};</script>
+</head>
+<body>
+<title>Campus Virtual SAR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: catálogo tipo plataforma MOOC → página de curso → aula con temario a la izquierda, contenido al centro y tutor IA a la derecha.
+   Identidad: verde SAR del logo + naranja de señalización de seguridad (los títulos del material original). */
+:root{
+  --bg:#f5f8f4; --surface:#ffffff; --surface-2:#eef3ec; --line:#d9e2d6;
+  --fg:#15231a; --muted:#56665a; --green:#178a3a; --green-ink:#0f6a2b; --green-soft:#e3f2e6;
+  --leaf:#8cc63f; --safety:#e8741a; --safety-soft:#fdeedf; --danger:#c62f2f; --danger-soft:#fbe5e3;
+  --ok:#178a3a; --ok-soft:#e3f2e6; --shadow:0 1px 2px rgba(21,35,26,.06),0 4px 16px rgba(21,35,26,.06);
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif; --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-s:6px; --r-m:10px; --r-l:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1611; --surface:#151f18; --surface-2:#1b281f; --line:#2a3a2e; --fg:#e4ede6; --muted:#9db1a2;
+  --green:#46c06a; --green-ink:#7fdc98; --green-soft:#183a23; --leaf:#9fd655; --safety:#ff9a45; --safety-soft:#3a2612;
+  --danger:#ff7b72; --danger-soft:#3d1c1a; --ok:#46c06a; --ok-soft:#183a23; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1611; --surface:#151f18; --surface-2:#1b281f; --line:#2a3a2e; --fg:#e4ede6; --muted:#9db1a2;
+  --green:#46c06a; --green-ink:#7fdc98; --green-soft:#183a23; --leaf:#9fd655; --safety:#ff9a45; --safety-soft:#3a2612;
+  --danger:#ff7b72; --danger-soft:#3d1c1a; --ok:#46c06a; --ok-soft:#183a23; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-display);font-stretch:92%;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--green-ink)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--safety);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:var(--r-s);padding:10px 18px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-ink)}
+:root[data-theme="dark"] .btn-primary{color:#07120a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-primary{color:#07120a}}
+.btn-ghost{background:transparent;border-color:var(--line)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-safety{background:var(--safety);color:#1d1205}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.chip.green{background:var(--green-soft);color:var(--green-ink)}
+.chip.orange{background:var(--safety-soft);color:var(--safety)}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* top bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);flex:none}
+.brand img{height:34px;width:auto}
+.brand span{font-family:var(--f-display);font-weight:700;font-size:15px;border-left:1px solid var(--line);padding-left:10px;line-height:1.1}
+.brand small{display:block;font-family:var(--f-body);font-weight:500;font-size:11.5px;color:var(--muted)}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:0 14px;height:40px}
+.search input{border:0;background:transparent;outline:0;flex:1;min-width:0;font:inherit;color:var(--fg)}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--fg);font-weight:600;font-size:14px;padding:8px 12px;border-radius:var(--r-s)}
+.nav a:hover,.nav a[aria-current="page"]{background:var(--green-soft);color:var(--green-ink)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+@media (max-width:820px){.search{display:none}.brand span{display:none}.nav a.hide-s{display:none}.nav a{padding:8px;font-size:13.5px}.brand img{height:28px}}
+
+/* catalog */
+.hero{background:linear-gradient(115deg,var(--green-ink),var(--green) 55%,var(--leaf));color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding-block:44px}
+.hero h1{font-size:clamp(28px,4.2vw,46px);font-weight:800;font-stretch:88%}
+.hero p{font-size:17px;max-width:52ch;margin-top:12px;opacity:.95}
+.hero .actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero .btn-white{background:#fff;color:#0f6a2b}
+.hero-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:var(--r-l);padding:18px;backdrop-filter:blur(4px)}
+.hero-card .row{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.hero-card .row:last-child{border:0}
+.hero-card b{font-family:var(--f-display);font-size:20px}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--safety) 0 14px,#1d1205 14px 28px)}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+
+.section{padding-block:36px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.section-head h2{font-size:26px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13.5px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--fg);transition:box-shadow .2s,transform .2s}
+a.ccard:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.ccard .thumb{aspect-ratio:16/9;background:var(--surface-2) center/cover no-repeat;position:relative;max-width:100%}
+.ccard .thumb .tag{position:absolute;left:10px;top:10px}
+.ccard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ccard .org{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.ccard .org img{height:16px;background:#fff;border-radius:3px;padding:1px 3px}
+.ccard h3{font-size:18px}
+.ccard .meta{margin-top:auto;font-size:13px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap}
+.ccard.soon{opacity:.72}
+.ccard .bar{height:5px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.ccard .bar i{display:block;height:100%;background:var(--green)}
+
+/* course landing */
+.c-hero{background:var(--surface);border-bottom:1px solid var(--line)}
+.c-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;padding-block:34px}
+.crumbs{font-size:13px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.crumbs a{color:var(--muted)}
+.c-hero h1{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+.c-hero .lead{font-size:17px;margin-top:10px;max-width:60ch}
+.instructor{display:flex;align-items:center;gap:12px;margin-top:18px}
+.instructor .ph{width:44px;height:44px;border-radius:50%;background:var(--safety-soft);color:var(--safety);display:grid;place-items:center;font-weight:800;font-family:var(--f-display)}
+.c-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-m);margin-top:24px;background:var(--surface)}
+.c-stats div{padding:14px 16px;border-right:1px solid var(--line)}
+.c-stats div:last-child{border:0}
+.c-stats b{display:block;font-family:var(--f-display);font-size:18px}
+.c-stats span{font-size:13px;color:var(--muted)}
+.enroll{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;align-self:start;background:var(--surface);box-shadow:var(--shadow)}
+.enroll .img{aspect-ratio:16/10;background:center/cover;max-width:100%}
+.enroll .in{padding:18px;display:flex;flex-direction:column;gap:12px}
+.progress-line{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.progress-line .bar{flex:1;height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.progress-line .bar i{display:block;height:100%;background:var(--green);transition:width .4s}
+@media (max-width:900px){.c-hero .wrap{grid-template-columns:1fr}.c-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.c-stats div:nth-child(2){border-right:0}.c-stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
+.tabs button{background:none;border:0;padding:12px 14px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;color:var(--muted);white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--green)}
+.learn-box{border:1px solid var(--line);border-radius:var(--r-m);padding:20px;background:var(--surface)}
+.learn-box ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;padding:0;margin:12px 0 0;list-style:none}
+.learn-box li{display:flex;gap:10px;font-size:14.5px}
+.learn-box li svg{color:var(--green);margin-top:2px}
+@media (max-width:700px){.learn-box ul{grid-template-columns:1fr}}
+.mod{border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);margin-bottom:12px;overflow:hidden}
+.mod summary{list-style:none;cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.mod summary::-webkit-details-marker{display:none}
+.mod .num{width:40px;height:40px;border-radius:var(--r-s);background:var(--green-soft);color:var(--green-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:800}
+.mod.done .num{background:var(--green);color:#fff}
+.mod h3{font-size:18px}
+.mod .sum{font-size:13.5px;color:var(--muted)}
+.mod[open] summary .chev{transform:rotate(180deg)}
+.mod .chev{transition:transform .2s}
+.mod ol{list-style:none;margin:0;padding:0 20px 14px 76px;display:flex;flex-direction:column}
+.mod li a{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:14.5px}
+.mod li a:hover{color:var(--green-ink)}
+.mod li .t{flex:1;min-width:0}
+.mod li .d{font-size:12.5px;color:var(--muted)}
+.ico-done{color:var(--green)}
+@media (max-width:600px){.mod ol{padding-left:20px}}
+
+/* player */
+.player{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 64px)}
+.player.ai-open{grid-template-columns:300px minmax(0,1fr) 380px}
+.side{background:var(--surface);border-right:1px solid var(--line);overflow-y:auto;max-height:calc(100vh - 64px);position:sticky;top:64px}
+.side .head{padding:18px;border-bottom:1px solid var(--line)}
+.side .head a{font-size:13px;text-decoration:none;font-weight:600}
+.side .head h2{font-size:17px;margin-top:6px}
+.side .m{border-bottom:1px solid var(--line)}
+.side .m>button{width:100%;background:none;border:0;text-align:left;padding:14px 18px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.side .m ul{list-style:none;margin:0;padding:0 0 8px}
+.side .m li a{display:flex;gap:10px;align-items:flex-start;padding:8px 18px 8px 22px;text-decoration:none;color:var(--fg);font-size:13.5px;border-left:3px solid transparent}
+.side .m li a:hover{background:var(--surface-2)}
+.side .m li a[aria-current="true"]{background:var(--green-soft);border-left-color:var(--green);font-weight:600}
+.side .m li .d{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.stage{padding:28px max(16px,4vw) 60px;min-width:0}
+.stage-inner{max-width:780px;margin:0 auto}
+.kind{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.stage h1{font-size:clamp(24px,3vw,32px);font-weight:800}
+.reading{font-size:16.5px;line-height:1.7;margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.reading h3{font-size:20px;margin-top:10px}
+.reading ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.figure{border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.figure img{display:block;width:100%;max-height:380px;object-fit:cover}
+.figure figcaption{font-size:13px;color:var(--muted);padding:8px 12px}
+.callout{border-radius:var(--r-m);padding:14px 16px;background:var(--safety-soft);border-left:4px solid var(--safety);font-size:15px}
+.callout.green{background:var(--green-soft);border-color:var(--green)}
+.defs{display:grid;gap:10px}
+.defs div{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-m);padding:12px 14px}
+.defs b{font-family:var(--f-display);font-size:16px;color:var(--green-ink)}
+.stage-foot{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.ai-fab{display:none}
+@media (max-width:1100px){.player.ai-open{grid-template-columns:260px minmax(0,1fr)}.player.ai-open .ai{position:fixed;right:0;top:64px;bottom:0;width:min(380px,100%);z-index:20;box-shadow:var(--shadow)}}
+@media (max-width:820px){.player,.player.ai-open{grid-template-columns:1fr}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}.side.collapsed .m{display:none}.player.ai-open .ai{top:0;padding-top:env(safe-area-inset-top,0px)}}
+.side-toggle{display:none}
+@media (max-width:820px){.side-toggle{display:inline-flex;margin-top:10px}}
+
+/* activities */
+.act{margin-top:18px;display:flex;flex-direction:column;gap:16px}
+.q{border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);padding:18px}
+.q h4{font-family:var(--f-body);font-size:16px;font-weight:700;margin-bottom:12px;text-wrap:pretty}
+.q .opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r-s);padding:11px 14px;cursor:pointer;background:var(--surface);text-align:left;width:100%}
+.opt:hover{border-color:var(--green)}
+.opt .dot{width:18px;height:18px;border:2px solid var(--muted);border-radius:50%;flex:none;margin-top:2px}
+.opt.sel{border-color:var(--green);background:var(--green-soft)}
+.opt.sel .dot{border-color:var(--green);background:radial-gradient(var(--green) 45%,transparent 50%)}
+.opt.multi .dot{border-radius:4px}
+.opt.multi.sel .dot{background:var(--green)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--danger);background:var(--danger-soft)}
+.fb{margin-top:10px;font-size:14px;padding:10px 12px;border-radius:var(--r-s)}
+.fb.ok{background:var(--ok-soft);color:var(--green-ink)}
+.fb.no{background:var(--danger-soft);color:var(--danger)}
+.score{display:flex;align-items:center;gap:18px;padding:20px;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--line)}
+.ring{width:84px;height:84px;flex:none}
+.ring circle{fill:none;stroke-width:9}
+.ring text{font-family:var(--f-display);font-weight:800;font-size:22px;fill:var(--fg)}
+/* flashcards */
+.flash{perspective:1200px;max-width:560px;margin:8px auto 0;width:100%}
+.flash .card{position:relative;height:250px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.flash .card.flip{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r-l);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;border:1px solid var(--line)}
+.flash .front{background:var(--surface)}
+.flash .front h3{font-size:30px;color:var(--green-ink)}
+.flash .back{background:var(--green);color:#fff;transform:rotateY(180deg);font-size:17px;line-height:1.5}
+.flash .hint{font-size:13px;color:var(--muted);margin-top:12px}
+.flash-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;font-variant-numeric:tabular-nums}
+/* drag & drop */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:12px;border:2px dashed var(--line);border-radius:var(--r-m);background:var(--surface-2)}
+.token{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:8px 12px;font-size:14px;cursor:grab;user-select:none;touch-action:none;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.token.picked{outline:3px solid var(--safety)}
+.token.right{border-color:var(--ok);background:var(--ok-soft)}
+.token.wrong{border-color:var(--danger);background:var(--danger-soft)}
+.token.dragging{opacity:.4}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.bin{border:2px solid var(--line);border-radius:var(--r-m);background:var(--surface);min-height:150px;display:flex;flex-direction:column}
+.bin h5{margin:0;font-family:var(--f-display);font-size:15px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2);border-radius:var(--r-m) var(--r-m) 0 0}
+.bin .drop{flex:1;padding:10px;display:flex;flex-direction:column;gap:6px}
+.bin.over{border-color:var(--green);background:var(--green-soft)}
+.bin.target{border-style:dashed;border-color:var(--safety);cursor:pointer}
+/* ordering */
+.order-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.order-list li{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px}
+.order-list .pos{width:30px;height:30px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-weight:800;font-family:var(--f-display);flex:none}
+.order-list .lbl{flex:1}
+.order-list .mv{display:flex;gap:4px}
+.order-list .mv button{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-s);width:34px;height:34px;cursor:pointer;display:grid;place-items:center}
+.order-list li.right{border-color:var(--ok);background:var(--ok-soft)}
+.order-list li.wrong{border-color:var(--danger);background:var(--danger-soft)}
+.pyramid{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px}
+.pyramid div{color:#fff;font-weight:700;text-align:center;padding:9px;border-radius:4px;font-size:14px}
+/* hotspot */
+.hot{position:relative;border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line);max-width:min(100%,560px)}
+.hot img{display:block;width:100%}
+.hot button.spot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;background:rgba(232,116,26,.35);cursor:pointer;box-shadow:0 0 0 3px rgba(0,0,0,.25)}
+.hot button.spot.found{background:var(--green);border-color:#fff}
+.hot button.spot.found::after{content:"✓";color:#fff;font-weight:800}
+.hot-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.hot-list div{border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px;background:var(--surface);font-size:14.5px}
+/* scenario */
+.scene{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--surface)}
+.scene .sc-img{aspect-ratio:21/9;background:center/cover;max-width:100%}
+.scene .sc-body{padding:20px;display:flex;flex-direction:column;gap:12px}
+.scene .who{font-size:13px;font-weight:700;color:var(--safety)}
+.scene .path{display:flex;gap:6px}
+.scene .path i{height:5px;flex:1;border-radius:99px;background:var(--surface-2)}
+.scene .path i.on{background:var(--safety)}
+/* AI panel */
+.ai{background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:calc(100vh - 64px);position:sticky;top:64px}
+.ai[hidden]{display:none!important}
+.ai .ai-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.ai .ai-head .badge{width:34px;height:34px;border-radius:var(--r-s);background:linear-gradient(135deg,var(--green),var(--leaf));display:grid;place-items:center;color:#fff}
+.ai .ai-head h3{font-size:16px}
+.ai .ai-head p{font-size:12px;color:var(--muted)}
+.ai .ai-head .x{margin-left:auto;background:none;border:0;cursor:pointer;padding:6px}
+.ai .log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:92%;padding:10px 13px;border-radius:12px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.msg.bot{background:var(--surface-2);border-top-left-radius:4px}
+.msg.me{background:var(--green);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.msg ul{margin:6px 0;padding-left:18px}
+.msg.thinking{color:var(--muted);font-style:italic}
+.ai .quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.ai .quick button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer;font-weight:600}
+.ai .quick button:hover{border-color:var(--green);color:var(--green-ink)}
+.ai form{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ai textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:var(--r-s);padding:9px 11px;font:inherit;font-size:14px;background:var(--bg);color:var(--fg);min-width:0}
+.ai .mode{font-size:11.5px;color:var(--muted);padding:0 16px 8px}
+.open-ai{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:15;box-shadow:var(--shadow);border-radius:999px;padding:12px 18px}
+/* AI case */
+.ai-case textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:var(--r-m);padding:12px;font:inherit;background:var(--surface);color:var(--fg)}
+.rubric{display:grid;gap:8px}
+.rubric div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-s);background:var(--surface);border:1px solid var(--line);font-size:14.5px}
+.rubric .pt{font-family:var(--f-display);font-weight:800;min-width:44px;color:var(--green-ink)}
+/* certificate */
+.cert{border:10px solid var(--green);outline:2px solid var(--safety);outline-offset:-18px;background:#fffef9;color:#1a2a1f;padding:44px 36px;text-align:center;border-radius:4px;max-width:820px;margin:0 auto}
+.cert img{height:60px}
+.cert h2{font-size:34px;margin-top:14px;color:#0f6a2b}
+.cert .name{font-family:var(--f-display);font-size:34px;font-weight:800;border-bottom:2px solid #c9d6cb;display:inline-block;padding:4px 24px;margin:12px 0;min-width:60%}
+.cert .sig{display:flex;justify-content:space-around;margin-top:30px;gap:20px;flex-wrap:wrap;font-size:13px}
+.cert .sig div{border-top:1px solid #1a2a1f;padding-top:6px;min-width:180px}
+.field{display:flex;flex-direction:column;gap:6px;max-width:420px}
+.field input{border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px;font:inherit;background:var(--surface);color:var(--fg)}
+footer{border-top:1px solid var(--line);background:var(--surface);margin-top:30px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;padding-block:24px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+footer a{color:var(--muted)}
+.toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:50;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Campus Virtual SAR, inicio"><img src="assets/logo-sar.png" alt="SAR Ingeniería & Servicios"><span>Campus Virtual<small>Instituto SAR</small></span></a>
+    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="¿Qué quieres aprender?" aria-label="Buscar cursos"></label>
+    <nav class="nav">
+      <a href="#inicio" data-nav="inicio">Explorar</a>
+      <a href="#mi-aprendizaje" data-nav="mi-aprendizaje">Mi aprendizaje</a>
+      <a class="hide-s" href="https://www.institutosar.edu.co" target="_blank" rel="noopener" id="site-link">Sitio web SAR</a>
+      <span class="avatar" id="avatar" title="Tu perfil">E</span>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<footer><div class="wrap"><div><b style="color:var(--fg)">Instituto SAR · Ingeniería &amp; Servicios</b><br>Formación en Seguridad y Salud en el Trabajo. Resolución 1503 de 2016 MEN.</div><div style="display:flex;gap:16px;flex-wrap:wrap"><a href="https://www.institutosar.edu.co" target="_blank" rel="noopener">institutosar.edu.co</a><a href="#inicio">Catálogo</a><a href="#mi-aprendizaje">Mi aprendizaje</a></div></div></footer>
+
+<script>
+/* ============ Configuración ============ */
+const CFG = Object.assign({ siteUrl:"https://www.institutosar.edu.co", aiEndpoint:null, verifyUrl:null }, window.SAR_CAMPUS_CONFIG||{});
+try{ const u=new URLSearchParams(location.search); if(u.get("ai")) CFG.aiEndpoint=u.get("ai"); if(u.get("site")) CFG.siteUrl=u.get("site"); if(u.get("verify")) CFG.verifyUrl=u.get("verify"); }catch(e){}
+document.getElementById("site-link").href = CFG.siteUrl;
+
+/* ============ Contenido del curso (basado en "Gestión Integral del Riesgo Locativo", SAR) ============ */
+const IMG = n => "assets/"+n+".jpg";
+const M = [];
+M.push({id:"m1", title:"Fundamentos del riesgo locativo", desc:"Conceptos clave para hablar el mismo idioma en SST.", items:[
+ {id:"m1-bienvenida", type:"reading", title:"Bienvenida y objetivos del curso", mins:5, body:`
+  <p>El riesgo locativo es una de las causas más importantes de accidentes de trabajo, porque las condiciones del lugar están presentes durante toda la jornada. Este curso te enseña a verlas y a controlarlas.</p>
+  <h3>Objetivo general</h3>
+  <p>Conocer los factores de riesgo que existen en los diferentes centros de trabajo, porque solo así podremos proponer y adoptar medidas preventivas eficaces.</p>
+  <h3>Objetivo específico</h3>
+  <p>Dar a conocer elementos teórico‑prácticos que permitan reconocer el riesgo locativo en el entorno laboral y desarrollar las medidas preventivas.</p>
+  <div class="callout green"><b>Cómo funciona este curso.</b> Cada módulo combina lecturas cortas, actividades interactivas y un cuestionario. El Tutor IA te acompaña en cada lección: pídele ejemplos, resúmenes o que te ponga a prueba.</div>`},
+ {id:"m1-conceptos", type:"reading", title:"Conceptos y definiciones importantes", mins:10, body:`
+  <p>Antes de inspeccionar un lugar de trabajo necesitamos un vocabulario común. Estas cinco definiciones aparecen en todo el curso.</p>
+  <div class="defs">
+   <div><b>Peligro</b><p>Situación, condición o energía que, al liberarse de forma no controlada, tiene el potencial de causar daño.</p></div>
+   <div><b>Riesgo</b><p>La probabilidad de que un peligro resulte en un daño.</p></div>
+   <div><b>Condición insegura</b><p>Cualquier objeto, sustancia o energía que se encuentra sin alguna medida de control y con alto potencial de causar daño.</p></div>
+   <div><b>Línea de peligro</b><p>Dirección que puede tener la energía que tiene el potencial de causar daño.</p></div>
+   <div><b>Comportamiento riesgoso</b><p>Cualquier acción observada, o falta de acción, que aumenta la probabilidad de que se produzca un daño.</p></div>
+  </div>
+  <figure class="figure"><img src="${IMG("office")}" alt="Oficina con trapeador y aviso de piso mojado"><figcaption>Un piso recién trapeado es un peligro; resbalar en él es el riesgo; la señal de advertencia es un recordatorio, no un control.</figcaption></figure>`},
+ {id:"m1-flash", type:"flashcards", title:"Tarjetas de repaso: vocabulario SST", mins:5, cards:[
+  ["Peligro","Situación, condición o energía que, liberada sin control, puede causar daño."],
+  ["Riesgo","Probabilidad de que un peligro resulte en un daño."],
+  ["Condición insegura","Objeto, sustancia o energía sin medida de control y con alto potencial de daño."],
+  ["Línea de peligro","Dirección que puede tomar la energía capaz de causar daño."],
+  ["Comportamiento riesgoso","Acción, o falta de acción, que aumenta la probabilidad de daño."],
+  ["Riesgo locativo","Condiciones de la zona, las instalaciones o áreas de trabajo que pueden ocasionar accidentes o pérdidas."]
+ ]},
+ {id:"m1-que-es", type:"reading", title:"¿Qué es un riesgo locativo?", mins:8, body:`
+  <p>Son las <b>condiciones de la zona geográfica, las instalaciones o áreas de trabajo</b> que, bajo circunstancias no adecuadas, pueden ocasionar accidentes de trabajo o pérdidas para la empresa.</p>
+  <p>Incluye las condiciones de orden y aseo, la falta de dotación, la señalización o ubicación inadecuada de extintores, la carencia de señalización de vías de evacuación y el estado de vías de tránsito, techos, puertas y paredes.</p>
+  <figure class="figure"><img src="${IMG("caida")}" alt="Ilustración de una persona cayendo por una escalera"><figcaption>Las caídas al mismo y a distinto nivel son la consecuencia más común del riesgo locativo.</figcaption></figure>
+  <h3>Por qué es un factor de riesgo tan importante</h3>
+  <p>Las condiciones locativas son una <b>condición permanente de la labor</b>. Sus características positivas o negativas están presentes durante toda la jornada y de ellas depende, en alto grado, la seguridad, el bienestar y la productividad de los trabajadores.</p>`},
+ {id:"m1-quiz", type:"quiz", title:"Cuestionario: fundamentos", mins:8, pass:70, qs:[
+  {q:"¿Cuál de estas opciones describe un PELIGRO?", o:["La probabilidad de sufrir una lesión","Un cable eléctrico expuesto en un pasillo","El informe de un accidente","La decisión de usar guantes"], a:0+1, e:"El cable expuesto es una condición con potencial de causar daño. La probabilidad de que cause daño sería el riesgo."},
+  {q:"El riesgo se define como…", o:["La energía liberada en un accidente","La probabilidad de que un peligro resulte en daño","Cualquier objeto en mal estado","Una señal de advertencia"], a:1, e:"Riesgo = probabilidad de que el peligro se materialice en un daño."},
+  {q:"Un trabajador camina leyendo el celular por una zona de montacargas. Es un ejemplo de…", o:["Condición insegura","Línea de peligro","Comportamiento riesgoso","Riesgo locativo"], a:2, e:"Es una acción que aumenta la probabilidad de daño: comportamiento riesgoso."},
+  {q:"¿Por qué el riesgo locativo es una de las causas más importantes de accidentes?", o:["Porque solo ocurre en obras de construcción","Porque es una condición permanente durante toda la jornada","Porque depende únicamente del trabajador","Porque no se puede controlar"], a:1, e:"Las condiciones del lugar acompañan al trabajador todo el día, así que influyen constantemente en su seguridad."},
+  {q:"¿Cuál de estas NO es una condición locativa?", o:["Extintor mal ubicado","Piso con desniveles sin señalizar","Ruta de evacuación sin señalización","Exposición a un virus en un laboratorio"], a:3, e:"La exposición a un virus es un riesgo biológico, no locativo."}
+ ]}
+]});
+M.push({id:"m2", title:"Clasificación del riesgo locativo", desc:"Dónde buscar: las fuentes que generan el riesgo.", items:[
+ {id:"m2-clasif", type:"reading", title:"Clasificación según la fuente generadora", mins:10, body:`
+  <p>La clasificación del riesgo locativo se establece según la <b>fuente que lo genera</b>. Al inspeccionar, recorre estas fuentes una por una.</p>
+  <h3>Estructura y distribución</h3>
+  <ul><li><b>Estructura de la locación:</b> estado general de la edificación.</li><li><b>Distribución de espacios:</b> áreas reducidas, hacinamiento, pasillos obstruidos.</li><li><b>Techos o cubiertas:</b> filtraciones, láminas sueltas, elementos que pueden caer.</li><li><b>Pisos:</b> superficies lisas, húmedas, irregulares o con huecos.</li><li><b>Distribución de máquinas y equipos:</b> espacios de operación y circulación insuficientes.</li></ul>
+  <h3>Elementos de la instalación</h3>
+  <ul><li><b>Escaleras y barandas:</b> peldaños deteriorados, ausencia de pasamanos.</li><li><b>Puertas:</b> sentido de apertura, obstrucciones, puertas de emergencia bloqueadas.</li><li><b>Áreas de circulación interna:</b> demarcación, iluminación, cruce con vehículos.</li><li><b>Paredes:</b> grietas, salientes, elementos colgados sin fijación.</li><li><b>Servicios:</b> baños, cuartos de cambio y suministros de agua.</li></ul>
+  <figure class="figure"><img src="${IMG("bodega")}" alt="Ilustración isométrica de bodegas con camiones"><figcaption>En bodegas se combinan casi todas las fuentes: pisos, estanterías, circulación de vehículos y distribución de equipos.</figcaption></figure>`},
+ {id:"m2-dd", type:"dragdrop", title:"Actividad: clasifica las condiciones", mins:8,
+  intro:"Arrastra cada condición a la fuente que la genera. En el celular, toca una tarjeta y luego la categoría.",
+  bins:["Pisos","Escaleras y barandas","Áreas de circulación","Techos y paredes"],
+  tokens:[["Baldosa suelta en la entrada","Pisos"],["Derrame de aceite sin limpiar","Pisos"],["Peldaño con borde desgastado","Escaleras y barandas"],["Escalera sin pasamanos","Escaleras y barandas"],["Pasillo obstruido con cajas","Áreas de circulación"],["Ruta peatonal sin demarcar junto a montacargas","Áreas de circulación"],["Lámina de cubierta suelta","Techos y paredes"],["Grieta en muro de carga","Techos y paredes"]]},
+ {id:"m2-inspeccion", type:"hotspot", title:"Inspección guiada: encuentra los peligros", mins:8, img:IMG("pared"),
+  intro:"Observa la foto. Toca los puntos naranjas para descubrir cada condición insegura. Encuentra las 4.",
+  spots:[
+   {x:62,y:24,t:"Trabajo en altura sin protección contra caídas",d:"La persona está de pie sobre el techo del vehículo, sin plataforma, barandas ni arnés."},
+   {x:44,y:78,t:"Superficie de apoyo inadecuada",d:"Un vehículo no es una plataforma de trabajo: puede moverse y su techo no está diseñado para soportar a una persona."},
+   {x:22,y:22,t:"Elementos salientes en la pared",d:"Los ductos y salientes son puntos de golpe y atrapamiento al trabajar tan cerca de la fachada."},
+   {x:84,y:62,t:"Zona de trabajo sin demarcar",d:"No hay cerramiento ni señalización que impida el paso de peatones bajo el área de trabajo."}
+  ]},
+ {id:"m2-quiz", type:"quiz", title:"Cuestionario: clasificación", mins:6, pass:70, qs:[
+  {q:"Un extintor tapado por estibas pertenece principalmente a…", o:["Distribución de espacios y dotación","Techos o cubiertas","Servicios sanitarios","Escaleras"], a:0, e:"Es una falla de distribución de espacios y de ubicación adecuada de la dotación de emergencia."},
+  {q:"¿Qué fuente revisas cuando hay filtraciones de agua sobre un tablero eléctrico?", o:["Pisos","Techos o cubiertas","Puertas","Servicios"], a:1, e:"La filtración viene de la cubierta; el agua además crea un piso húmedo y un peligro eléctrico."},
+  {q:"Selecciona la opción que corresponde a 'servicios'.", o:["Barandas","Cuartos de cambio y suministro de agua","Máquinas","Paredes"], a:1, e:"Baños, cuartos de cambio y suministros de agua son la categoría de servicios."},
+  {q:"Un montacargas que comparte pasillo con peatones sin demarcación es un problema de…", o:["Áreas de circulación interna","Techos","Higiene personal","EPP"], a:0, e:"La circulación interna debe separar y demarcar rutas peatonales y vehiculares."}
+ ]}
+]});
+M.push({id:"m3", title:"Por qué ocurren los accidentes", desc:"Peligro, riesgo y actitud; tomar decisiones y parar el trabajo.", items:[
+ {id:"m3-causas", type:"reading", title:"¿Qué debe estar presente para que ocurra un accidente?", mins:8, body:`
+  <p>Para que exista un comportamiento o condición peligrosa, un accidente o una pérdida, deben estar presentes tres elementos:</p>
+  <div class="defs"><div><b>Un peligro</b><p>La energía o condición con potencial de causar daño.</p></div><div><b>Un riesgo</b><p>La probabilidad de que ese peligro llegue a las personas.</p></div><div><b>Una actitud</b><p>La decisión de exponerse o de no controlar el peligro.</p></div></div>
+  <div class="callout">Todas las lesiones, enfermedades y pérdidas son el resultado de la exposición a peligros y de asumir riesgos. <b>No hay excepciones.</b></div>
+  <h3>Control de los riesgos</h3>
+  <p>Una vez reconocidos los peligros y evaluados los riesgos, deben controlarse. Se controlan de tres maneras: creando un ambiente de trabajo seguro, utilizando prácticas de trabajo seguras y usando el EPP necesario. Controlar los peligros reduce el riesgo de lesión o muerte.</p>`},
+ {id:"m3-decisiones", type:"reading", title:"Toma de decisiones y autorización para parar el trabajo", mins:8, body:`
+  <p>Las respuestas cualitativas a estas preguntas suelen ser suficientes para tomar buenas decisiones. Si se busca información más detallada, a veces se deben usar métodos cuantitativos de evaluación de riesgos.</p>
+  <p>Pero el proceso debe proponer cómo reforzar la comunicación, lograr la participación, el entrenamiento y, quizás lo más importante, <b>cuándo PARAR EL TRABAJO</b>.</p>
+  <figure class="figure"><img src="${IMG("tubos")}" alt="Trabajadores manipulando tubería pesada"><figcaption>Cualquier persona en la tarea puede detenerla si duda de la seguridad.</figcaption></figure>
+  <h3>Autorización para parar el trabajo</h3>
+  <ul><li>Todas las personas involucradas en una actividad deben saber que tienen la responsabilidad y la autoridad de parar el trabajo si tienen alguna duda sobre la seguridad de la operación.</li><li>Los supervisores desempeñan un papel crucial: deben aclarar a todos que los apoyarán completamente al tomar esa decisión.</li><li>No hay que esperar a que otro pare el trabajo, y no hay excusa para no parar.</li></ul>`},
+ {id:"m3-caso", type:"scenario", title:"Caso interactivo: ¿paras el trabajo?", mins:10, start:"s1", scenes:{
+   s1:{img:IMG("montacargas"), who:"Bodega central · 7:40 a. m.", text:"Eres auxiliar de bodega. El montacargas debe mover estibas por el pasillo 3, pero ves una mancha de aceite justo en la curva y dos compañeros caminando por la misma ruta. El supervisor tiene prisa: hay un despacho a las 8:00.", ch:[
+     {t:"Sigo trabajando; el operador conoce la bodega.", go:"s2a"},
+     {t:"Paro la maniobra y aviso al supervisor y al operador.", go:"s2b"},
+     {t:"Pongo un cono sobre la mancha y continúo.", go:"s2c"}]},
+   s2a:{img:IMG("caida"), who:"Consecuencia", text:"En la curva, una llanta pisa el aceite y la estiba se desplaza. Un compañero alcanza a saltar, pero se tuerce el tobillo. La condición insegura y la falta de separación peatonal ya estaban presentes: solo faltaba la decisión de exponerse.", end:"bad", lesson:"Esperar a que otro pare el trabajo es justamente lo que el procedimiento prohíbe. Tenías la autoridad para detenerlo."},
+   s2b:{img:IMG("derrame"), who:"8:05 a. m.", text:"El supervisor te respalda. Ahora hay que decidir cómo controlar el derrame antes de reanudar. ¿Qué haces primero?", ch:[
+     {t:"Limpio el derrame con material absorbente y busco la fuga.", go:"s3a"},
+     {t:"Pido a todos usar botas antideslizantes y reanudamos.", go:"s3b"}]},
+   s2c:{img:IMG("senales"), who:"Consecuencia", text:"El cono avisa del peligro, pero no lo elimina. El montacargas debe esquivarlo cerrando la curva y casi golpea a un compañero.", end:"mid", lesson:"Las señales son recordatorios, no controles. Primero elimina o controla el peligro en la fuente."},
+   s3a:{img:IMG("limpieza"), who:"Resultado", text:"El pasillo queda limpio, encuentras una manguera hidráulica goteando y la reportas a mantenimiento. Se demarca la ruta peatonal y el despacho sale a las 8:20 sin incidentes.", end:"good", lesson:"Paraste a tiempo, eliminaste la condición en la fuente y atacaste la causa raíz. Este es el orden correcto."},
+   s3b:{img:IMG("epp"), who:"Resultado", text:"Las botas ayudan a los peatones, pero el montacargas sigue sin tracción en la curva y la fuga continúa.", end:"mid", lesson:"El EPP es la última barrera. Antes debes eliminar el peligro, en este caso, limpiar y reparar la fuga."}
+ }},
+ {id:"m3-quiz", type:"quiz", title:"Cuestionario: causas y decisiones", mins:6, pass:70, qs:[
+  {q:"¿Qué tres elementos deben estar presentes para que ocurra un accidente?", o:["Peligro, riesgo y actitud","Lugar, hora y persona","Máquina, herramienta y material","Supervisor, operario y cliente"], a:0, e:"Un peligro, un riesgo y una actitud de exponerse."},
+  {q:"¿Quién tiene autoridad para parar el trabajo si duda de la seguridad?", o:["Solo el supervisor","Solo el coordinador SST","Todas las personas involucradas","Solo el gerente"], a:2, e:"Todas las personas involucradas tienen la responsabilidad y la autoridad de pararlo."},
+  {q:"¿Cuál es el papel del supervisor frente a la parada del trabajo?", o:["Aprobar cada parada por escrito antes","Respaldar completamente a quien la toma","Evitarla para cumplir la producción","Delegarla al EPP"], a:1, e:"El supervisor debe aclarar que apoyará completamente a quien pare el trabajo."}
+ ]}
+]});
+M.push({id:"m4", title:"Jerarquía de controles", desc:"Ingeniería, controles administrativos y EPP, en ese orden.", items:[
+ {id:"m4-metodos", type:"reading", title:"Métodos de control de riesgos", mins:10, body:`
+  <p>Para combatir los riesgos de accidente resulta prioritaria la aplicación de medidas técnicas y organizativas, destinadas a eliminar los peligros en su origen o a proteger a los trabajadores mediante protección colectiva. Cuando estas medidas son insuficientes, se impone el EPP para prevenir los riesgos residuales.</p>
+  <div class="pyramid" aria-label="Orden de los métodos de control">
+   <div style="width:48%;background:#178a3a">1. Eliminación del peligro</div>
+   <div style="width:62%;background:#4a9e33">2. Aislamiento del peligro</div>
+   <div style="width:76%;background:#c97a14">3. Alejamiento del trabajador (protección colectiva)</div>
+   <div style="width:90%;background:#c62f2f">4. Protección del trabajador (EPP)</div>
+  </div>
+  <h3>Tres categorías de medidas</h3>
+  <ul><li><b>Controles de ingeniería:</b> actúan sobre la fuente del peligro.</li><li><b>Controles administrativos:</b> cambian la forma de trabajar y limitan el tiempo de exposición.</li><li><b>Equipo de protección personal:</b> una barrera entre el trabajador y el peligro.</li></ul>`},
+ {id:"m4-ingenieria", type:"reading", title:"Controles de ingeniería", mins:12, body:`
+  <p>Se centran en la fuente del peligro, a diferencia de otros controles que se centran en el trabajador expuesto. El ambiente de trabajo y el trabajo mismo deben diseñarse para eliminar los peligros o reducir la exposición. También se les llama controles mecánicos.</p>
+  <h3>Eliminación</h3><p>Eliminar un peligro concreto o un procedimiento peligroso, o evitar que se dé, es el método de control más eficaz. Conviene pensar en la salud y la seguridad cuando los procedimientos aún están en planificación.</p>
+  <h3>Sustitución</h3><p>Si no se puede eliminar, hay que reemplazarlo por algo más seguro: motores eléctricos en lugar de diésel o gasolina para eliminar humos, equipos de corte o pulido que no produzcan polvo, recipientes cubiertos para materiales que emiten vapores.</p>
+  <figure class="figure"><img src="${IMG("soldadura")}" alt="Chispas de un proceso de corte metálico"><figcaption>Un proceso que genera chispas y humos es candidato a sustitución o confinamiento.</figcaption></figure>
+  <h3>Confinamiento</h3><p>Encerrar el proceso para que los trabajadores no estén expuestos: salas de control, guardas de máquinas que impiden el contacto con partes peligrosas.</p>
+  <h3>Aislamiento</h3><p>Trasladar el trabajo peligroso a una zona donde esté expuesto un menor número de personas, o a un turno con menos personal. El acceso debe estar limitado y el tiempo de exposición controlado.</p>
+  <h3>Ventilación</h3><p>Evita que el ambiente sea demasiado caliente, frío, seco o húmedo, y que los contaminantes lleguen a la zona de respiración. Existen dos sistemas: extracción local y ventilación general. Siempre se usa junto con otros métodos.</p>
+  <figure class="figure"><img src="${IMG("ventilacion")}" alt="Trabajador instalando un ducto de ventilación en un espacio confinado"><figcaption>Ventilación por extracción en un espacio confinado.</figcaption></figure>`},
+ {id:"m4-orden", type:"order", title:"Actividad: ordena la jerarquía", mins:5,
+  intro:"Ordena los controles de ingeniería del más eficaz (arriba) al menos eficaz (abajo), según el material del curso.",
+  answer:["Eliminación","Sustitución","Confinamiento","Aislamiento","Ventilación"]},
+ {id:"m4-admin", type:"reading", title:"Controles administrativos y EPP", mins:10, body:`
+  <h3>Controles administrativos</h3>
+  <p>Procuran cambiar las causas de los comportamientos, tanto superficiales como de raíz. Limitan el tiempo de exposición y se usan junto con otros métodos. Disminuyen la exposición, <b>pero no la eliminan</b>.</p>
+  <ul><li>Sistema de permisos de trabajo</li><li>Procedimientos escritos</li><li>Inspecciones y auditorías</li><li>Seguridad basada en el comportamiento</li><li>Sistema de operaciones seguras y operaciones libres de incidentes</li><li>Pausas activas: descansar diez minutos cada dos horas</li></ul>
+  <figure class="figure"><img src="${IMG("epp")}" alt="Dos trabajadores con delantales y guantes de protección química"><figcaption>El EPP solo se usa cuando los otros controles no bastan.</figcaption></figure>
+  <h3>Equipo de protección personal (EPP)</h3>
+  <p>Es el método <b>menos eficaz</b> para combatir los peligros y minimizar la exposición. Se usa solo como complemento de los otros métodos, cuando los controles de ingeniería o administrativos no bastan. Si es imposible reducir los peligros hasta que los trabajadores no estén expuestos, <b>es obligatorio usar el EPP</b>.</p>
+  <div class="callout">El EPP puede ser incómodo, disminuir el rendimiento y crear nuevos riesgos. Alza una barrera entre el trabajador y el peligro, pero <b>no elimina ni el peligro ni la exposición</b>.</div>`},
+ {id:"m4-dd", type:"dragdrop", title:"Actividad: ¿ingeniería, administrativo o EPP?", mins:8,
+  intro:"Clasifica cada medida en su categoría de control.",
+  bins:["Ingeniería","Administrativo","EPP"],
+  tokens:[["Guarda fija en la banda transportadora","Ingeniería"],["Extractor localizado en el puesto de soldadura","Ingeniería"],["Motor eléctrico en lugar de diésel","Ingeniería"],["Permiso de trabajo en alturas","Administrativo"],["Rotación de turnos para reducir exposición","Administrativo"],["Inspección semanal de escaleras","Administrativo"],["Botas con suela antideslizante","EPP"],["Respirador con filtro","EPP"],["Casco y gafas de seguridad","EPP"]]},
+ {id:"m4-quiz", type:"quiz", title:"Cuestionario: jerarquía de controles", mins:8, pass:70, qs:[
+  {q:"¿Cuál es el método de control más eficaz?", o:["EPP","Señalización","Eliminación","Capacitación"], a:2, e:"Eliminar el peligro es siempre la opción más eficaz."},
+  {q:"Cambiar un motor de gasolina por uno eléctrico para evitar humos es…", o:["Sustitución","Aislamiento","Control administrativo","EPP"], a:0, e:"Se reemplaza el equipo peligroso por uno más seguro: sustitución."},
+  {q:"Trasladar un trabajo peligroso a un turno con menos personas es…", o:["Confinamiento","Aislamiento","Eliminación","Ventilación"], a:1, e:"El aislamiento reduce el número de personas expuestas."},
+  {q:"¿Qué afirmación sobre los controles administrativos es correcta?", o:["Eliminan la exposición","Disminuyen el tiempo de exposición pero no la eliminan","Reemplazan a la ingeniería","Solo aplican a oficinas"], a:1, e:"Disminuyen el tiempo de exposición, no la eliminan."},
+  {q:"¿Cuándo es obligatorio usar EPP?", o:["Siempre, antes que cualquier otro control","Cuando es imposible reducir los peligros al punto de que no haya expuestos","Solo si el trabajador lo pide","Nunca, es opcional"], a:1, e:"Cuando los otros controles no logran que el trabajador deje de estar expuesto, el EPP es obligatorio."}
+ ]}
+]});
+M.push({id:"m5", title:"Otros métodos y cómo elegir", desc:"Orden y aseo, señales, higiene y la decisión final.", items:[
+ {id:"m5-otros", type:"reading", title:"Limpieza, buenas prácticas e higiene", mins:10, body:`
+  <h3>Limpieza general</h3>
+  <p>Mantener limpio y organizado el lugar de trabajo es un método importante de control. Si está limpio disminuye el peligro de incendio; además es barato, porque las máquinas y herramientas que se limpian periódicamente necesitan menos atención; y un lugar agradable aumenta la productividad.</p>
+  <figure class="figure"><img src="${IMG("limpieza")}" alt="Trabajador limpiando una máquina sobre un tapete antifatiga"><figcaption>Orden y aseo: el control más barato y uno de los más visibles.</figcaption></figure>
+  <h3>Buenas prácticas de trabajo</h3>
+  <ul><li>Limpieza adecuada a intervalos periódicos</li><li>Eliminación adecuada de desechos y basuras</li><li>Limpieza adecuada e inmediata de todos los derrames</li><li>Almacenamiento y etiquetado correcto de los materiales</li></ul>
+  <h3>Higiene personal</h3>
+  <p>Se deben facilitar locales para lavarse y ducharse al acabar el turno. Lavarse las manos y comer o fumar lejos de la zona de trabajo ayuda a no ingerir productos contaminantes.</p>`},
+ {id:"m5-senales", type:"reading", title:"¿Son las señales un método de control?", mins:6, body:`
+  <p class="callout"><b>¡No!</b> Muchas veces se cree que colocar señales de advertencia por todo el lugar demuestra compromiso con la seguridad: "No remueva los protectores de las máquinas", "La seguridad es primero", "Utilice el EPP".</p>
+  <figure class="figure"><img src="${IMG("pinch")}" alt="Señal circular: mantenga sus manos alejadas, punto de atrapamiento"><figcaption>Una señal recuerda el peligro; la guarda de la máquina lo controla.</figcaption></figure>
+  <p>Las señales <b>no protegen y no eliminan los peligros</b>. Una advertencia puede ser, como mucho, un recordatorio de posibles peligros. Si se usan como recordatorios, hay que cambiarlas de vez en cuando y ubicarlas donde se vean fácilmente, porque los trabajadores se acostumbran y dejan de verlas.</p>
+  <h3>¿Cómo elegir los métodos de control?</h3>
+  <p>Ningún método puede proteger completamente de todos los peligros. Al elegir, considera <b>en qué forma se expondrán</b> probablemente los trabajadores al peligro. Con esa información podrás decidir cuál es la mejor protección, normalmente una combinación de controles empezando por el más alto de la jerarquía.</p>`},
+ {id:"m5-ia", type:"aicase", title:"Caso práctico con retroalimentación IA", mins:15, img:IMG("derrame"),
+  prompt:"En la zona de lavado de una planta de alimentos el piso permanece húmedo durante todo el turno y ya hubo dos resbalones este mes. Propón un plan de control con al menos una medida de ingeniería, una administrativa y una de EPP, y explica por qué las ordenas así.",
+  rubric:[
+   {k:"Ingeniería", pts:30, kw:["drenaje","rejilla","pendiente","antideslizante","piso","canal","recubrimiento","tapete","secado","sifón"]},
+   {k:"Administrativo", pts:25, kw:["procedimiento","inspección","limpieza","demarc","señaliz","capacit","horario","cronograma","permiso","rotación"]},
+   {k:"EPP", pts:20, kw:["bota","calzado","antideslizante","suela","epp"]},
+   {k:"Justificación de la jerarquía", pts:25, kw:["jerarqu","primero","fuente","elimin","último","complement","orden","eficaz"]}
+  ]},
+ {id:"m5-final", type:"quiz", final:true, title:"Evaluación final del curso", mins:20, pass:80, qs:[
+  {q:"Las condiciones de las instalaciones que bajo circunstancias inadecuadas pueden causar accidentes se llaman…", o:["Riesgo psicosocial","Riesgo locativo","Riesgo biomecánico","Riesgo químico"], a:1, e:"Esa es la definición de riesgo locativo."},
+  {q:"Orden correcto de los métodos de control:", o:["EPP, aislamiento, eliminación","Eliminación, aislamiento del peligro, alejamiento del trabajador, EPP","Señales, EPP, capacitación","Aislamiento, EPP, eliminación"], a:1, e:"Del más eficaz al menos eficaz: eliminación → aislamiento → alejamiento (protección colectiva) → EPP."},
+  {q:"Las señales de advertencia…", o:["Eliminan el peligro","Son el control más eficaz","Son recordatorios y deben renovarse para que se vean","Reemplazan al EPP"], a:2, e:"No eliminan peligros; son recordatorios que hay que cambiar para que no se vuelvan invisibles."},
+  {q:"Una guarda que impide tocar partes móviles de una máquina es un ejemplo de…", o:["Confinamiento","EPP","Higiene personal","Control administrativo"], a:0, e:"La protección de máquinas es una forma de confinamiento (control de ingeniería)."},
+  {q:"¿Qué beneficio NO se atribuye a la limpieza general?", o:["Disminuye el peligro de incendio","Las máquinas necesitan menos atención","Elimina la necesidad de EPP en todos los casos","Aumenta la productividad"], a:2, e:"La limpieza ayuda mucho, pero no elimina por sí sola la necesidad de otros controles."},
+  {q:"La ventilación sirve para…", o:["Evitar que los contaminantes lleguen a la zona de respiración","Reemplazar la eliminación","Señalizar rutas","Evitar inspecciones"], a:0, e:"También regula temperatura y humedad. Siempre se combina con otros métodos."},
+  {q:"Un compañero ve una escalera sin pasamanos y decide esperar a que el supervisor detenga la tarea. ¿Qué principio incumple?", o:["Higiene personal","Autoridad para parar el trabajo","Sustitución","Ventilación"], a:1, e:"No hay que esperar a que otro pare el trabajo."},
+  {q:"El EPP…", o:["Elimina la exposición","Es el método menos eficaz y complementa a los demás","Siempre es cómodo","Se elige antes que la ingeniería"], a:1, e:"El EPP pone una barrera, pero no elimina ni el peligro ni la exposición."},
+  {q:"Al elegir un método de control lo primero a considerar es…", o:["El color de las señales","En qué forma se expondrán los trabajadores al peligro","El precio del EPP","La opinión del cliente"], a:1, e:"Conocer la forma de exposición permite elegir la mejor protección."},
+  {q:"Pasillos obstruidos, extintores tapados y rutas de evacuación sin señalizar son ejemplos de…", o:["Condiciones locativas de orden, dotación y señalización","Comportamientos riesgosos","Riesgos biológicos","Controles de ingeniería"], a:0, e:"Son condiciones locativas incluidas en la definición del curso."}
+ ]}
+]});
+
+/* ============ Catálogo: el material del PDF se reparte en 4 cursos ============ */
+const LIB = Object.fromEntries(M.flatMap(m=>m.items).map(it=>[it.id,it]));
+const INSTR = {name:"Javier Fajardo Gil", role:"Profesional en Salud Ocupacional · Lic. 0959-2014"};
+
+/* --- piezas nuevas --- */
+const NEW = {
+ "rl-final":{type:"quiz", final:true, title:"Evaluación final: fundamentos del riesgo locativo", mins:15, pass:80, qs:[
+  {q:"Las condiciones de la zona, las instalaciones o áreas de trabajo que pueden ocasionar accidentes o pérdidas se llaman…", o:["Riesgo psicosocial","Riesgo locativo","Riesgo químico","Riesgo biomecánico"], a:1, e:"Es la definición de riesgo locativo del curso."},
+  {q:"Un piso recién trapeado en un pasillo es…", o:["Un riesgo","Un peligro","Un comportamiento riesgoso","Un control"], a:1, e:"La condición con potencial de daño es el peligro; la probabilidad de resbalar es el riesgo."},
+  {q:"¿Qué define la 'línea de peligro'?", o:["El turno con más accidentes","La dirección que puede tomar la energía capaz de causar daño","La fila de evacuación","El límite de la bodega"], a:1, e:"Es la dirección de la energía con potencial de daño: por ejemplo, la trayectoria de una carga que cae."},
+  {q:"Peldaños desgastados y falta de pasamanos se clasifican en…", o:["Escaleras y barandas","Techos","Servicios","Paredes"], a:0, e:"Pertenecen a la fuente 'escaleras y barandas'."},
+  {q:"Baños, cuartos de cambio y suministros de agua corresponden a…", o:["Distribución de espacios","Servicios","Pisos","Puertas"], a:1, e:"Son la categoría de servicios."},
+  {q:"¿Qué tres elementos deben estar presentes para que ocurra un accidente?", o:["Peligro, riesgo y actitud","Hora, lugar y persona","Máquina, material y método","Jefe, operario y cliente"], a:0, e:"Peligro, riesgo y una actitud de exponerse."},
+  {q:"Si dudas de la seguridad de una tarea, debes…", o:["Esperar a que el supervisor la pare","Parar el trabajo: tienes la autoridad","Terminarla rápido","Pedir que otro la haga"], a:1, e:"Todos tienen la responsabilidad y la autoridad de parar el trabajo."},
+  {q:"¿Por qué las condiciones locativas influyen tanto en la accidentalidad?", o:["Porque cambian cada hora","Porque son una condición permanente durante toda la jornada","Porque solo existen en obras","Porque las controla el trabajador"], a:1, e:"Acompañan al trabajador toda la jornada."}
+ ]},
+ "jc-flash":{type:"flashcards", title:"Tarjetas: los métodos de control", mins:5, cards:[
+  ["Eliminación","Quitar el peligro o el procedimiento peligroso. Es el método más eficaz."],
+  ["Sustitución","Reemplazar el peligro por algo más seguro: motor eléctrico en vez de diésel, equipo que no produzca polvo."],
+  ["Confinamiento","Encerrar el proceso o proteger la máquina para que nadie tenga contacto con la parte peligrosa."],
+  ["Aislamiento","Llevar el trabajo peligroso a una zona o turno con menos personas expuestas."],
+  ["Ventilación","Extracción local o general para que los contaminantes no lleguen a la zona de respiración."],
+  ["Control administrativo","Permisos, procedimientos, inspecciones, pausas. Reduce el tiempo de exposición, no la elimina."],
+  ["EPP","Barrera entre el trabajador y el peligro. Es el último recurso y complementa a los demás."]
+ ]},
+ "jc-elegir":{type:"reading", title:"Cómo elegir y combinar los controles", mins:8, body:`
+  <p>Ningún método de control puede proteger completamente de todos los peligros. Por eso se combinan, empezando siempre por el más alto de la jerarquía que sea factible.</p>
+  <h3>Pregunta clave: ¿cómo se expone el trabajador?</h3>
+  <p>Al elegir los métodos de control, considera <b>en qué forma se expondrán</b> probablemente los trabajadores al peligro: por contacto, por respiración, por caída, por golpe. Con esa información podrás decidir cuál es la mejor protección.</p>
+  <h3>Orden de decisión</h3>
+  <ul><li>¿Puedo <b>eliminar</b> el peligro o la tarea?</li><li>Si no, ¿puedo <b>sustituirlo</b> por algo menos peligroso?</li><li>Si no, ¿puedo <b>confinarlo, aislarlo o ventilar</b>?</li><li>Luego, ¿qué <b>controles administrativos</b> reducen el tiempo de exposición?</li><li>Por último, ¿qué <b>EPP</b> cubre el riesgo residual?</li></ul>
+  <figure class="figure"><img src="${IMG("eleccion")}" alt="Trabajadores en una plataforma industrial con carretes de cable"><figcaption>En una misma tarea suelen convivir controles de ingeniería, procedimientos y EPP.</figcaption></figure>
+  <div class="callout green">Si un control de nivel alto es posible y no se aplica, el EPP no lo reemplaza. El EPP cubre lo que queda después de los demás controles.</div>`},
+ "oa-dd":{type:"dragdrop", title:"Actividad: ¿práctica correcta o por corregir?", mins:6,
+  intro:"Clasifica cada situación según las buenas prácticas de trabajo del curso.",
+  bins:["Práctica correcta","Práctica por corregir"],
+  tokens:[["Limpiar un derrame de aceite apenas ocurre","Práctica correcta"],["Etiquetar los recipientes de químicos","Práctica correcta"],["Limpieza de máquinas a intervalos periódicos","Práctica correcta"],["Desechar basuras en los recipientes asignados","Práctica correcta"],["Dejar el derrame con un cono encima hasta el fin del turno","Práctica por corregir"],["Guardar solventes en botellas de gaseosa sin etiqueta","Práctica por corregir"],["Acumular cajas vacías en el pasillo","Práctica por corregir"],["Comer en el puesto de trabajo junto a productos químicos","Práctica por corregir"]]},
+ "oa-colores":{type:"reading", title:"Señales de seguridad: colores y formas", mins:8, body:`
+  <p>Las señales comunican de un vistazo. Su color y su forma indican qué tipo de mensaje dan, y así se reconocen aunque no se alcance a leer el texto.</p>
+  <div class="defs">
+   <div><b>Rojo · círculo con banda</b><p>Prohibición y equipos contra incendio. Ejemplo: "Prohibido fumar", ubicación de extintores.</p></div>
+   <div><b>Amarillo · triángulo</b><p>Advertencia de un peligro. Ejemplo: "Piso mojado", "Riesgo eléctrico", punto de atrapamiento.</p></div>
+   <div><b>Azul · círculo</b><p>Obligación. Ejemplo: "Use protección auditiva", "Use casco".</p></div>
+   <div><b>Verde · rectángulo</b><p>Información de seguridad y evacuación: salidas, rutas, primeros auxilios.</p></div>
+  </div>
+  <figure class="figure"><img src="${IMG("senales")}" alt="Tablero con señales reglamentarias de prohibición, advertencia y obligación"><figcaption>Señales reglamentarias: cada color y forma tiene un significado fijo.</figcaption></figure>
+  <h3>Dónde y cómo ubicarlas</h3>
+  <ul><li>En el punto donde está el peligro y a la altura de la vista.</li><li>Sin obstáculos que las tapen: estibas, puertas abiertas, carteles.</li><li>En buen estado: limpias, legibles e iluminadas.</li><li>Cambiándolas de vez en cuando para que no se vuelvan invisibles por costumbre.</li></ul>
+  <div class="callout">Recuerda lo que vimos en el curso: una señal es un recordatorio. Nunca reemplaza la guarda, la limpieza ni el control del peligro.</div>`},
+ "oa-flash":{type:"flashcards", title:"Tarjetas: ¿qué significa esta señal?", mins:4, cards:[
+  ["Triángulo amarillo","Advertencia: hay un peligro presente, por ejemplo piso mojado o riesgo eléctrico."],
+  ["Círculo rojo con banda","Prohibición: una acción que no se debe hacer."],
+  ["Círculo azul","Obligación: un comportamiento o EPP que debes usar."],
+  ["Rectángulo verde","Información de seguridad: salidas, rutas de evacuación, primeros auxilios."],
+  ["Rojo en equipos","Equipos contra incendio: extintores, gabinetes, alarmas."]
+ ]},
+ "oa-hot":{type:"hotspot", title:"Inspección: oficina en jornada de aseo", mins:6, img:IMG("office"),
+  intro:"Una oficina durante la limpieza. Toca los puntos naranjas para revisar cada condición. Encuentra las 4.",
+  spots:[
+   {x:39,y:88,t:"Piso mojado en zona de paso",d:"La señal advierte, pero el peligro sigue ahí. Lo correcto es secar de inmediato o aislar el área hasta que seque."},
+   {x:67,y:80,t:"Balde y trapeador en el piso de circulación",d:"Los elementos de aseo en la ruta de paso son obstáculos de tropiezo. Deben guardarse al terminar."},
+   {x:88,y:76,t:"Escoba y recogedor apoyados sin soporte",d:"Pueden caer o hacer tropezar. Cada elemento necesita un lugar asignado: orden y aseo."},
+   {x:14,y:21,t:"Archivadores en repisa alta",d:"Objetos en altura pueden caer al tomarlos. Revisa la fijación de la repisa y usa una escalera adecuada para alcanzarlos."}
+  ]},
+ "oa-final":{type:"quiz", final:true, title:"Evaluación final: orden, aseo y señalización", mins:12, pass:80, qs:[
+  {q:"¿Qué beneficios se atribuyen a mantener limpio el lugar de trabajo?", o:["Solo mejora la imagen","Menos peligro de incendio, menos mantenimiento y más productividad","Reemplaza el EPP","Evita las inspecciones"], a:1, e:"El material destaca la reducción del peligro de incendio, el bajo costo y la mayor productividad."},
+  {q:"Un derrame de aceite debe limpiarse…", o:["Al final del turno","De forma adecuada e inmediata","Cuando alguien se resbale","Solo si lo pide el supervisor"], a:1, e:"Una buena práctica es la limpieza adecuada e inmediata de todos los derrames."},
+  {q:"Las señales de advertencia…", o:["Eliminan el peligro","Protegen al trabajador","Son recordatorios y deben renovarse","Reemplazan las guardas"], a:2, e:"No protegen ni eliminan el peligro; son recordatorios que hay que cambiar para que se sigan viendo."},
+  {q:"Un círculo azul indica…", o:["Prohibición","Obligación","Advertencia","Evacuación"], a:1, e:"El azul indica obligación, como el uso de EPP."},
+  {q:"¿Qué práctica de higiene personal ayuda a no ingerir contaminantes?", o:["Comer en el puesto","Lavarse las manos y comer lejos de la zona de trabajo","Usar la misma ropa varios días","Guardar alimentos junto a químicos"], a:1, e:"Lavarse las manos y comer o fumar lejos de la zona de trabajo."},
+  {q:"Almacenar materiales sin etiqueta es…", o:["Una buena práctica","Una práctica por corregir","Un control de ingeniería","Obligatorio"], a:1, e:"El almacenamiento y etiquetado correcto es una buena práctica de trabajo."}
+ ]},
+ "in-plan":{type:"reading", title:"Cómo planear una inspección locativa", mins:10, body:`
+  <p>Una inspección es un recorrido planeado para encontrar condiciones inseguras antes de que causen un accidente. Es uno de los controles administrativos del curso de jerarquía de controles.</p>
+  <h3>Antes del recorrido</h3>
+  <ul><li>Define el área y el alcance: bodega, oficinas, taller, zonas comunes.</li><li>Prepara una lista de chequeo organizada por <b>fuente generadora</b>: estructura, distribución de espacios, techos, pisos, máquinas y equipos, escaleras, puertas, circulación, paredes y servicios.</li><li>Revisa los reportes y accidentes anteriores del área.</li><li>Lleva cámara o celular, libreta y tu EPP.</li></ul>
+  <h3>Durante el recorrido</h3>
+  <ul><li>Observa de arriba abajo: techos y cubiertas, paredes, objetos en altura, pisos.</li><li>Recorre las rutas reales de trabajo y de evacuación.</li><li>Habla con los trabajadores: ellos conocen las condiciones del día a día.</li><li>Registra cada hallazgo con foto, ubicación y descripción concreta.</li></ul>
+  <h3>Después del recorrido</h3>
+  <ul><li>Clasifica cada hallazgo por fuente y propón un control siguiendo la jerarquía.</li><li>Asigna responsable y fecha.</li><li>Haz seguimiento: una inspección sin cierre no reduce el riesgo.</li></ul>
+  <div class="callout green">Una buena descripción de hallazgo dice qué, dónde y por qué es peligroso. "Baldosa suelta en la entrada principal, riesgo de tropiezo para todo el personal" es mejor que "piso malo".</div>`},
+ "in-flash":{type:"flashcards", title:"Tarjetas: lista de chequeo por fuente", mins:5, cards:[
+  ["Pisos","¿Hay superficies lisas, húmedas, con desniveles, huecos o derrames?"],
+  ["Escaleras y barandas","¿Los peldaños están completos y antideslizantes? ¿Hay pasamanos firmes?"],
+  ["Áreas de circulación","¿Están demarcadas, despejadas e iluminadas? ¿Se separan peatones y vehículos?"],
+  ["Techos y cubiertas","¿Hay filtraciones, láminas sueltas u objetos que puedan caer?"],
+  ["Puertas","¿Abren sin obstáculos? ¿Las salidas de emergencia están libres?"],
+  ["Distribución de espacios","¿Hay espacio suficiente para trabajar? ¿Extintores y botiquines visibles y accesibles?"],
+  ["Servicios","¿Baños, cuartos de cambio y suministros de agua están en buen estado y limpios?"]
+ ]},
+ "in-bodega":{type:"hotspot", title:"Inspección guiada: muelle de carga", mins:8, img:IMG("montacargas"),
+  intro:"Un montacargas sale del muelle de carga. Toca los puntos naranjas y encuentra las 4 condiciones.",
+  spots:[
+   {x:84,y:52,t:"Peatón en la ruta del montacargas",d:"No hay separación entre la ruta peatonal y la vehicular. Hay que demarcar y separar las rutas."},
+   {x:80,y:31,t:"Carga que tapa la visión",d:"La caja cubre el campo visual de quien la carga, justo en una zona con vehículos en movimiento."},
+   {x:66,y:44,t:"Estibas apiladas en altura junto a la ruta",d:"Cargas altas sin estantería pueden caer si las golpea el montacargas. Revisa altura de apilado y distancia a la ruta."},
+   {x:33,y:88,t:"Plataforma con desnivel en el piso",d:"El borde de la plataforma de carga es un punto de tropiezo y de inestabilidad para el vehículo. Debe estar señalizado y en buen estado."}
+  ]},
+ "in-priorizar":{type:"reading", title:"Del hallazgo al plan de acción", mins:8, body:`
+  <p>No todos los hallazgos tienen la misma urgencia. Para decidir qué atender primero, piensa en dos preguntas: <b>qué tan probable</b> es que cause un daño y <b>qué tan grave</b> sería ese daño.</p>
+  <h3>Prioriza</h3>
+  <ul><li><b>Atención inmediata:</b> daño grave probable. Por ejemplo, persona trabajando en el techo de un vehículo. Aquí aplica la autoridad para parar el trabajo.</li><li><b>Corto plazo:</b> daño moderado o menos probable. Por ejemplo, baldosa suelta en una entrada.</li><li><b>Programado:</b> daño leve y poco probable. Por ejemplo, señal desteñida.</li></ul>
+  <h3>Escribe el plan</h3>
+  <ul><li>Hallazgo: qué, dónde y por qué es peligroso.</li><li>Fuente generadora.</li><li>Control propuesto, empezando por el nivel más alto posible de la jerarquía.</li><li>Responsable, fecha y verificación del cierre.</li></ul>
+  <figure class="figure"><img src="${IMG("medicion")}" alt="Técnico realizando mediciones ambientales en planta"><figcaption>Algunos hallazgos necesitan mediciones antes de decidir el control.</figcaption></figure>`},
+ "in-informe":{type:"aicase", title:"Caso práctico IA: redacta el informe", mins:15, img:IMG("pared"),
+  prompt:"Usa la foto de la inspección guiada (trabajador pintando una fachada de pie sobre el techo de una camioneta). Redacta un informe corto con: el hallazgo principal, la fuente que lo genera, el control propuesto según la jerarquía y la prioridad con responsable.",
+  rubric:[
+   {k:"Hallazgo bien descrito", pts:25, kw:["techo","camioneta","vehículo","altura","caída","fachada","pared"]},
+   {k:"Fuente y clasificación", pts:20, kw:["fuente","locativ","estructura","pared","superficie","altura","clasific"]},
+   {k:"Control según la jerarquía", pts:35, kw:["andamio","plataforma","elevador","escalera","eliminar","sustitu","arnés","línea de vida","permiso","barand","jerarqu"]},
+   {k:"Prioridad y responsable", pts:20, kw:["inmediat","priorid","responsable","supervisor","fecha","parar","urgente"]}
+  ]},
+ "in-final":{type:"quiz", final:true, title:"Evaluación final: taller de inspección", mins:12, pass:80, qs:[
+  {q:"¿Cómo conviene organizar la lista de chequeo?", o:["Por orden alfabético","Por fuente generadora del riesgo locativo","Por nombre del trabajador","Por color"], a:1, e:"Así no se olvida ninguna fuente: pisos, escaleras, circulación, techos, etc."},
+  {q:"¿Cuál es la mejor descripción de un hallazgo?", o:["Piso malo","Bodega sucia","Baldosa suelta en la entrada principal, riesgo de tropiezo para todo el personal","Revisar"], a:2, e:"Dice qué, dónde y por qué es peligroso."},
+  {q:"Un trabajador está de pie sobre el techo de un vehículo pintando una pared. La prioridad es…", o:["Programada","Corto plazo","Atención inmediata y parar el trabajo","Ninguna"], a:2, e:"Daño grave y probable: se para el trabajo y se corrige."},
+  {q:"Al proponer un control debes empezar por…", o:["El EPP","Una señal","El nivel más alto posible de la jerarquía","Una capacitación"], a:2, e:"Eliminación, sustitución e ingeniería antes que administrativos y EPP."},
+  {q:"Una inspección sin seguimiento…", o:["Es suficiente","No reduce el riesgo","Elimina el peligro","Reemplaza el plan"], a:1, e:"Sin responsable, fecha y verificación, el hallazgo sigue ahí."},
+  {q:"En el muelle de carga, ¿qué control separa al peatón del montacargas?", o:["Un casco","Demarcar y separar rutas peatonales y vehiculares","Caminar más rápido","Una señal de 'cuidado'"], a:1, e:"La separación física de rutas actúa sobre la condición."}
+ ]}
+};
+Object.entries(NEW).forEach(([id,it])=>{ it.id=id; LIB[id]=it; });
+
+const COURSES = [
+ {id:"riesgo-locativo", title:"Fundamentos del riesgo locativo", level:"Principiante", hours:"3 horas", cover:IMG("caida"), banner:IMG("montacargas"),
+  lead:"Aprende a reconocer las condiciones de las instalaciones que causan accidentes, a clasificarlas por su fuente y a decidir cuándo parar el trabajo.",
+  learn:["Diferenciar peligro, riesgo, condición insegura y comportamiento riesgoso","Explicar qué es el riesgo locativo y por qué es tan frecuente","Clasificar el riesgo según su fuente generadora","Identificar los tres elementos presentes en todo accidente","Aplicar la autorización para parar el trabajo","Tomar decisiones seguras en un caso real de bodega"],
+  skills:["Identificación de peligros","Vocabulario SST","Clasificación de riesgos","Autoridad para parar el trabajo"],
+  modules:[
+   {title:"Introducción y conceptos clave", desc:"El vocabulario básico de la seguridad y salud en el trabajo.", items:["m1-bienvenida","m1-conceptos","m1-flash","m1-que-es","m1-quiz"]},
+   {title:"Clasificación del riesgo locativo", desc:"Las fuentes que generan el riesgo y cómo reconocerlas.", items:["m2-clasif","m2-dd","m2-quiz"]},
+   {title:"Por qué ocurren los accidentes", desc:"Peligro, riesgo y actitud; tomar decisiones y parar el trabajo.", items:["m3-causas","m3-decisiones","m3-caso","m3-quiz"]},
+   {title:"Evaluación y certificado", desc:"Demuestra lo aprendido y obtén tu certificado.", items:["rl-final"]}
+  ]},
+ {id:"jerarquia-controles", title:"Jerarquía de controles de riesgos", level:"Intermedio", hours:"4 horas", cover:IMG("guarda"), banner:IMG("soldadura"),
+  lead:"Domina los métodos de control: eliminación, sustitución, confinamiento, aislamiento y ventilación, controles administrativos y EPP, y aprende a combinarlos.",
+  learn:["Ordenar los métodos de control del más al menos eficaz","Aplicar los cinco controles de ingeniería","Usar controles administrativos para reducir la exposición","Saber cuándo el EPP es obligatorio y sus límites","Elegir y combinar controles según la forma de exposición","Formular un plan de control para un caso real"],
+  skills:["Jerarquía de controles","Controles de ingeniería","Controles administrativos","Selección de EPP","Planes de control"],
+  modules:[
+   {title:"Métodos de control de riesgos", desc:"Las medidas técnicas y organizativas, y su orden de prioridad.", items:["m4-metodos","jc-flash"]},
+   {title:"Controles de ingeniería", desc:"Eliminación, sustitución, confinamiento, aislamiento y ventilación.", items:["m4-ingenieria","m4-orden"]},
+   {title:"Controles administrativos y EPP", desc:"Procedimientos, permisos, pausas y protección personal.", items:["m4-admin","m4-dd","m4-quiz"]},
+   {title:"Cómo elegir los controles", desc:"Combinar métodos según la forma de exposición.", items:["jc-elegir","m5-ia"]},
+   {title:"Evaluación y certificado", desc:"Demuestra lo aprendido y obtén tu certificado.", items:["m5-final"]}
+  ]},
+ {id:"orden-aseo-senalizacion", title:"Orden, aseo, señalización e higiene", level:"Principiante", hours:"2 horas", cover:IMG("limpieza"), banner:IMG("derrame"),
+  lead:"Aplica las buenas prácticas de limpieza, almacenamiento, señalización e higiene personal que apoyan la prevención todos los días.",
+  learn:["Aplicar las buenas prácticas de limpieza y almacenamiento","Reconocer las prácticas que hay que corregir","Interpretar colores y formas de las señales de seguridad","Saber por qué una señal no es un control","Aplicar hábitos de higiene personal en planta"],
+  skills:["Orden y aseo","Señalización de seguridad","Higiene industrial","Almacenamiento seguro"],
+  modules:[
+   {title:"Limpieza general y buenas prácticas", desc:"El control más barato y uno de los más visibles.", items:["m5-otros","oa-dd","oa-hot"]},
+   {title:"Señalización de seguridad", desc:"Colores, formas y los límites de una señal.", items:["oa-colores","oa-flash","m5-senales"]},
+   {title:"Evaluación y certificado", desc:"Demuestra lo aprendido y obtén tu certificado.", items:["oa-final"]}
+  ]},
+ {id:"inspeccion-locativa", title:"Taller de inspección de condiciones locativas", level:"Intermedio", hours:"3 horas", cover:IMG("pared"), banner:IMG("bodega"),
+  lead:"Practica inspecciones guiadas sobre fotos reales: encuentra condiciones inseguras, priorízalas y redacta un plan de acción con retroalimentación de IA.",
+  learn:["Planear una inspección con lista de chequeo por fuente","Detectar condiciones inseguras en fotos reales","Describir hallazgos de forma clara y útil","Priorizar según probabilidad y gravedad","Redactar un plan de acción con controles de la jerarquía"],
+  skills:["Inspecciones de seguridad","Listas de chequeo","Priorización de riesgos","Informes de hallazgos"],
+  modules:[
+   {title:"Preparar la inspección", desc:"Alcance, lista de chequeo y recorrido.", items:["in-plan","in-flash"]},
+   {title:"Inspecciones guiadas", desc:"Practica sobre escenas reales de trabajo.", items:["m2-inspeccion","in-bodega"]},
+   {title:"Del hallazgo al control", desc:"Priorizar y redactar el plan de acción.", items:["in-priorizar","in-informe"]},
+   {title:"Evaluación y certificado", desc:"Demuestra lo aprendido y obtén tu certificado.", items:["in-final"]}
+  ]}
+];
+const ITEMS=[];
+COURSES.forEach(c=>{ c.instructor=INSTR; c.modules.forEach((m,mi)=>{ m.items=m.items.map(oid=>{ const src=LIB[oid]; if(!src) throw new Error("Falta "+oid); const it=Object.assign({},src,{id:c.id.split("-")[0].slice(0,3)+"-"+oid, course:c, mod:m, mi}); ITEMS.push(it); return it; }); }); });
+// el caso del piso húmedo cierra el curso de jerarquía: su evaluación final no es "final" del curso de fundamentos
+const courseOf = id => COURSES.find(c=>c.id===id);
+const cItems = c => ITEMS.filter(i=>i.course===c);
+const finalOf = c => cItems(c).find(i=>i.final);
+/* ============ Estado (progreso por navegador) ============ */
+const KEY="sar-campus-v2";
+let S = {enrolled:{}, done:{}, scores:{}, name:"", last:null, aiCase:{}};
+try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw)); }catch(e){}
+if(!S.enrolled||typeof S.enrolled!=="object") S.enrolled={}; if(!S.aiCase||typeof S.aiCase!=="object") S.aiCase={};
+const save=()=>{ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} };
+const pct = c => { const it=cItems(c); return Math.round(100*it.filter(i=>S.done[i.id]).length/it.length); };
+const modPct = m => Math.round(100*m.items.filter(i=>S.done[i.id]).length/m.items.length);
+function markDone(id){ if(!S.done[id]){S.done[id]=Date.now(); save(); toast("Progreso guardado"); refreshSide();} }
+
+/* ============ Utilidades ============ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic = {
+ read:'<svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg>',
+ quiz:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>',
+ act:'<svg class="i" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 1 1 4 0v5"/><path d="M13 10V8a2 2 0 1 1 4 0v6a6 6 0 0 1-12 0v-2a2 2 0 1 1 4 0"/></svg>',
+ ai:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+ check:'<svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+ circle:'<svg class="i" viewBox="0 0 24 24" style="opacity:.4"><circle cx="12" cy="12" r="8"/></svg>',
+ chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
+ up:'<svg class="i" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>',
+ down:'<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
+ x:'<svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+ send:'<svg class="i" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>',
+ cert:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 8 5-3 5 3-1.5-8"/></svg>'
+};
+const KIND = {reading:["Lectura",ic.read], flashcards:["Tarjetas interactivas",ic.act], quiz:["Cuestionario",ic.quiz], dragdrop:["Actividad: arrastrar y soltar",ic.act], hotspot:["Actividad: inspección",ic.act], scenario:["Caso interactivo",ic.act], order:["Actividad: ordenar",ic.act], aicase:["Caso práctico con IA",ic.ai]};
+function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),1800); }
+function ring(p){ const r=36,c=2*Math.PI*r; const col=p>=70?"var(--green)":"var(--safety)"; return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" stroke="var(--surface-2)"/><circle cx="42" cy="42" r="${r}" stroke="${col}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 42 42)" stroke-linecap="round"/><text x="42" y="49" text-anchor="middle">${p}%</text></svg>`; }
+function md(t){ // formato mínimo y seguro para respuestas del tutor
+  const lines=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n/); let out="",inList=false;
+  for(const l of lines){ const m=l.match(/^\s*(?:[-•*]|\d+\.)\s+(.*)/); if(m){ if(!inList){out+="<ul>";inList=true;} out+="<li>"+m[1]+"</li>"; } else { if(inList){out+="</ul>";inList=false;} if(l.trim()) out+="<p>"+l+"</p>"; } }
+  return out+(inList?"</ul>":"");
+}
+
+/* ============ Router ============ */
+function route(){
+  const h=(location.hash||"#inicio").slice(1);
+  $$(".nav a[data-nav]").forEach(a=>{ if(a.dataset.nav===h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $("footer").hidden = h.startsWith("l-");
+  if(h.startsWith("curso-")){ const c=courseOf(h.slice(6)); if(c) return viewCourse(c); }
+  if(h==="mi-aprendizaje") return viewMine();
+  if(h.startsWith("certificado")){ const c=courseOf(h.slice(12))||COURSES[0]; return viewCert(c); }
+  if(h.startsWith("l-")){ const it=ITEMS.find(i=>"l-"+i.id===h); if(it) return viewItem(it); }
+  return viewCatalog();
+}
+window.addEventListener("hashchange",()=>{route(); window.scrollTo(0,0);});
+$("#avatar").textContent = (S.name||"Estudiante").trim()[0].toUpperCase();
+
+/* ============ Vistas ============ */
+const subtopics = it => it.body ? [...it.body.matchAll(/<h3>(.*?)<\/h3>/g)].map(m=>plain(m[1])) : it.cards ? it.cards.map(c=>c[0]) : it.spots ? it.spots.map(s=>s.t) : it.bins ? it.bins : it.answer ? it.answer : [];
+function courseCard(c){
+  const p=pct(c), en=S.enrolled[c.id];
+  return `<a class="ccard" href="#curso-${c.id}" data-lvl="${c.level}" data-q="${esc((c.title+" "+c.skills.join(" ")).toLowerCase())}"><div class="thumb" style="background-image:url('${c.cover}')"><span class="tag chip green">${p===100?"Completado":"Curso · Certificado"}</span></div>
+   <div class="body"><div class="org"><img src="assets/logo-sar.png" alt="">Instituto SAR</div><h3>${c.title}</h3>
+   <p class="muted" style="font-size:13.5px">Habilidades: ${c.skills.slice(0,3).join(", ")}</p>
+   ${en?`<div class="progress-line"><div class="bar"><i style="width:${p}%"></i></div>${p}%</div>`:""}
+   <div class="meta"><span>${c.level}</span><span>·</span><span>${c.hours}</span><span>·</span><span>${c.modules.length} módulos</span></div></div></a>`;
+}
+function viewCatalog(){
+  const lastIt=ITEMS.find(i=>i.id===S.last);
+  const acts=ITEMS.filter(i=>!["reading","quiz"].includes(i.type)).length;
+  $("#app").innerHTML=`
+  <section class="hero"><div class="wrap">
+    <div><h1>Formación en Seguridad y Salud en el Trabajo que se aplica el lunes en la planta</h1>
+    <p>Cursos cortos del Instituto SAR con lecturas, casos reales, actividades interactivas y un tutor con IA que responde tus dudas mientras estudias.</p>
+    <div class="actions"><a class="btn btn-white" href="${lastIt?"#l-"+lastIt.id:"#curso-"+COURSES[0].id}">${lastIt?"Continuar: "+esc(lastIt.course.title):"Empezar por los fundamentos"}</a><a class="btn btn-ghost" href="${esc(CFG.siteUrl)}" target="_blank" rel="noopener">Conocer el Instituto SAR</a></div></div>
+    <div class="hero-card"><div class="row"><span>Cursos</span><b>${COURSES.length}</b></div><div class="row"><span>Módulos</span><b>${COURSES.reduce((a,c)=>a+c.modules.length,0)}</b></div><div class="row"><span>Actividades interactivas</span><b>${acts}</b></div><div class="row"><span>Al aprobar cada curso</span><b>Certificado SAR</b></div></div>
+  </div></section><div class="stripe" aria-hidden="true"></div>
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div><h2>Catálogo de cursos</h2><p class="muted">Ruta de Seguridad y Salud en el Trabajo: riesgo locativo</p></div></div>
+    <div class="filters" role="group" aria-label="Filtrar por nivel"><button aria-pressed="true" data-f="">Todos</button><button aria-pressed="false" data-f="Principiante">Principiante</button><button aria-pressed="false" data-f="Intermedio">Intermedio</button></div>
+    <div class="grid" id="grid">${COURSES.map(courseCard).join("")}</div>
+    <p class="muted" id="empty" hidden style="margin-top:12px">Ningún curso coincide con tu búsqueda.</p>
+    <div class="learn-box" style="margin-top:28px"><h3 style="font-size:20px">Ruta sugerida</h3><ol style="margin:10px 0 0;padding-left:20px;display:grid;gap:6px">${COURSES.map(c=>`<li><a href="#curso-${c.id}">${c.title}</a> <span class="muted">· ${c.level} · ${c.hours}</span></li>`).join("")}</ol></div>
+  </div></section>`;
+  let lvl="";
+  const apply=()=>{ const q=($("#q").value||"").toLowerCase().trim(); let n=0; $$("#grid .ccard").forEach(c=>{ const show=(!lvl||c.dataset.lvl===lvl)&&(!q||c.dataset.q.includes(q)); c.hidden=!show; if(show)n++; }); $("#empty").hidden=n>0; };
+  $$(".filters button").forEach(b=>b.onclick=()=>{ $$(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b)); lvl=b.dataset.f; apply(); });
+  apply();
+}
+$("#q").addEventListener("input",()=>{ if(!location.hash||location.hash==="#inicio") viewCatalog(); else location.hash="inicio"; });
+
+function viewCourse(c){
+  const items=cItems(c), p=pct(c), en=S.enrolled[c.id]; const next=items.find(i=>!S.done[i.id])||items[items.length-1];
+  $("#app").innerHTML=`
+  <section class="c-hero"><div class="wrap">
+   <div style="min-width:0"><div class="crumbs"><a href="#inicio">Explorar</a><span>›</span><span>Seguridad y Salud en el Trabajo</span></div>
+    <h1>${c.title}</h1><p class="lead">${c.lead}</p>
+    <div class="instructor"><div class="ph">JF</div><div><b>${c.instructor.name}</b><div class="muted" style="font-size:13px">${c.instructor.role}</div></div></div>
+    <div class="c-stats"><div><b>${c.modules.length} módulos</b><span>${items.length} lecciones y actividades</span></div><div><b>${c.level}</b><span>${c.level==="Principiante"?"Sin experiencia previa":"Recomendado: Fundamentos"}</span></div><div><b>${c.hours}</b><span>A tu propio ritmo</span></div><div><b>Tutor IA</b><span>En cada lección</span></div></div>
+   </div>
+   <aside class="enroll"><div class="img" style="background-image:url('${c.banner}')"></div><div class="in">
+     ${en?`<div class="progress-line"><div class="bar"><i style="width:${p}%"></i></div>${p}% completado</div><a class="btn btn-primary" href="#l-${next.id}">${p?"Continuar":"Empezar"}: ${esc(next.title)}</a>`:`<button class="btn btn-primary" id="enroll">Inscríbete gratis</button><p class="muted" style="font-size:13px">Tu progreso se guarda en este navegador.</p>`}
+     ${certOk(c)?`<a class="btn btn-safety" href="#certificado-${c.id}">${ic.cert} Ver mi certificado</a>`:`<p style="font-size:13.5px">${ic.cert.replace('class="i"','class="i" style="vertical-align:-4px;color:var(--safety)"')} Certificado al aprobar la evaluación final con ${finalOf(c).pass} %.</p>`}
+   </div></aside>
+  </div></section>
+  <section class="section"><div class="wrap" style="max-width:900px;margin-left:max(16px,calc((100vw - 1200px)/2 + 16px))">
+   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="about">Acerca de</button><button role="tab" aria-selected="false" data-t="mods">Temario completo</button></div>
+   <div id="tab-about">
+    <div class="learn-box"><h3 style="font-size:20px">Lo que aprenderás</h3><ul>${c.learn.map(l=>`<li>${ic.check}<span>${l}</span></li>`).join("")}</ul></div>
+    <h3 style="font-size:20px;margin:28px 0 10px">Habilidades que obtendrás</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${c.skills.map(s=>`<span class="chip">${s}</span>`).join("")}</div>
+    <h3 style="font-size:20px;margin:28px 0 10px">Este curso tiene ${c.modules.length} módulos</h3>
+    <div id="mods-a"></div>
+   </div>
+   <div id="tab-mods" hidden></div>
+  </div></section>`;
+  const modsHtml=(full)=>c.modules.map((m,i)=>`<details class="mod ${modPct(m)===100?"done":""}" ${i===0||full?"open":""}><summary><span class="num">${modPct(m)===100?ic.check:i+1}</span><div><h3>${m.title}</h3><div class="sum">${m.desc} · ${m.items.length} elementos · ${m.items.reduce((a,b)=>a+b.mins,0)} min</div></div>${ic.chev}</summary>
+    <ol>${m.items.map(it=>{ const st=subtopics(it); return `<li><a href="#l-${it.id}">${S.done[it.id]?`<span class="ico-done">${ic.check}</span>`:KIND[it.type][1]}<span class="t">${it.title}<div class="d">${KIND[it.type][0]} · ${it.mins} min</div>${full&&st.length?`<div class="d" style="margin-top:3px">Temas: ${st.map(esc).join(" · ")}</div>`:""}</span></a></li>`; }).join("")}</ol></details>`).join("");
+  $("#mods-a").innerHTML=modsHtml(false); $("#tab-mods").innerHTML=modsHtml(true);
+  $$(".tabs button").forEach(b=>b.onclick=()=>{ $$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b)); $("#tab-about").hidden=b.dataset.t!=="about"; $("#tab-mods").hidden=b.dataset.t!=="mods"; });
+  const e=$("#enroll"); if(e) e.onclick=()=>{ S.enrolled[c.id]=true; save(); location.hash="l-"+items[0].id; };
+}
+
+function viewMine(){
+  const mine=COURSES.filter(c=>S.enrolled[c.id]);
+  $("#app").innerHTML=`<section class="section"><div class="wrap"><div class="section-head"><div><h2>Mi aprendizaje</h2><p class="muted">Cursos en progreso y completados</p></div></div>
+   ${mine.length?`<div class="grid">${mine.map(courseCard).join("")}</div>
+   ${mine.map(c=>`<h3 style="font-size:20px;margin:30px 0 12px">${c.title}</h3>
+   <div style="display:grid;gap:10px;max-width:720px">${c.modules.map((m,i)=>`<div class="progress-line" style="background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px"><span style="width:min(46%,300px)">${i+1}. ${m.title}</span><div class="bar"><i style="width:${modPct(m)}%"></i></div><span style="font-variant-numeric:tabular-nums;width:42px;text-align:right">${modPct(m)}%</span></div>`).join("")}</div>
+   ${cItems(c).some(i=>S.scores[i.id]!=null)?`<div style="display:grid;gap:6px;max-width:720px;margin-top:12px">${cItems(c).filter(i=>S.scores[i.id]!=null).map(i=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px"><span>${i.title}</span><b style="font-variant-numeric:tabular-nums;color:${S.scores[i.id]>=(i.pass||70)?"var(--green-ink)":"var(--danger)"}">${S.scores[i.id]}%</b></div>`).join("")}</div>`:""}
+   ${certOk(c)?`<p style="margin-top:12px"><a class="btn btn-safety" href="#certificado-${c.id}">${ic.cert} Ver certificado</a></p>`:""}`).join("")}`
+   :`<div class="learn-box" style="max-width:640px"><h3>Aún no tienes cursos</h3><p class="muted" style="margin:8px 0 14px">Inscríbete en un curso del catálogo para ver aquí tu progreso.</p><a class="btn btn-primary" href="#curso-${COURSES[0].id}">Empezar por ${esc(COURSES[0].title)}</a></div>`}
+  </div></section>`;
+}
+
+const certOk = c => { const f=finalOf(c); return (S.scores[f.id]||0)>=f.pass; };
+function viewCert(c){
+  const final=finalOf(c), ok=certOk(c);
+  const code="SAR-"+c.id.slice(0,2).toUpperCase()+"-"+(S.done[final.id]||Date.now()).toString(36).toUpperCase().slice(-6);
+  const date=new Date(S.done[final.id]||Date.now()).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"});
+  $("#app").innerHTML=`<section class="section"><div class="wrap">${!ok?`<div class="learn-box" style="max-width:640px"><h3>Tu certificado de "${c.title}" aún no está disponible</h3><p class="muted" style="margin:8px 0 14px">Aprueba la evaluación final con al menos ${final.pass} % para obtenerlo.</p><a class="btn btn-primary" href="#l-${final.id}">Ir a la evaluación final</a></div>`:`
+   <div class="field" style="margin-bottom:20px"><label for="cname"><b>Nombre completo para el certificado</b></label><input id="cname" value="${esc(S.name)}" placeholder="Escribe tu nombre"></div>
+   <div class="cert"><img src="assets/logo-sar.png" alt="SAR"><p style="margin-top:10px;letter-spacing:.06em">El Instituto SAR certifica que</p><div class="name" id="cert-name">${esc(S.name||"Tu nombre")}</div>
+   <p>aprobó el curso</p><h2>${c.title}</h2><p style="margin-top:8px">con una calificación final de <b>${S.scores[final.id]} %</b> · Intensidad ${c.hours}</p>
+   <div class="sig"><div><b>${c.instructor.name}</b><br>Facilitador · Lic. 0959-2014</div><div><b>${date}</b><br>Fecha de expedición</div><div><b>${code}</b><br>Código de verificación</div></div></div>
+   <p class="muted" style="text-align:center;margin-top:14px;font-size:13.5px">Certificado de demostración generado en el campus. El certificado oficial lo expide el Instituto SAR${CFG.verifyUrl?` y se verifica en <a href="${esc(CFG.verifyUrl)}" target="_blank" rel="noopener">su portal</a>`:` en <a href="${esc(CFG.siteUrl)}" target="_blank" rel="noopener">institutosar.edu.co</a>`}.</p>`}
+  </div></section>`;
+  const n=$("#cname"); if(n) n.oninput=()=>{ S.name=n.value; save(); $("#cert-name").textContent=n.value||"Tu nombre"; $("#avatar").textContent=(n.value||"E").trim()[0]?.toUpperCase()||"E"; };
+}
+
+/* ---------- Aula ---------- */
+let aiOpen=false; try{aiOpen=localStorage.getItem("sar-ai-open")==="1";}catch(e){}
+function sideHtml(cur){
+  const c=cur.course;
+  return `<div class="head"><a href="#curso-${c.id}">‹ Volver al curso</a><h2>${c.title}</h2><div class="progress-line" style="margin-top:10px"><div class="bar"><i id="side-pct" style="width:${pct(c)}%"></i></div><span id="side-pct-t">${pct(c)}%</span></div><button class="btn btn-ghost side-toggle" id="side-tg" style="padding:6px 12px;font-size:13px">Ver temario</button></div>
+   ${c.modules.map((m,i)=>`<div class="m"><button aria-expanded="${m===cur.mod}" data-m="${i}"><span>Módulo ${i+1}: ${m.title}</span>${ic.chev}</button><ul ${m===cur.mod?"":"hidden"}>${m.items.map(it=>`<li><a href="#l-${it.id}" ${it===cur?'aria-current="true"':""}><span data-done="${it.id}">${S.done[it.id]?`<span class="ico-done">${ic.check}</span>`:ic.circle}</span><span>${it.title}<span class="d">${KIND[it.type][0]} · ${it.mins} min</span></span></a></li>`).join("")}</ul></div>`).join("")}`;
+}
+function refreshSide(){ if(!CUR) return; const p=pct(CUR.course); const b=$("#side-pct"); if(b){b.style.width=p+"%"; $("#side-pct-t").textContent=p+"%";} $$("[data-done]").forEach(s=>{ if(S.done[s.dataset.done]) s.innerHTML=`<span class="ico-done">${ic.check}</span>`; }); }
+let CUR=null;
+function viewItem(it){
+  const c=it.course; S.enrolled[c.id]=true; S.last=it.id; save(); CUR=it;
+  const items=cItems(c), idx=items.indexOf(it), prev=items[idx-1], next=items[idx+1];
+  $("#app").innerHTML=`<div class="player ${aiOpen?"ai-open":""}" id="player">
+   <nav class="side ${window.innerWidth<820?"collapsed":""}" id="side" aria-label="Temario">${sideHtml(it)}</nav>
+   <section class="stage"><div class="stage-inner">
+     <div class="kind">${KIND[it.type][1]} ${KIND[it.type][0]} · ${it.mins} min · Módulo ${it.mi+1}</div>
+     <h1>${it.title}</h1>
+     <div id="content"></div>
+     <div class="stage-foot">${prev?`<a class="btn btn-ghost" href="#l-${prev.id}">Anterior</a>`:"<span></span>"}
+       <div style="display:flex;gap:8px;flex-wrap:wrap">${it.type==="reading"?`<button class="btn btn-ghost" id="mark">${S.done[it.id]?"Completado":"Marcar como completado"}</button>`:""}${next?`<a class="btn btn-primary" id="next" href="#l-${next.id}">Siguiente: ${esc(next.title)}</a>`:`<a class="btn btn-safety" href="#certificado-${c.id}">${ic.cert} Ir al certificado</a>`}</div></div>
+   </div></section>
+   <aside class="ai" id="ai" ${aiOpen?"":"hidden"} aria-label="Tutor IA"></aside>
+  </div>
+  <button class="btn btn-primary open-ai" id="open-ai" ${aiOpen?"hidden":""}>${ic.ai} Pregúntale al Tutor IA</button>`;
+  $$(".side .m>button").forEach(b=>b.onclick=()=>{ const ul=b.nextElementSibling; ul.hidden=!ul.hidden; b.setAttribute("aria-expanded",!ul.hidden); });
+  $("#side-tg").onclick=()=>$("#side").classList.toggle("collapsed");
+  const mk=$("#mark"); if(mk) mk.onclick=()=>{ markDone(it.id); mk.textContent="Completado"; };
+  const nx=$("#next"); if(nx && it.type==="reading") nx.addEventListener("click",()=>markDone(it.id));
+  RENDER[it.type](it, $("#content"));
+  buildAI(it);
+  $("#open-ai").onclick=()=>setAI(true);
+}
+function setAI(v){ aiOpen=v; try{localStorage.setItem("sar-ai-open",v?"1":"0");}catch(e){} $("#player").classList.toggle("ai-open",v); $("#ai").hidden=!v; $("#open-ai").hidden=v; if(v) $("#ai-in")?.focus(); }
+/* ---------- Actividades ---------- */
+const RENDER = {
+ reading(it,el){ el.innerHTML=`<div class="reading">${it.body}</div>`; },
+ flashcards(it,el){
+  let i=0, seen=new Set();
+  el.innerHTML=`<div class="act"><p class="muted">Toca la tarjeta para ver la definición. Repasa las ${it.cards.length} para completar la actividad.</p>
+   <div class="flash"><div class="card" id="fc" tabindex="0" role="button" aria-label="Voltear tarjeta"><div class="face front"><h3 id="fc-f"></h3><p class="hint">Toca para voltear</p></div><div class="face back" id="fc-b"></div></div>
+   <div class="flash-nav"><button class="btn btn-ghost" id="fp">Anterior</button><span id="fn"></span><button class="btn btn-ghost" id="fx">Siguiente</button></div></div></div>`;
+  const show=()=>{ $("#fc").classList.remove("flip"); $("#fc-f").textContent=it.cards[i][0]; $("#fc-b").textContent=it.cards[i][1]; $("#fn").textContent=`${i+1} / ${it.cards.length}`; };
+  const flip=()=>{ $("#fc").classList.toggle("flip"); seen.add(i); if(seen.size===it.cards.length) markDone(it.id); };
+  $("#fc").onclick=flip; $("#fc").onkeydown=e=>{ if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();} };
+  $("#fp").onclick=()=>{i=(i-1+it.cards.length)%it.cards.length;show();}; $("#fx").onclick=()=>{i=(i+1)%it.cards.length;show();}; show();
+ },
+ quiz(it,el){
+  const ans={};
+  const prev=S.scores[it.id];
+  el.innerHTML=`<div class="act">
+   <div class="callout green" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>${it.qs.length} preguntas · Para aprobar: ${it.pass} %${it.final?" · Habilita tu certificado":""}</span>${prev!=null?`<b>Tu mejor nota: ${prev} %</b>`:""}</div>
+   ${it.qs.map((q,qi)=>`<div class="q" data-q="${qi}"><h4>${qi+1}. ${q.q}</h4><div class="opts">${q.o.map((o,oi)=>`<button class="opt" data-o="${oi}"><span class="dot"></span><span>${o}</span></button>`).join("")}</div><div class="fbx"></div></div>`).join("")}
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" id="submit">Enviar respuestas</button><button class="btn btn-ghost" id="retry" hidden>Intentar de nuevo</button></div><div id="result"></div></div>`;
+  $$(".q",el).forEach(qd=>{ const qi=+qd.dataset.q; $$(".opt",qd).forEach(b=>b.onclick=()=>{ if(qd.dataset.locked) return; $$(".opt",qd).forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); ans[qi]=+b.dataset.o; }); });
+  $("#submit").onclick=()=>{
+   if(Object.keys(ans).length<it.qs.length){ toast(`Responde las ${it.qs.length} preguntas antes de enviar`); return; }
+   let ok=0; const wrong=[];
+   it.qs.forEach((q,qi)=>{ const qd=$(`.q[data-q="${qi}"]`,el); qd.dataset.locked=1; const right=ans[qi]===q.a; if(right) ok++; else wrong.push({q:q.q, chosen:q.o[ans[qi]], correct:q.o[q.a]});
+     $$(".opt",qd).forEach(b=>{ const o=+b.dataset.o; if(o===q.a) b.classList.add("right"); else if(o===ans[qi]) b.classList.add("wrong"); });
+     $(".fbx",qd).innerHTML=`<div class="fb ${right?"ok":"no"}"><b>${right?"Correcto.":"Incorrecto."}</b> ${q.e}</div>`; });
+   const sc=Math.round(100*ok/it.qs.length); S.scores[it.id]=Math.max(sc,S.scores[it.id]||0); save();
+   const passed=sc>=it.pass; if(passed) markDone(it.id);
+   $("#result").innerHTML=`<div class="score">${ring(sc)}<div><h3 style="font-size:20px">${passed?"¡Aprobado!":"Aún no apruebas"}</h3><p class="muted">${ok} de ${it.qs.length} correctas. ${passed?(it.final?"Ya puedes ver tu certificado.":"Puedes seguir con la próxima lección."):`Necesitas ${it.pass} %. Repasa y vuelve a intentarlo.`}</p>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${wrong.length?`<button class="btn btn-ghost" id="ai-fb">${ic.ai} Explicación personalizada con IA</button>`:""}${passed&&it.final?`<a class="btn btn-safety" href="#certificado-${it.course.id}">${ic.cert} Ver certificado</a>`:""}</div></div></div><div id="ai-fb-out" class="reading" style="font-size:15px"></div>`;
+   $("#submit").hidden=true; $("#retry").hidden=false;
+   const fbb=$("#ai-fb"); if(fbb) fbb.onclick=async()=>{ fbb.disabled=true; const out=$("#ai-fb-out"); out.innerHTML=`<p class="muted">Analizando tus respuestas…</p>`;
+     const prompt=`Eres el tutor del curso "${CUR.course.title}" del Instituto SAR (Colombia). Un estudiante falló estas preguntas del cuestionario "${it.title}":\n${wrong.map((w,i)=>`${i+1}. ${w.q}\n   Respondió: ${w.chosen}\n   Correcta: ${w.correct}`).join("\n")}\n\nPara cada una explica en 2-3 frases, en español, por qué su respuesta es un error de concepto y da un ejemplo de planta o bodega que le ayude a recordarlo. Termina con un consejo de estudio de una frase. Sin títulos, usa viñetas.`;
+     const t=await askAI([{role:"user",content:prompt}],{onText:x=>out.innerHTML=md(x), fallback:()=>wrong.map(w=>`- **${w.q}** Elegiste "${w.chosen}". La respuesta correcta es "${w.correct}". ${it.qs.find(q=>q.q===w.q).e}`).join("\n")+"\n\nConsejo: vuelve a la lectura del módulo y pídele al Tutor IA un ejemplo de cada concepto."});
+     out.innerHTML=md(t); fbb.disabled=false; };
+  };
+  $("#retry").onclick=()=>RENDER.quiz(it,el);
+ },
+ dragdrop(it,el){
+  const tokens=[...it.tokens].sort(()=>Math.random()-.5); let picked=null;
+  el.innerHTML=`<div class="act"><p>${it.intro}</p><div class="pool" id="pool">${tokens.map((t,i)=>`<div class="token" draggable="true" tabindex="0" data-cat="${esc(t[1])}" id="tk${i}">${t[0]}</div>`).join("")}</div>
+   <div class="bins">${it.bins.map(b=>`<div class="bin" data-bin="${esc(b)}"><h5>${b}</h5><div class="drop"></div></div>`).join("")}</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" id="chk">Comprobar</button><button class="btn btn-ghost" id="rst">Reiniciar</button></div><div id="ddres"></div></div>`;
+  const place=(tk,bin)=>{ $(".drop",bin).appendChild(tk); tk.classList.remove("picked","right","wrong"); picked=null; $$(".bin").forEach(b=>b.classList.remove("target")); };
+  $$(".token",el).forEach(tk=>{
+   tk.addEventListener("dragstart",e=>{ e.dataTransfer.setData("text/plain",tk.id); tk.classList.add("dragging"); });
+   tk.addEventListener("dragend",()=>tk.classList.remove("dragging"));
+   const pick=()=>{ if(picked===tk){tk.classList.remove("picked");picked=null;$$(".bin").forEach(b=>b.classList.remove("target"));return;} $$(".token").forEach(x=>x.classList.remove("picked")); picked=tk; tk.classList.add("picked"); $$(".bin").forEach(b=>b.classList.add("target")); };
+   tk.addEventListener("click",e=>{e.stopPropagation();pick();}); tk.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();} });
+  });
+  $$(".bin",el).forEach(bin=>{
+   bin.addEventListener("dragover",e=>{e.preventDefault();bin.classList.add("over");});
+   bin.addEventListener("dragleave",()=>bin.classList.remove("over"));
+   bin.addEventListener("drop",e=>{e.preventDefault();bin.classList.remove("over"); const tk=document.getElementById(e.dataTransfer.getData("text/plain")); if(tk) place(tk,bin);});
+   bin.addEventListener("click",()=>{ if(picked) place(picked,bin); });
+   bin.tabIndex=0; bin.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&picked){e.preventDefault();place(picked,bin);} });
+  });
+  $("#chk").onclick=()=>{ const left=$$("#pool .token").length; if(left){ toast(`Te faltan ${left} tarjetas por ubicar`); return; }
+   let ok=0,n=0; $$(".bin",el).forEach(bin=>$$(".token",bin).forEach(tk=>{ n++; const r=tk.dataset.cat===bin.dataset.bin; if(r) ok++; tk.classList.add(r?"right":"wrong"); }));
+   const sc=Math.round(100*ok/n); S.scores[it.id]=Math.max(sc,S.scores[it.id]||0); save(); if(sc>=70) markDone(it.id);
+   $("#ddres").innerHTML=`<div class="score">${ring(sc)}<div><h3 style="font-size:20px">${ok} de ${n} bien ubicadas</h3><p class="muted">${sc===100?"Clasificación perfecta.":"Las tarjetas en rojo están en la categoría equivocada. Muévelas y vuelve a comprobar."}</p></div></div>`; };
+  $("#rst").onclick=()=>RENDER.dragdrop(it,el);
+ },
+ hotspot(it,el){
+  const found=new Set();
+  el.innerHTML=`<div class="act"><p>${it.intro}</p><div class="hot"><img src="${it.img}" alt="Escena de trabajo para inspeccionar">${it.spots.map((s,i)=>`<button class="spot" style="left:${s.x}%;top:${s.y}%" data-i="${i}" aria-label="Punto de inspección ${i+1}"></button>`).join("")}</div>
+   <div class="progress-line"><div class="bar"><i id="hp" style="width:0"></i></div><span id="ht">0 / ${it.spots.length}</span></div><div class="hot-list" id="hl"></div></div>`;
+  $$(".spot",el).forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(found.has(i)) return; found.add(i); b.classList.add("found"); const s=it.spots[i];
+   $("#hl").insertAdjacentHTML("beforeend",`<div><b>${s.t}.</b> ${s.d}</div>`); $("#hp").style.width=(100*found.size/it.spots.length)+"%"; $("#ht").textContent=`${found.size} / ${it.spots.length}`;
+   if(found.size===it.spots.length){ markDone(it.id); $("#hl").insertAdjacentHTML("beforeend",`<div class="callout green">Encontraste todas las condiciones. ¿Qué control propondrías para cada una? Pregúntale al Tutor IA y compara tu respuesta.</div>`); } });
+ },
+ order(it,el){
+  let arr=[...it.answer].sort(()=>Math.random()-.5); if(arr.join()===it.answer.join()) arr.reverse();
+  const draw=(checked)=>{ el.innerHTML=`<div class="act"><p>${it.intro}</p><ol class="order-list">${arr.map((a,i)=>`<li class="${checked?(a===it.answer[i]?"right":"wrong"):""}"><span class="pos">${i+1}</span><span class="lbl">${a}</span><span class="mv"><button data-u="${i}" aria-label="Subir ${a}" ${i===0?"disabled":""}>${ic.up}</button><button data-d="${i}" aria-label="Bajar ${a}" ${i===arr.length-1?"disabled":""}>${ic.down}</button></span></li>`).join("")}</ol>
+   <div><button class="btn btn-primary" id="ochk">Comprobar orden</button></div><div id="ores"></div></div>`;
+   $$("[data-u]",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.u;[arr[i-1],arr[i]]=[arr[i],arr[i-1]];draw(); $(`[data-u="${i-1}"]`,el)?.focus();});
+   $$("[data-d]",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.d;[arr[i+1],arr[i]]=[arr[i],arr[i+1]];draw(); $(`[data-d="${i+1}"]`,el)?.focus();});
+   $("#ochk").onclick=()=>{ const ok=arr.filter((a,i)=>a===it.answer[i]).length; const sc=Math.round(100*ok/arr.length); draw(true); S.scores[it.id]=Math.max(sc,S.scores[it.id]||0); save(); if(sc===100) markDone(it.id);
+     $("#ores").innerHTML=`<div class="score">${ring(sc)}<div><h3 style="font-size:20px">${sc===100?"Orden correcto":"Revisa las posiciones en rojo"}</h3><p class="muted">${sc===100?"Eliminación y sustitución actúan sobre el peligro mismo; confinamiento y aislamiento lo separan de las personas; la ventilación siempre acompaña a otros métodos.":"Pista: empieza por la opción que hace desaparecer el peligro."}</p></div></div>`; };
+  }; draw();
+ },
+ scenario(it,el){
+  let path=[];
+  const go=id=>{ path.push(id); const sc=it.scenes[id];
+   el.innerHTML=`<div class="act"><div class="scene"><div class="sc-img" style="background-image:url('${sc.img}')" role="img" aria-label="Ilustración de la escena"></div><div class="sc-body"><div class="path">${[0,1,2].map(i=>`<i class="${i<path.length?"on":""}"></i>`).join("")}</div><div class="who">${sc.who}</div><p style="font-size:16.5px">${sc.text}</p>
+    ${sc.ch?`<div class="opts" style="display:flex;flex-direction:column;gap:8px">${sc.ch.map((c,i)=>`<button class="opt" data-go="${c.go}"><span class="dot"></span><span>${c.t}</span></button>`).join("")}</div>`:
+    `<div class="fb ${sc.end==="good"?"ok":"no"}" style="${sc.end==="mid"?"background:var(--safety-soft);color:var(--fg)":""}"><b>${sc.end==="good"?"Excelente decisión.":sc.end==="mid"?"Decisión incompleta.":"Decisión riesgosa."}</b> ${sc.lesson}</div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="again">Probar otro camino</button>${sc.end==="good"?"":`<button class="btn btn-ghost" id="ask-sc">${ic.ai} Pedir análisis al Tutor IA</button>`}</div>`}</div></div></div>`;
+   $$("[data-go]",el).forEach(b=>b.onclick=()=>go(b.dataset.go));
+   if(sc.end){ if(sc.end==="good") markDone(it.id); $("#again").onclick=()=>{path=[];go(it.start);}; const a=$("#ask-sc"); if(a) a.onclick=()=>{ setAI(true); sendAI(`En el caso de la bodega elegí: "${path.map(p=>it.scenes[p]).filter(s=>s.ch).map((s,i)=>s.ch.find(c=>c.go===path[i+1])?.t).filter(Boolean).join('" y luego "')}". ¿Qué hice mal y qué debí hacer según la jerarquía de controles?`); }; }
+  }; go(it.start);
+ },
+ aicase(it,el){
+  const prev=S.aiCase[it.id];
+  el.innerHTML=`<div class="act"><figure class="figure"><img src="${it.img}" alt="Trapeador limpiando un derrame en el piso"></figure>
+   <div class="callout"><b>Caso.</b> ${it.prompt}</div>
+   <div class="ai-case"><label for="case-in"><b>Tu propuesta</b> <span class="muted">(mínimo 40 palabras)</span></label><textarea id="case-in" placeholder="Ejemplo: Primero, como control de ingeniería…">${esc(prev?.text||"")}</textarea></div>
+   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary" id="eval">${ic.ai} Evaluar con IA</button><span class="muted" id="wc" style="font-size:13px"></span></div>
+   <div id="case-out"></div></div>`;
+  const ta=$("#case-in"), wc=()=>$("#wc").textContent=(ta.value.trim().split(/\s+/).filter(Boolean).length)+" palabras"; ta.oninput=wc; wc();
+  if(prev?.res) showRes(prev.res);
+  function showRes(r){ $("#case-out").innerHTML=`<div class="score">${ring(r.score)}<div><h3 style="font-size:20px">${r.score>=70?"Propuesta aprobada":"Propuesta por mejorar"}</h3><p class="muted">${esc(r.summary||"")}</p></div></div>
+    <div class="rubric" style="margin-top:12px">${(r.criteria||[]).map(c=>`<div><span class="pt">${c.points}/${c.max}</span><span><b>${esc(c.name)}.</b> ${esc(c.feedback)}</span></div>`).join("")}</div>
+    ${r.source?`<p class="muted" style="font-size:12.5px;margin-top:8px">${esc(r.source)}</p>`:""}`; }
+  $("#eval").onclick=async()=>{
+   const text=ta.value.trim(); if(text.split(/\s+/).length<40){ toast("Escribe al menos 40 palabras para evaluar tu propuesta"); return; }
+   const b=$("#eval"); b.disabled=true; $("#case-out").innerHTML=`<p class="muted">Evaluando tu propuesta…</p>`;
+   const max=Object.fromEntries(it.rubric.map(r=>[r.k,r.pts]));
+   const prompt=`Eres evaluador de un curso de SST del Instituto SAR (Colombia) sobre riesgo locativo y jerarquía de controles (eliminación, sustitución, confinamiento, aislamiento, ventilación; controles administrativos; EPP como último recurso).\nCaso: ${it.prompt}\nRespuesta del estudiante:\n"""${text}"""\nCalifica con esta rúbrica: ${it.rubric.map(r=>`${r.k} (máx ${r.pts})`).join(", ")}.\nResponde SOLO JSON: {"score":0-100,"summary":"1-2 frases en español","criteria":[{"name":"...","points":n,"max":n,"feedback":"1-2 frases concretas en español"}]}`;
+   let res=null;
+   try{ res=await askAI(prompt,{json:true}); }catch(e){}
+   if(!res||typeof res.score!=="number"||!Array.isArray(res.criteria)){ res=localRubric(it,text); }
+   else { res.criteria=res.criteria.map(c=>({name:String(c.name),points:+c.points||0,max:+c.max||max[c.name]||0,feedback:String(c.feedback||"")})); res.score=Math.max(0,Math.min(100,Math.round(res.score))); res.source="Evaluado por el Tutor IA. Revisa la retroalimentación con criterio profesional."; }
+   S.aiCase[it.id]={text,res}; S.scores[it.id]=Math.max(res.score,S.scores[it.id]||0); save(); if(res.score>=70) markDone(it.id); showRes(res); b.disabled=false;
+  };
+ }
+};
+function localRubric(it,text){
+  const t=text.toLowerCase(); let total=0;
+  const criteria=it.rubric.map(r=>{ const hits=r.kw.filter(k=>t.includes(k)); const pts=Math.min(r.pts,Math.round(r.pts*Math.min(1,hits.length/2))); total+=pts;
+    return {name:r.k,points:pts,max:r.pts,feedback:hits.length?`Mencionas ${hits.slice(0,3).join(", ")}. ${hits.length<2?"Desarrolla un poco más esta parte.":"Bien cubierto."}`:`No encontramos una medida clara de este tipo. ${({"Ingeniería":"Piensa en drenajes, pendientes o pisos antideslizantes.","Administrativo":"Piensa en procedimientos de limpieza, inspecciones o demarcación.","EPP":"Piensa en calzado antideslizante.","Justificación de la jerarquía":"Explica por qué empiezas por la fuente y dejas el EPP de último."})[r.k]||"Revisa el material del módulo y complementa esta parte."}`}; });
+  return {score:total, summary:"Evaluación automática por palabras clave. Para una revisión detallada activa el Tutor IA.", criteria, source:"Modo sin conexión a IA: rúbrica por palabras clave."};
+}
+
+/* ============ Tutor IA ============ */
+let sampleFn; // undefined = sin consultar; null = no disponible
+async function getSample(){ if(sampleFn!==undefined) return sampleFn; try{ sampleFn = window.claude?.use ? await window.claude.use("sample") : null; }catch(e){ sampleFn=null; } return sampleFn; }
+function aiMode(){ return window.claude?.use ? "Claude" : CFG.aiEndpoint ? "servidor" : "local"; }
+async function askAI(input,{onText,json,fallback}={}){
+  const s=await getSample();
+  if(s){ try{ if(json) return await s.json(input,{modelTier:"default"}); const r=await s(input,{onText,cache:false,modelTier:"quick"}); return r.text; }catch(e){ if(e&&e.code==="not_granted") sampleFn=null; if(json) throw e; return fallback?fallback():localAnswer(Array.isArray(input)?input[input.length-1].content:input); } }
+  if(CFG.aiEndpoint){ try{ const r=await fetch(CFG.aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:Array.isArray(input)?input:[{role:"user",content:input}],json:!!json})}); if(!r.ok) throw 0; const d=await r.json(); if(json) return typeof d.json==="object"?d.json:JSON.parse(d.text); onText?.({text:d.text}); return d.text; }catch(e){ if(json) throw e; } }
+  if(json) throw new Error("sin IA");
+  return fallback?fallback():localAnswer(Array.isArray(input)?input[input.length-1].content:input);
+}
+function plain(html){ const d=document.createElement("div"); d.innerHTML=html.replace(/<\/(h3|p|li|b)>/g,m=>m+(m==="</b>"?" ":". ")).replace(/<img[^>]*>/g,""); return d.textContent.replace(/\.\s*\./g,".").replace(/:\./g,":").replace(/\s+/g," ").trim(); }
+function lessonText(it){ if(it.body) return plain(it.body); if(it.qs) return it.qs.map(q=>q.q+" "+q.e).join(" "); if(it.cards) return it.cards.map(c=>c.join(": ")).join(" "); if(it.tokens) return it.intro+" "+it.tokens.map(t=>t[0]+" → "+t[1]).join("; "); if(it.spots) return it.spots.map(s=>s.t+": "+s.d).join(" "); if(it.scenes) return Object.values(it.scenes).map(s=>s.text+" "+(s.lesson||"")).join(" "); if(it.answer) return it.intro+" "+it.answer.join(" > "); return it.prompt||""; }
+const KB = ITEMS.filter(i=>i.body).flatMap(i=>i.body.split(/(?=<h3>)/).map(sec=>({s:plain(sec).slice(0,420),src:i.title})).filter(k=>k.s.length>40));
+const STOP=new Set("cual cuales como para porque sobre entre esta este estos estas tiene tienen puede pueden donde cuando explica explicame dime quiero saber hacer hace trabajo sirven sirve".split(" "));
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function localAnswer(q){
+  const words=(norm(q).match(/[a-zñ]{4,}/g)||[]).filter(w=>!STOP.has(w)).map(w=>w.slice(0,6));
+  const scored=KB.map(k=>{ const t=norm(k.s); const head=t.slice(0,50); return {...k,n:words.filter(w=>t.includes(w)).length+2*words.filter(w=>head.includes(w)).length}; }).filter(k=>k.n>0).sort((a,b)=>b.n-a.n).filter((k,i,arr)=>k.n>=arr[0].n*0.7).slice(0,2);
+  if(!scored.length) return "No encontré ese tema en el material del curso. Prueba con términos como peligro, riesgo, eliminación, EPP, señales o parar el trabajo.";
+  return "Esto dice el material del curso:\n"+scored.map(k=>`- ${k.s} (**${k.src}**)`).join("\n");
+}
+let chat=[];
+function buildAI(it){
+  const box=$("#ai"); chat=[];
+  box.innerHTML=`<div class="ai-head"><span class="badge">${ic.ai}</span><div><h3>Tutor IA SAR</h3><p>Conoce esta lección: ${esc(it.title)}</p></div><button class="x" id="ai-x" aria-label="Cerrar tutor">${ic.x}</button></div>
+   <div class="log" id="ai-log" aria-live="polite"><div class="msg bot">Hola. Soy tu tutor para <b>${esc(it.title)}</b>. Pregúntame lo que no te quede claro, o usa un atajo.</div></div>
+   <div class="quick">${["Explícamelo con un ejemplo de planta","Resume la lección en 3 puntos","Hazme una pregunta de práctica","¿Cómo aplico esto en mi trabajo?"].map(t=>`<button>${t}</button>`).join("")}</div>
+   <div class="mode" id="ai-mode"></div>
+   <form id="ai-form"><textarea id="ai-in" rows="2" placeholder="Escribe tu pregunta…" aria-label="Pregunta para el tutor"></textarea><button class="btn btn-primary" aria-label="Enviar" style="padding:10px 12px">${ic.send}</button></form>`;
+  $("#ai-x").onclick=()=>setAI(false);
+  $$(".quick button",box).forEach(b=>b.onclick=()=>sendAI(b.textContent));
+  $("#ai-form").onsubmit=e=>{e.preventDefault(); const v=$("#ai-in").value.trim(); if(v){ $("#ai-in").value=""; sendAI(v);} };
+  $("#ai-in").onkeydown=e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); $("#ai-form").requestSubmit(); } };
+  $("#ai-mode").textContent = aiMode()==="local" ? "Modo sin conexión: respondo con el material del curso." : "Respuestas generadas con IA a partir del material del curso.";
+}
+async function sendAI(text){
+  if(!aiOpen) setAI(true);
+  const log=$("#ai-log"); log.insertAdjacentHTML("beforeend",`<div class="msg me"></div>`); log.lastElementChild.textContent=text;
+  log.insertAdjacentHTML("beforeend",`<div class="msg bot thinking">Pensando…</div>`); const out=log.lastElementChild; log.scrollTop=log.scrollHeight;
+  const ctx=`Eres el Tutor IA del Campus Virtual del Instituto SAR (Colombia), en el curso "${CUR.course.title}" (facilitador ${CUR.course.instructor.name}). Responde en español, claro y breve (máximo 150 palabras), con ejemplos de plantas, bodegas u oficinas colombianas. Básate en el material de la lección; si algo no está en el material, dilo y responde con buenas prácticas de SST (Decreto 1072 de 2015, Resolución 0312 de 2019) sin inventar cifras. Si te piden una pregunta de práctica, plantea una sola con opciones y espera la respuesta.\n\nLección actual: "${CUR.title}" (módulo ${CUR.mi+1}: ${CUR.mod.title}).\nMaterial:\n${lessonText(CUR).slice(0,3500)}`;
+  chat.push({role:"user",content:text});
+  // el primer turno lleva el contexto de la lección; los siguientes son la conversación
+  const input=[{role:"user",content:ctx+"\n\n---\nPregunta del estudiante: "+chat[0].content}, ...chat.slice(1)];
+  const ans=await askAI(input,{onText:({text:t})=>{ out.classList.remove("thinking"); out.innerHTML=md(t); log.scrollTop=log.scrollHeight; }, fallback:()=>/pregunta de pr/i.test(text)?practiceQ():localAnswer(text)});
+  out.classList.remove("thinking"); out.innerHTML=md(ans); chat.push({role:"assistant",content:ans}); log.scrollTop=log.scrollHeight;
+}
+function practiceQ(){ const pool=ITEMS.filter(i=>i.qs&&i.mod===CUR.mod).flatMap(i=>i.qs); const all=pool.length?pool:ITEMS.filter(i=>i.qs).flatMap(i=>i.qs); const q=all[Math.floor(Math.random()*all.length)]; return `**${q.q}**\n${q.o.map((o,i)=>`- ${"ABCD"[i]}) ${o}`).join("\n")}\n\nRespuesta: ${"ABCD"[q.a]}. ${q.e}`; }
+
+route();
+</script>
+
+</body>
+</html>
