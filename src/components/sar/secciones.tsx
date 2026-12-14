@@ -5,7 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { contacto, cursosVirtuales, enlaceWhatsApp, pasos, preguntas, resoluciones, sedes } from "@/data/sitio";
+import { catalogo, contacto, cursosVirtuales, enlaceWhatsApp, fotoCurso, idCurso, pasos, preguntas, resoluciones, sedes } from "@/data/sitio";
 import { Marca } from "./encabezado";
 
 const titulo = "text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold";
@@ -29,24 +29,23 @@ export function Pasos() {
 
 export function Certificados() {
   return (
-    <section id="certificados" className="bg-marca text-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_auto] lg:items-center">
+    <section id="certificados" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div className="grid gap-8 rounded-3xl border border-linea bg-white p-8 shadow-[0_20px_60px_-30px_rgb(13_58_33/0.35)] lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
         <div className="flex gap-5">
-          <ShieldCheck className="mt-1 size-10 shrink-0 text-acento" aria-hidden />
+          <ShieldCheck className="mt-1 size-10 shrink-0 text-marca" aria-hidden />
           <div>
             <h2 className="text-[clamp(1.8rem,3.5vw,2.6rem)] font-extrabold">Consulta un certificado</h2>
-            <p className="mt-2 max-w-[56ch] text-white">
-              Empresas y estudiantes pueden verificar la validez de un certificado con el número de cédula o el código
-              impreso en el documento.
+            <p className="mt-2 max-w-[56ch] text-gris">
+              Escanea el código QR del certificado o escribe su código. Los estudiantes descargan su certificado desde
+              el campus, en «Mis certificados», cuando el instituto lo aprueba.
             </p>
           </div>
         </div>
-        <a
-          href={contacto.certificados}
-          className="inline-flex justify-center rounded-full bg-acento px-7 py-4 font-bold text-profundo transition-transform hover:-translate-y-0.5"
-        >
-          Verificar certificado
-        </a>
+        <form action={contacto.certificados} className="flex w-full max-w-md gap-2">
+          <label htmlFor="codigo-portada" className="sr-only">Código del certificado</label>
+          <input id="codigo-portada" name="codigo" placeholder="Ej.: SAR10000" className="min-w-0 flex-1 rounded-full border border-linea px-5 py-3.5" />
+          <button className="rounded-full bg-marca px-6 py-3.5 font-bold text-white transition-transform hover:-translate-y-0.5">Verificar</button>
+        </form>
       </div>
     </section>
   );
@@ -54,26 +53,45 @@ export function Certificados() {
 
 export function Virtual() {
   return (
-    <section id="virtual" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-      <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <h2 className={titulo}>Cursos virtuales</h2>
-          <p className="mt-3 max-w-[60ch] text-gris">
-            {cursosVirtuales.length} cursos de seguridad y salud en el trabajo para hacer a tu ritmo desde el campus
-            virtual.
-          </p>
+    <section id="virtual" className="bg-marca-claro/40">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <h2 className={titulo}>Cursos virtuales y diplomados</h2>
+            <p className="mt-3 max-w-[60ch] text-gris">
+              Los {cursosVirtuales.length} cursos del campus virtual, por área. El instituto aprueba tu usuario y te
+              matricula en el curso, de forma individual o por tu empresa.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={contacto.cursos} className="inline-flex justify-center rounded-full border border-profundo/20 bg-white px-6 py-3.5 font-bold">
+              Ver catálogo
+            </a>
+            <a href={contacto.campus} className="inline-flex justify-center rounded-full bg-profundo px-6 py-3.5 font-bold text-white">
+              Entrar al campus
+            </a>
+          </div>
         </div>
-        <a href={contacto.campus} className="inline-flex justify-center rounded-full bg-profundo px-6 py-3.5 font-bold text-white">
-          Entrar al campus virtual
-        </a>
+        <div className="mt-10 grid items-start gap-3 md:grid-cols-2">
+          {Object.entries(catalogo).map(([area, cursos]) => (
+            <details key={area} className="rounded-2xl border border-linea bg-white px-5 py-4 shadow-sm open:shadow-md">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg font-bold">
+                {area}
+                <span className="shrink-0 rounded-full bg-marca-claro px-3 py-0.5 text-sm text-marca">{cursos.length} cursos</span>
+              </summary>
+              <ul className="mt-3 space-y-2">
+                {cursos.map((c) => (
+                  <li key={c} className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={fotoCurso(c, area)} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 rounded-lg object-cover" />
+                    <a href={`${contacto.cursos}#${idCurso(c)}`} className="text-[0.95rem] hover:text-marca">{c}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
       </div>
-      <ul className="mt-10 columns-1 gap-10 sm:columns-2 lg:columns-3">
-        {cursosVirtuales.map((c) => (
-          <li key={c} className="break-inside-avoid border-b border-linea py-3">
-            {c}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -148,9 +166,12 @@ export function Pie() {
           <li className="flex gap-2"><Clock className="size-4" aria-hidden />{contacto.horario}</li>
         </ul>
         <ul className="space-y-3 text-sm">
+          <li><a className="hover:text-acento" href={contacto.institucion}>Institución</a></li>
+          <li><a className="hover:text-acento" href={contacto.contactanos}>Contáctanos</a></li>
           <li><a className="hover:text-acento" href={contacto.pqrsd}>Peticiones, quejas y reclamos (PQRSD)</a></li>
           <li><a className="hover:text-acento" href={contacto.campus}>Campus virtual</a></li>
           <li><a className="hover:text-acento" href={contacto.certificados}>Verificar certificado</a></li>
+          <li><a className="hover:text-acento" href={contacto.plataforma}>Plataforma WordPress y descargas</a></li>
           <li><a className="hover:text-acento" href="/creditos">Créditos de fotografías</a></li>
         </ul>
       </div>
