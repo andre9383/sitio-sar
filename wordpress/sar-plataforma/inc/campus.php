@@ -146,7 +146,9 @@ function sarp_campus() {
 	echo '<div class="sarc" data-sarc>';
 	echo sarp_aviso_html(); // phpcs:ignore WordPress.Security.EscapeOutput
 	if ( ! is_user_logged_in() ) {
-		if ( 'registro' === $vista && sarp_ajustes()['registro_abierto'] ) {
+		if ( 'catalogo' === $vista ) {
+			sarp_v_catalogo();
+		} elseif ( 'registro' === $vista && sarp_ajustes()['registro_abierto'] ) {
 			sarp_v_registro();
 		} elseif ( 'enviado' === $vista ) {
 			sarp_v_enviado();
@@ -163,6 +165,8 @@ function sarp_campus() {
 			sarp_v_perfil();
 		} elseif ( 'certificados' === $vista ) {
 			sarp_v_certificados();
+		} elseif ( 'catalogo' === $vista ) {
+			sarp_v_catalogo();
 		} else {
 			sarp_v_inicio();
 		}
@@ -186,6 +190,51 @@ function sarp_icono( $n ) {
 		'usuario'    => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 	);
 	return '<svg class="sarc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ( $i[ $n ] ?? '' ) . '</svg>';
+}
+
+/* ---------- Catálogo público: todos los cursos por área ---------- */
+function sarp_v_catalogo() {
+	$areas = sarp_cursos_por_area();
+	$uid   = get_current_user_id();
+	$total = array_sum( array_map( 'count', $areas ) );
+	?>
+	<section class="sarc-catalogo">
+		<div class="sarc-head sarc-anim">
+			<span class="sarc-eyebrow">Catálogo · <?php echo (int) $total; ?> cursos</span>
+			<h1>Cursos virtuales y diplomados</h1>
+			<p>Todos los cursos del Instituto SAR, por área. Para estudiar, solicite acceso: el instituto aprueba su cuenta y lo matricula en el curso, de forma individual o por su empresa.</p>
+			<nav class="sarc-areas" aria-label="Áreas">
+				<?php foreach ( array_keys( $areas ) as $i => $a ) : ?><a href="#area-<?php echo (int) $i; ?>"><?php echo esc_html( $a ); ?> <small><?php echo (int) count( $areas[ $a ] ); ?></small></a><?php endforeach; ?>
+			</nav>
+		</div>
+		<?php $k = 0; foreach ( $areas as $a => $lista ) : ?>
+			<h2 class="sarc-h2" id="area-<?php echo (int) $k++; ?>"><?php echo esc_html( $a ); ?></h2>
+			<ul class="sarc-cat">
+				<?php foreach ( $lista as $c ) :
+					$n    = count( sarp_lecciones( $c->ID ) );
+					$m    = $uid ? sarp_matricula( $uid, $c->ID ) : null;
+					$meta = sarp_curso_meta( $c->ID );
+					?>
+					<li class="sarc-cat__item sarc-anim">
+						<span class="sarc-cat__img" style="--img:url('<?php echo esc_url( $meta['portada'] ); ?>')"></span>
+						<span class="sarc-cat__txt">
+							<b><?php echo esc_html( $c->post_title ); ?></b>
+							<small><?php echo $n ? esc_html( $n . ' lecciones' . ( $meta['horas'] ? ' · ' . $meta['horas'] . ' h' : '' ) ) : 'Contenido en preparación'; ?></small>
+						</span>
+						<?php if ( $m ) : ?>
+							<a class="sarc-btn sarc-btn--primario sarc-btn--peq" href="<?php echo esc_url( sarp_url_campus( array( 'curso' => $c->ID ) ) ); ?>">Entrar</a>
+						<?php elseif ( ! $uid && 'cerrada' !== $meta['inscripcion'] ) : ?>
+							<a class="sarc-btn sarc-btn--suave sarc-btn--peq" href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'registro', 'curso' => $c->ID ) ) ); ?>">Inscribirme</a>
+						<?php endif; ?>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endforeach; ?>
+		<?php if ( ! $uid ) : ?>
+			<p class="sarc-centro"><a class="sarc-btn sarc-btn--primario" href="<?php echo esc_url( sarp_url_campus() ); ?>">Ya tengo cuenta: ingresar</a></p>
+		<?php endif; ?>
+	</section>
+	<?php
 }
 
 /* ---------- Vistas sin sesión ---------- */
@@ -217,13 +266,18 @@ function sarp_v_ingreso() {
 			<?php if ( $reg ) : ?>
 				<hr><p class="sarc-mini">¿Aún no tiene cuenta? <a class="sarc-link-fuerte" href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'registro' ) ) ); ?>">Solicitar acceso</a></p>
 			<?php endif; ?>
+			<p class="sarc-mini"><a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'catalogo' ) ) ); ?>">Ver todos los cursos (<?php echo (int) count( sarp_cursos() ); ?>)</a></p>
+			<div class="sarc-admin-acceso">
+				<?php echo sarp_icono( 'candado' ); // phpcs:ignore ?>
+				<span><b>Administradores e instructores</b> Ingresen con su usuario del panel para gestionar cursos, estudiantes y la información de los certificados y diplomas.
+				<a href="<?php echo esc_url( wp_login_url( admin_url( 'admin.php?page=sar-certificados' ) ) ); ?>">Ingreso administrador →</a></span>
+			</div>
 		</form>
 	</section>
 	<?php
 }
 
 function sarp_v_registro() {
-	$cursos = sarp_cursos( true );
 	?>
 	<section class="sarc-registro">
 		<div class="sarc-head sarc-anim">
@@ -248,10 +302,15 @@ function sarp_v_registro() {
 			<div><label for="r-e">Empresa (si viene por una empresa)</label><input id="r-e" name="empresa" maxlength="150" autocomplete="organization"></div>
 			<div><label for="r-nit">NIT de la empresa</label><input id="r-nit" name="nit" maxlength="30"></div>
 			<div class="sarc-col2"><label for="r-cu">Curso al que se inscribe</label><select id="r-cu" name="curso"><option value="0">— Lo asigna el Instituto o mi empresa —</option>
-				<?php foreach ( $cursos as $c ) : ?>
-					<option value="<?php echo (int) $c->ID; ?>"><?php echo esc_html( $c->post_title ); ?></option>
+				<?php $pre = isset( $_GET['curso'] ) ? absint( $_GET['curso'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification ?>
+				<?php foreach ( sarp_cursos_por_area( true ) as $area => $lista ) : ?>
+					<optgroup label="<?php echo esc_attr( $area ); ?>">
+					<?php foreach ( $lista as $c ) : ?>
+						<option value="<?php echo (int) $c->ID; ?>" <?php selected( $pre, $c->ID ); ?>><?php echo esc_html( $c->post_title ); ?></option>
+					<?php endforeach; ?>
+					</optgroup>
 				<?php endforeach; ?>
-			</select></div>
+			</select><small><a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'catalogo' ) ) ); ?>">Ver el catálogo completo de cursos</a></small></div>
 			<div><label for="r-p1">Contraseña *</label><div class="sarc-pass"><input id="r-p1" type="password" name="clave" required minlength="8" maxlength="100" autocomplete="new-password"><button type="button" class="sarc-ver" aria-label="Mostrar contraseña">Ver</button></div><small>Mínimo 8 caracteres, con letras y números.</small></div>
 			<div><label for="r-p2">Repita la contraseña *</label><input id="r-p2" type="password" name="clave2" required minlength="8" maxlength="100" autocomplete="new-password"></div>
 			<label class="sarc-check sarc-col2"><input type="checkbox" name="acepto" value="1" required> Autorizo al Instituto SAR el tratamiento de mis datos personales para fines académicos y de certificación (Ley 1581 de 2012).</label>
@@ -273,10 +332,12 @@ function sarp_v_barra() {
 		<a class="sarc-barra__marca" href="<?php echo esc_url( sarp_url_campus() ); ?>"><span>Campus</span> SAR</a>
 		<div class="sarc-barra__links">
 			<a href="<?php echo esc_url( sarp_url_campus() ); ?>">Mis cursos</a>
-			<a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'certificados' ) ) ); ?>">Certificados</a>
+			<a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'certificados' ) ) ); ?>">Mis certificados</a>
+			<a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'catalogo' ) ) ); ?>">Catálogo</a>
 			<a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'perfil' ) ) ); ?>"><?php echo sarp_icono( 'usuario' ); // phpcs:ignore ?> <?php echo esc_html( $u->first_name ? $u->first_name : $u->display_name ); ?></a>
 			<?php if ( current_user_can( SARP_CAP ) ) : ?>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=sar-campus' ) ); ?>">Administrar</a>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=sar-certificados' ) ); ?>">Administrar certificados</a>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=sar-campus' ) ); ?>">Panel del campus</a>
 			<?php endif; ?>
 			<a class="sarc-salir" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_salir' ), 'sarp_salir' ) ); ?>"><?php echo sarp_icono( 'salir' ); // phpcs:ignore ?> Salir</a>
 		</div>

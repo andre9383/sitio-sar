@@ -367,3 +367,98 @@ add_action( 'edit_form_top', function ( $post ) {
 		}
 	}
 } );
+
+/* ---------- Catálogo del campus original (Moodle): 50 cursos en 6 áreas ---------- */
+function sarp_catalogo() {
+	static $c = null;
+	if ( null === $c ) {
+		$f = SARP_DIR . 'datos/catalogo-campus-moodle.json';
+		$c = file_exists( $f ) ? json_decode( (string) file_get_contents( $f ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$c = is_array( $c ) ? $c : array();
+	}
+	return $c;
+}
+function sarp_curso_por_titulo( $titulo ) {
+	$q = get_posts( array( 'post_type' => 'sar_curso', 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'title' => $titulo, 'numberposts' => 1, 'fields' => 'ids' ) );
+	return $q ? (int) $q[0] : 0;
+}
+/** Área de un curso (meta _sar_area); los cursos sin área van a «Otros cursos». */
+function sarp_area_curso( $id ) {
+	$a = (string) get_post_meta( $id, '_sar_area', true );
+	return '' !== $a ? $a : 'Otros cursos';
+}
+/** Cursos publicados agrupados por área, en el orden del catálogo. */
+function sarp_cursos_por_area( $solo_abiertos = false ) {
+	$out = array();
+	foreach ( array_keys( sarp_catalogo() ) as $a ) {
+		$out[ $a ] = array();
+	}
+	foreach ( sarp_cursos( $solo_abiertos ) as $c ) {
+		$out[ sarp_area_curso( $c->ID ) ][] = $c;
+	}
+	return array_filter( $out );
+}
+/** Crea o publica los cursos del catálogo que falten. Devuelve cuántos cambió. */
+function sarp_publicar_catalogo() {
+	$n = 0;
+	foreach ( sarp_catalogo() as $area => $titulos ) {
+		foreach ( $titulos as $i => $t ) {
+			$id = sarp_curso_por_titulo( $t );
+			if ( $id && ! get_post_meta( $id, '_sar_portada', true ) && ! has_post_thumbnail( $id ) ) {
+				update_post_meta( $id, '_sar_portada', sarp_foto_sugerida( $t, $area ) );
+			}
+			if ( $id ) {
+				if ( 'publish' !== get_post_status( $id ) ) {
+					wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ) );
+					update_post_meta( $id, '_sar_inscripcion', 'abierta' );
+					$n++;
+				}
+				if ( ! get_post_meta( $id, '_sar_area', true ) ) {
+					update_post_meta( $id, '_sar_area', $area );
+				}
+				continue;
+			}
+			$id = wp_insert_post( array( 'post_type' => 'sar_curso', 'post_status' => 'publish', 'post_title' => $t, 'post_content' => '', 'menu_order' => $i ), true );
+			if ( ! is_wp_error( $id ) ) {
+				update_post_meta( $id, '_sar_area', $area );
+				update_post_meta( $id, '_sar_portada', sarp_foto_sugerida( $t, $area ) );
+				update_post_meta( $id, '_sar_nombre_cert', mb_strtoupper( $t ) );
+				update_post_meta( $id, '_sar_inscripcion', 'abierta' );
+				$n++;
+			}
+		}
+	}
+	// Los cursos de ejemplo con contenido también se ubican en su área.
+	$ejemplos = array(
+		'Fundamentos del riesgo locativo'                => 'Riesgos laborales por fuente',
+		'Orden, aseo, señalización e higiene'            => 'Riesgos laborales por fuente',
+		'Jerarquía de controles de riesgos'              => 'Gestión del SG-SST',
+		'Taller de inspección de condiciones locativas'  => 'Gestión del SG-SST',
+	);
+	foreach ( $ejemplos as $t => $area ) {
+		$id = sarp_curso_por_titulo( $t );
+		if ( $id && ! get_post_meta( $id, '_sar_area', true ) ) {
+			update_post_meta( $id, '_sar_area', $area );
+		}
+	}
+	return $n;
+}
+/** Foto de portada por tema del curso (fotos del material del instituto en assets/cursos/). */
+function sarp_foto_sugerida( $titulo, $area ) {
+	$t     = remove_accents( mb_strtolower( $titulo ) );
+	$clave = array( 'quimico' => 'derrame', 'orden y aseo' => 'limpieza', 'almacenamiento' => 'bodega', 'proteccion' => 'epp', 'epi' => 'epp', 'energias' => 'aislamiento', 'maquinaria' => 'montacargas', 'mecanico' => 'guarda', 'alturas' => 'caida', 'inspecciones' => 'medicion', 'fisico' => 'ventilacion', 'mercancias' => 'cisterna', 'electrico' => 'cortina', 'locativo' => 'pared', 'alto riesgo' => 'confinamiento', 'contingencias' => 'senales', 'emergencias' => 'senales' );
+	foreach ( $clave as $k => $f ) {
+		if ( false !== strpos( $t, $k ) ) {
+			return SARP_URL . 'assets/cursos/' . $f . '.jpg';
+		}
+	}
+	$por_area = array( 'Riesgos laborales por fuente' => 'aislamiento', 'Tareas de alto riesgo y operación segura' => 'caida', 'Gestión del SG-SST' => 'admin', 'Seguridad vial' => 'montacargas', 'Emergencias y primeros auxilios' => 'senales', 'Bienestar, psicosocial y ética' => 'office' );
+	return SARP_URL . 'assets/cursos/' . ( $por_area[ $area ] ?? 'portada-generica' ) . '.jpg';
+}
+// Sitios donde el plugin ya estaba activo: publica el catálogo una vez.
+add_action( 'init', function () {
+	if ( '1' !== get_option( 'sarp_catalogo_v2' ) && post_type_exists( 'sar_curso' ) ) {
+		update_option( 'sarp_catalogo_v2', '1', false );
+		sarp_publicar_catalogo();
+	}
+}, 99 );

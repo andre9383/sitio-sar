@@ -297,3 +297,16 @@ a.b-contacto:hover { transform: translateY(-2px); border-color: var(--b-verde); 
 	.b-cabecera nav a { font-size: .86rem; }
 }
 .b-inst__datos .b-dato dt { font-size: 1.2rem; }
+
+/* Cursos virtuales por área */
+.b-areas { margin-top: 2rem; display: grid; gap: .75rem; }
+@media (min-width: 64rem) { .b-areas { grid-template-columns: 1fr 1fr; align-items: start; } }
+.b-area { background: #fff; border: 1px solid var(--b-linea); border-radius: var(--b-radio); box-shadow: var(--b-sombra); overflow: hidden; }
+.b-area summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.2rem; font: 700 1.08rem/1.25 var(--font-display); color: var(--b-negro); }
+.b-area summary::-webkit-details-marker { display: none; }
+.b-area summary small { flex-shrink: 0; font: 700 .8rem/1 var(--font-sans); color: var(--b-verde); background: rgb(0 141 54 / .1); border-radius: 999px; padding: .35rem .7rem; }
+.b-area summary::after { content: "+"; font-size: 1.4rem; color: var(--b-verde); transition: transform .25s; }
+.b-area[open] summary::after { transform: rotate(45deg); }
+.b-area ul { padding: 0 1.2rem 1rem; display: grid; gap: .1rem; }
+.b-area li a { display: block; padding: .45rem 0; border-top: 1px solid var(--b-linea); color: #33403a; font-size: .95rem; transition: color .2s, padding .2s; }
+.b-area li a:hover { color: var(--b-verde); padding-left: .3rem; }

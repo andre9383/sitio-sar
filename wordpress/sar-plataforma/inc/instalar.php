@@ -23,6 +23,8 @@ function sarp_activar() {
 		sarp_cargar_cursos_iniciales();
 		update_option( 'sarp_cursos_cargados', 1 );
 	}
+	sarp_publicar_catalogo();
+	update_option( 'sarp_catalogo_v2', '1', false );
 	update_option( 'sarp_db_version', SARP_VERSION );
 	flush_rewrite_rules();
 }

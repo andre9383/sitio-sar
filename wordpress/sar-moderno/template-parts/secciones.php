@@ -77,33 +77,41 @@ switch ($args['seccion'] ?? '') {
 		<?php break;
 
 	case 'virtual':
-		$cursos_plataforma = post_type_exists('sar_curso') ? get_posts(['post_type' => 'sar_curso', 'post_status' => 'publish', 'numberposts' => 6, 'orderby' => 'menu_order date', 'order' => 'ASC']) : [];
+		$por_area = function_exists('sarp_cursos_por_area') ? sarp_cursos_por_area() : [];
+		$todos    = $por_area ? array_merge(...array_values($por_area)) : [];
+		// Destacados: primero los cursos que ya tienen lecciones.
+		$destacados = array_slice(array_values(array_filter($todos, fn($c) => function_exists('sarp_lecciones') && sarp_lecciones($c->ID))), 0, 6);
 		$cursos = sar_cursos_virtuales();
-		if (!$cursos && !$cursos_plataforma) {
+		if (!$cursos && !$todos) {
 			break;
-		} ?>
+		}
+		$url_cat = function_exists('sarp_url_campus') ? sarp_url_campus(['vista' => 'catalogo']) : sar_opcion('url_campus');
+		?>
 		<section id="virtual" class="b-virtual">
 			<div class="b-contenedor">
 				<div class="b-virtual__cabeza">
 					<div class="revelar">
 						<p class="b-sobretitulo"><?php esc_html_e('Campus virtual SAR', 'sar-moderno'); ?></p>
 						<h2 class="<?php echo esc_attr($titulo); ?>"><?php esc_html_e('Cursos virtuales y diplomados', 'sar-moderno'); ?></h2>
-						<p class="mt-3 max-w-[60ch] text-gris"><?php esc_html_e('Estudia a tu ritmo con lecturas, videos, evaluaciones y talleres. Tu usuario lo aprueba el instituto, ves solo los cursos en los que estás matriculado y descargas tu certificado cuando el administrador lo confirma.', 'sar-moderno'); ?></p>
+						<p class="mt-3 max-w-[60ch] text-gris"><?php echo esc_html(sprintf(__('%d cursos de seguridad y salud en el trabajo. Estudia a tu ritmo con lecturas, videos, evaluaciones y talleres. Tu usuario lo aprueba el instituto, ves solo los cursos en los que estás matriculado y descargas tu certificado cuando el administrador lo confirma.', 'sar-moderno'), $todos ? count($todos) : count($cursos))); ?></p>
 					</div>
-					<a href="<?php echo esc_url(sar_opcion('url_campus')); ?>" class="revelar b-boton b-boton--verde"><?php echo sar_icono('birrete', 'b-ico'); ?><?php esc_html_e('Entrar al campus virtual', 'sar-moderno'); ?></a>
+					<div class="revelar b-acciones" style="margin-top:0">
+						<a href="<?php echo esc_url(sar_opcion('url_campus')); ?>" class="b-boton b-boton--verde"><?php echo sar_icono('birrete', 'b-ico'); ?><?php esc_html_e('Entrar al campus', 'sar-moderno'); ?></a>
+						<a href="<?php echo esc_url($url_cat); ?>" class="b-boton b-boton--borde"><?php esc_html_e('Ver catálogo', 'sar-moderno'); ?></a>
+					</div>
 				</div>
 
-				<?php if ($cursos_plataforma) : ?>
+				<?php if ($destacados) : ?>
 					<ul class="b-cursos">
-						<?php foreach ($cursos_plataforma as $i => $c) :
-							$m = function_exists('sarp_curso_meta') ? sarp_curso_meta($c->ID) : ['portada' => '', 'horas' => '', 'nivel' => ''];
-							$n = function_exists('sarp_lecciones') ? count(sarp_lecciones($c->ID)) : 0;
+						<?php foreach ($destacados as $i => $c) :
+							$m = sarp_curso_meta($c->ID);
+							$n = count(sarp_lecciones($c->ID));
 							?>
 							<li class="revelar b-curso" style="--retraso: <?php echo esc_attr((string) (($i % 3) * 90)); ?>ms">
-								<a href="<?php echo esc_url(sar_opcion('url_campus')); ?>">
+								<a href="<?php echo esc_url(sarp_url_campus(['vista' => 'registro', 'curso' => $c->ID])); ?>">
 									<span class="b-curso__img"><?php if ($m['portada']) : ?><img src="<?php echo esc_url($m['portada']); ?>" alt="" loading="lazy" decoding="async"><?php endif; ?></span>
 									<span class="b-curso__cuerpo">
-										<span class="b-curso__meta"><?php echo esc_html(trim(($m['horas'] ? $m['horas'] . ' h · ' : '') . ($n ? sprintf(_n('%d lección', '%d lecciones', $n, 'sar-moderno'), $n) : ''), ' ·')); ?></span>
+										<span class="b-curso__meta"><?php echo esc_html(trim(($m['horas'] ? $m['horas'] . ' h · ' : '') . sprintf(_n('%d lección', '%d lecciones', $n, 'sar-moderno'), $n))); ?></span>
 										<span class="b-curso__titulo"><?php echo esc_html(get_the_title($c)); ?></span>
 										<span class="b-curso__ir"><?php esc_html_e('Inscribirme', 'sar-moderno'); ?> <?php echo sar_icono('flecha', 'b-ico'); ?></span>
 									</span>
@@ -113,9 +121,22 @@ switch ($args['seccion'] ?? '') {
 					</ul>
 				<?php endif; ?>
 
-				<?php if ($cursos) : ?>
+				<?php if ($por_area) : ?>
+					<div class="b-areas">
+						<?php foreach ($por_area as $area => $lista) : ?>
+							<details class="revelar b-area">
+								<summary><span><?php echo esc_html($area); ?></span><small><?php echo esc_html(sprintf(_n('%d curso', '%d cursos', count($lista), 'sar-moderno'), count($lista))); ?></small></summary>
+								<ul>
+									<?php foreach ($lista as $c) : ?>
+										<li><a href="<?php echo esc_url(sarp_url_campus(['vista' => 'registro', 'curso' => $c->ID])); ?>"><?php echo esc_html(get_the_title($c)); ?></a></li>
+									<?php endforeach; ?>
+								</ul>
+							</details>
+						<?php endforeach; ?>
+					</div>
+				<?php else : ?>
 					<details class="revelar b-virtual__lista">
-						<summary><?php echo esc_html(sprintf(__('Ver los %d cursos de seguridad y salud en el trabajo del catálogo virtual', 'sar-moderno'), count($cursos))); ?></summary>
+						<summary><?php echo esc_html(sprintf(__('Ver los %d cursos del catálogo virtual', 'sar-moderno'), count($cursos))); ?></summary>
 						<ul class="mt-6 columns-1 gap-10 sm:columns-2 lg:columns-3">
 							<?php foreach ($cursos as $curso) : ?>
 								<li class="break-inside-avoid border-b border-linea py-3"><?php echo esc_html($curso); ?></li>

@@ -243,3 +243,21 @@
   .sarc-buscar{flex-direction:column; align-items:stretch}
   .sarc-resultado,.sarc-resultado-v{flex-direction:column}
 }
+
+/* Catálogo por áreas */
+.sarc-areas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.sarc-areas a{display:inline-flex;gap:.4rem;align-items:center;padding:.45rem .9rem;border-radius:999px;background:#fff;border:1px solid #e3ece6;color:var(--sarc-negro);font-weight:600;font-size:.9rem;text-decoration:none;transition:border-color .2s,color .2s}
+.sarc-areas a:hover{border-color:var(--sarc-verde);color:var(--sarc-verde)}
+.sarc-areas small{background:rgba(0,141,54,.1);color:var(--sarc-verde);border-radius:999px;padding:0 .45rem;font-weight:700}
+.sarc-cat{list-style:none;margin:0 0 2rem;padding:0;display:grid;gap:.75rem}
+@media(min-width:760px){.sarc-cat{grid-template-columns:1fr 1fr}}
+.sarc-cat__item{display:flex;align-items:center;gap:.9rem;background:#fff;border:1px solid #e3ece6;border-radius:16px;padding:.7rem .8rem;box-shadow:0 1px 2px rgba(16,40,26,.05),0 10px 24px -16px rgba(16,40,26,.25);transition:transform .25s,box-shadow .25s}
+.sarc-cat__item:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,40,26,.06),0 18px 34px -18px rgba(16,40,26,.35)}
+.sarc-cat__img{flex:0 0 64px;height:64px;border-radius:12px;background:var(--img) center/cover,linear-gradient(135deg,#008d36,#054f48)}
+.sarc-cat__txt{flex:1;min-width:0;display:grid;gap:.15rem}
+.sarc-cat__txt b{font-family:Barlow,system-ui,sans-serif;font-size:1.02rem;line-height:1.25;color:var(--sarc-negro)}
+.sarc-cat__txt small{color:var(--sarc-gris);font-size:.82rem}
+.sarc-admin-acceso{display:flex;gap:.7rem;align-items:flex-start;margin-top:1rem;padding:.8rem .9rem;border-radius:12px;background:#f5faf6;border:1px dashed #b7d8c2;font-size:.85rem;color:var(--sarc-gris)}
+.sarc-admin-acceso .sarc-i{flex:0 0 20px;color:var(--sarc-verde);margin-top:2px}
+.sarc-admin-acceso b{display:block;color:var(--sarc-negro)}
+.sarc-admin-acceso a{display:inline-block;margin-top:.3rem;font-weight:700;color:var(--sarc-verde)}
