@@ -1,0 +1,64 @@
+{
+ "Riesgos laborales por fuente": [
+  "Gestión integral del riesgo ergonómico",
+  "Gestión integral del riesgo biomecánico",
+  "Gestión integral del riesgo químico",
+  "Gestión integral del riesgo mecánico",
+  "Gestión integral del riesgo locativo",
+  "Gestión integral del riesgo eléctrico",
+  "Gestión integral del riesgo biológico",
+  "Gestión integral del riesgo físico",
+  "Gestión integral del riesgo público",
+  "Gestión integral del orden y aseo"
+ ],
+ "Tareas de alto riesgo y operación segura": [
+  "Trabajo en alturas",
+  "Gestión de tareas de alto riesgo",
+  "Manejo integral de energías peligrosas",
+  "Gestión de la seguridad en la operación de maquinaria amarilla",
+  "Transporte de mercancías peligrosas",
+  "Almacenamiento y bodegaje seguro",
+  "Elementos de protección individual",
+  "EPI: administración, inspección y uso óptimo"
+ ],
+ "Gestión del SG-SST": [
+  "Inducción al Sistema General de Riesgos Laborales",
+  "Planeación estratégica para el desarrollo efectivo del SG-SST: plan de trabajo anual y plan de formación anual",
+  "Metodología para la identificación efectiva de los riesgos",
+  "Metodología para la investigación de accidentes e incidentes laborales",
+  "Mejores prácticas para el desarrollo de las inspecciones de seguridad",
+  "Implementación de un cuadro de mando integral en el SG-SST",
+  "Cuadro de mando integral: incorporándolo a la gestión en seguridad y salud en el trabajo",
+  "Gerenciando las acciones correctivas, preventivas y de mejora",
+  "Mejoramiento continuo del SG-SST",
+  "Auditando nuestro SG-SST",
+  "Elementos críticos de éxito del SG-SST",
+  "Control total de pérdidas en el desarrollo del SG-SST",
+  "Empoderamiento para el mejoramiento del SG-SST",
+  "Liderazgo y coaching gerencial en el desarrollo del SG-SST",
+  "Administración efectiva del tiempo en el desarrollo del SG-SST",
+  "Comunicación asertiva en el desarrollo del SG-SST",
+  "Cómo hacer del COPASST un equipo que genera impacto en el SG-SST"
+ ],
+ "Seguridad vial": [
+  "Seguridad vial",
+  "Gerenciando la seguridad vial",
+  "Manejo defensivo vehicular: protegiendo la vida detrás del volante",
+  "Inteligencia vial en la conducción vehicular",
+  "Cómo actuar en un accidente de tránsito"
+ ],
+ "Emergencias y primeros auxilios": [
+  "Primeros auxilios",
+  "Plan de atención de emergencias",
+  "Gestión integral de las contingencias",
+  "Minimizando el impacto de los desastres naturales: cómo estar preparado para la ocurrencia de un desastre"
+ ],
+ "Bienestar, psicosocial y ética": [
+  "Cómo hacer del comité de convivencia laboral una estrategia efectiva para el control del riesgo psicosocial",
+  "Inteligencia financiera como elemento diferenciador en la prevención del riesgo psicosocial",
+  "Análisis y resolución de conflictos en las organizaciones",
+  "Fomento de estilos de vida y trabajo saludables",
+  "Humanización",
+  "Integridad y lucha contra la corrupción"
+ ]
+}

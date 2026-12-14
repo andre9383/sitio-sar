@@ -102,8 +102,74 @@ function sarp_p_resumen() {
 		. '<li><b>Estudiantes:</b> las personas solicitan acceso en el campus (o usted las crea, también por empresa). Usted las aprueba y las matricula en su curso.</li>'
 		. '<li><b>Avance:</b> el estudiante solo ve sus cursos. Las evaluaciones se califican en el servidor; los talleres los califica el instructor.</li>'
 		. '<li><b>Certificado:</b> al terminar el curso se crea un certificado pendiente con los datos del estudiante. Usted revisa y corrige los campos de los recuadros amarillos y lo aprueba. Desde ese momento el estudiante lo descarga y el código QR lo verifica en línea.</li>'
-		. '</ol></div></div>';
+		. '</ol></div>';
+	sarp_card_catalogo();
+	echo '</div>';
 }
+
+/* ---------- Catálogo del campus anterior (Moodle) ---------- */
+function sarp_catalogo() {
+	$f = SARP_DIR . 'datos/catalogo-campus-moodle.json';
+	$c = file_exists( $f ) ? json_decode( (string) file_get_contents( $f ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	return is_array( $c ) ? $c : array();
+}
+function sarp_curso_por_titulo( $titulo ) {
+	$q = get_posts( array( 'post_type' => 'sar_curso', 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'title' => $titulo, 'numberposts' => 1, 'fields' => 'ids' ) );
+	return $q ? (int) $q[0] : 0;
+}
+function sarp_card_catalogo() {
+	$cat = sarp_catalogo();
+	if ( ! $cat ) {
+		return;
+	}
+	$total = 0;
+	$faltan = 0;
+	foreach ( $cat as $titulos ) {
+		foreach ( $titulos as $t ) {
+			$total++;
+			if ( ! sarp_curso_por_titulo( $t ) ) {
+				$faltan++;
+			}
+		}
+	}
+	echo '<div class="sarp-card"><h2>Catálogo del campus anterior (Moodle)</h2>';
+	printf( '<p>El campus anterior (institutosar.edu.co/campus) ofrecía %d cursos. %s</p>', (int) $total,
+		$faltan ? sprintf( 'Faltan %d por crear aquí. El botón los crea como <b>borradores</b>, agrupados por área, para que usted les agregue lecciones, videos y evaluaciones y los publique cuando estén listos.', (int) $faltan ) : 'Todos ya existen en este campus.' );
+	if ( $faltan ) {
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'sarp_catalogo' );
+		echo '<input type="hidden" name="action" value="sarp_catalogo"><button class="button button-primary">Crear los ' . (int) $faltan . ' cursos como borradores</button></form>';
+	}
+	echo '<details style="margin-top:12px"><summary>Ver el catálogo por área</summary>';
+	foreach ( $cat as $area => $titulos ) {
+		echo '<h3 style="margin:14px 0 4px">' . esc_html( $area ) . ' (' . count( $titulos ) . ')</h3><ul style="margin:0 0 0 18px;list-style:disc">';
+		foreach ( $titulos as $t ) {
+			$id = sarp_curso_por_titulo( $t );
+			echo '<li>' . ( $id ? '<a href="' . esc_url( get_edit_post_link( $id ) ) . '">' . esc_html( $t ) . '</a> <small>(' . esc_html( get_post_status( $id ) === 'publish' ? 'publicado' : 'borrador' ) . ')</small>' : esc_html( $t ) ) . '</li>';
+		}
+		echo '</ul>';
+	}
+	echo '</details></div>';
+}
+add_action( 'admin_post_sarp_catalogo', function () {
+	sarp_exigir( 'sarp_catalogo' );
+	$n = 0;
+	foreach ( sarp_catalogo() as $area => $titulos ) {
+		foreach ( $titulos as $t ) {
+			if ( sarp_curso_por_titulo( $t ) ) {
+				continue;
+			}
+			$id = wp_insert_post( array( 'post_type' => 'sar_curso', 'post_status' => 'draft', 'post_title' => sanitize_text_field( $t ), 'post_content' => '' ), true );
+			if ( ! is_wp_error( $id ) ) {
+				update_post_meta( $id, '_sar_area', sanitize_text_field( $area ) );
+				update_post_meta( $id, '_sar_nombre_cert', sarp_txt( mb_strtoupper( $t ), 200 ) );
+				update_post_meta( $id, '_sar_inscripcion', 'cerrada' );
+				$n++;
+			}
+		}
+	}
+	sarp_admin_volver( 'sar-campus', array( 'msg' => sprintf( 'Se crearon %d cursos como borradores.', $n ) ) );
+} );
 
 /* ---------- Empresas ---------- */
 function sarp_p_empresas() {
