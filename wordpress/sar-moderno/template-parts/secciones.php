@@ -10,6 +10,33 @@ $titulo = 'text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold';
 
 switch ($args['seccion'] ?? '') {
 
+	case 'institucion': ?>
+		<section id="institucion" class="b-inst">
+			<div class="b-contenedor b-inst__rejilla">
+				<div class="revelar">
+					<p class="b-sobretitulo"><?php esc_html_e('Institución', 'sar-moderno'); ?></p>
+					<h2 class="text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold"><?php esc_html_e('Formamos con la práctica, desde Yopal para Colombia', 'sar-moderno'); ?></h2>
+					<p class="mt-3 max-w-[56ch] text-gris"><?php esc_html_e('Institución privada de Educación para el Trabajo y el Desarrollo Humano. Formamos por competencias en oficios de alta demanda, uniendo el aula con la práctica real, con calidad, integridad, responsabilidad, espíritu de servicio y cumplimiento.', 'sar-moderno'); ?></p>
+					<ul class="b-chips mt-5">
+						<?php foreach (['Autonomía', 'Responsabilidad', 'Ética', 'Equidad', 'Inclusión', 'Calidad', 'Interculturalidad', 'Conciencia ambiental', 'Creatividad e innovación'] as $v) : ?>
+							<li><?php echo esc_html($v); ?></li>
+						<?php endforeach; ?>
+					</ul>
+					<div class="b-acciones">
+						<a class="b-boton b-boton--borde" href="<?php echo esc_url(sar_url_pagina('institucion', '#inicio')); ?>"><?php esc_html_e('Misión, visión y licencias', 'sar-moderno'); ?></a>
+						<a class="b-boton b-boton--verde" href="<?php echo esc_url(sar_url_pagina('contactanos', '#sedes')); ?>"><?php esc_html_e('Contáctanos', 'sar-moderno'); ?></a>
+					</div>
+				</div>
+				<dl class="b-inst__datos">
+					<div class="revelar b-dato"><dt><?php esc_html_e('Primeros en Colombia', 'sar-moderno'); ?></dt><dd><?php esc_html_e('autorizados por MinTrabajo para certificar SST en minería subterránea y a cielo abierto', 'sar-moderno'); ?></dd></div>
+					<div class="revelar b-dato" style="--retraso:80ms"><dt>40 h</dt><dd><?php esc_html_e('nivel avanzado · personal operativo y profesional', 'sar-moderno'); ?></dd></div>
+					<div class="revelar b-dato" style="--retraso:160ms"><dt>16 h</dt><dd><?php esc_html_e('nivel básico · personal administrativo y operarios', 'sar-moderno'); ?></dd></div>
+					<div class="revelar b-dato" style="--retraso:240ms"><dt><?php echo esc_html(implode(' · ', sar_resoluciones())); ?></dt><dd><?php esc_html_e('licencia de funcionamiento, Secretaría de Educación de Yopal', 'sar-moderno'); ?></dd></div>
+				</dl>
+			</div>
+		</section>
+		<?php break;
+
 	case 'certificados': ?>
 		<section id="certificados" class="b-cert">
 			<div class="b-contenedor b-cert__rejilla">
@@ -60,7 +87,7 @@ switch ($args['seccion'] ?? '') {
 				<div class="b-virtual__cabeza">
 					<div class="revelar">
 						<p class="b-sobretitulo"><?php esc_html_e('Campus virtual SAR', 'sar-moderno'); ?></p>
-						<h2 class="<?php echo esc_attr($titulo); ?>"><?php esc_html_e('Cursos virtuales', 'sar-moderno'); ?></h2>
+						<h2 class="<?php echo esc_attr($titulo); ?>"><?php esc_html_e('Cursos virtuales y diplomados', 'sar-moderno'); ?></h2>
 						<p class="mt-3 max-w-[60ch] text-gris"><?php esc_html_e('Estudia a tu ritmo con lecturas, videos, evaluaciones y talleres. Tu usuario lo aprueba el instituto, ves solo los cursos en los que estás matriculado y descargas tu certificado cuando el administrador lo confirma.', 'sar-moderno'); ?></p>
 					</div>
 					<a href="<?php echo esc_url(sar_opcion('url_campus')); ?>" class="revelar b-boton b-boton--verde"><?php echo sar_icono('birrete', 'b-ico'); ?><?php esc_html_e('Entrar al campus virtual', 'sar-moderno'); ?></a>

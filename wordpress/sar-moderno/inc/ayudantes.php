@@ -47,6 +47,9 @@ function sar_opcion(string $clave): string {
 	if ($clave === 'url_certificados' && function_exists('sarp_url_verificar') && !get_theme_mod('sar_url_certificados')) {
 		return sarp_url_verificar();
 	}
+	if ($clave === 'url_pqrsd' && !get_theme_mod('sar_url_pqrsd') && ($p = get_page_by_path('pqrs'))) {
+		return get_permalink($p);
+	}
 	$defecto = sar_valores_por_defecto()[$clave] ?? '';
 	$valor   = get_theme_mod("sar_{$clave}", $defecto);
 	return is_string($valor) ? trim($valor) : $defecto;
@@ -292,7 +295,7 @@ function sar_menu(string $clase_ul, string $clase_a, array $enlaces): void {
 	}
 	echo '<ul class="' . esc_attr($clase_ul) . '">';
 	foreach ($enlaces as $ancla => $texto) {
-		printf('<li><a class="%s" href="%s">%s</a></li>', esc_attr($clase_a), esc_url(home_url('/' . $ancla)), esc_html($texto));
+		printf('<li><a class="%s" href="%s">%s</a></li>', esc_attr($clase_a), esc_url(preg_match('#^https?://#', $ancla) ? $ancla : home_url('/' . $ancla)), esc_html($texto));
 	}
 	echo '</ul>';
 }

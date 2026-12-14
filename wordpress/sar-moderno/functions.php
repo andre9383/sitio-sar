@@ -10,15 +10,16 @@
  * - seo.php          descripción, datos estructurados y títulos
  * - seguridad.php    endurecimiento básico (ver AUDITORIA.md, sección 2)
  * - instalacion.php  carga los 34 programas y 9 áreas al activar el tema
+ * - paginas.php      páginas Institución, Contáctanos y PQRSD, formularios y redirecciones del sitio anterior
  */
 
 defined('ABSPATH') || exit;
 
-define('SAR_VERSION', '1.0.0');
+define('SAR_VERSION', '2.1.0');
 define('SAR_DIR', get_template_directory());
 define('SAR_URI', get_template_directory_uri());
 
-foreach (['ayudantes', 'tipos', 'ajustes', 'recursos', 'seo', 'seguridad', 'instalacion'] as $sar_archivo) {
+foreach (['ayudantes', 'tipos', 'ajustes', 'recursos', 'seo', 'seguridad', 'instalacion', 'paginas'] as $sar_archivo) {
 	require_once SAR_DIR . "/inc/{$sar_archivo}.php";
 }
 

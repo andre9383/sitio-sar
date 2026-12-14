@@ -6,12 +6,12 @@
 defined('ABSPATH') || exit;
 
 $sar_enlaces = [
-	'#programas'    => __('Programas', 'sar-moderno'),
-	'#mineria'      => __('Minería', 'sar-moderno'),
-	'#virtual'      => __('Cursos virtuales', 'sar-moderno'),
-	'#certificados' => __('Certificados', 'sar-moderno'),
-	'#sedes'        => __('Sedes', 'sar-moderno'),
-	'#preguntas'    => __('Preguntas', 'sar-moderno'),
+	sar_url_pagina('institucion', '#inicio')         => __('Institución', 'sar-moderno'),
+	home_url('/#programas')                          => __('Carreras técnicas', 'sar-moderno'),
+	home_url('/#virtual')                            => __('Cursos y diplomados', 'sar-moderno'),
+	sar_opcion('url_certificados')                   => __('Certificados', 'sar-moderno'),
+	sar_opcion('url_pqrsd')                          => __('PQRSD', 'sar-moderno'),
+	sar_url_pagina('contactanos', '#sedes')          => __('Contáctanos', 'sar-moderno'),
 ];
 
 ?>
@@ -41,7 +41,7 @@ $sar_enlaces = [
 		</a>
 
 		<nav aria-label="<?php esc_attr_e('Principal', 'sar-moderno'); ?>" class="hidden lg:block">
-			<?php sar_menu('flex gap-6 text-[0.95rem]', 'font-semibold text-profundo/80 transition-colors hover:text-marca', $sar_enlaces); ?>
+			<?php sar_menu('flex gap-5 text-[0.92rem]', 'font-semibold text-profundo/80 transition-colors hover:text-marca', $sar_enlaces); ?>
 		</nav>
 
 		<div class="flex items-center gap-2">

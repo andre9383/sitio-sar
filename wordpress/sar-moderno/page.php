@@ -16,10 +16,8 @@ while (have_posts()) :
 		continue;
 	}
 	?>
-	<article class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-		<h1 class="text-4xl font-extrabold sm:text-5xl"><?php the_title(); ?></h1>
-		<div class="contenido mt-8"><?php the_content(); ?></div>
-	</article>
+	<?php get_template_part('template-parts/cabeza-pagina'); ?>
+	<div class="b-contenedor" style="padding-block:3rem 5rem"><article class="b-prosa"><?php the_content(); ?></article></div>
 	<?php
 endwhile;
 get_footer();

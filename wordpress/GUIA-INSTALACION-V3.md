@@ -102,3 +102,22 @@ Cuando todo funcione, puede borrar los plugins antiguos.
 - Los certificados salen en **PDF**. La salida a Word del sistema anterior se retiró para no alterar el formato institucional.
 - El tutor con IA del campus anterior no se incluyó en esta versión.
 - Si cambia de dominio, el QR de los certificados nuevos usará el dominio nuevo automáticamente.
+
+## 7. Pestañas del sitio actual en el sitio nuevo
+
+Las direcciones de hoy se conservan:
+
+| Pestaña actual | En el sitio nuevo |
+|---|---|
+| Inicio | Portada rediseñada, con una sección «Institución» |
+| Institución `/institucion/` | Página con misión, visión, filosofía, principios, valores y licencias (se edita en *Páginas*) |
+| Carreras técnicas `/carreras-tecnicas/` | Redirige al catálogo de programas |
+| Cursos virtuales y diplomados `/10498-2/` | Redirige a la sección de cursos virtuales y diplomados |
+| Certificados `/certificados/` | Verificación propia por código o cédula (destino del QR) |
+| PQRSD `/pqrs/` | Formulario con radicado. Se guarda en *Mensajes y PQRSD* y se avisa por correo |
+| Contáctanos `/contactanos/` | Datos, sedes, horario y formulario |
+| Campus virtual `/campus/` | Redirige a `/campus-virtual/` |
+
+El texto de la visión en el sitio actual repite el de la filosofía. En la página nueva quedó una visión propuesta. Confírmela con la dirección.
+
+En *Campus SAR › Resumen* está el botón para crear como borradores los 50 cursos del campus Moodle actual. Ver `CATALOGO-CURSOS-CAMPUS.md`.
