@@ -85,6 +85,14 @@
 		}
 	}
 
+	/* ---------- Cabecera: sombra al desplazarse ---------- */
+	const cabecera = $("[data-cabecera]");
+	if (cabecera) {
+		const marcar = () => cabecera.classList.toggle("is-scrolled", window.scrollY > 8);
+		marcar();
+		window.addEventListener("scroll", marcar, { passive: true });
+	}
+
 	/* ---------- Aparición al hacer scroll ---------- */
 	const revelar = $$(".revelar");
 	if (revelar.length && "IntersectionObserver" in window) {

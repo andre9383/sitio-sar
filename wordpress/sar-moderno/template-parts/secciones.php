@@ -11,18 +11,25 @@ $titulo = 'text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold';
 switch ($args['seccion'] ?? '') {
 
 	case 'certificados': ?>
-		<section id="certificados" class="bg-marca text-white">
-			<div class="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_auto] lg:items-center">
-				<div class="flex gap-5">
-					<?php echo sar_icono('escudo', 'mt-1 size-10 shrink-0 text-acento'); ?>
-					<div>
-						<h2 class="text-[clamp(1.8rem,3.5vw,2.6rem)] font-extrabold"><?php esc_html_e('Consulta un certificado', 'sar-moderno'); ?></h2>
-						<p class="mt-2 max-w-[56ch] text-white"><?php esc_html_e('Empresas y estudiantes pueden verificar la validez de un certificado con el número de cédula o el código impreso en el documento.', 'sar-moderno'); ?></p>
-					</div>
+		<section id="certificados" class="b-cert">
+			<div class="b-contenedor b-cert__rejilla">
+				<div class="revelar">
+					<p class="b-sobretitulo"><?php esc_html_e('Verificación en línea', 'sar-moderno'); ?></p>
+					<h2 class="text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold"><?php esc_html_e('Consulta un certificado', 'sar-moderno'); ?></h2>
+					<p class="mt-3 max-w-[54ch] text-gris"><?php esc_html_e('Empresas, interventorías y entes de control pueden confirmar en segundos que un certificado del Instituto SAR es auténtico y está vigente.', 'sar-moderno'); ?></p>
+					<ol class="b-cert__pasos">
+						<li><span>1</span><?php esc_html_e('Escanea el código QR impreso en el certificado con la cámara del celular.', 'sar-moderno'); ?></li>
+						<li><span>2</span><?php esc_html_e('O escribe aquí el código que aparece junto a «CODIGO:».', 'sar-moderno'); ?></li>
+						<li><span>3</span><?php esc_html_e('Verás el nombre, el curso, las fechas y si sigue vigente.', 'sar-moderno'); ?></li>
+					</ol>
 				</div>
-				<a href="<?php echo esc_url(sar_opcion('url_certificados')); ?>" class="inline-flex justify-center rounded-full bg-acento px-7 py-4 font-bold text-profundo transition-transform hover:-translate-y-0.5">
-					<?php esc_html_e('Verificar certificado', 'sar-moderno'); ?>
-				</a>
+				<form class="revelar b-cert__tarjeta" action="<?php echo esc_url(sar_opcion('url_certificados')); ?>" method="get" role="search" style="--retraso:120ms">
+					<?php echo sar_icono('qr', 'b-cert__qr'); ?>
+					<label for="b-codigo-cert" class="b-cert__etiqueta"><?php esc_html_e('Código del certificado', 'sar-moderno'); ?></label>
+					<input id="b-codigo-cert" name="codigo" type="text" autocomplete="off" maxlength="40" required pattern="[A-Za-z0-9\-]{3,40}" placeholder="<?php esc_attr_e('Ej. SAR10001', 'sar-moderno'); ?>">
+					<button type="submit" class="b-boton b-boton--verde b-boton--ancho"><?php echo sar_icono('lupa', 'b-ico'); ?><?php esc_html_e('Verificar certificado', 'sar-moderno'); ?></button>
+					<p class="b-cert__nota"><?php echo sar_icono('escudo', 'b-ico'); ?><?php esc_html_e('Solo se muestran certificados aprobados por el instituto. El número de documento aparece enmascarado.', 'sar-moderno'); ?></p>
+				</form>
 			</div>
 		</section>
 		<?php break;
@@ -43,23 +50,53 @@ switch ($args['seccion'] ?? '') {
 		<?php break;
 
 	case 'virtual':
+		$cursos_plataforma = post_type_exists('sar_curso') ? get_posts(['post_type' => 'sar_curso', 'post_status' => 'publish', 'numberposts' => 6, 'orderby' => 'menu_order date', 'order' => 'ASC']) : [];
 		$cursos = sar_cursos_virtuales();
-		if (!$cursos) {
+		if (!$cursos && !$cursos_plataforma) {
 			break;
 		} ?>
-		<section id="virtual" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-			<div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-				<div>
-					<h2 class="<?php echo esc_attr($titulo); ?>"><?php esc_html_e('Cursos virtuales', 'sar-moderno'); ?></h2>
-					<p class="mt-3 max-w-[60ch] text-gris"><?php echo esc_html(sprintf(__('%d cursos de seguridad y salud en el trabajo para hacer a tu ritmo desde el campus virtual.', 'sar-moderno'), count($cursos))); ?></p>
+		<section id="virtual" class="b-virtual">
+			<div class="b-contenedor">
+				<div class="b-virtual__cabeza">
+					<div class="revelar">
+						<p class="b-sobretitulo"><?php esc_html_e('Campus virtual SAR', 'sar-moderno'); ?></p>
+						<h2 class="<?php echo esc_attr($titulo); ?>"><?php esc_html_e('Cursos virtuales', 'sar-moderno'); ?></h2>
+						<p class="mt-3 max-w-[60ch] text-gris"><?php esc_html_e('Estudia a tu ritmo con lecturas, videos, evaluaciones y talleres. Tu usuario lo aprueba el instituto, ves solo los cursos en los que estás matriculado y descargas tu certificado cuando el administrador lo confirma.', 'sar-moderno'); ?></p>
+					</div>
+					<a href="<?php echo esc_url(sar_opcion('url_campus')); ?>" class="revelar b-boton b-boton--verde"><?php echo sar_icono('birrete', 'b-ico'); ?><?php esc_html_e('Entrar al campus virtual', 'sar-moderno'); ?></a>
 				</div>
-				<a href="<?php echo esc_url(sar_opcion('url_campus')); ?>" class="inline-flex justify-center rounded-full bg-profundo px-6 py-3.5 font-bold text-white"><?php esc_html_e('Entrar al campus virtual', 'sar-moderno'); ?></a>
+
+				<?php if ($cursos_plataforma) : ?>
+					<ul class="b-cursos">
+						<?php foreach ($cursos_plataforma as $i => $c) :
+							$m = function_exists('sarp_curso_meta') ? sarp_curso_meta($c->ID) : ['portada' => '', 'horas' => '', 'nivel' => ''];
+							$n = function_exists('sarp_lecciones') ? count(sarp_lecciones($c->ID)) : 0;
+							?>
+							<li class="revelar b-curso" style="--retraso: <?php echo esc_attr((string) (($i % 3) * 90)); ?>ms">
+								<a href="<?php echo esc_url(sar_opcion('url_campus')); ?>">
+									<span class="b-curso__img"><?php if ($m['portada']) : ?><img src="<?php echo esc_url($m['portada']); ?>" alt="" loading="lazy" decoding="async"><?php endif; ?></span>
+									<span class="b-curso__cuerpo">
+										<span class="b-curso__meta"><?php echo esc_html(trim(($m['horas'] ? $m['horas'] . ' h · ' : '') . ($n ? sprintf(_n('%d lección', '%d lecciones', $n, 'sar-moderno'), $n) : ''), ' ·')); ?></span>
+										<span class="b-curso__titulo"><?php echo esc_html(get_the_title($c)); ?></span>
+										<span class="b-curso__ir"><?php esc_html_e('Inscribirme', 'sar-moderno'); ?> <?php echo sar_icono('flecha', 'b-ico'); ?></span>
+									</span>
+								</a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+
+				<?php if ($cursos) : ?>
+					<details class="revelar b-virtual__lista">
+						<summary><?php echo esc_html(sprintf(__('Ver los %d cursos de seguridad y salud en el trabajo del catálogo virtual', 'sar-moderno'), count($cursos))); ?></summary>
+						<ul class="mt-6 columns-1 gap-10 sm:columns-2 lg:columns-3">
+							<?php foreach ($cursos as $curso) : ?>
+								<li class="break-inside-avoid border-b border-linea py-3"><?php echo esc_html($curso); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					</details>
+				<?php endif; ?>
 			</div>
-			<ul class="mt-10 columns-1 gap-10 sm:columns-2 lg:columns-3">
-				<?php foreach ($cursos as $curso) : ?>
-					<li class="break-inside-avoid border-b border-linea py-3"><?php echo esc_html($curso); ?></li>
-				<?php endforeach; ?>
-			</ul>
 		</section>
 		<?php break;
 

@@ -37,10 +37,12 @@ add_action('template_redirect', function () {
 		wp_safe_redirect(home_url('/'), 301);
 		exit;
 	}
-});
+}, 1);
 
 // Mensaje de error de acceso que no revela si el usuario existe.
-add_filter('login_errors', fn() => __('Usuario o contraseña incorrectos.', 'sar-moderno'));
+if (!function_exists('sarp_ajustes')) { // con el plugin SAR Plataforma, él decide qué avisos de acceso se muestran
+	add_filter('login_errors', fn() => __('Usuario o contraseña incorrectos.', 'sar-moderno'));
+}
 
 // Cabeceras de seguridad.
 add_action('send_headers', function () {

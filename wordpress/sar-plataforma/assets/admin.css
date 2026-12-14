@@ -1,0 +1,55 @@
+/* SAR Plataforma · panel del administrador */
+.sarp{--v:#008d36;--p:#054f48;--l:#e3ebe5;max-width:1400px}
+.sarp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:12px 0 18px}
+.sarp-top h1{font-size:26px;font-weight:700;margin:2px 0 0;padding:0}
+.sarp-marca{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--v)}
+.sarp-card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:18px 22px;margin:0 0 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.sarp-card h2{margin-top:0}
+.sarp-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.sarp-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.sarp-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:0 0 18px}
+.sarp-kpi{display:block;background:#fff;border:1px solid var(--l);border-radius:14px;padding:18px;text-decoration:none;color:#1d2327;transition:transform .15s,box-shadow .15s}
+.sarp-kpi:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(0,0,0,.25)}
+.sarp-kpi b{display:block;font-size:34px;line-height:1;color:var(--p)}
+.sarp-kpi span{color:#50575e}
+.sarp-kpi.is-alerta{border-color:#f0c33c;background:#fffbea}
+.sarp-kpi.is-alerta b{color:#996800}
+.sarp-pasos li{margin:.6em 0;line-height:1.5}
+.sarp-chip{display:inline-block;background:#eaf6ee;color:var(--p);border-radius:99px;padding:2px 8px;font-size:12px;margin:1px 0}
+.sarp-estado{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;background:#f0f0f1}
+.sarp-estado--pendiente{background:#fff4d6;color:#7a5600}
+.sarp-estado--aprobado{background:#dff3e6;color:#0b5d2a}
+.sarp-estado--rechazado,.sarp-estado--anulado,.sarp-estado--suspendido{background:#fbe4e2;color:#8a1f17}
+.sarp-tabla td{vertical-align:middle}
+.sarp-aprobar select{max-width:190px}
+.sarp-aprobar .button{margin-top:4px}
+.sarp-peligro{color:#b32d2e!important}
+.sarp-inline{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sarp-taller__resp{background:#f6f7f7;border-radius:10px;padding:12px 14px;margin:10px 0;white-space:normal;max-height:300px;overflow:auto}
+.sarp-mat{margin:10px 0;border:1px solid var(--l);border-radius:10px;padding:8px 12px}
+.sarp-mat summary{cursor:pointer;padding:4px 0}
+/* Certificado */
+.sarp-cert{display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);gap:18px;align-items:start}
+.sarp-cert__prev{position:sticky;top:46px}
+.sarp-prev-marco{aspect-ratio:11/8.5;border:1px solid var(--l);border-radius:10px;overflow:hidden;background:#f6f7f7}
+.sarp-prev-marco iframe{width:100%;height:100%;border:0}
+.sarp-grupo{border:0;border-left:4px solid #f5d000;padding:2px 0 2px 14px;margin:14px 0}
+.sarp-grupo legend{font-weight:700;color:var(--p);padding:0}
+.sarp-grupo p{margin:8px 0}
+.sarp-grupo label{display:block;font-weight:600;margin-bottom:3px}
+.sarp-grupo input,.sarp-grupo select{width:100%}
+.sarp-cert__acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.sar-tbl{max-height:420px;overflow:auto}
+#sar-summary .ok{color:#1e7a46;font-weight:600}#sar-summary .bad,.sar-tbl .bad{color:#b3261e;font-weight:600}#sar-summary .warn,.sar-tbl .warn{color:#9a6700;font-weight:600}.sar-tbl .ok{color:#1e7a46;font-weight:600}
+#sar-status{margin-left:10px;font-weight:600}
+/* Lecciones y preguntas */
+.sarp-lecciones .sarp-drag{cursor:grab;color:#8c8f94;font-weight:700;letter-spacing:-2px}
+.sarp-q{border:1px solid var(--l);border-left:4px solid var(--v);border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#fcfdfc}
+.sarp-q__cab{display:flex;justify-content:space-between;margin-bottom:6px}
+.sarp-q__cab .button-link{margin-left:8px}
+.sarp-op{display:flex;gap:8px;align-items:center;margin:6px 0}
+.sarp-op label{flex:none}
+.sarp-op input[type=radio]{accent-color:var(--v)}
+.sarp-tipo{display:none;border-top:1px solid var(--l);padding-top:8px;margin-top:8px}
+@media (max-width:1100px){.sarp-dos,.sarp-cert{grid-template-columns:1fr}.sarp-cert__prev{position:static}}
+@media (max-width:782px){.sarp-cols{grid-template-columns:1fr}}
