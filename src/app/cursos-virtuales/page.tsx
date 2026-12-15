@@ -6,9 +6,9 @@ export const metadata: Metadata = { title: "Cursos virtuales y diplomados | Inst
 
 // Cursos que ya tienen contenido en el campus de este prototipo.
 const conContenido: Record<string, string> = {
-  "gestion-integral-del-riesgo-locativo": "/campus/",
-  "gestion-integral-del-orden-y-aseo": "/campus/",
-  "mejores-practicas-para-el-desarrollo-de-las-inspecciones-de-seguridad": "/campus/",
+  "gestion-integral-del-riesgo-locativo": "/campus-virtual/",
+  "gestion-integral-del-orden-y-aseo": "/campus-virtual/",
+  "mejores-practicas-para-el-desarrollo-de-las-inspecciones-de-seguridad": "/campus-virtual/",
 };
 
 export default function CursosVirtuales() {
@@ -42,7 +42,7 @@ export default function CursosVirtuales() {
                     <p className="font-display font-bold leading-snug">{c}</p>
                     <p className="text-sm text-gris">{listo ? "Disponible en el campus" : "Contenido en preparación"}</p>
                   </div>
-                  <a href={listo ?? "/campus/"} className="shrink-0 rounded-full border border-linea px-4 py-2 text-sm font-bold hover:border-marca hover:text-marca">
+                  <a href={listo ?? "/campus-virtual/"} className="shrink-0 rounded-full border border-linea px-4 py-2 text-sm font-bold hover:border-marca hover:text-marca">
                     {listo ? "Entrar" : "Inscribirme"}
                   </a>
                 </li>

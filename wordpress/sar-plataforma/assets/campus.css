@@ -261,3 +261,19 @@
 .sarc-admin-acceso .sarc-i{flex:0 0 20px;color:var(--sarc-verde);margin-top:2px}
 .sarc-admin-acceso b{display:block;color:var(--sarc-negro)}
 .sarc-admin-acceso a{display:inline-block;margin-top:.3rem;font-weight:700;color:var(--sarc-verde)}
+
+/* Contenido de las lecciones iniciales: tarjetas de repaso, pirámide de controles y figuras (antes sin estilo). */
+.sarc-contenido .sar-tarjetas{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin:1.2em 0}
+.sarc-contenido .sar-tarjetas details{background:#fff; border:1.5px solid var(--sarc-linea); border-radius:14px; padding:14px 16px; cursor:pointer; transition:border-color .2s, box-shadow .2s}
+.sarc-contenido .sar-tarjetas details[open]{border-color:var(--sarc-verde); box-shadow:0 10px 24px -16px rgba(0,141,54,.6)}
+.sarc-contenido .sar-tarjetas summary{font:700 1.05rem "Barlow",sans-serif; color:var(--sarc-negro); list-style:none}
+.sarc-contenido .sar-tarjetas summary::-webkit-details-marker{display:none}
+.sarc-contenido .sar-tarjetas summary::after{content:" +"; color:var(--sarc-verde)}
+.sarc-contenido .sar-tarjetas details[open] summary::after{content:" –"}
+.sarc-contenido .sar-tarjetas p{margin:.5em 0 0; font-size:.95rem}
+.sarc-contenido .pyramid{display:flex; flex-direction:column; align-items:center; gap:6px; margin:1.4em 0}
+.sarc-contenido .pyramid > div{color:#fff; font:700 .98rem/1.25 "Barlow",sans-serif; text-align:center; padding:12px 14px; border-radius:10px; max-width:100%}
+.sarc-contenido .figure{margin:1.4em 0}
+.sarc-contenido .figure img{border-radius:14px; display:block; width:100%; max-height:420px; object-fit:cover}
+.sarc-contenido .figure figcaption{font-size:.9rem; color:var(--sarc-gris); margin-top:.5em}
+@media (max-width:560px){.sarc-contenido .pyramid > div{width:100%!important}}

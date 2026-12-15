@@ -58,8 +58,18 @@ export default function Plataforma() {
     <PaginaInterna
       etiqueta="Para el instituto"
       titulo="Plataforma WordPress"
-      texto="Este prototipo muestra el diseño. La versión que funciona con usuarios, matrículas y certificados reales se instala en el hosting de WordPress con el plugin y el tema de abajo."
+      texto="Pruebe aquí el campus completo antes de instalarlo. La versión definitiva se instala en el hosting de WordPress con el plugin y el tema de abajo."
     >
+      <section className="mb-14 rounded-3xl border-2 border-marca bg-white p-7 shadow-sm" aria-labelledby="t-probar">
+        <p className="text-xs font-bold tracking-[0.16em] text-marca uppercase">Prototipo funcional</p>
+        <h2 id="t-probar" className="mt-1 text-3xl font-extrabold">Pruebe el campus y los certificados</h2>
+        <p className="mt-3 max-w-3xl text-gris">Ingreso con usuario y contraseña, aprobación de cuentas, cursos con lecturas, videos, evaluaciones y talleres, panel del administrador, carga desde Excel y generación del certificado institucional con QR. Los datos son de demostración.</p>
+        <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:max-w-2xl">
+          <p className="rounded-xl bg-fondo px-4 py-3"><b>Administrador:</b> admin · SarAdmin2026</p>
+          <p className="rounded-xl bg-fondo px-4 py-3"><b>Estudiante:</b> 1000000001 · Estudiante2026</p>
+        </div>
+        <a href="/campus-virtual/" className={`${botonPrimario} mt-6`}>Abrir el campus de pruebas</a>
+      </section>
       <section aria-labelledby="t-descargas">
         <h2 id="t-descargas" className="text-3xl font-extrabold">Descargas</h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

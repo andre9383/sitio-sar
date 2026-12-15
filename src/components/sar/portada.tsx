@@ -157,7 +157,7 @@ export function Portada() {
               <MessageCircle className="size-5" aria-hidden />
               Escribir por WhatsApp
             </a>
-            <a href="/campus/" className="inline-flex items-center rounded-full px-4 py-3.5 font-bold text-marca underline-offset-4 hover:underline">
+            <a href="/campus-virtual/" className="inline-flex items-center rounded-full px-4 py-3.5 font-bold text-marca underline-offset-4 hover:underline">
               Campus virtual →
             </a>
           </div>

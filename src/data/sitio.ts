@@ -9,7 +9,7 @@ export const contacto = {
   whatsapp: "573166188769",
   correo: "itdh.sar@gmail.com",
   horario: "Lunes a domingo, 8:00 a. m. a 6:00 p. m.",
-  campus: "/campus/",
+  campus: "/campus-virtual/",
   certificados: "/certificados/",
   pqrsd: "/pqrsd/",
   contactanos: "/contactanos/",

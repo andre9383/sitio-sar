@@ -28,7 +28,7 @@ export default function Certificados() {
           <Download className="size-8 text-marca" aria-hidden />
           <h2 className="mt-4 text-xl font-extrabold">Estudiantes</h2>
           <p className="mt-2 text-gris">Ingresan al campus y descargan su PDF en «Mis certificados» cuando el instituto lo aprueba.</p>
-          <a href="/campus/" className="mt-4 inline-block font-bold text-marca">Ir al campus →</a>
+          <a href="/campus-virtual/" className="mt-4 inline-block font-bold text-marca">Ir al campus →</a>
         </article>
         <article className={tarjeta}>
           <LockKeyhole className="size-8 text-marca" aria-hidden />

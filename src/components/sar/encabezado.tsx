@@ -51,7 +51,7 @@ export function Encabezado() {
 
         <div className="flex items-center gap-2">
           <a
-            href="/campus/"
+            href="/campus-virtual/"
             className="inline-flex items-center gap-2 rounded-full bg-marca px-4 py-2 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
           >
             <GraduationCap className="size-4" aria-hidden />
@@ -78,7 +78,7 @@ export function Encabezado() {
               <SheetTitle className="font-display text-2xl">Menú</SheetTitle>
               <nav aria-label="Móvil" className="mt-6">
                 <ul className="flex flex-col">
-                  {[...navegacion, { href: "/campus/", texto: "Campus virtual" }, { href: "/plataforma/", texto: "Plataforma WordPress" }].map((n) => (
+                  {[...navegacion, { href: "/campus-virtual/", texto: "Campus virtual" }, { href: "/plataforma/", texto: "Plataforma WordPress" }].map((n) => (
                     <li key={n.href} className="border-b border-linea">
                       <SheetClose asChild>
                         <a href={n.href} className="block py-4 text-lg">
