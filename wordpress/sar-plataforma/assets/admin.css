@@ -53,3 +53,11 @@
 .sarp-tipo{display:none;border-top:1px solid var(--l);padding-top:8px;margin-top:8px}
 @media (max-width:1100px){.sarp-dos,.sarp-cert{grid-template-columns:1fr}.sarp-cert__prev{position:static}}
 @media (max-width:782px){.sarp-cols{grid-template-columns:1fr}}
+/* Radicado MinTrabajo y lugar (v3.1) */
+.sarp-ubicacion select{max-width:49%;min-width:180px}
+.sarp-radicado{margin:4px 0 12px;padding:10px 12px;border-radius:8px;border:1px solid #c3c4c7;background:#f6f7f7;font-size:13px;line-height:1.5}
+.sarp-radicado.is-ok{border-color:#00a32a;background:#edfaef}
+.sarp-radicado.is-error{border-color:#d63638;background:#fcf0f1;color:#8a1f11;font-weight:600}
+.sarp-res input{width:100%}
+.sarp-res select{min-width:200px}
+input[readonly]{background:#f0f0f1}

@@ -134,6 +134,7 @@ function sarp_curso_meta( $id ) {
 		'programa'    => $g( 'programa', sarp_ajustes()['programa'] ),
 		'nombre_cert' => $g( 'nombre_cert', '' ),
 		'vigencia'    => $g( 'vigencia', '' ),
+		'tipo_formacion' => $g( 'tipo_formacion', sarp_tipo_por_texto( $g( 'programa', '' ) . ' ' . get_the_title( $id ) ) ),
 		'inscripcion' => $g( 'inscripcion', 'abierta' ),
 		'aprenderas'  => array_filter( array_map( 'trim', explode( "\n", $g( 'aprenderas', '' ) ) ) ),
 		'portada'     => $portada ? $portada : $g( 'portada', SARP_URL . 'assets/cursos/portada-generica.jpg' ),
@@ -162,6 +163,11 @@ function sarp_mb_curso( $post ) {
 	$f( 'nombre_cert', 'Nombre del curso en el certificado', $m['nombre_cert'], 'Si se deja vacío se usa el título. Ejemplo: REENTRENAMIENTO ALTURAS.' );
 	$f( 'programa', 'Programa de formación (certificado)', $m['programa'], 'Lo que va después de «PROGRAMA DE FORMACION :». Ejemplo: TRABAJO EN ALTURAS' );
 	$f( 'vigencia', 'Vigencia del certificado (meses)', $m['vigencia'], 'Vacío = la vigencia general de los ajustes.', 'number' );
+	echo '<p><label for="sarp_tipo_formacion"><b>Radicado MinTrabajo (tipo de formación)</b></label><br><select id="sarp_tipo_formacion" name="sarp[tipo_formacion]" class="widefat">';
+	foreach ( sarp_tipos_formacion() as $k => $v ) {
+		printf( '<option value="%s" %s>%s</option>', esc_attr( $k ), selected( $m['tipo_formacion'], $k, false ), esc_html( $v ) );
+	}
+	echo '</select><span class="description">El radicado exacto se elige según el departamento del estudiante (minería: Cundinamarca → Ubaté, Boyacá → Socotá / Paipa).</span></p>';
 	echo '</div></div>';
 	printf( '<p><label for="sarp_aprenderas"><b>Lo que aprenderá</b> (una idea por línea)</label><textarea class="widefat" rows="4" id="sarp_aprenderas" name="sarp[aprenderas]">%s</textarea></p>', esc_textarea( implode( "\n", $m['aprenderas'] ) ) );
 	printf( '<p><label><input type="checkbox" name="sarp[inscripcion]" value="abierta" %s> Aparece en el formulario de registro (los estudiantes pueden solicitar este curso)</label></p>', checked( 'abierta', $m['inscripcion'], false ) );
@@ -211,6 +217,7 @@ add_action( 'save_post_sar_curso', function ( $id ) {
 	update_post_meta( $id, '_sar_vigencia', '' === ( $in['vigencia'] ?? '' ) ? '' : min( 120, absint( $in['vigencia'] ) ) );
 	update_post_meta( $id, '_sar_aprenderas', sanitize_textarea_field( $in['aprenderas'] ?? '' ) );
 	update_post_meta( $id, '_sar_inscripcion', ! empty( $in['inscripcion'] ) ? 'abierta' : 'cerrada' );
+	update_post_meta( $id, '_sar_tipo_formacion', isset( sarp_tipos_formacion()[ $in['tipo_formacion'] ?? '' ] ) ? $in['tipo_formacion'] : 'otro' );
 } );
 
 /* Reordenar lecciones (arrastrar y soltar). */

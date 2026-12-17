@@ -277,3 +277,7 @@
 .sarc-contenido .figure img{border-radius:14px; display:block; width:100%; max-height:420px; object-fit:cover}
 .sarc-contenido .figure figcaption{font-size:.9rem; color:var(--sarc-gris); margin-top:.5em}
 @media (max-width:560px){.sarc-contenido .pyramid > div{width:100%!important}}
+/* Departamento y municipio (v3.1) */
+.sarc-ubicacion select{width:calc(50% - 6px);display:inline-block}
+.sarc-ubicacion select + select{margin-left:8px}
+@media (max-width:600px){.sarc-ubicacion select{width:100%}.sarc-ubicacion select + select{margin:8px 0 0}}

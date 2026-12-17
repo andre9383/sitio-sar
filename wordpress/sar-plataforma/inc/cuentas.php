@@ -37,6 +37,8 @@ function sarp_registro() {
 	$emp    = sarp_txt( $in['empresa'] ?? '', 150 );
 	$nit    = sarp_txt( $in['nit'] ?? '', 30 );
 	$curso  = absint( $in['curso'] ?? 0 );
+	$dep    = sarp_depto_codigo( $in['departamento'] ?? '' );
+	$mun    = $dep ? sarp_municipio_codigo( $dep, $in['municipio'] ?? '' ) : '';
 	$clave  = (string) ( $in['clave'] ?? '' );
 	$clave2 = (string) ( $in['clave2'] ?? '' );
 
@@ -57,6 +59,9 @@ function sarp_registro() {
 	}
 	if ( $curso && ( 'sar_curso' !== get_post_type( $curso ) || 'publish' !== get_post_status( $curso ) ) ) {
 		$curso = 0;
+	}
+	if ( ! $dep || ! $mun ) {
+		$err[] = 'Elija el departamento y el municipio donde trabaja.';
 	}
 	if ( empty( $in['acepto'] ) ) {
 		$err[] = 'Debe autorizar el tratamiento de datos personales.';
@@ -89,6 +94,8 @@ function sarp_registro() {
 	update_user_meta( $uid, 'sar_empresa_texto', $emp );
 	update_user_meta( $uid, 'sar_nit_texto', $nit );
 	update_user_meta( $uid, 'sar_curso_solicitado', $curso );
+	update_user_meta( $uid, 'sar_departamento', $dep );
+	update_user_meta( $uid, 'sar_municipio', $mun );
 	update_user_meta( $uid, 'sar_registro', current_time( 'mysql' ) );
 
 	sarp_avisar_admin( 'Nueva solicitud de acceso al campus', sprintf(

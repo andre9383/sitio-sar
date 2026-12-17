@@ -43,6 +43,10 @@ function sarp_tablas() {
 		codigo varchar(40) NOT NULL,
 		estado varchar(12) NOT NULL DEFAULT 'aprobado',
 		mintrabajo varchar(60) NOT NULL DEFAULT '',
+		tipo_formacion varchar(30) NOT NULL DEFAULT '',
+		resolucion varchar(40) NOT NULL DEFAULT '',
+		departamento varchar(2) NOT NULL DEFAULT '',
+		municipio varchar(5) NOT NULL DEFAULT '',
 		tipo_documento varchar(5) NOT NULL DEFAULT 'CC',
 		numero_documento varchar(20) NOT NULL,
 		nombre_completo varchar(150) NOT NULL,
@@ -82,6 +86,8 @@ function sarp_tablas() {
 		contacto varchar(120) NOT NULL DEFAULT '',
 		correo varchar(150) NOT NULL DEFAULT '',
 		telefono varchar(40) NOT NULL DEFAULT '',
+		departamento varchar(2) NOT NULL DEFAULT '',
+		municipio varchar(5) NOT NULL DEFAULT '',
 		creado datetime NOT NULL,
 		PRIMARY KEY  (id),
 		KEY nit (nit)
@@ -102,6 +108,20 @@ function sarp_tablas() {
 		UNIQUE KEY usuario_curso (user_id,curso_id),
 		KEY curso_id (curso_id),
 		KEY empresa_id (empresa_id)
+	) $c;" );
+	// Sesiones de la app del administrador (solo se guarda la huella SHA-256 del token, nunca el token).
+	dbDelta( 'CREATE TABLE ' . sarp_t( 'tokens' ) . " (
+		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+		user_id bigint(20) unsigned NOT NULL,
+		huella char(64) NOT NULL,
+		dispositivo varchar(100) NOT NULL DEFAULT '',
+		ip varchar(45) NOT NULL DEFAULT '',
+		creado datetime NOT NULL,
+		usado datetime NOT NULL,
+		expira datetime NOT NULL,
+		PRIMARY KEY  (id),
+		UNIQUE KEY huella (huella),
+		KEY user_id (user_id)
 	) $c;" );
 	dbDelta( 'CREATE TABLE ' . sarp_t( 'progreso' ) . " (
 		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,

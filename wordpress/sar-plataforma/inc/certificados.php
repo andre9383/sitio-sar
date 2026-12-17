@@ -56,10 +56,28 @@ function sarp_solicitar_certificado( $uid, $curso_id, $matricula, $nota ) {
 	$hoy  = current_time( 'Y-m-d' );
 	$vig  = '' !== $meta['vigencia'] ? (int) $meta['vigencia'] : (int) $s['vigencia'];
 	$doc  = get_user_meta( $uid, 'sar_documento', true );
+	// Lugar de trabajo del estudiante (o de su empresa) y radicado MinTrabajo que le corresponde.
+	$lugar = array(
+		'tipo_formacion' => $meta['tipo_formacion'],
+		'departamento'   => get_user_meta( $uid, 'sar_departamento', true ) ? get_user_meta( $uid, 'sar_departamento', true ) : ( $emp ? $emp->departamento : '' ),
+		'municipio'      => get_user_meta( $uid, 'sar_municipio', true ) ? get_user_meta( $uid, 'sar_municipio', true ) : ( $emp ? $emp->municipio : '' ),
+		'programa'       => $meta['programa'],
+		'curso'          => get_the_title( $curso_id ),
+	);
+	if ( is_wp_error( sarp_aplicar_resolucion( $lugar ) ) ) {
+		// Sin radicado válido para ese departamento: queda pendiente y el administrador lo corrige al revisar.
+		$lugar['mintrabajo'] = $s['mintrabajo'];
+		$lugar['ciudad']     = $s['ciudad'];
+		$lugar['resolucion'] = '';
+	}
 	$wpdb->insert( $t, array(
 		'codigo'            => sarp_nuevo_codigo(),
 		'estado'            => 'pendiente',
-		'mintrabajo'        => $s['mintrabajo'],
+		'mintrabajo'        => $lugar['mintrabajo'],
+		'tipo_formacion'    => $lugar['tipo_formacion'],
+		'resolucion'        => $lugar['resolucion'],
+		'departamento'      => (string) $lugar['departamento'],
+		'municipio'         => (string) $lugar['municipio'],
 		'tipo_documento'    => get_user_meta( $uid, 'sar_tipo_doc', true ) ? get_user_meta( $uid, 'sar_tipo_doc', true ) : 'CC',
 		'numero_documento'  => $doc ? $doc : $u->user_login,
 		'nombre_completo'   => mb_strtoupper( $u->display_name ),
@@ -69,7 +87,7 @@ function sarp_solicitar_certificado( $uid, $curso_id, $matricula, $nota ) {
 		'intensidad_horas'  => (string) $meta['horas'],
 		'fecha_expedicion'  => $hoy,
 		'fecha_vencimiento' => $vig ? sarp_mas_meses( $hoy, $vig ) : null,
-		'ciudad'            => $s['ciudad'],
+		'ciudad'            => $lugar['ciudad'],
 		'empresa'           => $emp ? $emp->nombre : get_user_meta( $uid, 'sar_empresa_texto', true ),
 		'nit_empresa'       => $emp ? $emp->nit : get_user_meta( $uid, 'sar_nit_texto', true ),
 		'arl'               => $emp ? $emp->arl : '',

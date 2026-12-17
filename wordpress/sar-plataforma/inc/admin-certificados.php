@@ -10,7 +10,11 @@ defined( 'ABSPATH' ) || exit;
 /** Campos editables del certificado (los recuadros amarillos), con su etiqueta y longitud máxima. */
 function sarp_campos_cert() {
 	return array(
-		'mintrabajo'        => array( 'Código MINTRABAJO', 60 ),
+		'tipo_formacion'    => array( 'Tipo de formación', 30 ),
+		'departamento'      => array( 'Departamento de la formación', 60 ),
+		'municipio'         => array( 'Municipio', 80 ),
+		'mintrabajo'        => array( 'Radicado MINTRABAJO (se imprime en el encabezado)', 60 ),
+		'ciudad'            => array( 'Sede que se imprime después de las fechas', 80 ),
 		'nombre_completo'   => array( 'Nombre del estudiante', 150 ),
 		'tipo_documento'    => array( 'Tipo de documento', 5 ),
 		'numero_documento'  => array( 'Número de documento', 20 ),
@@ -102,7 +106,7 @@ function sarp_p_cert_form( $id ) {
 			'id' => 0, 'estado' => 'pendiente', 'codigo' => sarp_nuevo_codigo(), 'mintrabajo' => $s['mintrabajo'], 'tipo_documento' => 'CC', 'numero_documento' => '',
 			'nombre_completo' => '', 'programa' => $s['programa'], 'curso' => '', 'codigo_curso' => '', 'intensidad_horas' => '',
 			'fecha_expedicion' => $hoy, 'fecha_vencimiento' => $s['vigencia'] ? sarp_mas_meses( $hoy, (int) $s['vigencia'] ) : '',
-			'ciudad' => $s['ciudad'], 'empresa' => '', 'nit_empresa' => '', 'arl' => '', 'sector' => '', 'user_id' => 0, 'nota' => null, 'origen' => 'manual',
+			'ciudad' => $s['ciudad'], 'tipo_formacion' => sarp_tipo_por_texto( $s['programa'] ), 'departamento' => '', 'municipio' => '', 'empresa' => '', 'nit_empresa' => '', 'arl' => '', 'sector' => '', 'user_id' => 0, 'nota' => null, 'origen' => 'manual',
 		);
 	}
 	$titulo = $id ? 'Certificado ' . $r['codigo'] : 'Nuevo certificado';
@@ -119,7 +123,7 @@ function sarp_p_cert_form( $id ) {
 	}
 	echo '</p><p class="description">Solo se editan los datos que van en los recuadros amarillos del formato institucional. El diseño, los logos, las firmas y los textos fijos no cambian.</p>';
 	$grupos = array(
-		'Encabezado'        => array( 'mintrabajo' ),
+		'Radicado MinTrabajo y lugar' => array( 'tipo_formacion', 'departamento', 'mintrabajo', 'ciudad' ),
 		'Estudiante'        => array( 'nombre_completo', 'tipo_documento', 'numero_documento' ),
 		'Formación'         => array( 'programa', 'curso', 'codigo_curso', 'intensidad_horas', 'fecha_expedicion', 'fecha_vencimiento' ),
 		'Empresa'           => array( 'empresa', 'nit_empresa', 'arl', 'sector' ),
@@ -130,6 +134,22 @@ function sarp_p_cert_form( $id ) {
 		foreach ( $ks as $k ) {
 			$lab = $campos[ $k ][0];
 			$val = (string) ( $r[ $k ] ?? '' );
+			if ( 'tipo_formacion' === $k ) {
+				if ( empty( $val ) ) {
+					$val = sarp_tipo_por_texto( ( $r['programa'] ?? '' ) . ' ' . ( $r['curso'] ?? '' ) );
+				}
+				echo '<p><label for="c-tipo_formacion">' . esc_html( $lab ) . '</label><select id="c-tipo_formacion" name="c[tipo_formacion]" data-campo="tipo_formacion">';
+				foreach ( sarp_tipos_formacion() as $tk => $tv ) {
+					printf( '<option value="%s" %s>%s</option>', esc_attr( $tk ), selected( $val, $tk, false ), esc_html( $tv ) );
+				}
+				echo '</select></p>';
+				continue;
+			}
+			if ( 'departamento' === $k ) {
+				echo '<p class="sarp-ubicacion"><label>Departamento y municipio donde se realiza la formación</label>' . sarp_html_ubicacion( 'c[departamento]', 'c[municipio]', (string) ( $r['departamento'] ?? '' ), (string) ( $r['municipio'] ?? '' ), false, 'data-campo="departamento"' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<div class="sarp-radicado" id="sarp-radicado" aria-live="polite"></div>';
+				continue;
+			}
 			if ( 'tipo_documento' === $k ) {
 				echo '<p><label for="c-' . esc_attr( $k ) . '">' . esc_html( $lab ) . '</label><select id="c-tipo_documento" name="c[tipo_documento]" data-campo="tipo_documento">';
 				foreach ( sarp_tipos_documento() as $tk => $tv ) {
@@ -145,7 +165,6 @@ function sarp_p_cert_form( $id ) {
 		}
 		echo '</fieldset>';
 	}
-	echo '<input type="hidden" name="c[ciudad]" value="' . esc_attr( $r['ciudad'] ? $r['ciudad'] : $s['ciudad'] ) . '" data-campo="ciudad">';
 	echo '<div class="sarp-cert__acciones">';
 	echo '<button class="button button-primary button-hero" name="decision" value="aprobar">' . ( 'aprobado' === $r['estado'] ? 'Guardar cambios' : 'Guardar y aprobar' ) . '</button> ';
 	if ( 'aprobado' !== $r['estado'] ) {
@@ -161,19 +180,34 @@ function sarp_p_cert_form( $id ) {
 }
 
 add_action( 'admin_post_sarp_cert', function () {
-	global $wpdb;
 	sarp_exigir( 'sarp_cert' );
-	$t   = sarp_t( 'diplomas' );
 	$id  = absint( $_POST['id'] ?? 0 );
 	$in  = isset( $_POST['c'] ) && is_array( $_POST['c'] ) ? wp_unslash( $_POST['c'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-	$dec = sanitize_key( $_POST['decision'] ?? 'guardar' );
+	$res = sarp_guardar_certificado( $id, $in, sanitize_key( $_POST['decision'] ?? 'guardar' ) );
+	if ( is_wp_error( $res ) ) {
+		sarp_admin_volver( 'sar-certificados', ( $id ? array( 'editar' => $id ) : array( 'nuevo' => 1 ) ) + array( 'err' => $res->get_error_message() ) );
+	}
+	sarp_admin_volver( 'sar-certificados', array( 'editar' => $res['id'], 'msg' => $res['msg'] ) );
+} );
+
+/**
+ * Guarda, aprueba o anula un certificado (lo usan el panel y la app del administrador).
+ * $decision: guardar | aprobar | anular. Devuelve array( id, msg, estado ) o WP_Error.
+ */
+function sarp_guardar_certificado( $id, array $in, $decision = 'guardar' ) {
+	global $wpdb;
+	$t   = sarp_t( 'diplomas' );
+	$id  = absint( $id );
 	$ant = $id ? $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $t WHERE id=%d", $id ) ) : null; // phpcs:ignore
 	if ( $id && ! $ant ) {
-		sarp_admin_volver( 'sar-certificados', array( 'err' => 'No existe.' ) );
+		return new WP_Error( 'no_existe', 'El certificado no existe.' );
 	}
-	if ( 'anular' === $dec && $ant ) {
+	if ( 'anular' === $decision ) {
+		if ( ! $ant ) {
+			return new WP_Error( 'no_existe', 'El certificado no existe.' );
+		}
 		$wpdb->update( $t, array( 'estado' => 'anulado' ), array( 'id' => $id ) );
-		sarp_admin_volver( 'sar-certificados', array( 'editar' => $id, 'msg' => 'Certificado anulado.' ) );
+		return array( 'id' => $id, 'msg' => 'Certificado anulado.', 'estado' => 'anulado' );
 	}
 	$d = array();
 	foreach ( sarp_campos_cert() as $k => $c ) {
@@ -184,19 +218,24 @@ add_action( 'admin_post_sarp_cert', function () {
 	$d['codigo']            = sarp_codigo_limpio( $d['codigo'] );
 	$d['fecha_expedicion']  = sarp_fecha( $d['fecha_expedicion'] );
 	$d['fecha_vencimiento'] = sarp_fecha( $d['fecha_vencimiento'] ) ? sarp_fecha( $d['fecha_vencimiento'] ) : null;
-	$d['ciudad']            = sarp_txt( $in['ciudad'] ?? sarp_ajustes()['ciudad'], 80 );
-	$volver = $id ? array( 'editar' => $id ) : array( 'nuevo' => 1 );
+	if ( ! $d['codigo'] && ! $ant ) {
+		$d['codigo'] = sarp_nuevo_codigo();
+	}
 	if ( ! $d['nombre_completo'] || ! $d['numero_documento'] || ! $d['curso'] || ! $d['fecha_expedicion'] || ! $d['codigo'] ) {
-		sarp_admin_volver( 'sar-certificados', $volver + array( 'err' => 'Faltan datos obligatorios: nombre, documento, curso, fecha de activación y código.' ) );
+		return new WP_Error( 'faltan', 'Faltan datos obligatorios: nombre, documento, curso, fecha de activación y código.' );
 	}
 	if ( $d['fecha_vencimiento'] && $d['fecha_vencimiento'] < $d['fecha_expedicion'] ) {
-		sarp_admin_volver( 'sar-certificados', $volver + array( 'err' => 'La fecha de vencimiento es anterior a la de activación.' ) );
+		return new WP_Error( 'fechas', 'La fecha de vencimiento es anterior a la de activación.' );
+	}
+	$ok = sarp_aplicar_resolucion( $d );
+	if ( is_wp_error( $ok ) ) {
+		return $ok;
 	}
 	$otro = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $t WHERE codigo=%s AND id<>%d", $d['codigo'], $id ) ); // phpcs:ignore
 	if ( $otro ) {
-		sarp_admin_volver( 'sar-certificados', $volver + array( 'err' => 'Ya existe otro certificado con el código ' . $d['codigo'] . '.' ) );
+		return new WP_Error( 'codigo', 'Ya existe otro certificado con el código ' . $d['codigo'] . '.' );
 	}
-	if ( 'aprobar' === $dec ) {
+	if ( 'aprobar' === $decision ) {
 		$d['estado'] = 'aprobado';
 		if ( ! $ant || 'aprobado' !== $ant->estado ) {
 			$d['aprobado_por'] = get_current_user_id();
@@ -205,28 +244,36 @@ add_action( 'admin_post_sarp_cert', function () {
 	} elseif ( ! $ant ) {
 		$d['estado'] = 'pendiente';
 	}
+	if ( isset( $in['correo'] ) && is_email( $in['correo'] ) ) {
+		$d['correo'] = sanitize_email( $in['correo'] );
+	}
 	if ( $ant ) {
-		$wpdb->update( $t, $d, array( 'id' => $id ) );
+		if ( false === $wpdb->update( $t, $d, array( 'id' => $id ) ) ) {
+			return new WP_Error( 'bd', 'No se pudo guardar en la base de datos.' );
+		}
 	} else {
-		$wpdb->insert( $t, $d + array( 'origen' => 'manual', 'creado' => current_time( 'mysql' ), 'creado_por' => get_current_user_id() ) );
+		if ( false === $wpdb->insert( $t, $d + array( 'origen' => sarp_txt( $in['origen'] ?? 'manual', 20 ) ?: 'manual', 'creado' => current_time( 'mysql' ), 'creado_por' => get_current_user_id() ) ) ) {
+			return new WP_Error( 'bd', 'No se pudo guardar en la base de datos.' );
+		}
 		$id = (int) $wpdb->insert_id;
 	}
-	if ( 'aprobar' === $dec && ( ! $ant || 'aprobado' !== $ant->estado ) ) {
+	if ( 'aprobar' === $decision && ( ! $ant || 'aprobado' !== $ant->estado ) ) {
 		$uid = $ant ? (int) $ant->user_id : 0;
 		$u   = $uid ? get_userdata( $uid ) : null;
 		if ( $u && is_email( $u->user_email ) ) {
 			wp_mail( $u->user_email, 'Su certificado del Instituto SAR está listo', sprintf( "Hola %s:\n\nSu certificado de «%s» fue aprobado. Descárguelo en %s\n\nCódigo de verificación: %s\n%s", $u->display_name, $d['curso'], sarp_url_campus( array( 'vista' => 'certificados' ) ), $d['codigo'], sarp_url_verificar( $d['codigo'] ) ) );
 		}
 	}
-	sarp_admin_volver( 'sar-certificados', array( 'editar' => $id, 'msg' => 'aprobar' === $dec ? 'Certificado aprobado: el estudiante ya puede descargarlo.' : 'Certificado guardado.' ) );
-} );
+	$estado = $d['estado'] ?? $ant->estado;
+	return array( 'id' => $id, 'estado' => $estado, 'msg' => 'aprobar' === $decision ? 'Certificado aprobado: el estudiante ya puede descargarlo.' : 'Certificado guardado.' );
+}
 
 /* ---------- Exportar ---------- */
 add_action( 'admin_post_sarp_exportar', function () {
 	global $wpdb;
 	sarp_exigir( 'sarp_exportar' );
 	$t    = sarp_t( 'diplomas' );
-	$cols = array( 'codigo', 'estado', 'mintrabajo', 'tipo_documento', 'numero_documento', 'nombre_completo', 'programa', 'curso', 'codigo_curso', 'intensidad_horas', 'fecha_expedicion', 'fecha_vencimiento', 'ciudad', 'empresa', 'nit_empresa', 'arl', 'sector', 'correo', 'origen', 'creado' );
+	$cols = array( 'codigo', 'estado', 'tipo_formacion', 'resolucion', 'mintrabajo', 'departamento', 'municipio', 'tipo_documento', 'numero_documento', 'nombre_completo', 'programa', 'curso', 'codigo_curso', 'intensidad_horas', 'fecha_expedicion', 'fecha_vencimiento', 'ciudad', 'empresa', 'nit_empresa', 'arl', 'sector', 'correo', 'origen', 'creado' );
 	nocache_headers();
 	header( 'Content-Type: text/csv; charset=utf-8' );
 	header( 'Content-Disposition: attachment; filename=certificados_' . gmdate( 'Y-m-d' ) . '.csv' );
@@ -238,6 +285,8 @@ add_action( 'admin_post_sarp_exportar', function () {
 		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT ' . implode( ',', $cols ) . " FROM $t ORDER BY id LIMIT %d, 1000", $off ), ARRAY_N ); // phpcs:ignore
 		foreach ( $rows as $r ) {
 			// Evita inyección de fórmulas en Excel.
+			$r[ array_search( 'departamento', $cols, true ) ] = sarp_depto_nombre( $r[ array_search( 'departamento', $cols, true ) ] );
+			$r[ array_search( 'municipio', $cols, true ) ]    = sarp_municipio_nombre( $r[ array_search( 'municipio', $cols, true ) ] );
 			fputcsv( $out, array_map( function ( $v ) {
 				return preg_match( '/^[=+\-@\t\r]/', (string) $v ) ? "'" . $v : $v;
 			}, $r ), ';' );
@@ -255,7 +304,7 @@ function sarp_p_carga() {
 	<div class="sarp-card">
 		<h2>1. Archivo Excel</h2>
 		<input type="file" id="sar-xls" accept=".xlsx,.xls,.csv">
-		<p class="description">Obligatorias: nombre_completo, numero_documento, curso, fecha_expedicion. Opcionales: codigo, mintrabajo, tipo_documento, programa, codigo_curso, intensidad_horas, fecha_vencimiento, empresa, nit_empresa, arl, sector, correo. Sirve también el archivo de la plataforma anterior.</p>
+		<p class="description">Obligatorias: nombre_completo, numero_documento, curso, fecha_expedicion. Opcionales: codigo, tipo_formacion (alturas, mineria_subterranea, mineria_cielo_abierto u otro; si falta se deduce del curso), departamento y municipio (nombre o código DANE: con ellos se elige solo el radicado MinTrabajo), mintrabajo (solo para cursos sin radicado especial), tipo_documento, programa, codigo_curso, intensidad_horas, fecha_vencimiento, empresa, nit_empresa, arl, sector, correo. Sirve también el archivo de la plataforma anterior.</p>
 	</div>
 	<div class="sarp-card">
 		<h2>2. Revisión</h2>
@@ -301,17 +350,21 @@ add_action( 'wp_ajax_sarp_carga', function () {
 		$d['tipo_documento']    = substr( strtoupper( preg_replace( '/[^A-Za-z]/', '', $d['tipo_documento'] ) ), 0, 5 ) ?: 'CC';
 		$d['fecha_expedicion']  = sarp_fecha( $d['fecha_expedicion'] );
 		$d['fecha_vencimiento'] = sarp_fecha( $d['fecha_vencimiento'] ) ? sarp_fecha( $d['fecha_vencimiento'] ) : null;
-		$d['mintrabajo']        = $d['mintrabajo'] ? $d['mintrabajo'] : $s['mintrabajo'];
-		$d['ciudad']            = sarp_txt( $r['ciudad'] ?? '', 80 ) ?: $s['ciudad'];
 		$d['correo']            = sanitize_email( $r['correo'] ?? '' );
 		if ( ! $d['codigo'] || ! $d['numero_documento'] || ! $d['nombre_completo'] || ! $d['curso'] || ! $d['fecha_expedicion'] ) {
-			$res['errores'][] = $d['codigo'] ? $d['codigo'] : $d['numero_documento'];
+			$res['errores'][] = ( $d['codigo'] ? $d['codigo'] : $d['numero_documento'] ) . ': faltan datos obligatorios';
+			continue;
+		}
+		// Radicado MinTrabajo según el tipo de formación y el departamento (columna «departamento» del Excel).
+		$ok = sarp_aplicar_resolucion( $d );
+		if ( is_wp_error( $ok ) ) {
+			$res['errores'][] = $d['codigo'] . ': ' . $ok->get_error_message();
 			continue;
 		}
 		$id = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $t WHERE codigo=%s", $d['codigo'] ) ); // phpcs:ignore
 		if ( $id ) {
 			if ( $upd ) {
-				false === $wpdb->update( $t, $d, array( 'id' => (int) $id ) ) ? $res['errores'][] = $d['codigo'] : $res['actualizados']++;
+				false === $wpdb->update( $t, $d, array( 'id' => (int) $id ) ) ? $res['errores'][] = $d['codigo'] . ': error al guardar' : $res['actualizados']++;
 			} else {
 				$res['existentes']++;
 			}
@@ -326,7 +379,7 @@ add_action( 'wp_ajax_sarp_carga', function () {
 			'aprobado_por' => 'aprobado' === $estado ? get_current_user_id() : 0,
 			'aprobado_en'  => 'aprobado' === $estado ? current_time( 'mysql' ) : null,
 		) );
-		false === $ok ? $res['errores'][] = $d['codigo'] : $res['nuevos']++;
+		false === $ok ? $res['errores'][] = $d['codigo'] . ': error al guardar' : $res['nuevos']++;
 	}
 	if ( $wpdb->last_error ) {
 		$res['db_error'] = $wpdb->last_error;

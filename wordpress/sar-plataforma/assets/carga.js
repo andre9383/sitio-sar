@@ -18,7 +18,8 @@
 
   const REQ = ["nombre_completo", "numero_documento", "curso", "fecha_expedicion"];
   const COLS = ["codigo", "nombre_completo", "tipo_documento", "numero_documento", "programa", "curso", "codigo_curso", "intensidad_horas",
-    "fecha_expedicion", "fecha_vencimiento", "ciudad", "empresa", "nit_empresa", "arl", "sector", "correo", "origen", "mintrabajo"];
+    "fecha_expedicion", "fecha_vencimiento", "ciudad", "empresa", "nit_empresa", "arl", "sector", "correo", "origen", "mintrabajo",
+    "tipo_formacion", "departamento", "municipio"];
   // Nombres alternos de columnas (por ejemplo, los del archivo exportado de la plataforma anterior).
   const ALIAS = {
     nombre: "nombre_completo", nombres_y_apellidos: "nombre_completo", estudiante: "nombre_completo", nombre_estudiante: "nombre_completo",
@@ -28,8 +29,12 @@
     codigo_del_curso: "codigo_curso", consecutivo: "codigo_curso", horas: "intensidad_horas", intensidad: "intensidad_horas",
     fecha_activacion: "fecha_expedicion", fecha: "fecha_expedicion", fecha_certificacion: "fecha_expedicion", fecha_inicio: "fecha_expedicion",
     vence: "fecha_vencimiento", fecha_vence: "fecha_vencimiento", vencimiento: "fecha_vencimiento",
-    nit: "nit_empresa", nit_de_la_empresa: "nit_empresa", razon_social: "empresa", email: "correo", codigo_verificacion: "codigo", certificado: "codigo", codigo_mintrabajo: "mintrabajo", mintrabajo_codigo: "mintrabajo"
+    nit: "nit_empresa", nit_de_la_empresa: "nit_empresa", razon_social: "empresa", email: "correo", codigo_verificacion: "codigo", certificado: "codigo", codigo_mintrabajo: "mintrabajo", mintrabajo_codigo: "mintrabajo",
+    tipo: "tipo_formacion", tipo_de_formacion: "tipo_formacion", depto: "departamento", departamento_formacion: "departamento", ciudad_municipio: "municipio", municipio_formacion: "municipio"
   };
+  const L = window.SARLugar;
+  const TIPOS_TXT = { alturas: "alturas", trabajo_en_alturas: "alturas", mineria_subterranea: "mineria_subterranea", subterranea: "mineria_subterranea",
+    mineria_cielo_abierto: "mineria_cielo_abierto", cielo_abierto: "mineria_cielo_abierto", otro: "otro" };
   let rows = [], missingCols = [];
 
   function mk(y, mo, d) { const x = new Date(y, mo - 1, d); return (x.getFullYear() === y && x.getMonth() === mo - 1 && x.getDate() === d && y > 1990 && y < 2100) ? x : null; }
@@ -84,15 +89,24 @@
       if (/Ã|Â|�/.test(r.nombre_completo + r.curso + r.empresa)) r.err.push("Tildes dañadas (guarde el archivo como .xlsx o CSV UTF-8)");
       if (r.intensidad_horas && !/^\d{1,4}$/.test(r.intensidad_horas)) r.warn.push("Horas no numéricas");
       if (!r.programa) r.warn.push("Sin programa");
+      // Lugar y radicado MinTrabajo
+      const depTxt = norm(r.departamento), munTxt = norm(r.municipio);
+      r.dep = L.deptoCodigo(depTxt); r.mun = r.dep ? L.municipioCodigo(r.dep, munTxt) : "";
+      if (depTxt && !r.dep) r.err.push("Departamento desconocido: " + depTxt);
+      if (munTxt && r.dep && !r.mun) r.warn.push("Municipio no encontrado en " + L.nombreDepto(r.dep) + ": " + munTxt);
+      r.tipo = TIPOS_TXT[key(r.tipo_formacion)] || L.tipoPorTexto(r.programa + " " + r.curso);
+      const rr = L.resolucionPara(window.SARP_RES, r.tipo, r.dep);
+      r.res = rr.res || null;
+      if (rr.error) r.err.push(rr.error);
       if (!r.err.length) r.codigo = r.codigo || code(r);
       const k = r.codigo || (r.numero_documento + "|" + r.curso.toLowerCase() + "|" + ymd(r.fecha));
       if (seen.has(k)) r.err.push("Duplicado con fila " + seen.get(k)); else seen.set(k, r._fila);
       r.err.length ? nBad++ : (r.warn.length ? nWarn++ : nOk++);
     });
-    let html = "<thead><tr><th>Fila</th><th>Estado</th><th>Nombre</th><th>Documento</th><th>Curso</th><th>Horas</th><th>Expedición</th><th>Vence</th><th>Empresa</th><th>Observaciones</th></tr></thead><tbody>";
+    let html = "<thead><tr><th>Fila</th><th>Estado</th><th>Nombre</th><th>Documento</th><th>Curso</th><th>Horas</th><th>Expedición</th><th>Vence</th><th>Radicado</th><th>Empresa</th><th>Observaciones</th></tr></thead><tbody>";
     for (const r of rows) {
       const st = r.err.length ? '<span class="bad">Error</span>' : r.warn.length ? '<span class="warn">Revisar</span>' : '<span class="ok">Listo</span>';
-      html += `<tr><td>${r._fila}</td><td>${st}</td><td>${esc(r.nombre_completo)}</td><td>${esc(r.tipo_documento + " " + r.numero_documento)}</td><td>${esc(r.curso)}${r.codigo_curso ? " " + esc(r.codigo_curso) : ""}</td><td>${esc(r.intensidad_horas)}</td><td>${r.fecha ? r.fecha.toLocaleDateString("es-CO") : "—"}</td><td>${r.vence ? r.vence.toLocaleDateString("es-CO") : "—"}</td><td>${esc(r.empresa)}</td><td>${esc([...r.err, ...r.warn].join("; "))}</td></tr>`;
+      html += `<tr><td>${r._fila}</td><td>${st}</td><td>${esc(r.nombre_completo)}</td><td>${esc(r.tipo_documento + " " + r.numero_documento)}</td><td>${esc(r.curso)}${r.codigo_curso ? " " + esc(r.codigo_curso) : ""}</td><td>${esc(r.intensidad_horas)}</td><td>${r.fecha ? r.fecha.toLocaleDateString("es-CO") : "—"}</td><td>${r.vence ? r.vence.toLocaleDateString("es-CO") : "—"}</td><td>${r.res ? esc(r.res.sede) : "—"}</td><td>${esc(r.empresa)}</td><td>${esc([...r.err, ...r.warn].join("; "))}</td></tr>`;
     }
     $("sar-tbl").innerHTML = html + "</tbody>";
     $("sar-summary").innerHTML = missingCols.length ? `<span class="bad">Faltan columnas obligatorias: ${missingCols.join(", ")}. Use la plantilla.</span>` :
@@ -107,7 +121,8 @@
     programa: r.programa, curso: r.curso, codigo_curso: r.codigo_curso, intensidad_horas: r.intensidad_horas,
     fecha_expedicion: ymd(r.fecha), fecha_vencimiento: ymd(r.vence), ciudad: r.ciudad, empresa: r.empresa,
     nit_empresa: r.nit_empresa, arl: r.arl, sector: r.sector, correo: r.correo, origen: norm(r.origen) === "migracion" ? "migracion" : "excel",
-    mintrabajo: r.mintrabajo || S.mintrabajo, ciudad: r.ciudad || S.ciudad
+    mintrabajo: r.res ? r.res.impreso : (r.mintrabajo || S.mintrabajo), ciudad: r.res ? r.res.sede : (r.ciudad || S.ciudad),
+    tipo_formacion: r.tipo, departamento: r.dep, municipio: r.mun
   });
 
   let prevUrl = null;

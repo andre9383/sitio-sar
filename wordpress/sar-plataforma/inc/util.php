@@ -26,6 +26,8 @@ function sarp_ajustes() {
 		'login_max_ip'     => 20,  // intentos fallidos por IP antes de bloquear
 		'login_bloqueo'    => 15,  // minutos de bloqueo
 		'max_archivo_mb'   => 5,
+		'api_activa'       => 1,   // app Android del administrador
+		'api_dias'         => 30,  // días que dura la sesión de la app
 	);
 	$s = get_option( 'sarp_ajustes', array() );
 	return wp_parse_args( is_array( $s ) ? array_intersect_key( $s, $def ) : array(), $def );

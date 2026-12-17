@@ -28,6 +28,10 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	}
 	wp_enqueue_style( 'sarp-admin', SARP_URL . 'assets/admin.css', array(), SARP_VERSION );
 	wp_enqueue_script( 'sarp-admin', SARP_URL . 'assets/admin.js', array( 'jquery', 'jquery-ui-sortable' ), SARP_VERSION, true );
+	// Departamentos y municipios de Colombia + radicados MinTrabajo (selectores dependientes).
+	wp_enqueue_script( 'sarp-colombia', SARP_URL . 'assets/colombia-datos.js', array(), SARP_VERSION, true );
+	wp_enqueue_script( 'sarp-ubicacion', SARP_URL . 'assets/ubicacion.js', array( 'sarp-colombia' ), SARP_VERSION, true );
+	wp_localize_script( 'sarp-ubicacion', 'SARP_RES', sarp_datos_resoluciones_js() );
 	if ( false !== strpos( $hook, 'sar-certificados' ) || false !== strpos( $hook, 'sar-carga' ) ) {
 		wp_enqueue_script( 'sarp-jspdf', SARP_URL . 'assets/vendor/jspdf.umd.min.js', array(), '2.5.1', true );
 		wp_enqueue_script( 'sarp-qr', SARP_URL . 'assets/vendor/qrcode.min.js', array(), '2.0.4', true );
@@ -39,7 +43,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		if ( false !== strpos( $hook, 'sar-carga' ) ) {
 			wp_enqueue_script( 'sarp-jszip', SARP_URL . 'assets/vendor/jszip.min.js', array(), '3.10.1', true );
 			wp_enqueue_script( 'sarp-xlsx', SARP_URL . 'assets/vendor/xlsx.full.min.js', array(), '0.18.5', true );
-			wp_enqueue_script( 'sarp-carga', SARP_URL . 'assets/carga.js', array( 'sarp-certificado', 'sarp-jszip', 'sarp-xlsx' ), SARP_VERSION, true );
+			wp_enqueue_script( 'sarp-carga', SARP_URL . 'assets/carga.js', array( 'sarp-certificado', 'sarp-jszip', 'sarp-xlsx', 'sarp-ubicacion' ), SARP_VERSION, true );
 			wp_localize_script( 'sarp-carga', 'SARP_CARGA', array(
 				'ajax'     => admin_url( 'admin-ajax.php' ),
 				'nonce'    => wp_create_nonce( 'sarp_carga' ),
@@ -161,40 +165,55 @@ function sarp_p_empresas() {
 	foreach ( $campos as $k => $lab ) {
 		printf( '<p><label for="e-%1$s"><b>%2$s</b></label><br><input class="widefat" id="e-%1$s" name="%1$s" value="%3$s" %4$s></p>', esc_attr( $k ), esc_html( $lab ), esc_attr( $editar ? $editar->$k : '' ), 'nombre' === $k ? 'required' : '' );
 	}
-	echo '<p class="description">Los datos de la empresa (nombre, NIT, ARL y sector) se copian al certificado de sus trabajadores.</p>';
+	echo '<p class="sarp-ubicacion"><label><b>Departamento y municipio</b></label><br>' . sarp_html_ubicacion( 'departamento', 'municipio', $editar ? (string) $editar->departamento : '', $editar ? (string) $editar->municipio : '' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo '<p class="description">Los datos de la empresa (nombre, NIT, ARL y sector) se copian al certificado de sus trabajadores. El departamento ayuda a elegir el radicado MinTrabajo de minería.</p>';
 	submit_button( $editar ? 'Guardar cambios' : 'Crear empresa' );
-	echo '</form></div><div class="sarp-card"><h2>Empresas registradas</h2><table class="widefat striped"><thead><tr><th>Empresa</th><th>NIT</th><th>ARL</th><th>Trabajadores</th><th></th></tr></thead><tbody>';
+	echo '</form></div><div class="sarp-card"><h2>Empresas registradas</h2><table class="widefat striped"><thead><tr><th>Empresa</th><th>NIT</th><th>ARL</th><th>Lugar</th><th>Trabajadores</th><th></th></tr></thead><tbody>';
 	foreach ( sarp_empresas() as $e ) {
 		$n = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE meta_key='sar_empresa_id' AND meta_value=%s", (string) $e->id ) );
-		printf( '<tr><td><b>%s</b><br><small>%s</small></td><td>%s</td><td>%s</td><td><a href="%s">%d</a></td><td><a href="%s">Editar</a></td></tr>',
-			esc_html( $e->nombre ), esc_html( $e->sector ), esc_html( $e->nit ), esc_html( $e->arl ), esc_url( admin_url( 'admin.php?page=sar-estudiantes&empresa=' . $e->id ) ), $n, esc_url( admin_url( 'admin.php?page=sar-empresas&editar=' . $e->id ) ) );
+		printf( '<tr><td><b>%s</b><br><small>%s</small></td><td>%s</td><td>%s</td><td>%s</td><td><a href="%s">%d</a></td><td><a href="%s">Editar</a></td></tr>',
+			esc_html( $e->nombre ), esc_html( $e->sector ), esc_html( $e->nit ), esc_html( $e->arl ), esc_html( trim( sarp_municipio_nombre( $e->municipio ) . ' ' . sarp_depto_nombre( $e->departamento ) ) ), esc_url( admin_url( 'admin.php?page=sar-estudiantes&empresa=' . $e->id ) ), $n, esc_url( admin_url( 'admin.php?page=sar-empresas&editar=' . $e->id ) ) );
 	}
 	echo '</tbody></table><p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=sar-estudiantes&accion=lote' ) ) . '">Inscribir trabajadores de una empresa</a></p></div></div></div>';
 }
 add_action( 'admin_post_sarp_empresa', function () {
-	global $wpdb;
 	sarp_exigir( 'sarp_empresa' );
-	$in   = wp_unslash( $_POST );
-	$data = array(
-		'nombre'   => sarp_txt( $in['nombre'] ?? '', 150 ),
-		'nit'      => sarp_txt( $in['nit'] ?? '', 30 ),
-		'arl'      => sarp_txt( $in['arl'] ?? '', 60 ),
-		'sector'   => sarp_txt( $in['sector'] ?? '', 80 ),
-		'contacto' => sarp_txt( $in['contacto'] ?? '', 120 ),
-		'correo'   => sanitize_email( $in['correo'] ?? '' ),
-		'telefono' => sarp_txt( $in['telefono'] ?? '', 40 ),
-	);
-	if ( ! $data['nombre'] ) {
-		sarp_admin_volver( 'sar-empresas', array( 'err' => 'Escriba la razón social.' ) );
-	}
-	$id = absint( $in['id'] ?? 0 );
-	if ( $id ) {
-		$wpdb->update( sarp_t( 'empresas' ), $data, array( 'id' => $id ) );
-	} else {
-		$wpdb->insert( sarp_t( 'empresas' ), $data + array( 'creado' => current_time( 'mysql' ) ) );
+	$res = sarp_guardar_empresa( absint( $_POST['id'] ?? 0 ), wp_unslash( $_POST ) );
+	if ( is_wp_error( $res ) ) {
+		sarp_admin_volver( 'sar-empresas', array( 'err' => $res->get_error_message() ) );
 	}
 	sarp_admin_volver( 'sar-empresas', array( 'msg' => 'Empresa guardada.' ) );
 } );
+
+/** Crea o actualiza una empresa (panel y app). Devuelve el ID o WP_Error. */
+function sarp_guardar_empresa( $id, array $in ) {
+	global $wpdb;
+	$dep  = sarp_depto_codigo( $in['departamento'] ?? '' );
+	$data = array(
+		'nombre'       => sarp_txt( $in['nombre'] ?? '', 150 ),
+		'nit'          => sarp_txt( $in['nit'] ?? '', 30 ),
+		'arl'          => sarp_txt( $in['arl'] ?? '', 60 ),
+		'sector'       => sarp_txt( $in['sector'] ?? '', 80 ),
+		'contacto'     => sarp_txt( $in['contacto'] ?? '', 120 ),
+		'correo'       => sanitize_email( $in['correo'] ?? '' ),
+		'telefono'     => sarp_txt( $in['telefono'] ?? '', 40 ),
+		'departamento' => $dep,
+		'municipio'    => $dep ? sarp_municipio_codigo( $dep, $in['municipio'] ?? '' ) : '',
+	);
+	if ( ! $data['nombre'] ) {
+		return new WP_Error( 'nombre', 'Escriba la razón social.' );
+	}
+	$id = absint( $id );
+	if ( $id ) {
+		if ( ! sarp_empresa( $id ) ) {
+			return new WP_Error( 'no_existe', 'La empresa no existe.' );
+		}
+		$wpdb->update( sarp_t( 'empresas' ), $data, array( 'id' => $id ) );
+		return $id;
+	}
+	$wpdb->insert( sarp_t( 'empresas' ), $data + array( 'creado' => current_time( 'mysql' ) ) );
+	return (int) $wpdb->insert_id;
+}
 
 /* ---------- Talleres por revisar ---------- */
 function sarp_p_talleres() {
@@ -257,12 +276,34 @@ function sarp_p_ajustes() {
 		printf( '<tr><th><label for="a-%1$s">%2$s</label></th><td><input type="%5$s" class="regular-text" id="a-%1$s" name="%1$s" value="%3$s"><p class="description">%4$s</p></td></tr>', esc_attr( $k ), esc_html( $lab ), esc_attr( $s[ $k ] ), esc_html( $help ), esc_attr( $type ) );
 	};
 	echo '<tr><th colspan="2"><h2>Certificado</h2></th></tr>';
-	$f( 'mintrabajo', 'Código MINTRABAJO por defecto', 'Se propone en cada certificado nuevo; el administrador lo puede cambiar en cada uno.' );
-	$f( 'ciudad', 'Ciudad del certificado', 'Texto fijo después de la fecha de vencimiento (formato institucional: Yopal Casanare).' );
+	$f( 'mintrabajo', 'Código MINTRABAJO para otros cursos', 'Se usa solo en cursos que no son de alturas ni de minería (esos toman su radicado automáticamente, ver la tabla de abajo).' );
+	$f( 'ciudad', 'Ciudad para otros cursos', 'Texto después de la fecha de vencimiento en cursos sin radicado especial (formato institucional: Yopal Casanare).' );
 	$f( 'pref', 'Prefijo del código de verificación', 'Los códigos nuevos siguen la numeración: SAR10001, SAR10002…' );
 	$f( 'vigencia', 'Vigencia por defecto (meses)', '0 = sin fecha de vencimiento.', 'number' );
 	$f( 'programa', 'Programa por defecto', 'Lo que va después del texto fijo «PROGRAMA DE FORMACION :». Ejemplo: TRABAJO EN ALTURAS' );
 	$f( 'inst', 'Nombre de la institución', 'Aparece en la consulta pública.' );
+	echo '<tr><th colspan="2"><h2>Radicados MinTrabajo</h2><p class="description" style="font-weight:normal">El certificado toma solo el radicado según el tipo de formación y el departamento. Corrija aquí si cambia un número o una sede. Se imprime así: «08SE 2025 220000 0000 11365» → «-08SE20252200000000-11365».</p></th></tr>';
+	echo '<tr><td colspan="2"><table class="widefat striped sarp-res"><thead><tr><th>Radicado</th><th>Número (con espacios, como en el oficio)</th><th>Sede que se imprime</th><th>Programa</th><th>Departamentos donde aplica</th></tr></thead><tbody>';
+	foreach ( sarp_resoluciones() as $k => $r ) {
+		echo '<tr><td><b>' . esc_html( $r['nombre'] ) . '</b><br><small>Se imprime: <code>' . esc_html( $r['impreso'] ) . '</code></small></td>';
+		echo '<td><input class="regular-text" name="res[' . esc_attr( $k ) . '][radicado]" value="' . esc_attr( $r['radicado'] ) . '" maxlength="60"></td>';
+		echo '<td><input name="res[' . esc_attr( $k ) . '][sede]" value="' . esc_attr( $r['sede'] ) . '" maxlength="80"></td>';
+		echo '<td><input name="res[' . esc_attr( $k ) . '][programa]" value="' . esc_attr( $r['programa'] ) . '" maxlength="150"></td><td>';
+		if ( 'alturas' === $r['tipo'] ) {
+			echo 'Todo el país';
+		} else {
+			echo '<select name="res[' . esc_attr( $k ) . '][deptos][]" multiple size="4">';
+			foreach ( sarp_colombia() as $x ) {
+				echo '<option value="' . esc_attr( $x['c'] ) . '"' . ( in_array( $x['c'], $r['deptos'], true ) ? ' selected' : '' ) . '>' . esc_html( $x['d'] ) . '</option>';
+			}
+			echo '</select>';
+		}
+		echo '</td></tr>';
+	}
+	echo '</tbody></table></td></tr>';
+	echo '<tr><th colspan="2"><h2>App Android del administrador</h2></th></tr>';
+	printf( '<tr><th>Conexión de la app</th><td><label><input type="checkbox" name="api_activa" value="1" %s> Permitir que la app del administrador se conecte a esta plataforma</label><p class="description">Dirección que se escribe en la app: <code>%s</code></p></td></tr>', checked( 1, (int) $s['api_activa'], false ), esc_html( home_url( '/' ) ) );
+	$f( 'api_dias', 'Días que dura la sesión en la app', 'Pasado ese tiempo la app pide de nuevo usuario y contraseña.', 'number' );
 	echo '<tr><th colspan="2"><h2>Campus</h2></th></tr>';
 	$f( 'nota_minima', 'Nota mínima por defecto (%)', 'Para evaluaciones nuevas.', 'number' );
 	printf( '<tr><th>Registro de estudiantes</th><td><label><input type="checkbox" name="registro_abierto" value="1" %s> Permitir que las personas soliciten acceso desde el campus</label></td></tr>', checked( 1, (int) $s['registro_abierto'], false ) );
@@ -275,6 +316,7 @@ function sarp_p_ajustes() {
 	echo '</table>';
 	submit_button( 'Guardar ajustes' );
 	echo '</form>';
+	echo sarp_html_sesiones_app(); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '<div class="sarp-card"><h2>Páginas</h2><p>Campus: <a href="' . esc_url( sarp_url_campus() ) . '" target="_blank">' . esc_html( sarp_url_campus() ) . '</a> (código corto <code>[sar_campus]</code>)<br>Verificación pública de certificados (destino del código QR): <a href="' . esc_url( sarp_url_verificar() ) . '" target="_blank">' . esc_html( sarp_url_verificar() ) . '</a> (código corto <code>[sar_verificar_certificado]</code>)</p></div></div>';
 }
 add_action( 'admin_post_sarp_ajustes', function () {
@@ -297,6 +339,24 @@ add_action( 'admin_post_sarp_ajustes', function () {
 		'login_max_ip'     => max( 5, min( 500, absint( $in['login_max_ip'] ?? 20 ) ) ),
 		'login_bloqueo'    => max( 1, min( 1440, absint( $in['login_bloqueo'] ?? 15 ) ) ),
 		'max_archivo_mb'   => max( 1, min( 50, absint( $in['max_archivo_mb'] ?? 5 ) ) ),
+		'api_activa'       => empty( $in['api_activa'] ) ? 0 : 1,
+		'api_dias'         => max( 1, min( 365, absint( $in['api_dias'] ?? 30 ) ) ),
 	) );
+	$res = array();
+	foreach ( sarp_resoluciones_fabrica() as $k => $r ) {
+		$x         = isset( $in['res'][ $k ] ) && is_array( $in['res'][ $k ] ) ? $in['res'][ $k ] : array();
+		$res[ $k ] = array(
+			'radicado' => sarp_txt( preg_replace( '/[^A-Za-z0-9 \-]/', '', (string) ( $x['radicado'] ?? '' ) ), 60 ),
+			'sede'     => sarp_txt( $x['sede'] ?? '', 80 ),
+			'programa' => sarp_txt( $x['programa'] ?? '', 150 ),
+		);
+		if ( 'alturas' !== $r['tipo'] ) {
+			$res[ $k ]['deptos'] = array_values( array_filter( array_map( 'sarp_depto_codigo', isset( $x['deptos'] ) && is_array( $x['deptos'] ) ? $x['deptos'] : array() ) ) );
+			if ( ! $res[ $k ]['deptos'] ) {
+				$res[ $k ]['deptos'] = $r['deptos']; // nunca queda vacío (sería «todo el país»)
+			}
+		}
+	}
+	update_option( 'sarp_resoluciones', $res, false );
 	sarp_admin_volver( 'sar-ajustes', array( 'msg' => 'Ajustes guardados.' ) );
 } );

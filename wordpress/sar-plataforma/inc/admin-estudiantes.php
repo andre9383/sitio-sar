@@ -92,21 +92,29 @@ function sarp_p_estudiantes() {
 add_action( 'admin_post_sarp_estado', function () {
 	$uid = absint( $_POST['uid'] ?? 0 );
 	sarp_exigir( 'sarp_estado_' . $uid );
+	$nuevo = sanitize_key( $_POST['estado'] ?? '' );
+	$res   = sarp_cambiar_estado_estudiante( $uid, $nuevo, absint( $_POST['curso'] ?? 0 ), absint( $_POST['empresa'] ?? 0 ) );
+	if ( is_wp_error( $res ) ) {
+		sarp_admin_volver( 'sar-estudiantes', array( 'err' => $res->get_error_message() ) );
+	}
+	$volver = isset( $_POST['volver'] ) ? array( 'ver' => $uid ) : array();
+	sarp_admin_volver( 'sar-estudiantes', $volver + array( 'msg' => 'Estado actualizado: ' . sarp_estados_usuario()[ $nuevo ] . '.' ) );
+} );
+
+/** Aprueba, rechaza o suspende a un estudiante y, si se indica, lo matricula (panel y app). */
+function sarp_cambiar_estado_estudiante( $uid, $nuevo, $curso = 0, $emp = 0 ) {
 	$u = get_userdata( $uid );
 	if ( ! $u || ! sarp_es_estudiante( $u ) ) {
-		sarp_admin_volver( 'sar-estudiantes', array( 'err' => 'Estudiante no válido.' ) );
+		return new WP_Error( 'no_valido', 'Estudiante no válido.' );
 	}
-	$nuevo = sanitize_key( $_POST['estado'] ?? '' );
 	if ( ! isset( sarp_estados_usuario()[ $nuevo ] ) ) {
-		sarp_admin_volver( 'sar-estudiantes' );
+		return new WP_Error( 'estado', 'Estado no válido.' );
 	}
 	$antes = sarp_estado_usuario( $uid );
 	update_user_meta( $uid, 'sar_estado', $nuevo );
-	$emp = absint( $_POST['empresa'] ?? 0 );
-	if ( $emp ) {
+	if ( $emp && sarp_empresa( $emp ) ) {
 		update_user_meta( $uid, 'sar_empresa_id', $emp );
 	}
-	$curso = absint( $_POST['curso'] ?? 0 );
 	if ( 'aprobado' === $nuevo && $curso ) {
 		sarp_matricular( $uid, $curso, $emp ? $emp : (int) get_user_meta( $uid, 'sar_empresa_id', true ) );
 	}
@@ -116,9 +124,8 @@ add_action( 'admin_post_sarp_estado', function () {
 	if ( 'aprobado' === $nuevo && 'aprobado' !== $antes ) {
 		sarp_correo_aprobado( $uid );
 	}
-	$volver = isset( $_POST['volver'] ) ? array( 'ver' => $uid ) : array();
-	sarp_admin_volver( 'sar-estudiantes', $volver + array( 'msg' => 'Estado actualizado: ' . sarp_estados_usuario()[ $nuevo ] . '.' ) );
-} );
+	return true;
+}
 
 /* ---------- Ficha del estudiante ---------- */
 function sarp_p_estudiante( $uid ) {
@@ -211,6 +218,7 @@ function sarp_campos_estudiante( $u = null ) {
 	echo '<p><label><b>Número de documento</b> (usuario para ingresar)<br><input class="widefat" name="documento" required maxlength="20" value="' . esc_attr( $v( 'documento' ) ) . '" ' . ( $u ? 'readonly' : '' ) . '></label></p>';
 	echo '<p><label><b>Correo</b><br><input type="email" class="widefat" name="correo" required maxlength="150" value="' . esc_attr( $v( 'correo' ) ) . '"></label></p>';
 	echo '<p><label><b>Celular</b><br><input class="widefat" name="telefono" maxlength="20" value="' . esc_attr( $v( 'telefono' ) ) . '"></label></p>';
+	echo '<p class="sarp-ubicacion"><label><b>Departamento y municipio donde trabaja</b></label><br>' . sarp_html_ubicacion( 'departamento', 'municipio', (string) $v( 'departamento' ), (string) $v( 'municipio' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '<p><label><b>Empresa</b><br><select name="empresa"><option value="0">— Individual —</option>';
 	foreach ( sarp_empresas() as $e ) {
 		printf( '<option value="%d" %s>%s</option>', (int) $e->id, selected( (int) $v( 'empresa_id' ), (int) $e->id, false ), esc_html( $e->nombre ) );
@@ -237,6 +245,7 @@ add_action( 'admin_post_sarp_guardar_est', function () {
 	update_user_meta( $uid, 'sar_tipo_doc', isset( sarp_tipos_documento()[ $in['tipo_doc'] ?? '' ] ) ? $in['tipo_doc'] : 'CC' );
 	update_user_meta( $uid, 'sar_telefono', sarp_txt( $in['telefono'] ?? '', 20 ) );
 	update_user_meta( $uid, 'sar_empresa_id', absint( $in['empresa'] ?? 0 ) );
+	sarp_guardar_lugar_usuario( $uid, $in['departamento'] ?? '', $in['municipio'] ?? '' );
 	sarp_admin_volver( 'sar-estudiantes', array( 'ver' => $uid, 'msg' => 'Datos guardados.' ) );
 } );
 
@@ -295,6 +304,13 @@ function sarp_p_estudiante_form() {
 	echo '</form></div>';
 }
 
+/** Guarda el departamento y municipio (códigos DANE) de un estudiante. */
+function sarp_guardar_lugar_usuario( $uid, $dep, $mun ) {
+	$dep = sarp_depto_codigo( $dep );
+	update_user_meta( $uid, 'sar_departamento', $dep );
+	update_user_meta( $uid, 'sar_municipio', $dep ? sarp_municipio_codigo( $dep, $mun ) : '' );
+}
+
 /** Crea una cuenta aprobada. Devuelve el ID o WP_Error. */
 function sarp_crear_cuenta( $nombre, $doc, $correo, $tipo = 'CC', $empresa = 0, $tel = '' ) {
 	$doc = sarp_doc( $doc );
@@ -345,6 +361,7 @@ add_action( 'admin_post_sarp_crear_est', function () {
 	if ( is_wp_error( $uid ) ) {
 		sarp_admin_volver( 'sar-estudiantes', array( 'accion' => 'nuevo', 'err' => $uid->get_error_message() ) );
 	}
+	sarp_guardar_lugar_usuario( $uid, $in['departamento'] ?? '', $in['municipio'] ?? '' );
 	if ( absint( $in['curso'] ?? 0 ) ) {
 		sarp_matricular( $uid, absint( $in['curso'] ), $emp );
 	}

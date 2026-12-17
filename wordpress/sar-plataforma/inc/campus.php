@@ -122,6 +122,11 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_style( 'sarp-fuentes', 'https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Condensed:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap', array(), null );
 		wp_enqueue_style( 'sarp-campus', SARP_URL . 'assets/campus.css', array(), SARP_VERSION );
 		wp_enqueue_script( 'sarp-campus', SARP_URL . 'assets/campus.js', array(), SARP_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		// Departamentos y municipios para el formulario de registro.
+		if ( isset( $_GET['vista'] ) && 'registro' === $_GET['vista'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+			wp_enqueue_script( 'sarp-colombia', SARP_URL . 'assets/colombia-datos.js', array(), SARP_VERSION, true );
+			wp_enqueue_script( 'sarp-ubicacion', SARP_URL . 'assets/ubicacion.js', array( 'sarp-colombia' ), SARP_VERSION, true );
+		}
 	}
 } );
 function sarp_cargar_generador_certificado() {
@@ -299,6 +304,7 @@ function sarp_v_registro() {
 			<div><label for="r-d">Número de documento *</label><input id="r-d" name="documento" required maxlength="20" inputmode="numeric" pattern="[A-Za-z0-9]{5,20}"><small>Será su usuario para ingresar.</small></div>
 			<div><label for="r-c">Correo electrónico *</label><input id="r-c" type="email" name="correo" required maxlength="150" autocomplete="email"></div>
 			<div><label for="r-tel">Celular</label><input id="r-tel" name="telefono" maxlength="20" inputmode="tel" autocomplete="tel"></div>
+			<div class="sarc-col2 sarc-ubicacion"><label for="r-dep">Departamento y municipio donde trabaja *</label><?php echo sarp_html_ubicacion( 'departamento', 'municipio', '', '', true, 'id="r-dep"' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 			<div><label for="r-e">Empresa (si viene por una empresa)</label><input id="r-e" name="empresa" maxlength="150" autocomplete="organization"></div>
 			<div><label for="r-nit">NIT de la empresa</label><input id="r-nit" name="nit" maxlength="30"></div>
 			<div class="sarc-col2"><label for="r-cu">Curso al que se inscribe</label><select id="r-cu" name="curso"><option value="0">— Lo asigna el Instituto o mi empresa —</option>
@@ -851,6 +857,8 @@ function sarp_v_perfil() {
 				<dt>Correo</dt><dd><?php echo esc_html( $u->user_email ); ?></dd>
 				<?php $e = sarp_empresa( (int) get_user_meta( $u->ID, 'sar_empresa_id', true ) ); ?>
 				<?php if ( $e ) : ?><dt>Empresa</dt><dd><?php echo esc_html( $e->nombre ); ?></dd><?php endif; ?>
+				<?php $lug = trim( sarp_municipio_nombre( get_user_meta( $u->ID, 'sar_municipio', true ) ) . ', ' . sarp_depto_nombre( get_user_meta( $u->ID, 'sar_departamento', true ) ), ', ' ); ?>
+				<?php if ( $lug ) : ?><dt>Lugar</dt><dd><?php echo esc_html( $lug ); ?></dd><?php endif; ?>
 			</dl>
 			<p class="sarc-mini">Para corregir sus datos comuníquese con el Instituto SAR: así su certificado sale correcto.</p>
 		</div>
