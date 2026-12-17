@@ -78,7 +78,7 @@ export function Encabezado() {
               <SheetTitle className="font-display text-2xl">Menú</SheetTitle>
               <nav aria-label="Móvil" className="mt-6">
                 <ul className="flex flex-col">
-                  {[...navegacion, { href: "/campus-virtual/", texto: "Campus virtual" }, { href: "/plataforma/", texto: "Plataforma WordPress" }].map((n) => (
+                  {[...navegacion, { href: "/campus-virtual/", texto: "Campus virtual" }].map((n) => (
                     <li key={n.href} className="border-b border-linea">
                       <SheetClose asChild>
                         <a href={n.href} className="block py-4 text-lg">

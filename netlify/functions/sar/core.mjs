@@ -5,16 +5,17 @@ import crypto from "node:crypto";
 import semilla from "./semilla.mjs";
 import { aplicarRadicado, deptoCodigo, municipioCodigo } from "./radicados.mjs";
 
-const VERSION = 4;
+const VERSION = 5;
 const AJUSTES = {
   inst: "Ingeniería & Servicios SAR", pref: "SAR", mintrabajo: "-08SE20252200000000-11365", ciudad: "Yopal Casanare",
   programa: "TRABAJO EN ALTURAS", vigencia: 12, nota_minima: 80, registro_abierto: true, max_archivo_mb: 3,
   login_max: 5, login_bloqueo: 15
 };
-export const CREDENCIALES = {
-  admin: { usuario: "admin", clave: "SarAdmin2026" },
-  estudiante: { usuario: "1000000001", clave: "Estudiante2026" },
-  pendiente: { usuario: "1000000002", clave: "Pendiente2026" }
+// Cuentas de prueba: solo se guarda la huella (scrypt) de cada contraseña; las contraseñas se entregan aparte al administrador.
+const CUENTAS = {
+  admin: { sal: "a20dcee69bf21d76c025c2cd", hash: "9b07f8a4726c96073fdb8c6d59e274ef1d14bdef08a1c2701bd201d190f60b42" },
+  estudiante: { sal: "c66bea158f51ec97b4fe31ca", hash: "1e693c759a7e28b121a671e19fa5f7f42cdaeb9bf7f0c2a3eb4a0db7bd012b8c" },
+  pendiente: { sal: "6bd7e355230cc8624864a2fd", hash: "16b04073393b57570888cb0ac7b87e8cb5a10fa4d45f8864127bab40d7b512d6" }
 };
 const TIPOS_DOC = ["CC", "TI", "CE", "PPT", "PEP", "PA", "RC"];
 const CAMPOS_CERT = ["codigo", "tipo_formacion", "departamento", "municipio", "resolucion", "mintrabajo", "nombre_completo", "tipo_documento", "numero_documento", "programa", "curso", "codigo_curso",
@@ -58,10 +59,10 @@ export function estadoInicial() {
     usuarios: [], cursos: structuredClone(semilla.cursos), sigLeccion: semilla.siguiente_leccion, sigCurso: semilla.siguiente_curso,
     matriculas: [], progreso: {}, certificados: [], sesiones: {}, bloqueos: {}, empresas: []
   };
-  const mk = (o, clave) => { const u = { id: id("u"), creado: ahora(), telefono: "", empresa: "", nit: "", curso_solicitado: "", ...o }; nuevaClave(u, clave); s.usuarios.push(u); return u; };
-  mk({ rol: "admin", estado: "aprobado", usuario: "admin", documento: "", tipo_doc: "CC", nombre: "Administrador SAR", correo: "admin@prototipo.sar" }, CREDENCIALES.admin.clave);
-  const e = mk({ rol: "estudiante", estado: "aprobado", usuario: "1000000001", documento: "1000000001", tipo_doc: "CC", nombre: "María Fernanda Pérez Gómez", correo: "maria.perez@ejemplo.com", telefono: "3001234567", empresa: "Constructora Prueba SAS", nit: "900123456-7" }, CREDENCIALES.estudiante.clave);
-  mk({ rol: "estudiante", estado: "pendiente", usuario: "1000000002", documento: "1000000002", tipo_doc: "CC", nombre: "Carlos Andrés Rojas Díaz", correo: "carlos.rojas@ejemplo.com", empresa: "Transportes del Llano SAS", nit: "901555222-1", curso_solicitado: "c2" }, CREDENCIALES.pendiente.clave);
+  const mk = (o, cuenta) => { const u = { id: id("u"), creado: ahora(), telefono: "", empresa: "", nit: "", curso_solicitado: "", ...o, ...cuenta }; s.usuarios.push(u); return u; };
+  mk({ rol: "admin", estado: "aprobado", usuario: "admin", documento: "", tipo_doc: "CC", nombre: "Administrador SAR", correo: "admin@prototipo.sar" }, CUENTAS.admin);
+  const e = mk({ rol: "estudiante", estado: "aprobado", usuario: "1000000001", documento: "1000000001", tipo_doc: "CC", nombre: "María Fernanda Pérez Gómez", correo: "maria.perez@ejemplo.com", telefono: "3001234567", empresa: "Constructora Prueba SAS", nit: "900123456-7" }, CUENTAS.estudiante);
+  mk({ rol: "estudiante", estado: "pendiente", usuario: "1000000002", documento: "1000000002", tipo_doc: "CC", nombre: "Carlos Andrés Rojas Díaz", correo: "carlos.rojas@ejemplo.com", empresa: "Transportes del Llano SAS", nit: "901555222-1", curso_solicitado: "c2" }, CUENTAS.pendiente);
   s.empresas.push({ id: "e1", nombre: "Constructora Prueba SAS", nit: "900123456-7", arl: "SURA", sector: "CONSTRUCCIÓN" });
   s.empresas.push({ id: "e2", nombre: "Transportes del Llano SAS", nit: "901555222-1", arl: "POSITIVA", sector: "TRANSPORTE" });
   for (const c of ["c1", "c2"]) s.matriculas.push({ id: id("m"), uid: e.id, curso: c, estado: "activa", progreso: 0, nota: null, inicio: ahora(), completada: null, empresa: "e1" });

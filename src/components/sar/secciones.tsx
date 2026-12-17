@@ -171,7 +171,6 @@ export function Pie() {
           <li><a className="hover:text-acento" href={contacto.pqrsd}>Peticiones, quejas y reclamos (PQRSD)</a></li>
           <li><a className="hover:text-acento" href={contacto.campus}>Campus virtual</a></li>
           <li><a className="hover:text-acento" href={contacto.certificados}>Verificar certificado</a></li>
-          <li><a className="hover:text-acento" href={contacto.plataforma}>Plataforma WordPress y descargas</a></li>
           <li><a className="hover:text-acento" href="/creditos">Créditos de fotografías</a></li>
         </ul>
       </div>

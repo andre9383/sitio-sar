@@ -63,7 +63,7 @@
       <div class="adm-dos"><div class="adm-caja"><h2>Guía rápida de pruebas</h2><ol class="adm-pasos">
         <li>En <a href="#/admin/estudiantes">Estudiantes</a>, apruebe a <b>Carlos Andrés Rojas</b> (cuenta pendiente). Queda matriculado en el curso que pidió.</li>
         <li>En <a href="#/admin/cursos">Cursos y lecciones</a>, edite un curso: agregue un video de YouTube, una evaluación con preguntas o un taller.</li>
-        <li>Salga e ingrese como estudiante <code>1000000001</code> / <code>Estudiante2026</code>. Complete el curso «Fundamentos del riesgo locativo» (lecturas, video y evaluaciones).</li>
+        <li>Salga e ingrese con la cuenta de estudiante de prueba. Complete el curso «Fundamentos del riesgo locativo» (lecturas, video y evaluaciones).</li>
         <li>Al terminar, el certificado queda <b>pendiente</b>. Vuelva como administrador, abra <a href="#/admin/certificados">Certificados</a>, revise los campos y apruébelo.</li>
         <li>El estudiante descarga el PDF en «Mis certificados». Escanee el QR con el celular: abre el verificador público.</li>
         <li>En <a href="#/admin/carga">Carga masiva</a>, suba la plantilla de Excel y genere los certificados en bloque (ZIP con los PDF).</li></ol></div>

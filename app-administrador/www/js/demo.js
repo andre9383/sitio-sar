@@ -1,6 +1,8 @@
+// Huella SHA-256: la clave de la demostración no queda escrita en el código.
+async function huella(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, "0")).join(""); }
 /* SAR Administrador — modo demostración (dirección «demo»).
    Imita la API de la plataforma con datos de ejemplo guardados solo en este teléfono o navegador,
-   para conocer la app antes de tener el hosting. Usuario: admin · Contraseña: demo1234 */
+   para conocer la app antes de tener el hosting. */
 (function (root) {
   "use strict";
   const CLAVE = "sar_demo_db";
@@ -87,8 +89,8 @@
       let m;
       if (ruta === "/estado") return Demo.estado();
       if (ruta === "/ingresar") {
-        if (String(c.usuario).trim().toLowerCase() === "admin" && c.clave === "demo1234") return { token: "demo", expira: masMeses(hoy(), 1), usuario: { id: 1, nombre: "Administrador (demo)", usuario: "admin", correo: "" } };
-        err("Usuario o contraseña incorrectos. En la demostración use admin / demo1234.", 401);
+        if (await huella(String(c.usuario || "").trim().toLowerCase() + ":" + String(c.clave || "")) === "c1d8b90e2c02cd84434a1cdd4d4d6c40ba68244e75ffbb151381b9e5cfffd839") return { token: "demo", expira: masMeses(hoy(), 1), usuario: { id: 1, nombre: "Administrador (demo)", usuario: "admin", correo: "" } };
+        err("Usuario o contraseña incorrectos.", 401);
       }
       if (ruta === "/salir") return { ok: true };
       if (ruta === "/config") return { usuario: { id: 1, nombre: "Administrador (demo)" }, ajustes: { inst: "Ingeniería & Servicios SAR", pref: "SAR", programa: "TRABAJO EN ALTURAS", vigencia: 12, mintrabajo: RADICADOS.defecto.mintrabajo, ciudad: RADICADOS.defecto.ciudad }, radicados: RADICADOS, tipos_documento: { CC: "cedula de ciudadanía", CE: "cédula de extranjería", TI: "tarjeta de identidad", PPT: "permiso por protección temporal", PEP: "permiso especial de permanencia", PA: "pasaporte" }, verificar: "https://demo.institutosar/certificados/", cursos: CURSOS, empresas: db.empresas };

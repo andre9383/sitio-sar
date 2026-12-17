@@ -123,7 +123,7 @@
         <form class="tarjeta" id="f-ing">
           <label class="campo"><span>Usuario o correo</span><input name="usuario" autocomplete="username" autocapitalize="off" required value="${Api.esDemo ? "admin" : ""}"></label>
           <label class="campo"><span>Contraseña</span><input name="clave" type="password" autocomplete="current-password" required></label>
-          ${Api.esDemo ? '<p class="peq texto-gris">Demostración: usuario <b>admin</b>, contraseña <b>demo1234</b>.</p>' : ""}
+          ${Api.esDemo ? '<p class="peq texto-gris">Modo demostración: use el usuario de prueba que le entregó el instituto.</p>' : ""}
           <button class="btn btn--primario btn--bloque" type="submit">Ingresar</button>
           <p class="peq texto-gris" style="margin:12px 0 0">La contraseña no se guarda en el teléfono: la app recibe una llave de sesión segura que vence sola.</p>
         </form>

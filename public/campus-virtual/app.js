@@ -84,11 +84,6 @@
         <h1>Aprenda a trabajar seguro, a su ritmo</h1>
         <p>Ingrese con su número de documento y la contraseña aprobada por el Instituto SAR. Solo verá los cursos en los que está inscrito, de forma individual o por su empresa.</p>
         <ul class="sarc-checks"><li>${ic("ok")} Lecturas, videos, evaluaciones y talleres</li><li>${ic("ok")} Avance guardado en su cuenta</li><li>${ic("ok")} Certificado oficial con código QR de verificación</li></ul>
-        <div class="demo-cred"><b>Cuentas de prueba</b>
-          <table><tr><th>Administrador</th><td><code>admin</code></td><td><code>SarAdmin2026</code></td></tr>
-          <tr><th>Estudiante</th><td><code>1000000001</code></td><td><code>Estudiante2026</code></td></tr>
-          <tr><th>Pendiente de aprobar</th><td><code>1000000002</code></td><td><code>Pendiente2026</code></td></tr></table>
-          <button type="button" class="demo-llenar" data-u="admin" data-p="SarAdmin2026">Usar administrador</button> <button type="button" class="demo-llenar" data-u="1000000001" data-p="Estudiante2026">Usar estudiante</button></div>
       </div>
       <form class="sarc-card sarc-form sarc-anim" id="f-ingreso">
         <h2>Ingresar</h2>

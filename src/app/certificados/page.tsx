@@ -55,7 +55,6 @@ export default function Certificados() {
           <LockKeyhole className="size-8 text-marca" aria-hidden />
           <h2 className="mt-4 text-xl font-extrabold">Administradores</h2>
           <p className="mt-2 text-gris">Con «Ingreso administrador» entran al panel para crear, modificar, aprobar o anular certificados y diplomas.</p>
-          <a href="/plataforma/#administrador" className="mt-4 inline-block font-bold text-marca">Ver cómo funciona →</a>
         </article>
       </div>
     </PaginaInterna>

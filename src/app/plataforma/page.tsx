@@ -65,17 +65,14 @@ export default function Plataforma() {
         <p className="text-xs font-bold tracking-[0.16em] text-marca uppercase">Prototipo funcional</p>
         <h2 id="t-probar" className="mt-1 text-3xl font-extrabold">Pruebe el campus y los certificados</h2>
         <p className="mt-3 max-w-3xl text-gris">Ingreso con usuario y contraseña, aprobación de cuentas, cursos con lecturas, videos, evaluaciones y talleres, panel del administrador, carga desde Excel y generación del certificado institucional con QR. Los datos son de demostración.</p>
-        <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:max-w-2xl">
-          <p className="rounded-xl bg-fondo px-4 py-3"><b>Administrador:</b> admin · SarAdmin2026</p>
-          <p className="rounded-xl bg-fondo px-4 py-3"><b>Estudiante:</b> 1000000001 · Estudiante2026</p>
-        </div>
+        <p className="mt-5 rounded-xl bg-fondo px-4 py-3 text-sm lg:max-w-2xl">Los usuarios y contraseñas de prueba son privados: se entregan solo al administrador del instituto.</p>
         <a href="/campus-virtual/" className={`${botonPrimario} mt-6`}>Abrir el campus de pruebas</a>
       </section>
       <section className="mb-14 rounded-3xl border border-border bg-white p-7 shadow-sm" aria-labelledby="t-app">
         <p className="text-xs font-bold tracking-[0.16em] text-marca uppercase">Nuevo · versión 3.1</p>
         <h2 id="t-app" className="mt-1 flex items-center gap-3 text-3xl font-extrabold"><Smartphone className="size-8 text-marca" aria-hidden /> App Android del administrador</h2>
         <p className="mt-3 max-w-3xl text-gris">Diligencie certificados desde el celular, genere los códigos de aprobación, apruebe estudiantes y descargue el PDF. El radicado del Ministerio de Trabajo se elige solo según el tipo de curso y el departamento (alturas: Yopal; minería subterránea: Ubaté para Cundinamarca y Socotá para Boyacá; cielo abierto: Paipa para Boyacá). La app pide la dirección de su hosting y la guarda; se puede cambiar cuando quiera.</p>
-        <p className="mt-3 rounded-xl bg-fondo px-4 py-3 text-sm lg:max-w-2xl">Para probarla aquí escriba <b>demo</b> como dirección. Usuario <b>admin</b> · contraseña <b>demo1234</b>.</p>
+        <p className="mt-3 rounded-xl bg-fondo px-4 py-3 text-sm lg:max-w-2xl">Para probarla aquí escriba <b>demo</b> como dirección e ingrese con el usuario de prueba que se entrega solo al administrador.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="/app-administrador/" className={botonPrimario}>Probar la app en el navegador</a>
           <a href={`${repo}/releases/latest/download/SAR-Administrador.apk`} className="inline-flex items-center gap-2 rounded-full border-2 border-marca px-6 py-3 font-bold text-marca"><Download className="size-4" aria-hidden /> Descargar el APK</a>
