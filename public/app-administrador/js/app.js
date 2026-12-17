@@ -313,7 +313,7 @@
     $("#curso-cat", v).addEventListener("change", e => {
       const k = cfg.cursos.find(x => String(x.id) === e.target.value); if (!k) return;
       f.elements.curso.value = k.nombre_cert; f.elements.codigo_curso.value = k.codigo || ""; f.elements.intensidad_horas.value = k.horas || "";
-      f.elements.programa.value = k.programa || ""; const r = $("#t-" + (k.tipo_formacion || "otro"), f); if (r) r.checked = true;
+      f.elements.programa.value = k.programa || ""; const t = k.tipo_formacion || L.tipoPorTexto((k.programa || "") + " " + k.titulo); const r = t !== "otro" ? $("#t-" + t, f) : null; if (r) r.checked = true;
       if (k.vigencia && f.elements.fecha_expedicion.value) f.elements.fecha_vencimiento.value = masMeses(f.elements.fecha_expedicion.value, +k.vigencia);
       radicado(); pintar();
     });
