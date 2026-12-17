@@ -376,7 +376,12 @@ add_action( 'wp_ajax_sarp_carga', function () {
 			continue;
 		}
 		$ok = sarp_aplicar_resolucion( $d );
-		if ( is_wp_error( $ok ) ) {
+		if ( is_wp_error( $ok ) && 'migracion' === ( $r['origen'] ?? '' ) ) {
+			// Histórico de la plataforma antigua sin departamento: se conserva con el radicado y la ciudad por defecto.
+			$d['resolucion'] = '';
+			$d['mintrabajo'] = ! empty( $d['mintrabajo'] ) ? $d['mintrabajo'] : $s['mintrabajo'];
+			$d['ciudad']     = ! empty( $d['ciudad'] ) ? $d['ciudad'] : $s['ciudad'];
+		} elseif ( is_wp_error( $ok ) ) {
 			$res['errores'][] = $d['codigo'] . ': ' . $ok->get_error_message();
 			continue;
 		}

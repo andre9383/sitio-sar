@@ -141,12 +141,14 @@ function validarCert(d, s, idActual) {
   r.tipo_documento = (r.tipo_documento || "CC").toUpperCase();
   r.numero_documento = r.numero_documento.replace(/[.\s,]/g, "");
   const err = [];
+  // Certificados históricos de la plataforma antigua: se conservan tal como se expidieron.
+  const migr = String(d.origen || "").toLowerCase() === "migracion";
   if (!r.nombre_completo) err.push("Falta el nombre");
   if (!r.numero_documento || !/^[0-9A-Za-z]{4,20}$/.test(r.numero_documento)) err.push("Documento inválido");
   if (!r.curso) err.push("Falta el curso");
   if (!ymdOk(r.fecha_expedicion)) err.push("Fecha de activación inválida");
   if (r.fecha_vencimiento && !ymdOk(r.fecha_vencimiento)) err.push("Fecha de vencimiento inválida");
-  if (r.fecha_vencimiento && r.fecha_expedicion && r.fecha_vencimiento < r.fecha_expedicion) err.push("Vence antes de la activación");
+  if (!migr && r.fecha_vencimiento && r.fecha_expedicion && r.fecha_vencimiento < r.fecha_expedicion) err.push("Vence antes de la activación");
   if (!TIPOS_DOC.includes(r.tipo_documento)) err.push("Tipo de documento desconocido");
   if (r.codigo && s.certificados.some(k => k.codigo === r.codigo && k.id !== idActual)) err.push("El código " + r.codigo + " ya existe");
   // Resolución elegida a mano (formulario) o columna «resolucion» del Excel (id, nombre o número); vacía = automática.
@@ -155,7 +157,10 @@ function validarCert(d, s, idActual) {
     const x = resolucionPorTexto(s, r.resolucion);
     if (x === null) err.push("No existe la resolución «" + r.resolucion + "»"); else r.resolucion_elegida = x;
   }
-  const e = aplicarRadicado(r, s); if (e) err.push(e);
+  const e = aplicarRadicado(r, s);
+  // Histórico sin departamento: no se bloquea; lleva el radicado y la ciudad por defecto de Ajustes.
+  if (e && migr) { r.resolucion = ""; r.mintrabajo = r.mintrabajo || s.ajustes.mintrabajo; r.ciudad = r.ciudad || s.ajustes.ciudad; }
+  else if (e) err.push(e);
   return { r, err };
 }
 function validarCurso(d, s) {
