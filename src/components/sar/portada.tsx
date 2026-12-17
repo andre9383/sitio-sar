@@ -105,7 +105,7 @@ export function Portada() {
   const cursos = programas.filter((p) => p.area !== "tecnicos" && p.area !== "mineria").length;
 
   return (
-    <section id="inicio" ref={raiz} onPointerMove={mover} className="relative isolate overflow-hidden bg-white text-profundo">
+    <section data-sin-revelar id="inicio" ref={raiz} onPointerMove={mover} className="relative isolate overflow-hidden bg-white text-profundo">
       {/* Capa 1: fotografía en alta resolución con un desplazamiento lento y continuo */}
       <motion.div aria-hidden className="absolute -inset-6 -z-30" style={{ x: fotoX, y: fotoY }}>
         <AnimatePresence initial={false}>

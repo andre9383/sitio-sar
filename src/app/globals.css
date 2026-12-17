@@ -111,3 +111,37 @@
   from { transform: translateY(0); }
   to { transform: translateY(calc(-50% - 0.5rem)); }
 }
+
+/* ---------- Animaciones de las páginas ---------- */
+/* Aparición al desplazarse (la activa components/sar/revelar.tsx). */
+.revelar-listo {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.revelar-listo.revelar-visible { opacity: 1; transform: none; }
+
+/* Entrada del título de las páginas internas */
+@keyframes entrar {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.entrada > * { animation: entrar 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.entrada > :nth-child(2) { animation-delay: 0.08s; }
+.entrada > :nth-child(3) { animation-delay: 0.16s; }
+.entrada > :nth-child(4) { animation-delay: 0.24s; }
+
+/* Línea de la etiqueta que se dibuja */
+@keyframes trazo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.trazo { transform-origin: left; animation: trazo 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Mancha de color del encabezado que flota lentamente */
+@keyframes flotar {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4%, 6%, 0) scale(1.08); }
+}
+.flotar { animation: flotar 14s ease-in-out infinite; }
+
+/* Tarjetas: se elevan al pasar el mouse */
+.tarjeta-viva { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s; }
+.tarjeta-viva:hover { transform: translateY(-4px); box-shadow: 0 28px 70px -35px rgb(13 58 33 / 0.5); border-color: color-mix(in oklab, var(--marca) 35%, transparent); }

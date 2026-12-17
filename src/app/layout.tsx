@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Open_Sans } from "next/font/google";
 import { contacto, sedes } from "@/data/sitio";
+import { Revelar } from "@/components/sar/revelar";
 import "./globals.css";
 
 // Tipografías institucionales del sitio actual: Barlow (títulos) y Open Sans (texto).
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="https://www.institutosar.edu.co/" className="underline underline-offset-2">institutosar.edu.co</a>
         </div>
         {children}
+        <Revelar />
       </body>
     </html>
   );
