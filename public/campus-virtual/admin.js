@@ -358,7 +358,10 @@
 
   function vCertForm(id) {
     const nuevo = id === "nuevo";
-    const k = nuevo ? { estado: "aprobado", mintrabajo: D.ajustes.mintrabajo, ciudad: D.ajustes.ciudad, programa: D.ajustes.programa, tipo_documento: "CC", fecha_expedicion: S.hoy(), origen: "manual" } : D.certificados.find(x => x.id === id);
+    const k = nuevo ? { estado: "aprobado", mintrabajo: D.ajustes.mintrabajo, ciudad: D.ajustes.ciudad, programa: D.ajustes.programa, tipo_documento: "CC", fecha_expedicion: S.hoy(), origen: "manual", tipo_formacion: "alturas" } : D.certificados.find(x => x.id === id);
+    window.SARP_RES.defecto = { mintrabajo: D.ajustes.mintrabajo, ciudad: D.ajustes.ciudad, programa: D.ajustes.programa };
+    const L = window.SARLugar;
+    if (k && !k.tipo_formacion) k.tipo_formacion = L.tipoPorTexto((k.programa || "") + " " + (k.curso || ""));
     if (!k) return marco("certificados", titulo("Certificado no encontrado"));
     if (nuevo && D.ajustes.vigencia) { const d = new Date(); d.setMonth(d.getMonth() + +D.ajustes.vigencia); k.fecha_vencimiento = d.toISOString().slice(0, 10); }
     const est = k.uid ? usr(k.uid) : null;
@@ -367,11 +370,14 @@
       if (c === "tipo_documento") input = `<select data-campo="${c}" name="${c}">${Object.entries(S.TIPOS_DOC).map(([x, n]) => `<option value="${x}" ${x === k[c] ? "selected" : ""}>${x} · ${n}</option>`).join("")}</select>`;
       else if (c.startsWith("fecha")) input = `<input type="date" data-campo="${c}" name="${c}" value="${esc(k[c] || "")}">`;
       else input = `<input data-campo="${c}" name="${c}" value="${esc(k[c] || "")}" ${c === "codigo" && nuevo ? 'placeholder="Automático (siguiente consecutivo)"' : ""}>`;
-      return `<div class="adm-amarillo ${["nombre_completo", "curso", "empresa"].includes(c) ? "adm-col2" : ""}"><label>${t}</label>${input}</div>`;
+      return `<div class="adm-amarillo ${["nombre_completo", "curso", "empresa", "mintrabajo", "programa", "ciudad"].includes(c) ? "adm-col2" : ""}"><label>${t}</label>${input}</div>`;
     };
     marco("certificados", titulo(nuevo ? "Nuevo certificado" : "Certificado " + esc(k.codigo) + " " + chipCert(k.estado), `<a class="sarc-btn sarc-btn--suave sarc-btn--peq" href="#/admin/certificados">← Certificados</a>`) + `
       ${k.estado === "pendiente" ? `<div class="sarc-aviso sarc-aviso--info">Solicitud creada automáticamente al completar el curso${k.nota != null ? " con nota " + k.nota + " %" : ""}. Revise los datos (empresa, NIT, ARL, sector, código del curso, horas) y apruebe para habilitar la descarga y la verificación por QR.</div>` : ""}
       <div class="adm-cert"><form class="adm-caja adm-form adm-grid" id="f-cert"><p class="adm-col2 sarc-mini">Los campos corresponden a los <b>recuadros amarillos</b> del formato institucional. El diseño del certificado no cambia.</p>
+        <div class="adm-col2 adm-amarillo"><label>Tipo de formación (define el radicado MinTrabajo)</label><select data-campo="tipo_formacion" name="tipo_formacion">${Object.entries(window.SARP_RES.tipos).map(([x, n]) => `<option value="${x}" ${x === k.tipo_formacion ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
+        <div class="adm-col2 adm-amarillo"><label>Departamento y municipio del estudiante</label><div class="sar-lugar"><select data-campo="departamento" name="departamento" data-sar-depto aria-label="Departamento"><option value="">— Departamento —</option>${L.deptos().map(d => `<option value="${d.codigo}" ${d.codigo === k.departamento ? "selected" : ""}>${esc(d.nombre)}</option>`).join("")}</select><select data-campo="municipio" name="municipio" data-sar-municipio data-valor="${esc(k.municipio || "")}" aria-label="Municipio"></select></div></div>
+        <div class="adm-col2"><div id="c-radicado"></div></div>
         ${CAMPOS.map(campo).join("")}
         ${est && est.id ? `<p class="adm-col2 sarc-mini">Estudiante del campus: <a href="#/admin/estudiantes/${est.id}">${esc(est.nombre)}</a> · ${esc(est.correo || "")}</p>` : ""}
         <div class="adm-col2 adm-botones">${k.estado !== "aprobado" ? '<button class="sarc-btn sarc-btn--primario sarc-btn--peq" name="estado" value="aprobado">Guardar y aprobar</button>' : '<button class="sarc-btn sarc-btn--primario sarc-btn--peq" name="estado" value="aprobado">Guardar</button>'}
@@ -380,6 +386,8 @@
           <button type="button" class="adm-btn" id="c-pdf">Descargar PDF</button>${!nuevo ? '<button type="button" class="adm-btn adm-btn--mal" id="c-borrar">Eliminar</button>' : ""}</div></form>
       <div class="adm-caja adm-prev"><h2>Vista previa <small>(se actualiza al escribir)</small></h2><iframe id="c-prev" title="Vista previa del certificado"></iframe><p class="sarc-mini"><a href="#" id="c-abrir">Abrir la vista previa en otra pestaña</a> · El QR abre <code>${esc(location.origin)}/certificados/?codigo=…</code></p></div></div>`);
     const f = document.getElementById("f-cert"), marcoPrev = document.getElementById("c-prev");
+    L.enlazar(f);
+    const rad = L.enlazarCertificado(f, document.getElementById("c-radicado"), { bloquear: false });
     const leer = () => { const r = {}; f.querySelectorAll("[data-campo]").forEach(i => r[i.dataset.campo] = i.value); if (!r.codigo) r.codigo = nuevo ? siguienteCodigo() : k.codigo; return r; };
     let url = null, tm = null;
     const pintarPrev = async () => { try { const blob = window.SARCert.pdf(leer(), await window.SARCert.cargarFondo()).output("blob"); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); verPdf(marcoPrev, url); } catch (e) { console.error(e); } };
@@ -391,6 +399,7 @@
     if (bb) bb.onclick = async () => { if (!confirm("¿Eliminar el certificado " + k.codigo + "? Ya no se podrá verificar.")) return; await api("cert_borrar", { id }); toast("Eliminado."); S.ir("#/admin/certificados"); };
     f.onsubmit = async e => {
       e.preventDefault(); const b = e.submitter; const estado = b.value;
+      if (estado !== "anulado" && rad && rad.error()) return toast(rad.error(), "error");
       if (estado === "anulado" && !confirm("El certificado anulado aparece como ANULADO al verificar el QR. ¿Continuar?")) return;
       cargando(b); const datos = leer(); if (nuevo && !f.codigo.value) datos.codigo = "";
       try { const r = await api("cert_guardar", { id: nuevo ? "" : id, estado, datos }); toast(`Certificado ${r.codigo} guardado (${EST_CERT[estado].toLowerCase()}).`); await cargar(); S.ir("#/admin/certificados"); }
@@ -431,8 +440,8 @@
     const pad = n => String(n).padStart(2, "0"), ymd = d => d ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : "";
     const status = t => { $("sar-status").textContent = t; };
     const REQ = ["nombre_completo", "numero_documento", "curso", "fecha_expedicion"];
-    const COLS = ["codigo", "nombre_completo", "tipo_documento", "numero_documento", "programa", "curso", "codigo_curso", "intensidad_horas", "fecha_expedicion", "fecha_vencimiento", "ciudad", "empresa", "nit_empresa", "arl", "sector", "correo", "origen", "mintrabajo"];
-    const ALIAS = { nombre: "nombre_completo", nombres_y_apellidos: "nombre_completo", estudiante: "nombre_completo", nombre_estudiante: "nombre_completo", documento: "numero_documento", cedula: "numero_documento", identificacion: "numero_documento", numero_identificacion: "numero_documento", no_documento: "numero_documento", tipo_doc: "tipo_documento", tipo_identificacion: "tipo_documento", programa_de_formacion: "programa", nombre_curso: "curso", curso_aprobado: "curso", codigo_del_curso: "codigo_curso", consecutivo: "codigo_curso", horas: "intensidad_horas", intensidad: "intensidad_horas", fecha_activacion: "fecha_expedicion", fecha: "fecha_expedicion", fecha_certificacion: "fecha_expedicion", fecha_inicio: "fecha_expedicion", vence: "fecha_vencimiento", fecha_vence: "fecha_vencimiento", vencimiento: "fecha_vencimiento", nit: "nit_empresa", nit_de_la_empresa: "nit_empresa", razon_social: "empresa", email: "correo", codigo_verificacion: "codigo", certificado: "codigo", codigo_mintrabajo: "mintrabajo", mintrabajo_codigo: "mintrabajo" };
+    const COLS = ["codigo", "nombre_completo", "tipo_documento", "numero_documento", "programa", "curso", "codigo_curso", "intensidad_horas", "fecha_expedicion", "fecha_vencimiento", "ciudad", "empresa", "nit_empresa", "arl", "sector", "correo", "origen", "mintrabajo", "tipo_formacion", "departamento", "municipio"];
+    const ALIAS = { nombre: "nombre_completo", nombres_y_apellidos: "nombre_completo", estudiante: "nombre_completo", nombre_estudiante: "nombre_completo", documento: "numero_documento", cedula: "numero_documento", identificacion: "numero_documento", numero_identificacion: "numero_documento", no_documento: "numero_documento", tipo_doc: "tipo_documento", tipo_identificacion: "tipo_documento", programa_de_formacion: "programa", nombre_curso: "curso", curso_aprobado: "curso", codigo_del_curso: "codigo_curso", consecutivo: "codigo_curso", horas: "intensidad_horas", intensidad: "intensidad_horas", fecha_activacion: "fecha_expedicion", fecha: "fecha_expedicion", fecha_certificacion: "fecha_expedicion", fecha_inicio: "fecha_expedicion", vence: "fecha_vencimiento", fecha_vence: "fecha_vencimiento", vencimiento: "fecha_vencimiento", nit: "nit_empresa", nit_de_la_empresa: "nit_empresa", razon_social: "empresa", email: "correo", codigo_verificacion: "codigo", certificado: "codigo", codigo_mintrabajo: "mintrabajo", mintrabajo_codigo: "mintrabajo", tipo: "tipo_formacion", tipo_de_formacion: "tipo_formacion", depto: "departamento", departamento_estudiante: "departamento", ciudad_municipio: "municipio", municipio_estudiante: "municipio" };
     let rows = [], missing = [];
     const mk = (y, mo, d) => { const x = new Date(y, mo - 1, d); return x.getFullYear() === y && x.getMonth() === mo - 1 && x.getDate() === d && y > 1990 && y < 2100 ? x : null; };
     function parseDate(v) {
@@ -473,13 +482,19 @@
         if (/Ã|Â|�/.test(r.nombre_completo + r.curso + r.empresa)) r.err.push("Tildes dañadas (guarde como .xlsx o CSV UTF-8)");
         if (r.intensidad_horas && !/^\d{1,4}$/.test(r.intensidad_horas)) r.warn.push("Horas no numéricas");
         if (!r.programa) r.warn.push("Sin programa (se usa el de Ajustes)");
+        { const L = window.SARLugar, tt = L.deptoCodigo ? norm(r.tipo_formacion).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "_") : "";
+          r.tipo = window.SARP_RES.tipos[tt] ? tt : L.tipoPorTexto(norm(r.tipo_formacion) + " " + (r.programa || "") + " " + r.curso);
+          r.dep = L.deptoCodigo(norm(r.departamento)); r.mun = r.dep ? L.municipioCodigo(r.dep, norm(r.municipio)) : "";
+          if (norm(r.departamento) && !r.dep) r.err.push("Departamento desconocido: " + norm(r.departamento));
+          if (norm(r.municipio) && r.dep && !r.mun) r.warn.push("Municipio no encontrado: " + norm(r.municipio));
+          const x = L.resolucionPara(window.SARP_RES, r.tipo, r.dep); r.res = x.res || null; if (x.error) r.err.push(x.error); }
         if (r.codigo && codigos.has(r.codigo)) r.warn.push($("sar-upd").checked ? "Ya existe: se actualizará" : "Ya existe: se omitirá");
         const k = r.codigo || r.numero_documento + "|" + r.curso.toLowerCase() + "|" + ymd(r.fecha);
         if (seen.has(k)) r.err.push("Duplicado con fila " + seen.get(k)); else seen.set(k, r._fila);
         r.err.length ? nBad++ : r.warn.length ? nWarn++ : nOk++;
       });
-      $("sar-tbl").innerHTML = "<thead><tr><th>Fila</th><th>Estado</th><th>Nombre</th><th>Documento</th><th>Curso</th><th>Horas</th><th>Expedición</th><th>Vence</th><th>Empresa</th><th>Observaciones</th></tr></thead><tbody>" + rows.map(r =>
-        `<tr><td>${r._fila}</td><td>${r.err.length ? '<span class="adm-mal">Error</span>' : r.warn.length ? '<span class="adm-aviso">Revisar</span>' : '<span class="adm-ok">Listo</span>'}</td><td>${esc(r.nombre_completo)}</td><td>${esc(r.tipo_documento + " " + r.numero_documento)}</td><td>${esc(r.curso)} ${esc(r.codigo_curso)}</td><td>${esc(r.intensidad_horas)}</td><td>${r.fecha ? r.fecha.toLocaleDateString("es-CO") : "—"}</td><td>${r.vence ? r.vence.toLocaleDateString("es-CO") : "—"}</td><td>${esc(r.empresa)}</td><td>${esc([...r.err, ...r.warn].join("; "))}</td></tr>`).join("") + "</tbody>";
+      $("sar-tbl").innerHTML = "<thead><tr><th>Fila</th><th>Estado</th><th>Nombre</th><th>Documento</th><th>Curso</th><th>Horas</th><th>Expedición</th><th>Vence</th><th>Empresa</th><th>Radicado</th><th>Observaciones</th></tr></thead><tbody>" + rows.map(r =>
+        `<tr><td>${r._fila}</td><td>${r.err.length ? '<span class="adm-mal">Error</span>' : r.warn.length ? '<span class="adm-aviso">Revisar</span>' : '<span class="adm-ok">Listo</span>'}</td><td>${esc(r.nombre_completo)}</td><td>${esc(r.tipo_documento + " " + r.numero_documento)}</td><td>${esc(r.curso)} ${esc(r.codigo_curso)}</td><td>${esc(r.intensidad_horas)}</td><td>${r.fecha ? r.fecha.toLocaleDateString("es-CO") : "—"}</td><td>${r.vence ? r.vence.toLocaleDateString("es-CO") : "—"}</td><td>${esc(r.empresa)}</td><td>${r.res ? esc(r.res.sede) : "—"}</td><td>${esc([...r.err, ...r.warn].join("; "))}</td></tr>`).join("") + "</tbody>";
       $("sar-summary").innerHTML = missing.length ? `<span class="adm-mal">Faltan columnas obligatorias: ${missing.join(", ")}. Use la plantilla.</span>` : `${rows.length} filas: <span class="adm-ok">${nOk} listas</span>, <span class="adm-aviso">${nWarn} para revisar</span>, <span class="adm-mal">${nBad} con error</span>. Solo se procesan las que no tienen error.`;
       const ok = !missing.length && rows.some(r => !r.err.length); $("sar-gen").disabled = !ok;
       vista(ok ? rows.find(r => !r.err.length) : null);
@@ -490,7 +505,7 @@
       const p = AJ.pref || "SAR", re = new RegExp("^" + p + "(\\d+)$"); let n = Math.max(9999, ...D.certificados.map(k => { const m = String(k.codigo).match(re); return m ? +m[1] : 0; }), ...good.map(r => { const m = String(r.codigo).match(re); return m ? +m[1] : 0; }));
       for (const r of good) if (!r.codigo) r.codigo = p + (++n);
     }
-    const registro = r => ({ codigo: r.codigo, tipo_documento: r.tipo_documento, numero_documento: r.numero_documento, nombre_completo: r.nombre_completo, programa: r.programa || AJ.programa, curso: r.curso, codigo_curso: r.codigo_curso, intensidad_horas: r.intensidad_horas, fecha_expedicion: ymd(r.fecha), fecha_vencimiento: ymd(r.vence), ciudad: r.ciudad || AJ.ciudad, empresa: r.empresa, nit_empresa: r.nit_empresa, arl: r.arl, sector: r.sector, correo: r.correo, origen: norm(r.origen) === "migracion" ? "migracion" : "excel", mintrabajo: r.mintrabajo || AJ.mintrabajo });
+    const registro = r => ({ codigo: r.codigo, tipo_documento: r.tipo_documento, numero_documento: r.numero_documento, nombre_completo: r.nombre_completo, programa: r.programa || AJ.programa, curso: r.curso, codigo_curso: r.codigo_curso, intensidad_horas: r.intensidad_horas, fecha_expedicion: ymd(r.fecha), fecha_vencimiento: ymd(r.vence), ciudad: r.ciudad || AJ.ciudad, empresa: r.empresa, nit_empresa: r.nit_empresa, arl: r.arl, sector: r.sector, correo: r.correo, origen: norm(r.origen) === "migracion" ? "migracion" : "excel", mintrabajo: r.res ? r.res.impreso : r.mintrabajo || AJ.mintrabajo, tipo_formacion: r.tipo, departamento: r.dep, municipio: r.mun, ...(r.res ? { ciudad: r.res.sede } : {}) });
     let prevUrl = null;
     async function vista(r) { const f = $("sar-prev"); if (prevUrl) URL.revokeObjectURL(prevUrl); if (!r) return f.removeAttribute("src"); const x = registro(r); if (!x.codigo) x.codigo = "(se asigna al guardar)"; prevUrl = URL.createObjectURL(C.pdf(x, await C.cargarFondo()).output("blob")); verPdf(f, prevUrl); }
     $("sar-gen").addEventListener("click", async () => {

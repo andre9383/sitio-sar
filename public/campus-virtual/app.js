@@ -136,6 +136,7 @@
         <div><label for="r-tel">Celular</label><input id="r-tel" name="telefono" maxlength="20" inputmode="tel" autocomplete="tel"></div>
         <div><label for="r-e">Empresa (si viene por una empresa)</label><input id="r-e" name="empresa" maxlength="150"></div>
         <div><label for="r-nit">NIT de la empresa</label><input id="r-nit" name="nit" maxlength="30"></div>
+        <div class="sarc-col2"><label>Departamento y municipio donde trabaja *</label><div class="sar-lugar"><select name="departamento" data-sar-depto required aria-label="Departamento"><option value="">— Departamento —</option></select><select name="municipio" data-sar-municipio required aria-label="Municipio"><option value="">— Primero el departamento —</option></select></div><small>Define el radicado del Ministerio de Trabajo que lleva su certificado.</small></div>
         <div class="sarc-col2"><label for="r-cu">Curso al que se inscribe</label><select id="r-cu" name="curso"><option value="">— Lo asigna el Instituto o mi empresa —</option>
           ${Object.entries(areas).map(([a, l]) => `<optgroup label="${esc(a)}">${l.map(c => `<option value="${c.id}" ${c.id === cursoId ? "selected" : ""}>${esc(c.titulo)}</option>`).join("")}</optgroup>`).join("")}</select></div>
         <div><label for="r-p1">Contraseña *</label><div class="sarc-pass"><input id="r-p1" type="password" name="clave" required minlength="8" maxlength="100" autocomplete="new-password"><button type="button" class="sarc-ver">Ver</button></div><small>Mínimo 8 caracteres.</small></div>
@@ -144,6 +145,7 @@
         <div class="sarc-col2"><button class="sarc-btn sarc-btn--primario" type="submit">Enviar solicitud</button> <a class="sarc-btn sarc-btn--suave" href="#/ingresar">Ya tengo cuenta</a></div>
       </form></section>`);
     const f = document.getElementById("f-reg");
+    window.SARLugar.enlazar(f);
     f.onsubmit = async e => {
       e.preventDefault(); const b = f.querySelector("button[type=submit]"); cargando(b);
       const d = leerForm(f); d.acepto = f.acepto.checked;
@@ -348,5 +350,5 @@
   /* ---------- Exponer utilidades para el panel ---------- */
   let ADM = null;
   window.SAR = { api, esc, dmy, hoy, ic, pintar, toast, cargando, listo, leerForm, ir, TIPOS, TIPOS_DOC, cargarYo, get YO() { return YO; }, get ADM() { return ADM; }, set ADM(v) { ADM = v; }, videoHtml };
-  const s = document.createElement("script"); s.src = "admin.js?v=3"; s.onload = render; document.body.appendChild(s);
+  const s = document.createElement("script"); s.src = "admin.js?v=4"; s.onload = render; document.body.appendChild(s);
 })();

@@ -3,8 +3,9 @@
    sirve para revisar flujos y detectar errores antes de instalar el plugin en el hosting WordPress. */
 import crypto from "node:crypto";
 import semilla from "./semilla.mjs";
+import { aplicarRadicado, deptoCodigo, municipioCodigo } from "./radicados.mjs";
 
-const VERSION = 3;
+const VERSION = 4;
 const AJUSTES = {
   inst: "Ingeniería & Servicios SAR", pref: "SAR", mintrabajo: "-08SE20252200000000-11365", ciudad: "Yopal Casanare",
   programa: "TRABAJO EN ALTURAS", vigencia: 12, nota_minima: 80, registro_abierto: true, max_archivo_mb: 3,
@@ -16,7 +17,7 @@ export const CREDENCIALES = {
   pendiente: { usuario: "1000000002", clave: "Pendiente2026" }
 };
 const TIPOS_DOC = ["CC", "TI", "CE", "PPT", "PEP", "PA", "RC"];
-const CAMPOS_CERT = ["codigo", "mintrabajo", "nombre_completo", "tipo_documento", "numero_documento", "programa", "curso", "codigo_curso",
+const CAMPOS_CERT = ["codigo", "tipo_formacion", "departamento", "municipio", "resolucion", "mintrabajo", "nombre_completo", "tipo_documento", "numero_documento", "programa", "curso", "codigo_curso",
   "intensidad_horas", "fecha_expedicion", "fecha_vencimiento", "ciudad", "empresa", "nit_empresa", "arl", "sector", "correo", "origen"];
 
 /* ---------- utilidades ---------- */
@@ -70,13 +71,14 @@ export function estadoInicial() {
     mintrabajo: AJUSTES.mintrabajo, nombre_completo: "María Fernanda Pérez Gómez", tipo_documento: "CC", numero_documento: "1000000001",
     programa: "TRABAJO EN ALTURAS", curso: "AVANZADO TRABAJO EN ALTURAS", codigo_curso: "4273", intensidad_horas: "40",
     fecha_expedicion: hoy, fecha_vencimiento: masMeses(hoy, 12), ciudad: AJUSTES.ciudad, empresa: "Constructora Prueba SAS",
-    nit_empresa: "900123456-7", arl: "SURA", sector: "CONSTRUCCIÓN", correo: "maria.perez@ejemplo.com"
+    nit_empresa: "900123456-7", arl: "SURA", sector: "CONSTRUCCIÓN", correo: "maria.perez@ejemplo.com",
+    tipo_formacion: "alturas", departamento: "85", municipio: "85001", resolucion: "alturas_yopal"
   });
   return s;
 }
 
 /* ---------- vistas de datos ---------- */
-const pubUsuario = u => ({ id: u.id, rol: u.rol, estado: u.estado, usuario: u.usuario, documento: u.documento, tipo_doc: u.tipo_doc, nombre: u.nombre, correo: u.correo, telefono: u.telefono, empresa: u.empresa, nit: u.nit, curso_solicitado: u.curso_solicitado, creado: u.creado });
+const pubUsuario = u => ({ id: u.id, rol: u.rol, estado: u.estado, usuario: u.usuario, documento: u.documento, tipo_doc: u.tipo_doc, nombre: u.nombre, correo: u.correo, telefono: u.telefono, empresa: u.empresa, nit: u.nit, curso_solicitado: u.curso_solicitado, creado: u.creado, departamento: u.departamento || "", municipio: u.municipio || "" });
 const lecciones = c => c.modulos.flatMap(m => m.lecciones.map(l => ({ ...l, modulo: m.titulo })));
 const resumenCurso = c => ({ id: c.id, titulo: c.titulo, area: c.area, nivel: c.nivel, horas: c.horas, resumen: c.resumen, portada: c.portada, publicado: c.publicado, inscripcion: c.inscripcion, n: lecciones(c).length });
 // Para el estudiante: sin respuestas correctas ni explicaciones.
@@ -120,8 +122,12 @@ function solicitarCertificado(s, m, c) {
     mintrabajo: s.ajustes.mintrabajo, nombre_completo: u.nombre, tipo_documento: u.tipo_doc, numero_documento: u.documento,
     programa: c.programa || s.ajustes.programa, curso: c.titulo, codigo_curso: c.codigo_curso || "", intensidad_horas: c.horas || "",
     fecha_expedicion: hoy, fecha_vencimiento: vig ? masMeses(hoy, vig) : "", ciudad: s.ajustes.ciudad,
-    empresa: emp.nombre || u.empresa || "", nit_empresa: emp.nit || u.nit || "", arl: emp.arl || "", sector: emp.sector || "", correo: u.correo
+    empresa: emp.nombre || u.empresa || "", nit_empresa: emp.nit || u.nit || "", arl: emp.arl || "", sector: emp.sector || "", correo: u.correo,
+    tipo_formacion: c.tipo_formacion || "", departamento: u.departamento || "", municipio: u.municipio || ""
   });
+  const k = s.certificados[s.certificados.length - 1];
+  // Radicado según el curso y el lugar de trabajo; si no aplica queda el de alturas y el administrador lo corrige al revisar.
+  if (aplicarRadicado(k, s.ajustes)) { k.mintrabajo = s.ajustes.mintrabajo; k.ciudad = s.ajustes.ciudad; k.resolucion = ""; }
 }
 const certPublico = k => Object.fromEntries(CAMPOS_CERT.map(c => [c, k[c] ?? ""]));
 
@@ -141,6 +147,7 @@ function validarCert(d, s, idActual) {
   if (r.fecha_vencimiento && r.fecha_expedicion && r.fecha_vencimiento < r.fecha_expedicion) err.push("Vence antes de la activación");
   if (!TIPOS_DOC.includes(r.tipo_documento)) err.push("Tipo de documento desconocido");
   if (r.codigo && s.certificados.some(k => k.codigo === r.codigo && k.id !== idActual)) err.push("El código " + r.codigo + " ya existe");
+  const e = aplicarRadicado(r, s.ajustes); if (e) err.push(e);
   return { r, err };
 }
 function validarCurso(d, s) {
@@ -194,6 +201,8 @@ const publicas = {
     if (!s.ajustes.registro_abierto) throw new Err("El registro está cerrado");
     if (d.web) throw new Err("Solicitud rechazada");
     const u = { nombre: txt(d.nombre, 150), tipo_doc: txt(d.tipo_doc, 5).toUpperCase(), documento: txt(d.documento, 20).replace(/[.\s,]/g, ""), correo: txt(d.correo, 150).toLowerCase(), telefono: txt(d.telefono, 20), empresa: txt(d.empresa, 150), nit: txt(d.nit, 30), curso_solicitado: txt(d.curso, 20) };
+    u.departamento = deptoCodigo(d.departamento); u.municipio = u.departamento ? municipioCodigo(u.departamento, d.municipio) : "";
+    if (!u.departamento || !u.municipio) throw new Err("Elija el departamento y el municipio donde trabaja");
     if (u.nombre.length < 5) throw new Err("Escriba nombres y apellidos completos");
     if (!TIPOS_DOC.includes(u.tipo_doc)) throw new Err("Tipo de documento inválido");
     if (!/^[0-9A-Za-z]{5,20}$/.test(u.documento)) throw new Err("Número de documento inválido (solo números o letras, 5 a 20)");

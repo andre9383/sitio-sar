@@ -62,16 +62,13 @@
     });
   }
 
-  const api = { deptos, municipios, nombreDepto, nombreMunicipio, deptoCodigo, municipioCodigo, tipoPorTexto, resolucionPara, enlazar, llenarMunicipios };
-  root.SARLugar = api;
-  if (typeof document === "undefined") return;
-  const iniciar = () => {
-    enlazar(document);
-    // Formulario del certificado en el panel: radicado automático según tipo de formación y departamento.
-    const form = document.getElementById("sarp-cert-form"); if (!form || !root.SARP_RES) return;
+  /* Formulario de certificado: radicado automático según tipo de formación y departamento.
+     form: contiene [data-campo] tipo_formacion, departamento, mintrabajo, ciudad (y programa); caja: recuadro de aviso. */
+  function enlazarCertificado(form, caja, opc) {
+    opc = opc || {};
     const q = n => form.querySelector(`[data-campo="${n}"]`);
-    const tipo = q("tipo_formacion"), dep = q("departamento"), mint = q("mintrabajo"), ciudad = q("ciudad"), caja = document.getElementById("sarp-radicado");
-    const prog = q("programa");
+    const tipo = q("tipo_formacion"), dep = q("departamento"), mint = q("mintrabajo"), ciudad = q("ciudad"), prog = q("programa");
+    if (!tipo || !dep || !mint || !ciudad || !caja || !root.SARP_RES) return null;
     let manual = { mint: mint.value, ciudad: ciudad.value };
     const aplicar = ev => {
       const { res, error } = resolucionPara(root.SARP_RES, tipo.value, dep.value);
@@ -79,7 +76,9 @@
       if (error) { caja.textContent = "⚠ " + error; mint.readOnly = true; return; }
       if (res) {
         mint.value = res.impreso; ciudad.value = res.sede; mint.readOnly = true; ciudad.readOnly = true;
-        if (prog && !prog.value && res.programa) prog.value = res.programa;
+        // El programa se ajusta solo si está vacío o tiene el de otro radicado / el de Ajustes (no pisa lo escrito a mano).
+        const conocidos = root.SARP_RES.resoluciones.map(r => r.programa).concat(root.SARP_RES.defecto.programa || "");
+        if (prog && res.programa && (!prog.value || conocidos.includes(prog.value))) { prog.value = res.programa; prog.dispatchEvent(new Event("input", { bubbles: true })); }
         caja.innerHTML = `<b>Radicado aplicado:</b> ${res.radicado} · sede ${res.sede}<br><small>${res.nombre}</small>`;
       } else {
         mint.readOnly = false; ciudad.readOnly = false;
@@ -92,10 +91,21 @@
     ciudad.addEventListener("change", () => { if (!ciudad.readOnly) manual.ciudad = ciudad.value; });
     tipo.addEventListener("change", aplicar); dep.addEventListener("change", aplicar);
     aplicar();
-    form.addEventListener("submit", e => {
-      const { error } = resolucionPara(root.SARP_RES, tipo.value, dep.value);
-      if (error && e.submitter && e.submitter.value !== "anular") { e.preventDefault(); alert(error); }
+    const error = () => resolucionPara(root.SARP_RES, tipo.value, dep.value).error || "";
+    if (opc.bloquear !== false) form.addEventListener("submit", e => {
+      const err = error();
+      if (err && e.submitter && !["anular", "anulado"].includes(e.submitter.value)) { e.preventDefault(); alert(err); }
     });
+    return { aplicar, error };
+  }
+
+  const api = { deptos, municipios, nombreDepto, nombreMunicipio, deptoCodigo, municipioCodigo, tipoPorTexto, resolucionPara, enlazar, llenarMunicipios, enlazarCertificado };
+  root.SARLugar = api;
+  if (typeof document === "undefined") return;
+  const iniciar = () => {
+    enlazar(document);
+    const form = document.getElementById("sarp-cert-form");
+    if (form) enlazarCertificado(form, document.getElementById("sarp-radicado"));
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", iniciar) : iniciar();
 })(typeof window !== "undefined" ? window : globalThis);

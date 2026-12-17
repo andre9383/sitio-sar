@@ -252,7 +252,7 @@ function sarp_datos_resoluciones_js() {
 	return array(
 		'tipos'        => sarp_tipos_formacion(),
 		'resoluciones' => $out,
-		'defecto'      => array( 'mintrabajo' => sarp_ajustes()['mintrabajo'], 'ciudad' => sarp_ajustes()['ciudad'] ),
+		'defecto'      => array( 'mintrabajo' => sarp_ajustes()['mintrabajo'], 'ciudad' => sarp_ajustes()['ciudad'], 'programa' => sarp_ajustes()['programa'] ),
 	);
 }
 

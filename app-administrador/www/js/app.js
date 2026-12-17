@@ -294,7 +294,8 @@
       if (error) { caja.className = "radicado radicado--error"; caja.textContent = "⚠ " + error; mi.readOnly = ci.readOnly = true; return error; }
       if (res) {
         mi.value = res.impreso; ci.value = res.sede; mi.readOnly = ci.readOnly = true;
-        if (!f.elements.programa.value) f.elements.programa.value = res.programa;
+        const pr = f.elements.programa, conocidos = cfg.radicados.resoluciones.map(r => r.programa).concat(cfg.ajustes.programa || "");
+        if (res.programa && (!pr.value || conocidos.includes(pr.value))) pr.value = res.programa;
         caja.className = "radicado radicado--ok"; caja.innerHTML = `Radicado MinTrabajo aplicado<b>${esc(res.radicado)}</b><small>${esc(res.nombre)}</small>`;
       } else {
         if (mi.readOnly) { mi.value = manual.mintrabajo || cfg.ajustes.mintrabajo; ci.value = manual.ciudad || cfg.ajustes.ciudad; }
