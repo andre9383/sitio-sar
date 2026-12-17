@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Campus Virtual · Instituto SAR (prototipo de pruebas)</title>
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="campus.css?v=4">
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+<div class="sitio-barra">
+  <a class="sitio-barra__logo" href="/"><img src="cursos/logo-sar.png" alt="Instituto SAR" width="120" height="40"></a>
+  <nav aria-label="Sitio">
+    <a href="/">Inicio</a>
+    <a href="/cursos-virtuales/">Cursos virtuales</a>
+    <a href="/certificados/">Verificar certificado</a>
+    <a href="/campus-virtual/" class="is-actual">Campus virtual</a>
+  </nav>
+</div>
+<div class="demo-aviso" role="note"><b>Prototipo de pruebas.</b> Los datos de este campus son de demostración y se pueden restablecer desde el panel del administrador.</div>
+<main id="app" class="sarc" data-sarc aria-live="polite"><p class="sarc-centro">Cargando el campus…</p></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/qrcode.min.js"></script>
+<script>window.SARP_CERT = { fondo: "/campus-virtual/fondo-certificado.jpg", verificar: location.origin + "/certificados/" };</script>
+<script src="certificado.js?v=3"></script>
+<script src="colombia-datos.js?v=1"></script>
+<script src="radicados.js?v=1"></script>
+<script src="ubicacion.js?v=2"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>

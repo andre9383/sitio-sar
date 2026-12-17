@@ -14,6 +14,7 @@ add_action('wp_enqueue_scripts', function () {
 		null
 	);
 	wp_enqueue_style('sar', SAR_URI . '/assets/css/sar.css', ['sar-fuentes'], filemtime(SAR_DIR . '/assets/css/sar.css'));
+	wp_enqueue_style('sar-blanco', SAR_URI . '/assets/css/blanco.css', ['sar'], filemtime(SAR_DIR . '/assets/css/blanco.css'));
 
 	// GSAP (licencia estándar de GSAP, gratuita) y Lenis (MIT), incluidos en el tema.
 	wp_enqueue_script('gsap', SAR_URI . '/assets/vendor/gsap.min.js', [], '3.15.1', ['in_footer' => true, 'strategy' => 'defer']);

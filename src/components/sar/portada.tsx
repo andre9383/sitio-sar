@@ -105,7 +105,7 @@ export function Portada() {
   const cursos = programas.filter((p) => p.area !== "tecnicos" && p.area !== "mineria").length;
 
   return (
-    <section id="inicio" ref={raiz} onPointerMove={mover} className="relative isolate overflow-hidden bg-profundo text-white">
+    <section data-sin-revelar id="inicio" ref={raiz} onPointerMove={mover} className="relative isolate overflow-hidden bg-white text-profundo">
       {/* Capa 1: fotografía en alta resolución con un desplazamiento lento y continuo */}
       <motion.div aria-hidden className="absolute -inset-6 -z-30" style={{ x: fotoX, y: fotoY }}>
         <AnimatePresence initial={false}>
@@ -126,36 +126,39 @@ export function Portada() {
       </motion.div>
 
       {/* Capa 2: velo verde institucional. Es casi sólido donde hay texto y deja ver la foto donde no lo hay. */}
-      <div aria-hidden className="absolute inset-0 -z-20 bg-profundo/85 lg:bg-transparent lg:bg-[linear-gradient(90deg,#0d3a21_0%,rgb(13_58_33/0.96)_38%,rgb(13_58_33/0.7)_62%,rgb(13_58_33/0.35)_100%)]" />
+      <div aria-hidden className="absolute inset-0 -z-20 bg-white/90 lg:bg-transparent lg:bg-[linear-gradient(90deg,#ffffff_0%,rgb(255_255_255/0.97)_42%,rgb(255_255_255/0.75)_64%,rgb(255_255_255/0.25)_100%)]" />
 
       {/* Capa 3: curvas de nivel animadas e interactivas */}
       <motion.svg aria-hidden className="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" style={{ x: curvasX, y: curvasY }}>
         {caminos.map((d, i) => (
-          <path key={i} className="curva" d={d} fill="none" stroke="#7cc68d" strokeOpacity={i % 4 === 3 ? 0.5 : 0.2} strokeWidth={i % 4 === 3 ? 1.6 : 1} />
+          <path key={i} className="curva" d={d} fill="none" stroke="#008d36" strokeOpacity={i % 4 === 3 ? 0.35 : 0.12} strokeWidth={i % 4 === 3 ? 1.6 : 1} />
         ))}
       </motion.svg>
 
       <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20 lg:grid-cols-[1fr_17.5rem] lg:items-center">
         <div>
-          <h1 className="aparece sombra-texto max-w-[13ch] text-[clamp(2.8rem,7.2vw,5.6rem)] font-extrabold">
+          <h1 className="aparece max-w-[13ch] text-[clamp(2.8rem,7.2vw,5.6rem)] font-extrabold">
             Formación técnica para trabajar seguro
           </h1>
-          <p className="aparece sombra-texto mt-6 max-w-[50ch] text-lg leading-relaxed text-white sm:text-xl">
+          <p className="aparece mt-6 max-w-[50ch] text-lg leading-relaxed text-gris sm:text-xl">
             Técnicos laborales, certificación en minería autorizada por el Ministerio de Trabajo y {cursos} cursos de
             seguridad industrial y oficios en Yopal, Ubaté y Duitama.
           </p>
           <div className="aparece mt-9 flex flex-wrap gap-3">
-            <a href="#programas" className="inline-flex items-center rounded-full bg-acento px-6 py-3.5 font-bold text-profundo shadow-[0_8px_24px_-8px_rgb(124_198_141/0.6)] transition-transform hover:-translate-y-0.5">
+            <a href="#programas" className="inline-flex items-center rounded-full bg-marca px-6 py-3.5 font-bold text-white shadow-[0_10px_28px_-10px_rgb(0_122_47/0.7)] transition-transform hover:-translate-y-0.5">
               Ver programas
             </a>
             <a
               href={enlaceWhatsApp("Hola, quiero información sobre los programas del Instituto SAR.")}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-profundo/60 px-6 py-3.5 font-bold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-profundo"
+              className="inline-flex items-center gap-2 rounded-full border border-profundo/20 bg-white px-6 py-3.5 font-bold text-profundo transition-colors hover:border-marca hover:text-marca"
             >
               <MessageCircle className="size-5" aria-hidden />
               Escribir por WhatsApp
+            </a>
+            <a href="/campus-virtual/" className="inline-flex items-center rounded-full px-4 py-3.5 font-bold text-marca underline-offset-4 hover:underline">
+              Campus virtual →
             </a>
           </div>
         </div>
@@ -165,7 +168,7 @@ export function Portada() {
       </div>
 
       {/* Credenciales sobre una banda propia, para que nunca dependan de la foto que haya detrás */}
-      <div className="border-t border-white/10 bg-profundo/92 backdrop-blur-md">
+      <div className="border-t border-linea bg-white">
         <dl className="mx-auto grid max-w-6xl gap-x-10 gap-y-5 px-4 py-7 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           {[
             ["Autorizados por MinTrabajo", "Minería subterránea y a cielo abierto"],
@@ -173,9 +176,9 @@ export function Portada() {
             ["Sedes", "Yopal, Ubaté y Cucunubá, Paipa y Duitama"],
             ["Licencia de funcionamiento", `${resoluciones.join(" y ")}, Secretaría de Educación de Yopal`],
           ].map(([t, d]) => (
-            <div key={t} className="border-l-2 border-acento pl-4">
-              <dt className="text-sm font-bold text-acento">{t}</dt>
-              <dd className="mt-1 text-[0.95rem] leading-snug text-white">{d}</dd>
+            <div key={t} className="border-l-2 border-marca pl-4">
+              <dt className="text-sm font-bold text-marca">{t}</dt>
+              <dd className="mt-1 text-[0.95rem] leading-snug text-profundo">{d}</dd>
             </div>
           ))}
         </dl>

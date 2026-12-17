@@ -1,0 +1,13 @@
+{
+  "appId": "co.edu.institutosar.administrador",
+  "appName": "SAR Administrador",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#ffffff"
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "SystemBars": { "insetsHandling": "css", "style": "LIGHT" }
+  }
+}

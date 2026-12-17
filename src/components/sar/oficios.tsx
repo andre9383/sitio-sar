@@ -22,12 +22,12 @@ export function Oficios() {
   const reducir = useReducedMotion();
 
   return (
-    <section aria-labelledby="t-oficios" className="bg-profundo py-20 text-white sm:py-24">
+    <section aria-labelledby="t-oficios" className="bg-white py-20 text-profundo sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 id="t-oficios" className="text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold">
           ¿En qué quieres formarte?
         </h2>
-        <p className="mt-2 max-w-[60ch] text-white/90">Elige un área para ver sus programas.</p>
+        <p className="mt-2 max-w-[60ch] text-gris">Elige un área para ver sus programas.</p>
 
         <ul className="mt-10 grid grid-flow-dense auto-rows-[190px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:grid-cols-4">
           {areas.map((a, i) => {

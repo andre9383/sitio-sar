@@ -40,6 +40,16 @@ function sar_valores_por_defecto(): array {
 
 /** Lee un ajuste del instituto (Apariencia › Personalizar › Instituto SAR). */
 function sar_opcion(string $clave): string {
+	// Con el plugin «SAR Plataforma» activo, el campus y la verificación apuntan a sus páginas, salvo que el panel diga otra cosa.
+	if ($clave === 'url_campus' && function_exists('sarp_url_campus') && !get_theme_mod('sar_url_campus')) {
+		return sarp_url_campus();
+	}
+	if ($clave === 'url_certificados' && function_exists('sarp_url_verificar') && !get_theme_mod('sar_url_certificados')) {
+		return sarp_url_verificar();
+	}
+	if ($clave === 'url_pqrsd' && !get_theme_mod('sar_url_pqrsd') && ($p = get_page_by_path('pqrs'))) {
+		return get_permalink($p);
+	}
 	$defecto = sar_valores_por_defecto()[$clave] ?? '';
 	$valor   = get_theme_mod("sar_{$clave}", $defecto);
 	return is_string($valor) ? trim($valor) : $defecto;
@@ -224,6 +234,11 @@ function sar_conteo_cursos(): int {
 function sar_icono(string $nombre, string $clase = 'size-5'): string {
 	$trazos = [
 		'whatsapp'   => '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+		'lupa'       => '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+		'birrete'    => '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+		'check'      => '<path d="M20 6 9 17l-5-5"/>',
+		'qr'         => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
+		'reloj'      => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 		'telefono'   => '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
 		'menu'       => '<path d="M4 12h16M4 6h16M4 18h16"/>',
 		'cerrar'     => '<path d="M18 6 6 18M6 6l12 12"/>',
@@ -243,16 +258,17 @@ function sar_icono(string $nombre, string $clase = 'size-5'): string {
 }
 
 /** Curvas de nivel en SVG (las mismas de la versión Next.js). */
-function sar_curvas(string $cual, string $clase, string $viewbox = '0 0 1440 720', float $fuerte = 0.5, float $suave = 0.2, bool $animadas = false): string {
+function sar_curvas(string $cual, string $clase, string $viewbox = '0 0 1440 720', float $fuerte = 0.5, float $suave = 0.2, bool $animadas = false, string $color = '#7cc68d'): string {
 	static $curvas = null;
 	$curvas ??= require SAR_DIR . '/inc/curvas.php';
 	$caminos = '';
 	foreach ($curvas[$cual] as $i => $d) {
 		$resaltada = $i % 4 === 3;
 		$caminos  .= sprintf(
-			'<path%s d="%s" fill="none" stroke="#7cc68d" stroke-opacity="%s" stroke-width="%s"/>',
+			'<path%s d="%s" fill="none" stroke="%s" stroke-opacity="%s" stroke-width="%s"/>',
 			$animadas ? ' class="curva"' : '',
 			esc_attr($d),
+			esc_attr($color),
 			$resaltada ? $fuerte : $suave,
 			$resaltada ? '1.6' : '1'
 		);
@@ -279,7 +295,7 @@ function sar_menu(string $clase_ul, string $clase_a, array $enlaces): void {
 	}
 	echo '<ul class="' . esc_attr($clase_ul) . '">';
 	foreach ($enlaces as $ancla => $texto) {
-		printf('<li><a class="%s" href="%s">%s</a></li>', esc_attr($clase_a), esc_url(home_url('/' . $ancla)), esc_html($texto));
+		printf('<li><a class="%s" href="%s">%s</a></li>', esc_attr($clase_a), esc_url(preg_match('#^https?://#', $ancla) ? $ancla : home_url('/' . $ancla)), esc_html($texto));
 	}
 	echo '</ul>';
 }

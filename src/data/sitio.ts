@@ -1,3 +1,5 @@
+import catalogoCampus from "./catalogo-campus.json";
+
 // Toda la información del sitio en un solo lugar.
 // Fuente: contenido publicado en institutosar.edu.co (revisado el 13-nov-2026).
 // Los datos marcados como `porConfirmar` no aparecen en el sitio actual y el instituto debe validarlos.
@@ -7,9 +9,13 @@ export const contacto = {
   whatsapp: "573166188769",
   correo: "itdh.sar@gmail.com",
   horario: "Lunes a domingo, 8:00 a. m. a 6:00 p. m.",
-  campus: "/campus/",
-  certificados: "https://www.institutosar.edu.co/certificados/",
-  pqrsd: "https://www.institutosar.edu.co/pqrs/",
+  campus: "/campus-virtual/",
+  certificados: "/certificados/",
+  pqrsd: "/pqrsd/",
+  contactanos: "/contactanos/",
+  institucion: "/institucion/",
+  cursos: "/cursos-virtuales/",
+  plataforma: "/plataforma/",
 };
 
 export function enlaceWhatsApp(mensaje: string) {
@@ -105,32 +111,37 @@ export const programas: Programa[] = [
   { id: "infancia", nombre: "Cuidado de la primera infancia", area: "servicios", tipo: "Curso" },
 ];
 
-export const cursosVirtuales = [
-  "Primeros auxilios",
-  "Trabajo en alturas",
-  "Elementos de protección individual",
-  "Integridad y lucha contra la corrupción",
-  "Humanización",
-  "Gestión integral del riesgo ergonómico",
-  "Gestión integral del riesgo químico",
-  "Gestión integral del riesgo mecánico",
-  "Gestión integral del riesgo biológico",
-  "Gestión integral del riesgo físico",
-  "Cuadro de mando integral en el SG-SST",
-  "Identificación efectiva de riesgos",
-  "Investigación de incidentes y accidentes",
-  "Inspecciones de seguridad",
-  "Manejo integral de energías peligrosas",
-  "Manejo defensivo vehicular",
-  "Liderazgo y coaching gerencial en SST",
-  "Plan de emergencia",
-  "Auditando nuestro SG-SST",
-  "COPASST que genera impacto",
-  "Comités de convivencia y riesgo psicosocial",
-  "Almacenamiento y bodegaje seguro",
-  "Comunicación asertiva",
-  "Administración efectiva del tiempo",
+/** Los 50 cursos del campus original (institutosar.edu.co/campus), agrupados por área. */
+export const catalogo = catalogoCampus as Record<string, string[]>;
+export const cursosVirtuales = Object.values(catalogo).flat();
+
+const fotoPorClave: [string, string][] = [
+  ["quimico", "derrame"], ["orden y aseo", "limpieza"], ["almacenamiento", "bodega"], ["proteccion", "epp"], ["epi", "epp"],
+  ["energias", "aislamiento"], ["maquinaria", "montacargas"], ["mecanico", "guarda"], ["alturas", "caida"],
+  ["inspecciones", "medicion"], ["fisico", "ventilacion"], ["mercancias", "cisterna"], ["electrico", "cortina"],
+  ["locativo", "pared"], ["alto riesgo", "confinamiento"], ["contingencias", "senales"], ["emergencias", "senales"],
 ];
+const fotoPorArea: Record<string, string> = {
+  "Riesgos laborales por fuente": "aislamiento",
+  "Tareas de alto riesgo y operación segura": "caida",
+  "Gestión del SG-SST": "admin",
+  "Seguridad vial": "montacargas",
+  "Emergencias y primeros auxilios": "senales",
+  "Bienestar, psicosocial y ética": "office",
+};
+
+const sinTildes = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+/** Foto alusiva al tema del curso (misma regla que el plugin de WordPress). */
+export function fotoCurso(titulo: string, area: string) {
+  const t = sinTildes(titulo);
+  const clave = fotoPorClave.find(([k]) => t.includes(k));
+  return `/cursos/${clave ? clave[1] : fotoPorArea[area] ?? "portada-generica"}.jpg`;
+}
+
+export function idCurso(titulo: string) {
+  return sinTildes(titulo).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
 export const sedes = [
   { ciudad: "Yopal", region: "Casanare", direccion: "Vía Sirivana km 3, casa campestre n.º 14", principal: true },
@@ -149,6 +160,6 @@ export const preguntas = [
   { p: "¿Los certificados de minería son válidos ante el Ministerio de Trabajo?", r: "Sí. SAR está autorizado por MinTrabajo como oferente de formación en minería subterránea (Decreto 944 de 2022) y a cielo abierto (Decreto 539 de 2022), en nivel básico de 16 horas y avanzado de 40 horas." },
   { p: "¿Qué diferencia hay entre el nivel básico y el avanzado?", r: "El básico (16 horas) está dirigido a personal administrativo y operarios. El avanzado (40 horas) es para personal operativo y profesional que trabaja directamente en la operación minera." },
   { p: "¿En qué horarios puedo estudiar?", r: "Hay formación todos los días, en jornadas de mañana, tarde y noche." },
-  { p: "¿Cómo verifico un certificado?", r: "En la sección de certificados ingresa el número de cédula o el código del certificado." },
-  { p: "¿Tienen cursos virtuales?", r: "Sí. En el campus virtual hay más de 20 cursos de seguridad y salud en el trabajo que puedes hacer a tu ritmo." },
+  { p: "¿Cómo verifico un certificado?", r: "En la pestaña Certificados escribe el código impreso en el certificado o escanea su código QR." },
+  { p: "¿Tienen cursos virtuales?", r: "Sí. El campus virtual tiene 50 cursos de seguridad y salud en el trabajo. El instituto aprueba tu usuario y te matricula en el curso, de forma individual o por tu empresa." },
 ];

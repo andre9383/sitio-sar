@@ -6,12 +6,12 @@
 defined('ABSPATH') || exit;
 
 $sar_enlaces = [
-	'#programas'    => __('Programas', 'sar-moderno'),
-	'#mineria'      => __('Minería', 'sar-moderno'),
-	'#virtual'      => __('Cursos virtuales', 'sar-moderno'),
-	'#certificados' => __('Certificados', 'sar-moderno'),
-	'#sedes'        => __('Sedes', 'sar-moderno'),
-	'#preguntas'    => __('Preguntas', 'sar-moderno'),
+	sar_url_pagina('institucion', '#inicio')         => __('Institución', 'sar-moderno'),
+	home_url('/#programas')                          => __('Carreras técnicas', 'sar-moderno'),
+	home_url('/#virtual')                            => __('Cursos y diplomados', 'sar-moderno'),
+	sar_opcion('url_certificados')                   => __('Certificados', 'sar-moderno'),
+	sar_opcion('url_pqrsd')                          => __('PQRSD', 'sar-moderno'),
+	sar_url_pagina('contactanos', '#sedes')          => __('Contáctanos', 'sar-moderno'),
 ];
 
 ?>
@@ -27,7 +27,7 @@ $sar_enlaces = [
 <?php wp_body_open(); ?>
 <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-acento focus:px-4 focus:py-2 focus:text-profundo"><?php esc_html_e('Saltar al contenido', 'sar-moderno'); ?></a>
 
-<header class="sticky top-0 z-40 border-b border-linea/70 bg-fondo/90 backdrop-blur-md">
+<header class="b-cabecera sticky top-0 z-40" data-cabecera>
 	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
 		<a href="<?php echo esc_url(home_url('/')); ?>" class="block shrink-0" aria-label="<?php echo esc_attr(get_bloginfo('name') . ', ' . __('inicio', 'sar-moderno')); ?>">
 			<?php
@@ -41,14 +41,18 @@ $sar_enlaces = [
 		</a>
 
 		<nav aria-label="<?php esc_attr_e('Principal', 'sar-moderno'); ?>" class="hidden lg:block">
-			<?php sar_menu('flex gap-6 text-[0.95rem]', 'font-semibold text-profundo/80 transition-colors hover:text-marca', $sar_enlaces); ?>
+			<?php sar_menu('flex gap-5 text-[0.92rem]', 'font-semibold text-profundo/80 transition-colors hover:text-marca', $sar_enlaces); ?>
 		</nav>
 
 		<div class="flex items-center gap-2">
+			<a href="<?php echo esc_url(sar_opcion('url_campus')); ?>" class="b-cabecera__campus">
+				<?php echo sar_icono('birrete', 'size-4'); ?>
+				<?php esc_html_e('Campus', 'sar-moderno'); ?>
+			</a>
 			<a href="<?php echo esc_url(sar_whatsapp(__('Hola, quiero información sobre los programas del Instituto SAR.', 'sar-moderno'))); ?>" target="_blank" rel="noopener"
-				class="hidden items-center gap-2 rounded-full bg-acento px-4 py-2 text-sm font-bold text-profundo transition-transform hover:-translate-y-0.5 sm:inline-flex">
+				class="b-cabecera__wa hidden items-center gap-2 sm:inline-flex">
 				<?php echo sar_icono('whatsapp', 'size-4'); ?>
-				<?php esc_html_e('Escribir por WhatsApp', 'sar-moderno'); ?>
+				<?php esc_html_e('WhatsApp', 'sar-moderno'); ?>
 			</a>
 			<button type="button" data-abrir-menu aria-controls="menu-movil" aria-expanded="false"
 				class="inline-flex size-11 items-center justify-center rounded-full text-profundo hover:bg-marca-claro lg:hidden"
@@ -59,7 +63,7 @@ $sar_enlaces = [
 	</div>
 </header>
 
-<dialog id="menu-movil" class="menu-movil m-0 ml-auto h-dvh max-h-none w-[85vw] max-w-sm bg-fondo p-6 text-profundo backdrop:bg-black/50">
+<dialog id="menu-movil" class="menu-movil m-0 ml-auto h-dvh max-h-none w-[85vw] max-w-sm bg-white p-6 text-profundo backdrop:bg-black/50">
 	<div class="flex items-center justify-between">
 		<p class="font-display text-2xl font-bold"><?php esc_html_e('Menú', 'sar-moderno'); ?></p>
 		<button type="button" data-cerrar-menu class="inline-flex size-11 items-center justify-center rounded-full hover:bg-marca-claro" aria-label="<?php esc_attr_e('Cerrar menú', 'sar-moderno'); ?>">

@@ -32,6 +32,8 @@ $sar_creditos = get_page_by_path('creditos');
 			<?php wp_nav_menu(['theme_location' => 'pie', 'container' => false, 'menu_class' => 'space-y-3 text-sm [&_a:hover]:text-acento', 'depth' => 1]); ?>
 		<?php else : ?>
 			<ul class="space-y-3 text-sm">
+				<li><a class="hover:text-acento" href="<?php echo esc_url(sar_url_pagina('institucion', '#inicio')); ?>"><?php esc_html_e('Institución', 'sar-moderno'); ?></a></li>
+				<li><a class="hover:text-acento" href="<?php echo esc_url(sar_url_pagina('contactanos', '#sedes')); ?>"><?php esc_html_e('Contáctanos', 'sar-moderno'); ?></a></li>
 				<li><a class="hover:text-acento" href="<?php echo esc_url(sar_opcion('url_pqrsd')); ?>"><?php esc_html_e('Peticiones, quejas y reclamos (PQRSD)', 'sar-moderno'); ?></a></li>
 				<li><a class="hover:text-acento" href="<?php echo esc_url(sar_opcion('url_campus')); ?>"><?php esc_html_e('Campus virtual', 'sar-moderno'); ?></a></li>
 				<li><a class="hover:text-acento" href="<?php echo esc_url(sar_opcion('url_certificados')); ?>"><?php esc_html_e('Verificar certificado', 'sar-moderno'); ?></a></li>

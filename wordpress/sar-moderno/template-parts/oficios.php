@@ -11,10 +11,11 @@ if (!$areas) {
 	return;
 }
 ?>
-<section aria-labelledby="t-oficios" class="bg-profundo py-20 text-white sm:py-24">
+<section aria-labelledby="t-oficios" class="b-oficios py-20 sm:py-24">
 	<div class="mx-auto max-w-6xl px-4 sm:px-6">
-		<h2 id="t-oficios" class="text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold"><?php esc_html_e('¿En qué quieres formarte?', 'sar-moderno'); ?></h2>
-		<p class="mt-2 max-w-[60ch] text-white/90"><?php esc_html_e('Elige un área para ver sus programas.', 'sar-moderno'); ?></p>
+		<p class="b-sobretitulo revelar"><?php esc_html_e('Formación presencial', 'sar-moderno'); ?></p>
+		<h2 id="t-oficios" class="revelar text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold"><?php esc_html_e('¿En qué quieres formarte?', 'sar-moderno'); ?></h2>
+		<p class="revelar mt-2 max-w-[60ch] text-gris"><?php esc_html_e('Elige un área para ver sus programas.', 'sar-moderno'); ?></p>
 
 		<ul class="mt-10 grid grid-flow-dense auto-rows-[190px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:grid-cols-4">
 			<?php foreach ($areas as $i => $area) :
@@ -24,7 +25,7 @@ if (!$areas) {
 				?>
 				<li class="revelar <?php echo $grande ? 'col-span-2 md:row-span-2' : ''; ?>" style="--retraso: <?php echo esc_attr((string) (($i % 4) * 60)); ?>ms">
 					<a href="<?php echo esc_url(get_term_link($area)); ?>" data-elegir-area="<?php echo esc_attr($area->slug); ?>"
-						class="group relative block h-full w-full overflow-hidden rounded-2xl bg-marca text-left ring-1 ring-white/10 transition-shadow hover:shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)]">
+						class="group relative block h-full w-full overflow-hidden rounded-2xl bg-marca text-left b-oficio">
 						<?php if ($foto) : ?>
 							<img src="<?php echo esc_url($foto['url']); ?>" alt="<?php echo esc_attr($foto['alt']); ?>" loading="lazy" decoding="async"
 								class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
