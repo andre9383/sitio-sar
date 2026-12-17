@@ -3,9 +3,9 @@
    Usa las mismas reglas del campus (core.mjs): validación, radicados, códigos y sesiones. */
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
-import { manejar } from "./core.mjs";
-import { TIPOS, RESOLUCIONES, tipoPorTexto, nombreDepto, deptoCodigo, municipioCodigo } from "./radicados.mjs";
-import COLOMBIA from "./colombia.mjs";
+import { manejar } from "../sar/core.mjs";
+import { TIPOS, RESOLUCIONES, tipoPorTexto, nombreDepto, deptoCodigo, municipioCodigo } from "../sar/radicados.mjs";
+import COLOMBIA from "../sar/colombia.mjs";
 
 const CAB = {
   "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff",
