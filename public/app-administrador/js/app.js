@@ -630,7 +630,7 @@
     pantalla(`
       <section class="tarjeta tarjeta--plana"><p class="peq" style="margin:0">El certificado toma el radicado en este orden: <b>1)</b> el elegido a mano, <b>2)</b> el del <b>curso</b>, <b>3)</b> el del <b>área</b>, <b>4)</b> el del <b>tipo de formación</b>. Siempre respeta el departamento.</p></section>
       <a class="btn btn--primario btn--bloque" href="#res/nueva" style="margin-bottom:14px">${ICO.mas} Agregar resolución</a>
-      <div class="lista">${R.resoluciones.map(r => `<a class="item" href="#res/${esc(r.id)}"><span class="item__ico">${ICO.sello}</span><span class="item__txt"><b>${esc(r.nombre)}</b><small>${esc(r.radicado)} · ${esc(r.sede)}</small><small>${esc(alcanceRes(r, R))} · ${esc(r.deptos.length ? r.deptos.map(L.nombreDepto).join(", ") : "Todo el país")}</small></span>${r.activa === false ? '<span class="estado estado--anulado">Inactiva</span>' : '<span class="estado estado--aprobado">Activa</span>'}</a>`).join("") || `<div class="vacio">${ICO.vacio}<p>No hay resoluciones.</p></div>`}</div>`, { titulo: "Resoluciones", atras: true, menu: "ajustes" });
+      <div class="lista">${R.resoluciones.map(r => `<a class="item item--res" href="#res/${esc(r.id)}"><span class="item__ico">${ICO.sello}</span><span class="item__txt"><b>${esc(r.nombre)}</b><small>${esc(r.radicado)} · ${esc(r.sede)}</small><small>${esc(alcanceRes(r, R))} · ${esc(r.deptos.length ? r.deptos.map(L.nombreDepto).join(", ") : "Todo el país")}</small></span>${r.activa === false ? '<span class="estado estado--anulado">Inactiva</span>' : '<span class="estado estado--aprobado">Activa</span>'}</a>`).join("") || `<div class="vacio">${ICO.vacio}<p>No hay resoluciones.</p></div>`}</div>`, { titulo: "Resoluciones", atras: true, menu: "ajustes" });
   }
   async function vResolucion(id) {
     const h = location.hash; cargando(true); let cfg;
@@ -674,7 +674,18 @@
     const f = $("#f-res", v);
     f.elements.radicado.addEventListener("input", () => { $("#r-imp", v).textContent = L.impreso(f.elements.radicado.value) || "—"; });
     const sin = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    $("#r-buscar", v).addEventListener("input", e => { const t = sin(e.target.value); $$("#r-cursos label", v).forEach(l => { l.style.display = t && !sin(l.textContent).includes(t) ? "none" : ""; }); });
+    $("#r-buscar", v).addEventListener("input", e => {
+      const t = sin(e.target.value);
+      $$("#r-cursos label", v).forEach(l => { l.style.display = t && !sin(l.textContent).includes(t) ? "none" : ""; });
+      // Oculta los títulos de área que se quedaron sin cursos visibles.
+      $$("#r-cursos .checks__t", v).forEach(h => { let n = h.nextElementSibling, hay = false; while (n && n.tagName === "LABEL") { if (n.style.display !== "none") hay = true; n = n.nextElementSibling; } h.style.display = hay ? "" : "none"; });
+    });
+    // Cuenta en vivo lo marcado en cada lista plegable.
+    $$("details.plegable", v).forEach(d => d.addEventListener("change", () => {
+      const sm = $("summary small", d); if (!sm || sm.id === "r-ndep") return;
+      const n = $$("input:checked", d).length, esArea = !!$("input[name=areas]", d);
+      sm.textContent = "(" + n + (esArea ? (n === 1 ? " marcada)" : " marcadas)") : (n === 1 ? " marcado)" : " marcados)"));
+    }));
     $$("input[name=deptos]", f).forEach(i => i.addEventListener("change", () => { const l = $$("input[name=deptos]:checked", f).map(x => L.nombreDepto(x.value)); $("#r-ndep", v).textContent = "(" + (l.join(", ") || "todo el país") + ")"; }));
     const marcados = n => $$(`input[name=${n}]:checked`, f).map(i => i.value);
     f.addEventListener("submit", async e => {
