@@ -481,7 +481,8 @@
         const fv = r.fecha_vencimiento; r.vence = norm(fv) || fv instanceof Date || typeof fv === "number" ? parseDate(fv) : null;
         if (norm(fv) && !r.vence) r.err.push("Fecha de vencimiento inválida");
         if (!r.vence && r.fecha && vig && !norm(fv)) { r.vence = masMeses(r.fecha, vig); r.warn.push(`Vence calculado (+${vig} meses)`); }
-        if (r.vence && r.fecha && r.vence < r.fecha) r.err.push("Vence antes de la expedición");
+        const migr = norm(r.origen).toLowerCase() === "migracion";
+        if (r.vence && r.fecha && r.vence < r.fecha) (migr ? r.warn : r.err).push("Vence antes de la expedición");
         if (/Ã|Â|�/.test(r.nombre_completo + r.curso + r.empresa)) r.err.push("Tildes dañadas (guarde como .xlsx o CSV UTF-8)");
         if (r.intensidad_horas && !/^\d{1,4}$/.test(r.intensidad_horas)) r.warn.push("Horas no numéricas");
         if (!r.programa) r.warn.push("Sin programa (se usa el de Ajustes)");
@@ -493,7 +494,7 @@
           // Columna opcional «resolucion» (código, nombre o número); vacía = automática por curso, área o tipo.
           const rt = norm(r.resolucion), nn = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
           r.resElegida = ""; if (rt) { const z = window.SARP_RES.resoluciones.find(q => q.id === rt.toLowerCase() || nn(q.nombre) === nn(rt) || q.radicado.replace(/\s+/g, "") === rt.replace(/\s+/g, "")); if (z) r.resElegida = z.id; else r.err.push("No existe la resolución: " + rt); }
-          const x = L.resolucionPara(window.SARP_RES, r.tipo, r.dep, { curso: r.curso, resolucion: r.resElegida }); r.res = x.res || null; if (x.error) r.err.push(x.error); }
+          const x = L.resolucionPara(window.SARP_RES, r.tipo, r.dep, { curso: r.curso, resolucion: r.resElegida }); r.res = x.res || null; if (x.error) (migr ? r.warn : r.err).push(migr ? "Histórico sin departamento: radicado por defecto" : x.error); }
         if (r.codigo && codigos.has(r.codigo)) r.warn.push($("sar-upd").checked ? "Ya existe: se actualizará" : "Ya existe: se omitirá");
         const k = r.codigo || r.numero_documento + "|" + r.curso.toLowerCase() + "|" + ymd(r.fecha);
         if (seen.has(k)) r.err.push("Duplicado con fila " + seen.get(k)); else seen.set(k, r._fila);
