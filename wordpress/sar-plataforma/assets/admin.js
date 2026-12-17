@@ -74,3 +74,20 @@
   });
   pintar();
 })(jQuery);
+
+/* Resoluciones: buscador de cursos y vista previa del radicado impreso. */
+(function () {
+  document.querySelectorAll("input[data-filtrar]").forEach(function (q) {
+    q.addEventListener("input", function () {
+      var t = q.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      document.querySelectorAll(q.dataset.filtrar).forEach(function (l) {
+        l.style.display = !t || l.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").indexOf(t) >= 0 ? "" : "none";
+      });
+    });
+  });
+  var rad = document.getElementById("r-radicado"), imp = document.getElementById("r-impreso");
+  if (rad && imp) rad.addEventListener("input", function () {
+    var g = rad.value.trim().split(/\s+/).filter(Boolean), u = g.length > 1 ? g.pop() : "";
+    imp.textContent = g.length ? "-" + g.join("").replace(/^-+/, "") + (u ? "-" + u : "") : "—";
+  });
+})();

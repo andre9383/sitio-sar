@@ -63,6 +63,7 @@ function sarp_solicitar_certificado( $uid, $curso_id, $matricula, $nota ) {
 		'municipio'      => get_user_meta( $uid, 'sar_municipio', true ) ? get_user_meta( $uid, 'sar_municipio', true ) : ( $emp ? $emp->municipio : '' ),
 		'programa'       => $meta['programa'],
 		'curso'          => get_the_title( $curso_id ),
+		'curso_id'       => $curso_id,
 	);
 	if ( is_wp_error( sarp_aplicar_resolucion( $lugar ) ) ) {
 		// Sin radicado válido para ese departamento: queda pendiente y el administrador lo corrige al revisar.

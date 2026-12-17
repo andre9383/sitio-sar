@@ -4,7 +4,7 @@
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import { manejar } from "../sar/core.mjs";
-import { TIPOS, RESOLUCIONES, tipoPorTexto, nombreDepto, deptoCodigo, municipioCodigo } from "../sar/radicados.mjs";
+import { tipoPorTexto, nombreDepto, deptoCodigo, municipioCodigo } from "../sar/radicados.mjs";
 import COLOMBIA from "../sar/colombia.mjs";
 
 const CAB = {
@@ -25,13 +25,22 @@ async function core(almacen, accion, datos, token) {
   if (r.status !== 200) throw new ErrApi(r.body.error || "Error", r.status === 401 ? 401 : r.status === 403 ? 403 : r.status === 404 ? 404 : 422);
   return r.body;
 }
-const impresoDefecto = a => ({ mintrabajo: a.mintrabajo, ciudad: a.ciudad });
 
 function certApp(k, base) {
   return { ...k, id: num(k.id), departamento_nombre: nombreDepto(k.departamento), municipio_nombre: nomMun(k.departamento, k.municipio), verificar: base + "/certificados/?codigo=" + encodeURIComponent(k.codigo) };
 }
 function cursoApp(c) {
-  return { id: num(c.id), titulo: c.titulo, nombre_cert: String(c.titulo || "").toUpperCase(), codigo: c.codigo_curso || "", horas: String(c.horas || ""), programa: c.programa || "", vigencia: c.vigencia || 12, tipo_formacion: c.tipo_formacion || tipoPorTexto((c.programa || "") + " " + (c.titulo || "")) };
+  return { id: num(c.id), titulo: c.titulo, nombre_cert: String(c.titulo || "").toUpperCase(), codigo: c.codigo_curso || "", horas: String(c.horas || ""), programa: c.programa || "", vigencia: c.vigencia || 12, tipo_formacion: c.tipo_formacion || tipoPorTexto((c.programa || "") + " " + (c.titulo || "")), area: c.area || "Otros cursos" };
+}
+// Resoluciones con los cursos en números (como los ve la app) y de vuelta a los IDs del prototipo.
+function radApp(R) {
+  return { ...R, cursos: R.cursos.map(c => ({ ...c, id: num(c.id) })), resoluciones: R.resoluciones.map(r => ({ ...r, cursos: r.cursos.map(num) })) };
+}
+function resDesdeApp(c, D) {
+  const d = {};
+  for (const k of ["nombre", "radicado", "sede", "programa", "tipo", "deptos", "areas", "activa"]) if (c[k] !== undefined) d[k] = c[k];
+  if (Array.isArray(c.cursos)) d.cursos = c.cursos.map(n => (buscarId(D.cursos, n) || {}).id).filter(Boolean);
+  return d;
 }
 function empresaApp(e) { return { id: num(e.id), nombre: e.nombre, nit: e.nit || "", arl: e.arl || "", sector: e.sector || "", departamento: e.departamento || "", municipio: e.municipio || "" }; }
 function estudianteApp(D, u) {
@@ -67,7 +76,7 @@ export async function atender(metodo, ruta, c, p, token, almacen, base) {
     const yo = (await core(almacen, "yo", {}, token)).usuario;
     return {
       usuario: { id: num(yo.id), nombre: yo.nombre }, ajustes: { inst: A.inst, pref: A.pref, programa: A.programa, vigencia: A.vigencia, mintrabajo: A.mintrabajo, ciudad: A.ciudad },
-      radicados: { tipos: TIPOS, resoluciones: RESOLUCIONES, defecto: impresoDefecto(A) },
+      radicados: radApp(D.radicados),
       tipos_documento: { CC: "cédula de ciudadanía", CE: "cédula de extranjería", TI: "tarjeta de identidad", PPT: "permiso por protección temporal", PEP: "permiso especial de permanencia", PA: "pasaporte" },
       verificar: base + "/certificados/", cursos: D.cursos.map(cursoApp), empresas: D.empresas.map(empresaApp)
     };
@@ -123,6 +132,12 @@ export async function atender(metodo, ruta, c, p, token, almacen, base) {
     const D2 = await core(almacen, "admin_estado", {}, token);
     const nom = { aprobado: "Aprobado", rechazado: "Rechazado", suspendido: "Suspendido", pendiente: "Pendiente de aprobación" };
     return { ok: true, msg: "Estado actualizado: " + nom[c.estado] + ".", estudiante: estudianteApp(D2, D2.usuarios.find(x => x.id === u.id)) };
+  }
+  if (ruta === "/resoluciones" && metodo === "GET") return radApp(D.radicados);
+  if ((m = ruta.match(/^\/resoluciones(?:\/([a-z0-9_]{1,36}))?(\/borrar)?$/)) && metodo === "POST") {
+    if (m[2]) { const r = await core(almacen, "res_borrar", { id: m[1] }, token); return { ok: true, msg: "Resolución borrada.", radicados: radApp(r.radicados) }; }
+    const r = await core(almacen, "res_guardar", { ...resDesdeApp(c, D), id: m[1] || "" }, token);
+    return { ok: true, msg: "Resolución guardada.", resolucion: radApp({ cursos: [], resoluciones: [r.resolucion] }).resoluciones[0], radicados: radApp(r.radicados) };
   }
   if (ruta === "/empresas" && metodo === "POST") {
     const r = await core(almacen, "empresa_guardar", { nombre: c.nombre, nit: c.nit, arl: c.arl, sector: c.sector }, token);

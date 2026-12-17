@@ -17,6 +17,7 @@ add_action( 'admin_menu', function () {
 	add_submenu_page( 'sar-campus', 'Talleres por revisar', 'Talleres por revisar', SARP_CAP, 'sar-talleres', 'sarp_p_talleres' );
 	add_submenu_page( 'sar-campus', 'Certificados', 'Certificados', SARP_CAP, 'sar-certificados', 'sarp_p_certificados' );
 	add_submenu_page( 'sar-campus', 'Carga masiva de certificados', 'Carga masiva (Excel)', SARP_CAP, 'sar-carga', 'sarp_p_carga' );
+	add_submenu_page( 'sar-campus', 'Resoluciones MinTrabajo', 'Resoluciones', 'manage_options', 'sar-resoluciones', 'sarp_p_resoluciones' );
 	add_submenu_page( 'sar-campus', 'Ajustes del campus', 'Ajustes', 'manage_options', 'sar-ajustes', 'sarp_p_ajustes' );
 }, 9 );
 
@@ -276,31 +277,13 @@ function sarp_p_ajustes() {
 		printf( '<tr><th><label for="a-%1$s">%2$s</label></th><td><input type="%5$s" class="regular-text" id="a-%1$s" name="%1$s" value="%3$s"><p class="description">%4$s</p></td></tr>', esc_attr( $k ), esc_html( $lab ), esc_attr( $s[ $k ] ), esc_html( $help ), esc_attr( $type ) );
 	};
 	echo '<tr><th colspan="2"><h2>Certificado</h2></th></tr>';
-	$f( 'mintrabajo', 'Código MINTRABAJO para otros cursos', 'Se usa solo en cursos que no son de alturas ni de minería (esos toman su radicado automáticamente, ver la tabla de abajo).' );
+	$f( 'mintrabajo', 'Código MINTRABAJO para otros cursos', 'Se usa solo en cursos que no tienen resolución asignada (ver Campus SAR › Resoluciones).' );
 	$f( 'ciudad', 'Ciudad para otros cursos', 'Texto después de la fecha de vencimiento en cursos sin radicado especial (formato institucional: Yopal Casanare).' );
 	$f( 'pref', 'Prefijo del código de verificación', 'Los códigos nuevos siguen la numeración: SAR10001, SAR10002…' );
 	$f( 'vigencia', 'Vigencia por defecto (meses)', '0 = sin fecha de vencimiento.', 'number' );
 	$f( 'programa', 'Programa por defecto', 'Lo que va después del texto fijo «PROGRAMA DE FORMACION :». Ejemplo: TRABAJO EN ALTURAS' );
 	$f( 'inst', 'Nombre de la institución', 'Aparece en la consulta pública.' );
-	echo '<tr><th colspan="2"><h2>Radicados MinTrabajo</h2><p class="description" style="font-weight:normal">El certificado toma solo el radicado según el tipo de formación y el departamento. Corrija aquí si cambia un número o una sede. Se imprime así: «08SE 2025 220000 0000 11365» → «-08SE20252200000000-11365».</p></th></tr>';
-	echo '<tr><td colspan="2"><table class="widefat striped sarp-res"><thead><tr><th>Radicado</th><th>Número (con espacios, como en el oficio)</th><th>Sede que se imprime</th><th>Programa</th><th>Departamentos donde aplica</th></tr></thead><tbody>';
-	foreach ( sarp_resoluciones() as $k => $r ) {
-		echo '<tr><td><b>' . esc_html( $r['nombre'] ) . '</b><br><small>Se imprime: <code>' . esc_html( $r['impreso'] ) . '</code></small></td>';
-		echo '<td><input class="regular-text" name="res[' . esc_attr( $k ) . '][radicado]" value="' . esc_attr( $r['radicado'] ) . '" maxlength="60"></td>';
-		echo '<td><input name="res[' . esc_attr( $k ) . '][sede]" value="' . esc_attr( $r['sede'] ) . '" maxlength="80"></td>';
-		echo '<td><input name="res[' . esc_attr( $k ) . '][programa]" value="' . esc_attr( $r['programa'] ) . '" maxlength="150"></td><td>';
-		if ( 'alturas' === $r['tipo'] ) {
-			echo 'Todo el país';
-		} else {
-			echo '<select name="res[' . esc_attr( $k ) . '][deptos][]" multiple size="4">';
-			foreach ( sarp_colombia() as $x ) {
-				echo '<option value="' . esc_attr( $x['c'] ) . '"' . ( in_array( $x['c'], $r['deptos'], true ) ? ' selected' : '' ) . '>' . esc_html( $x['d'] ) . '</option>';
-			}
-			echo '</select>';
-		}
-		echo '</td></tr>';
-	}
-	echo '</tbody></table></td></tr>';
+	echo '<tr><th colspan="2"><h2>Radicados MinTrabajo</h2><p class="description" style="font-weight:normal">Las resoluciones (radicados) se crean, corrigen y asignan a cursos o áreas en <a href="' . esc_url( admin_url( 'admin.php?page=sar-resoluciones' ) ) . '">Campus SAR › Resoluciones</a>.</p></th></tr>';
 	echo '<tr><th colspan="2"><h2>App Android del administrador</h2></th></tr>';
 	printf( '<tr><th>Conexión de la app</th><td><label><input type="checkbox" name="api_activa" value="1" %s> Permitir que la app del administrador se conecte a esta plataforma</label><p class="description">Dirección que se escribe en la app: <code>%s</code></p></td></tr>', checked( 1, (int) $s['api_activa'], false ), esc_html( home_url( '/' ) ) );
 	$f( 'api_dias', 'Días que dura la sesión en la app', 'Pasado ese tiempo la app pide de nuevo usuario y contraseña.', 'number' );
@@ -342,21 +325,5 @@ add_action( 'admin_post_sarp_ajustes', function () {
 		'api_activa'       => empty( $in['api_activa'] ) ? 0 : 1,
 		'api_dias'         => max( 1, min( 365, absint( $in['api_dias'] ?? 30 ) ) ),
 	) );
-	$res = array();
-	foreach ( sarp_resoluciones_fabrica() as $k => $r ) {
-		$x         = isset( $in['res'][ $k ] ) && is_array( $in['res'][ $k ] ) ? $in['res'][ $k ] : array();
-		$res[ $k ] = array(
-			'radicado' => sarp_txt( preg_replace( '/[^A-Za-z0-9 \-]/', '', (string) ( $x['radicado'] ?? '' ) ), 60 ),
-			'sede'     => sarp_txt( $x['sede'] ?? '', 80 ),
-			'programa' => sarp_txt( $x['programa'] ?? '', 150 ),
-		);
-		if ( 'alturas' !== $r['tipo'] ) {
-			$res[ $k ]['deptos'] = array_values( array_filter( array_map( 'sarp_depto_codigo', isset( $x['deptos'] ) && is_array( $x['deptos'] ) ? $x['deptos'] : array() ) ) );
-			if ( ! $res[ $k ]['deptos'] ) {
-				$res[ $k ]['deptos'] = $r['deptos']; // nunca queda vacío (sería «todo el país»)
-			}
-		}
-	}
-	update_option( 'sarp_resoluciones', $res, false );
 	sarp_admin_volver( 'sar-ajustes', array( 'msg' => 'Ajustes guardados.' ) );
 } );

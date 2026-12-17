@@ -192,3 +192,18 @@ select:disabled { background: var(--fondo-2); }
   .tipos { grid-template-columns: repeat(4, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Resoluciones MinTrabajo */
+.interruptor { display: flex; gap: 10px; align-items: center; margin-top: 6px; font-size: 15px; }
+.interruptor input { width: 22px; height: 22px; accent-color: var(--verde); }
+.plegable { border: 1px solid var(--borde, #e3e8e5); border-radius: 14px; padding: 4px 14px; margin: 10px 0; background: #fff; }
+.plegable summary { cursor: pointer; padding: 10px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.plegable summary::after { content: "▾"; color: var(--gris); }
+.plegable[open] summary::after { content: "▴"; }
+.plegable summary small { color: var(--gris); font-weight: 400; text-align: right; }
+.checks { display: grid; gap: 2px; max-height: 320px; overflow: auto; padding-bottom: 10px; }
+.checks--2 { grid-template-columns: 1fr 1fr; }
+.checks label { display: flex; gap: 10px; align-items: flex-start; padding: 7px 2px; font-size: 14px; line-height: 1.35; }
+.checks input { width: 20px; height: 20px; flex: none; accent-color: var(--verde); margin-top: 1px; }
+.checks__t { margin: 10px 0 2px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--verde); }
+.item__txt small + small { white-space: normal; }

@@ -25,6 +25,8 @@
     pdf: '<svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>',
     compartir: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
     ok: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
+    mas: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    sello: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/><path d="M9.5 9l1.8 1.8L15 7.5"/></svg>',
     vacio: '<svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M4 7l3-4h10l3 4M9 12h6"/></svg>'
   };
 
@@ -90,7 +92,7 @@
           <button class="btn btn--primario btn--bloque" type="submit">${ICO.ok} Probar y guardar</button>
           <ul class="pasos-url">
             <li>Debe empezar por https:// (con certificado de seguridad).</li>
-            <li>En su WordPress debe estar activo el plugin «SAR Plataforma» 3.1.</li>
+            <li>En su WordPress debe estar activo el plugin «SAR Plataforma» 3.2 o superior.</li>
             <li>¿Aún no tiene hosting? Escriba <b>demo</b> para conocer la app con datos de ejemplo.</li>
           </ul>
         </form>
@@ -154,6 +156,7 @@
         <a class="acceso" href="#estudiantes/pendiente"><span class="ico">${ICO.est}</span>Aprobar estudiantes<small>Solicitudes de acceso</small></a>
         <a class="acceso" href="#codigo"><span class="ico">${ICO.llave}</span>Generar código<small>Código de verificación</small></a>
         <a class="acceso" href="#verificar"><span class="ico">${ICO.qr}</span>Verificar<small>Consultar un código</small></a>
+        <a class="acceso" href="#resoluciones"><span class="ico">${ICO.sello}</span>Resoluciones<small>Radicados por curso o área</small></a>
       </div>
       <h2 class="h2" style="margin:6px 0 10px">Últimos certificados</h2>
       <div class="lista" id="ultimos"><div class="esqueleto"></div></div>`, { titulo: "Inicio", menu: "inicio" });
@@ -222,6 +225,7 @@
           <div class="campo"><span>Departamento y municipio donde se realiza la formación</span>
             <div class="ubicacion"><select name="departamento" data-sar-depto><option value="">— Departamento —</option>${L.deptos().map(d => `<option value="${d.codigo}"${d.codigo === c.departamento ? " selected" : ""}>${esc(d.nombre)}</option>`).join("")}</select>
             <select name="municipio" data-sar-municipio data-valor="${esc(c.municipio)}"><option value="">— Municipio —</option></select></div></div>
+          <label class="campo"><span>Resolución MinTrabajo</span><select name="resolucion_elegida">${L.opcionesResolucion(cfg.radicados, String(c.resolucion || "").startsWith("m:") ? c.resolucion.slice(2) : "")}</select><small>Automática: se elige por el curso, el área o el tipo. <a href="#resoluciones">Administrar resoluciones</a></small></label>
           <div class="radicado" id="radicado"></div>
           <label class="campo"><span>MINTRABAJO (se imprime en el encabezado)</span><input name="mintrabajo" value="${esc(c.mintrabajo)}" maxlength="60"></label>
           <label class="campo"><span>Sede (se imprime después de las fechas)</span><input name="ciudad" value="${esc(c.ciudad)}" maxlength="80"></label>
@@ -283,20 +287,20 @@
     const datos = () => {
       const d = {}; ["codigo", "departamento", "municipio", "mintrabajo", "ciudad", "tipo_documento", "numero_documento", "nombre_completo", "programa", "curso", "codigo_curso", "intensidad_horas", "fecha_expedicion", "fecha_vencimiento", "empresa", "nit_empresa", "arl", "sector"].forEach(k => { d[k] = val(k).trim(); });
       ["nombre_completo", "programa", "curso", "empresa", "arl", "sector"].forEach(k => { d[k] = d[k].toUpperCase(); });
-      d.tipo_formacion = tipoSel(); return d;
+      d.tipo_formacion = tipoSel(); d.resolucion_elegida = val("resolucion_elegida"); return d;
     };
 
     // Radicado automático
     let manual = { mintrabajo: c.mintrabajo, ciudad: c.ciudad };
     const radicado = () => {
-      const { res, error } = L.resolucionPara(cfg.radicados, tipoSel(), val("departamento"));
+      const { res, error, por } = L.resolucionPara(cfg.radicados, tipoSel(), val("departamento"), { curso: val("curso"), resolucion: val("resolucion_elegida") });
       const caja = $("#radicado", v), mi = f.elements.mintrabajo, ci = f.elements.ciudad;
       if (error) { caja.className = "radicado radicado--error"; caja.textContent = "⚠ " + error; mi.readOnly = ci.readOnly = true; return error; }
       if (res) {
         mi.value = res.impreso; ci.value = res.sede; mi.readOnly = ci.readOnly = true;
         const pr = f.elements.programa, conocidos = cfg.radicados.resoluciones.map(r => r.programa).concat(cfg.ajustes.programa || "");
         if (res.programa && (!pr.value || conocidos.includes(pr.value))) pr.value = res.programa;
-        caja.className = "radicado radicado--ok"; caja.innerHTML = `Radicado MinTrabajo aplicado<b>${esc(res.radicado)}</b><small>${esc(res.nombre)}</small>`;
+        caja.className = "radicado radicado--ok"; caja.innerHTML = `Radicado MinTrabajo aplicado<b>${esc(res.radicado)}</b><small>${esc(res.nombre)}${L.POR[por] ? " · " + esc(L.POR[por]) : ""}</small>`;
       } else {
         if (mi.readOnly) { mi.value = manual.mintrabajo || cfg.ajustes.mintrabajo; ci.value = manual.ciudad || cfg.ajustes.ciudad; }
         mi.readOnly = ci.readOnly = false;
@@ -308,6 +312,8 @@
     f.elements.ciudad.addEventListener("change", e => { if (!e.target.readOnly) manual.ciudad = e.target.value; });
     $$("input[name=tipo_formacion]", f).forEach(r => r.addEventListener("change", () => { radicado(); pintar(); }));
     f.elements.departamento.addEventListener("change", () => { radicado(); pintar(); });
+    f.elements.resolucion_elegida.addEventListener("change", () => { radicado(); pintar(); });
+    f.elements.curso.addEventListener("change", () => { radicado(); pintar(); });
 
     // Curso y empresa del catálogo
     $("#curso-cat", v).addEventListener("change", e => {
@@ -607,6 +613,86 @@
     });
   }
 
+  /* ---------- 8b. Resoluciones MinTrabajo ---------- */
+  function alcanceRes(r, R) {
+    const p = [];
+    if ((r.cursos || []).length) p.push(r.cursos.length === 1 ? "Curso: " + ((R.cursos || []).find(c => String(c.id) === String(r.cursos[0])) || {}).titulo : r.cursos.length + " cursos");
+    if ((r.areas || []).length) p.push("Área: " + r.areas.join(", "));
+    if (r.tipo) p.push(R.tipos[r.tipo]);
+    return p.join(" · ") || "Solo si se elige a mano";
+  }
+  async function vResoluciones() {
+    const h = location.hash; cargando(true); let cfg;
+    try { cfg = await cargarConfig(true); } catch (e) { cargando(false); fallo(e); return; }
+    cargando(false);
+    if (location.hash !== h) return; // la persona ya cambió de pantalla
+    const R = cfg.radicados;
+    pantalla(`
+      <section class="tarjeta tarjeta--plana"><p class="peq" style="margin:0">El certificado toma el radicado en este orden: <b>1)</b> el elegido a mano, <b>2)</b> el del <b>curso</b>, <b>3)</b> el del <b>área</b>, <b>4)</b> el del <b>tipo de formación</b>. Siempre respeta el departamento.</p></section>
+      <a class="btn btn--primario btn--bloque" href="#res/nueva" style="margin-bottom:14px">${ICO.mas} Agregar resolución</a>
+      <div class="lista">${R.resoluciones.map(r => `<a class="item" href="#res/${esc(r.id)}"><span class="item__ico">${ICO.sello}</span><span class="item__txt"><b>${esc(r.nombre)}</b><small>${esc(r.radicado)} · ${esc(r.sede)}</small><small>${esc(alcanceRes(r, R))} · ${esc(r.deptos.length ? r.deptos.map(L.nombreDepto).join(", ") : "Todo el país")}</small></span>${r.activa === false ? '<span class="estado estado--anulado">Inactiva</span>' : '<span class="estado estado--aprobado">Activa</span>'}</a>`).join("") || `<div class="vacio">${ICO.vacio}<p>No hay resoluciones.</p></div>`}</div>`, { titulo: "Resoluciones", atras: true, menu: "ajustes" });
+  }
+  async function vResolucion(id) {
+    const h = location.hash; cargando(true); let cfg;
+    try { cfg = await cargarConfig(); } catch (e) { cargando(false); fallo(e); return; }
+    cargando(false);
+    if (location.hash !== h) return;
+    const R = cfg.radicados, nueva = !id || id === "nueva";
+    const r = nueva ? { id: "", nombre: "", radicado: "", sede: "", programa: "", tipo: "", deptos: [], cursos: [], areas: [], activa: true } : R.resoluciones.find(x => x.id === id);
+    if (!r) { aviso("La resolución no existe.", "error"); return ir("resoluciones"); }
+    const porArea = {}; (R.cursos || cfg.cursos).forEach(c => (porArea[c.area || "Otros cursos"] = porArea[c.area || "Otros cursos"] || []).push(c));
+    const marcado = (lista, v) => (lista || []).map(String).includes(String(v)) ? " checked" : "";
+    const v = pantalla(`
+      <form id="f-res" novalidate>
+        <section class="tarjeta">
+          <div class="grupo-titulo"><span class="num">1</span><h2 class="h2">Datos del radicado</h2></div>
+          <label class="campo"><span>Nombre *</span><input name="nombre" value="${esc(r.nombre)}" maxlength="120" required placeholder="Ej.: Espacios confinados · sede Yopal"></label>
+          <label class="campo"><span>Número del radicado * (con espacios, como en el oficio)</span><input name="radicado" value="${esc(r.radicado)}" maxlength="60" required placeholder="08SE 2025 220000 0000 11365" autocapitalize="characters"><small>Se imprime: <b id="r-imp">${esc(r.impreso || "—")}</b></small></label>
+          <label class="campo"><span>Sede que se imprime *</span><input name="sede" value="${esc(r.sede)}" maxlength="80" required placeholder="Yopal Casanare"></label>
+          <label class="campo"><span>Programa de formación (opcional)</span><input name="programa" value="${esc(r.programa)}" maxlength="150" style="text-transform:uppercase"></label>
+          <label class="interruptor"><input type="checkbox" name="activa"${r.activa !== false ? " checked" : ""}> <span>Activa (se aplica en certificados nuevos)</span></label>
+        </section>
+        <section class="tarjeta">
+          <div class="grupo-titulo"><span class="num">2</span><h2 class="h2">¿A qué se aplica?</h2></div>
+          <p class="peq texto-gris" style="margin-top:0">Marque cursos, áreas o un tipo (puede combinar). Sin nada marcado solo se usa si la elige a mano.</p>
+          <label class="campo"><span>Tipo de formación</span><select name="tipo"><option value="">— Ninguno —</option>${Object.entries(R.tipos).filter(([k]) => k !== "otro").map(([k, t]) => `<option value="${k}"${k === r.tipo ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+          <details class="plegable"${(r.areas || []).length ? " open" : ""}><summary>Áreas completas <small>(${(r.areas || []).length} marcadas)</small></summary><div class="checks">${(R.areas || []).concat((r.areas || []).filter(a => !(R.areas || []).includes(a))).map(a => `<label><input type="checkbox" name="areas" value="${esc(a)}"${marcado(r.areas, a)}> ${esc(a)}</label>`).join("")}</div></details>
+          <details class="plegable"${(r.cursos || []).length ? " open" : ""}><summary>Cursos <small>(${(r.cursos || []).length} marcados)</small></summary>
+            <label class="buscar" style="margin:8px 0">${ICO.buscar}<input type="search" id="r-buscar" placeholder="Buscar curso"></label>
+            <div class="checks" id="r-cursos">${Object.entries(porArea).map(([a, cs]) => `<p class="checks__t">${esc(a)}</p>${cs.map(c => `<label><input type="checkbox" name="cursos" value="${esc(c.id)}"${marcado(r.cursos, c.id)}> ${esc(c.titulo)}</label>`).join("")}`).join("")}</div></details>
+        </section>
+        <section class="tarjeta">
+          <div class="grupo-titulo"><span class="num">3</span><h2 class="h2">Departamentos donde aplica</h2></div>
+          <p class="peq texto-gris" style="margin-top:0">Ninguno marcado = todo el país.</p>
+          <details class="plegable"${(r.deptos || []).length ? " open" : ""}><summary>Departamentos <small id="r-ndep">(${(r.deptos || []).length ? r.deptos.map(L.nombreDepto).join(", ") : "todo el país"})</small></summary><div class="checks checks--2">${L.deptos().map(d => `<label><input type="checkbox" name="deptos" value="${d.codigo}"${marcado(r.deptos, d.codigo)}> ${esc(d.nombre)}</label>`).join("")}</div></details>
+        </section>
+        <div class="acciones acciones-fijas">
+          <button class="btn btn--primario btn--bloque" type="submit">${ICO.ok} ${nueva ? "Crear resolución" : "Guardar cambios"}</button>
+          ${nueva ? "" : '<button class="btn btn--peligro btn--bloque" type="button" id="r-borrar">Borrar</button>'}
+        </div>
+      </form>`, { titulo: nueva ? "Nueva resolución" : "Resolución", atras: true, menu: "ajustes" });
+    const f = $("#f-res", v);
+    f.elements.radicado.addEventListener("input", () => { $("#r-imp", v).textContent = L.impreso(f.elements.radicado.value) || "—"; });
+    const sin = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    $("#r-buscar", v).addEventListener("input", e => { const t = sin(e.target.value); $$("#r-cursos label", v).forEach(l => { l.style.display = t && !sin(l.textContent).includes(t) ? "none" : ""; }); });
+    $$("input[name=deptos]", f).forEach(i => i.addEventListener("change", () => { const l = $$("input[name=deptos]:checked", f).map(x => L.nombreDepto(x.value)); $("#r-ndep", v).textContent = "(" + (l.join(", ") || "todo el país") + ")"; }));
+    const marcados = n => $$(`input[name=${n}]:checked`, f).map(i => i.value);
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const d = { nombre: f.elements.nombre.value.trim(), radicado: f.elements.radicado.value.trim(), sede: f.elements.sede.value.trim(), programa: f.elements.programa.value.trim().toUpperCase(), tipo: f.elements.tipo.value, activa: f.elements.activa.checked, cursos: marcados("cursos").map(x => isNaN(+x) ? x : +x), areas: marcados("areas"), deptos: marcados("deptos") };
+      if (!d.nombre || !d.radicado || !d.sede) return aviso("Complete el nombre, el número del radicado y la sede.", "error");
+      await ocupado(e.submitter, async () => {
+        try { const j = await Api.post("/resoluciones" + (nueva ? "" : "/" + r.id), d); await cargarConfig(true); aviso(j.msg || "Resolución guardada."); ir("resoluciones"); }
+        catch (err) { fallo(err); }
+      });
+    });
+    const bb = $("#r-borrar", v);
+    if (bb) bb.addEventListener("click", async e => {
+      if (!confirm("¿Borrar la resolución «" + r.nombre + "»? Los certificados ya emitidos no cambian.")) return;
+      await ocupado(e.currentTarget, async () => { try { await Api.post("/resoluciones/" + r.id + "/borrar"); await cargarConfig(true); aviso("Resolución borrada."); ir("resoluciones"); } catch (err) { fallo(err); } });
+    });
+  }
+
   /* ---------- 9. Ajustes ---------- */
   function vAjustes() {
     const u = Api.usuario || {};
@@ -618,6 +704,11 @@
         <p class="peq texto-gris" style="margin:10px 0 0">Si cambia de hosting o de dominio, escriba aquí la nueva dirección. Al cambiarla se cierra la sesión.</p>
       </section>
       <section class="tarjeta">
+        <span class="ceja">Radicados MinTrabajo</span>
+        <p class="peq texto-gris" style="margin:8px 0 12px">Cree o corrija las resoluciones y asígnelas a cursos, áreas o tipos de formación.</p>
+        <a class="btn btn--suave btn--bloque" href="#resoluciones">Resoluciones</a>
+      </section>
+      <section class="tarjeta">
         <span class="ceja">Sesión</span>
         <dl class="datos" style="margin:10px 0 12px"><dt>Usuario</dt><dd>${esc(u.nombre || "—")}</dd><dt>Ingreso como</dt><dd>${esc(u.usuario || "—")}</dd></dl>
         <button class="btn btn--borde btn--bloque" id="recargar">Actualizar cursos y empresas</button>
@@ -625,7 +716,7 @@
         ${Api.esDemo ? '<button class="btn btn--borde btn--bloque" id="reiniciar" style="margin-top:10px">Borrar los datos de la demostración</button>' : ""}
       </section>
       <section class="tarjeta tarjeta--plana" style="text-align:center">
-        <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.0 · Ingeniería & Servicios SAR<br>Conectada a la plataforma SAR (plugin «SAR Plataforma» 3.1)</p>
+        <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.1 · Ingeniería & Servicios SAR<br>Conectada a la plataforma SAR (plugin «SAR Plataforma» 3.2 o superior)</p>
       </section>`, { titulo: "Ajustes", menu: "ajustes" });
     $("#recargar", v).addEventListener("click", async e => ocupado(e.currentTarget, async () => { try { await cargarConfig(true); aviso("Datos actualizados."); } catch (err) { fallo(err); } }));
     $("#salir", v).addEventListener("click", async e => { if (!confirm("¿Cerrar la sesión en este teléfono?")) return; await ocupado(e.currentTarget, () => Api.salir()); config = null; ir("ingreso"); });
@@ -648,6 +739,8 @@
       case "est": return arg === "nuevo" ? vEstudianteNuevo() : vEstudiante(+arg);
       case "empresa": return vEmpresaNueva();
       case "verificar": return vVerificar();
+      case "resoluciones": return vResoluciones();
+      case "res": return vResolucion(arg);
       case "ajustes": return vAjustes();
       default: return vInicio();
     }

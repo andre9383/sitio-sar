@@ -61,25 +61,182 @@ function sarp_resoluciones_fabrica() {
 	);
 }
 
-/** Radicados vigentes (los de fábrica con las correcciones guardadas en Ajustes). */
+/**
+ * Resoluciones (radicados) vigentes, editables por el administrador en Campus SAR › Resoluciones o desde la app.
+ * Cada una: id, nombre, tipo (tipo de formación o ''), radicado, sede, programa, deptos (códigos DANE; vacío = todo
+ * el país), cursos (IDs de cursos), areas (nombres de áreas del catálogo), activa. Se guardan en la opción
+ * sarp_resoluciones_lista; la primera vez se arman con las 4 de fábrica y las correcciones antiguas de Ajustes.
+ */
 function sarp_resoluciones() {
-	$fab = sarp_resoluciones_fabrica();
-	$gua = get_option( 'sarp_resoluciones', array() );
-	foreach ( $fab as $k => $r ) {
-		if ( isset( $gua[ $k ] ) && is_array( $gua[ $k ] ) ) {
-			foreach ( array( 'radicado', 'sede', 'programa' ) as $c ) {
-				if ( ! empty( $gua[ $k ][ $c ] ) ) {
-					$fab[ $k ][ $c ] = $gua[ $k ][ $c ];
+	$lista = get_option( 'sarp_resoluciones_lista', null );
+	if ( ! is_array( $lista ) ) {
+		$lista = array();
+		$gua   = get_option( 'sarp_resoluciones', array() );
+		foreach ( sarp_resoluciones_fabrica() as $k => $r ) {
+			if ( isset( $gua[ $k ] ) && is_array( $gua[ $k ] ) ) {
+				foreach ( array( 'radicado', 'sede', 'programa' ) as $c ) {
+					if ( ! empty( $gua[ $k ][ $c ] ) ) {
+						$r[ $c ] = $gua[ $k ][ $c ];
+					}
+				}
+				if ( isset( $gua[ $k ]['deptos'] ) && is_array( $gua[ $k ]['deptos'] ) ) {
+					$r['deptos'] = array_values( $gua[ $k ]['deptos'] );
 				}
 			}
-			if ( isset( $gua[ $k ]['deptos'] ) && is_array( $gua[ $k ]['deptos'] ) ) {
-				$fab[ $k ]['deptos'] = array_values( $gua[ $k ]['deptos'] );
-			}
+			$lista[] = array_merge( $r, array( 'id' => $k ) );
 		}
-		$fab[ $k ]['impreso'] = sarp_radicado_impreso( $fab[ $k ]['radicado'] );
-		$fab[ $k ]['id']      = $k;
 	}
-	return $fab;
+	$out = array();
+	foreach ( $lista as $r ) {
+		$r = sarp_resolucion_normal( $r );
+		if ( $r['id'] ) {
+			$out[ $r['id'] ] = $r;
+		}
+	}
+	return $out;
+}
+
+/** Deja una resolución con todos sus campos y tipos de dato correctos. */
+function sarp_resolucion_normal( $r ) {
+	$r    = is_array( $r ) ? $r : array();
+	$tipo = (string) ( $r['tipo'] ?? '' );
+	$n    = array(
+		'id'       => substr( preg_replace( '/[^a-z0-9_]/', '', strtolower( (string) ( $r['id'] ?? '' ) ) ), 0, 36 ),
+		'nombre'   => sarp_txt( $r['nombre'] ?? '', 120 ),
+		'tipo'     => ( isset( sarp_tipos_formacion()[ $tipo ] ) && 'otro' !== $tipo ) ? $tipo : '',
+		'radicado' => sarp_txt( preg_replace( '/[^A-Za-z0-9 \-]/', '', (string) ( $r['radicado'] ?? '' ) ), 60 ),
+		'sede'     => sarp_txt( $r['sede'] ?? '', 80 ),
+		'programa' => mb_strtoupper( sarp_txt( $r['programa'] ?? '', 150 ) ),
+		'deptos'   => array(),
+		'cursos'   => array(),
+		'areas'    => array(),
+		'activa'   => ! isset( $r['activa'] ) || ! empty( $r['activa'] ),
+	);
+	foreach ( (array) ( $r['deptos'] ?? array() ) as $c ) {
+		$c = sarp_depto_codigo( $c );
+		if ( $c && ! in_array( $c, $n['deptos'], true ) ) {
+			$n['deptos'][] = $c;
+		}
+	}
+	foreach ( (array) ( $r['cursos'] ?? array() ) as $c ) {
+		$c = (string) absint( $c );
+		if ( '0' !== $c && ! in_array( $c, $n['cursos'], true ) ) {
+			$n['cursos'][] = $c;
+		}
+	}
+	foreach ( (array) ( $r['areas'] ?? array() ) as $a ) {
+		$a = sarp_txt( $a, 120 );
+		if ( '' !== $a && ! in_array( $a, $n['areas'], true ) ) {
+			$n['areas'][] = $a;
+		}
+	}
+	$n['impreso'] = sarp_radicado_impreso( $n['radicado'] );
+	return $n;
+}
+
+/**
+ * Crea o actualiza una resolución (si trae un id existente) y la guarda. Devuelve la resolución o WP_Error.
+ */
+function sarp_resolucion_guardar( array $d ) {
+	$lista = sarp_resoluciones();
+	$id    = preg_replace( '/[^a-z0-9_]/', '', strtolower( (string) ( $d['id'] ?? '' ) ) );
+	if ( $id && ! isset( $lista[ $id ] ) ) {
+		return new WP_Error( 'no_existe', 'La resolución no existe.' );
+	}
+	if ( ! $id ) {
+		$id = 'r' . substr( md5( uniqid( '', true ) ), 0, 8 );
+	}
+	$r       = sarp_resolucion_normal( array_merge( $d, array( 'id' => $id ) ) );
+	$grupos  = preg_split( '/\s+/', trim( $r['radicado'] ) );
+	if ( ! $r['nombre'] ) {
+		return new WP_Error( 'nombre', 'Escriba un nombre para la resolución (por ejemplo: Espacios confinados · sede Yopal).' );
+	}
+	if ( count( array_filter( $grupos, 'strlen' ) ) < 2 ) {
+		return new WP_Error( 'radicado', 'Escriba el número del radicado con espacios, como aparece en el oficio (por ejemplo: 08SE 2025 220000 0000 11365).' );
+	}
+	if ( ! $r['sede'] ) {
+		return new WP_Error( 'sede', 'Escriba la sede (ciudad) que se imprime en el certificado.' );
+	}
+	$lista[ $id ] = $r;
+	sarp_resoluciones_guardar_lista( $lista );
+	return $r;
+}
+function sarp_resolucion_borrar( $id ) {
+	$lista = sarp_resoluciones();
+	if ( ! isset( $lista[ $id ] ) ) {
+		return new WP_Error( 'no_existe', 'La resolución no existe.' );
+	}
+	unset( $lista[ $id ] );
+	sarp_resoluciones_guardar_lista( $lista );
+	return true;
+}
+function sarp_resoluciones_guardar_lista( array $lista ) {
+	$g = array();
+	foreach ( $lista as $r ) {
+		unset( $r['impreso'] );
+		$g[] = $r;
+	}
+	update_option( 'sarp_resoluciones_lista', $g, false );
+}
+
+/** ID de una resolución a partir de su ID o de su nombre (columna «resolucion» del Excel). '' si no existe. */
+function sarp_resolucion_id_por_texto( $v ) {
+	$v = trim( (string) $v );
+	if ( '' === $v ) {
+		return '';
+	}
+	foreach ( sarp_resoluciones() as $k => $r ) {
+		if ( strtolower( $v ) === $k || sarp_norm_lugar( $v ) === sarp_norm_lugar( $r['nombre'] ) || preg_replace( '/\s+/', '', $v ) === preg_replace( '/\s+/', '', $r['radicado'] ) ) {
+			return $k;
+		}
+	}
+	return '';
+}
+
+/** Áreas de cursos que existen (catálogo + las escritas en los cursos). */
+function sarp_areas_cursos() {
+	$a = array_keys( sarp_catalogo() );
+	foreach ( sarp_cursos() as $c ) {
+		$a[] = sarp_area_curso( $c->ID );
+	}
+	return array_values( array_unique( array_filter( $a ) ) );
+}
+
+/** Cursos para elegir en el editor de resoluciones y para reconocer el curso de un certificado. */
+function sarp_cursos_resoluciones() {
+	static $l = null;
+	if ( null === $l ) {
+		$l = array();
+		foreach ( sarp_cursos() as $c ) {
+			$m   = sarp_curso_meta( $c->ID );
+			$l[] = array(
+				'id'          => (string) $c->ID,
+				'titulo'      => $c->post_title,
+				'nombre_cert' => $m['nombre_cert'] ? $m['nombre_cert'] : mb_strtoupper( $c->post_title ),
+				'area'        => sarp_area_curso( $c->ID ),
+			);
+		}
+	}
+	return $l;
+}
+/** Curso del catálogo por ID o por el nombre escrito en el certificado. */
+function sarp_curso_por_texto( $v ) {
+	$v = trim( (string) $v );
+	if ( '' === $v ) {
+		return null;
+	}
+	$n = sarp_norm_lugar( $v );
+	foreach ( sarp_cursos_resoluciones() as $c ) {
+		if ( $c['id'] === $v ) {
+			return $c;
+		}
+	}
+	foreach ( sarp_cursos_resoluciones() as $c ) {
+		if ( sarp_norm_lugar( $c['nombre_cert'] ) === $n || sarp_norm_lugar( $c['titulo'] ) === $n ) {
+			return $c;
+		}
+	}
+	return null;
 }
 
 /**
@@ -112,31 +269,79 @@ function sarp_tipo_por_texto( $texto ) {
 }
 
 /**
- * Radicado que corresponde a un tipo de formación en un departamento (código DANE de 2 dígitos).
- * Devuelve el radicado, null si el tipo no lleva radicado especial, o WP_Error si no está autorizado allí.
+ * Radicado que corresponde a un certificado (igual que resolucionPara() de assets/ubicacion.js).
+ * Orden: 1) la resolución elegida a mano ($x['resolucion']), 2) la asignada al curso, 3) la del área del curso,
+ * 4) la del tipo de formación; en cada paso se respeta el departamento (código DANE de 2 dígitos).
+ * Devuelve el radicado (con 'por' = manual|curso|area|tipo), null si no lleva radicado especial, o WP_Error.
  */
-function sarp_resolucion_para( $tipo, $depto ) {
-	if ( ! $tipo || 'otro' === $tipo || ! isset( sarp_tipos_formacion()[ $tipo ] ) ) {
-		return null;
-	}
-	$candidatas = array_filter( sarp_resoluciones(), function ( $r ) use ( $tipo ) {
-		return $r['tipo'] === $tipo;
+function sarp_resolucion_para( $tipo, $depto, $x = array() ) {
+	$depto = (string) $depto;
+	$todas = sarp_resoluciones();
+	$lista = array_filter( $todas, function ( $r ) {
+		return $r['activa'];
 	} );
-	foreach ( $candidatas as $r ) {
-		if ( ! $r['deptos'] || ( $depto && in_array( (string) $depto, $r['deptos'], true ) ) ) {
-			return $r;
+	$cabe  = function ( $r ) use ( $depto ) {
+		return ! $r['deptos'] || ( $depto && in_array( $depto, $r['deptos'], true ) );
+	};
+	$donde = function ( $cand ) {
+		$d = array();
+		foreach ( $cand as $r ) {
+			foreach ( $r['deptos'] as $c ) {
+				$d[] = sarp_depto_nombre( $c );
+			}
 		}
-	}
-	$donde = array();
-	foreach ( $candidatas as $r ) {
-		foreach ( $r['deptos'] as $c ) {
-			$donde[] = sarp_depto_nombre( $c );
+		return implode( ' y ', array_unique( array_filter( $d ) ) );
+	};
+	$elegida = (string) ( $x['resolucion'] ?? '' );
+	if ( '' !== $elegida && 'auto' !== $elegida ) {
+		if ( ! isset( $todas[ $elegida ] ) ) {
+			return new WP_Error( 'no_existe', 'La resolución elegida ya no existe. Elija otra o deje «Automática».' );
 		}
+		$r = $todas[ $elegida ];
+		if ( $cabe( $r ) ) {
+			return array_merge( $r, array( 'por' => 'manual' ) );
+		}
+		return new WP_Error( 'fuera', $depto ? 'La resolución «' . $r['nombre'] . '» no aplica en ' . sarp_depto_nombre( $depto ) . '. Solo aplica en ' . $donde( array( $r ) ) . '.' : 'Elija el departamento: la resolución «' . $r['nombre'] . '» solo aplica en ' . $donde( array( $r ) ) . '.' );
 	}
-	if ( ! $depto ) {
-		return new WP_Error( 'sin_depto', 'Elija el departamento: ' . sarp_tipos_formacion()[ $tipo ] . ' solo tiene radicado en ' . implode( ' y ', array_unique( $donde ) ) . '.' );
+	$curso = sarp_curso_por_texto( $x['curso'] ?? '' );
+	$area  = (string) ( $x['area'] ?? ( $curso ? $curso['area'] : '' ) );
+	$niv   = array();
+	if ( $curso ) {
+		$niv[] = array( 'curso', array_filter( $lista, function ( $r ) use ( $curso ) {
+			return in_array( $curso['id'], $r['cursos'], true );
+		} ), 'para el curso «' . $curso['titulo'] . '»' );
 	}
-	return new WP_Error( 'fuera', 'El Instituto no tiene radicado de ' . mb_strtolower( sarp_tipos_formacion()[ $tipo ] ) . ' para ' . sarp_depto_nombre( $depto ) . '. Solo aplica en ' . implode( ' y ', array_unique( $donde ) ) . '.' );
+	if ( '' !== $area ) {
+		$niv[] = array( 'area', array_filter( $lista, function ( $r ) use ( $area ) {
+			foreach ( $r['areas'] as $a ) {
+				if ( sarp_norm_lugar( $a ) === sarp_norm_lugar( $area ) ) {
+					return true;
+				}
+			}
+			return false;
+		} ), 'para el área «' . $area . '»' );
+	}
+	if ( $tipo && 'otro' !== $tipo && isset( sarp_tipos_formacion()[ $tipo ] ) ) {
+		$niv[] = array( 'tipo', array_filter( $lista, function ( $r ) use ( $tipo ) {
+			return $r['tipo'] === $tipo;
+		} ), 'de ' . mb_strtolower( sarp_tipos_formacion()[ $tipo ] ) );
+	}
+	foreach ( $niv as $n ) {
+		list( $por, $cand, $que ) = $n;
+		if ( ! $cand ) {
+			continue;
+		}
+		foreach ( $cand as $r ) {
+			if ( $cabe( $r ) ) {
+				return array_merge( $r, array( 'por' => $por ) );
+			}
+		}
+		if ( ! $depto ) {
+			return new WP_Error( 'sin_depto', 'Elija el departamento: el radicado ' . $que . ' solo aplica en ' . $donde( $cand ) . '.' );
+		}
+		return new WP_Error( 'fuera', 'El Instituto no tiene radicado ' . $que . ' en ' . sarp_depto_nombre( $depto ) . '. Solo aplica en ' . $donde( $cand ) . '.' );
+	}
+	return null;
 }
 
 /* ---------- Departamentos y municipios (DIVIPOLA DANE) ---------- */
@@ -227,12 +432,19 @@ function sarp_aplicar_resolucion( array &$d ) {
 	$d['tipo_formacion'] = $tipo;
 	$d['departamento']   = $dep;
 	$d['municipio']      = $mun;
-	$r = sarp_resolucion_para( $tipo, $dep );
+	// Resolución elegida a mano: campo «resolucion_elegida» del formulario, o la guardada como «m:id».
+	if ( array_key_exists( 'resolucion_elegida', $d ) ) {
+		$eleg = (string) $d['resolucion_elegida'];
+	} else {
+		$eleg = 0 === strpos( (string) ( $d['resolucion'] ?? '' ), 'm:' ) ? substr( $d['resolucion'], 2 ) : '';
+	}
+	unset( $d['resolucion_elegida'] );
+	$r = sarp_resolucion_para( $tipo, $dep, array( 'resolucion' => $eleg, 'curso' => ! empty( $d['curso_id'] ) ? $d['curso_id'] : ( $d['curso'] ?? '' ) ) );
 	if ( is_wp_error( $r ) ) {
 		return $r;
 	}
 	if ( $r ) {
-		$d['resolucion'] = $r['id'];
+		$d['resolucion'] = ( 'manual' === $r['por'] ? 'm:' : '' ) . $r['id'];
 		$d['mintrabajo'] = $r['impreso'];
 		$d['ciudad']     = $r['sede'];
 	} else {
@@ -246,12 +458,14 @@ function sarp_aplicar_resolucion( array &$d ) {
 /** Datos para los formularios (panel, campus y app). */
 function sarp_datos_resoluciones_js() {
 	$out = array();
-	foreach ( sarp_resoluciones() as $k => $r ) {
-		$out[] = array_intersect_key( $r, array_flip( array( 'id', 'nombre', 'tipo', 'radicado', 'impreso', 'sede', 'programa', 'deptos' ) ) );
+	foreach ( sarp_resoluciones() as $r ) {
+		$out[] = $r;
 	}
 	return array(
 		'tipos'        => sarp_tipos_formacion(),
 		'resoluciones' => $out,
+		'cursos'       => sarp_cursos_resoluciones(),
+		'areas'        => sarp_areas_cursos(),
 		'defecto'      => array( 'mintrabajo' => sarp_ajustes()['mintrabajo'], 'ciudad' => sarp_ajustes()['ciudad'], 'programa' => sarp_ajustes()['programa'] ),
 	);
 }

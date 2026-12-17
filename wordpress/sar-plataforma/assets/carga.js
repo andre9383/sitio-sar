@@ -19,7 +19,7 @@
   const REQ = ["nombre_completo", "numero_documento", "curso", "fecha_expedicion"];
   const COLS = ["codigo", "nombre_completo", "tipo_documento", "numero_documento", "programa", "curso", "codigo_curso", "intensidad_horas",
     "fecha_expedicion", "fecha_vencimiento", "ciudad", "empresa", "nit_empresa", "arl", "sector", "correo", "origen", "mintrabajo",
-    "tipo_formacion", "departamento", "municipio"];
+    "tipo_formacion", "departamento", "municipio", "resolucion"];
   // Nombres alternos de columnas (por ejemplo, los del archivo exportado de la plataforma anterior).
   const ALIAS = {
     nombre: "nombre_completo", nombres_y_apellidos: "nombre_completo", estudiante: "nombre_completo", nombre_estudiante: "nombre_completo",
@@ -95,7 +95,14 @@
       if (depTxt && !r.dep) r.err.push("Departamento desconocido: " + depTxt);
       if (munTxt && r.dep && !r.mun) r.warn.push("Municipio no encontrado en " + L.nombreDepto(r.dep) + ": " + munTxt);
       r.tipo = TIPOS_TXT[key(r.tipo_formacion)] || L.tipoPorTexto(r.programa + " " + r.curso);
-      const rr = L.resolucionPara(window.SARP_RES, r.tipo, r.dep);
+      // Columna opcional «resolucion»: código, nombre o número del radicado. Vacía = automática por curso, área o tipo.
+      const resTxt = norm(r.resolucion); r.resElegida = "";
+      if (resTxt) {
+        const nn = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+        const x = (window.SARP_RES.resoluciones || []).find(z => z.id === resTxt.toLowerCase() || nn(z.nombre) === nn(resTxt) || z.radicado.replace(/\s+/g, "") === resTxt.replace(/\s+/g, ""));
+        if (x) r.resElegida = x.id; else r.err.push("No existe la resolución: " + resTxt);
+      }
+      const rr = L.resolucionPara(window.SARP_RES, r.tipo, r.dep, { curso: r.curso, resolucion: r.resElegida });
       r.res = rr.res || null;
       if (rr.error) r.err.push(rr.error);
       if (!r.err.length) r.codigo = r.codigo || code(r);
@@ -122,7 +129,7 @@
     fecha_expedicion: ymd(r.fecha), fecha_vencimiento: ymd(r.vence), ciudad: r.ciudad, empresa: r.empresa,
     nit_empresa: r.nit_empresa, arl: r.arl, sector: r.sector, correo: r.correo, origen: norm(r.origen) === "migracion" ? "migracion" : "excel",
     mintrabajo: r.res ? r.res.impreso : (r.mintrabajo || S.mintrabajo), ciudad: r.res ? r.res.sede : (r.ciudad || S.ciudad),
-    tipo_formacion: r.tipo, departamento: r.dep, municipio: r.mun
+    tipo_formacion: r.tipo, departamento: r.dep, municipio: r.mun, resolucion: r.resElegida || ""
   });
 
   let prevUrl = null;

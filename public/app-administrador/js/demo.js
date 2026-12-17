@@ -18,15 +18,15 @@ async function huella(t) { const b = await crypto.subtle.digest("SHA-256", new T
       { id: "subterranea_ubate", nombre: "Minería subterránea · sede Ubaté (solo Cundinamarca)", tipo: "mineria_subterranea", radicado: "08SE 2024 220000 00000 2343", sede: "Ubaté Cundinamarca", programa: "MINERÍA SUBTERRÁNEA", deptos: ["25"] },
       { id: "subterranea_socota", nombre: "Minería subterránea · sede Socotá (todo Boyacá)", tipo: "mineria_subterranea", radicado: "08SE 2024 220000 00000 8846", sede: "Socotá Boyacá", programa: "MINERÍA SUBTERRÁNEA", deptos: ["15"] },
       { id: "cielo_abierto_paipa", nombre: "Minería a cielo abierto · sede Paipa (solo Boyacá)", tipo: "mineria_cielo_abierto", radicado: "08SE 2025 220000 0000 11351", sede: "Paipa Boyacá", programa: "MINERÍA A CIELO ABIERTO", deptos: ["15"] }
-    ].map(r => Object.assign(r, { impreso: impreso(r.radicado) })),
+    ].map(r => Object.assign(r, { cursos: [], areas: [], activa: true, impreso: impreso(r.radicado) })),
     defecto: { mintrabajo: "-08SE20252200000000-11365", ciudad: "Yopal Casanare" }
   };
   const CURSOS = [
-    { id: 1, titulo: "Reentrenamiento trabajo en alturas", nombre_cert: "REENTRENAMIENTO ALTURAS", codigo: "4272", horas: "8", programa: "TRABAJO EN ALTURAS", vigencia: 12, tipo_formacion: "alturas" },
-    { id: 2, titulo: "Trabajador autorizado en alturas", nombre_cert: "TRABAJADOR AUTORIZADO", codigo: "4270", horas: "40", programa: "TRABAJO EN ALTURAS", vigencia: 12, tipo_formacion: "alturas" },
-    { id: 3, titulo: "Seguridad en minería subterránea", nombre_cert: "SEGURIDAD EN MINERÍA SUBTERRÁNEA", codigo: "", horas: "40", programa: "MINERÍA SUBTERRÁNEA", vigencia: 12, tipo_formacion: "mineria_subterranea" },
-    { id: 4, titulo: "Operación minera a cielo abierto", nombre_cert: "OPERACIÓN MINERA A CIELO ABIERTO", codigo: "", horas: "40", programa: "MINERÍA A CIELO ABIERTO", vigencia: 12, tipo_formacion: "mineria_cielo_abierto" },
-    { id: 5, titulo: "Manejo defensivo", nombre_cert: "MANEJO DEFENSIVO", codigo: "", horas: "8", programa: "SEGURIDAD VIAL", vigencia: 12, tipo_formacion: "otro" }
+    { id: 1, titulo: "Reentrenamiento trabajo en alturas", nombre_cert: "REENTRENAMIENTO ALTURAS", codigo: "4272", horas: "8", programa: "TRABAJO EN ALTURAS", vigencia: 12, tipo_formacion: "alturas", area: "Trabajo en alturas" },
+    { id: 2, titulo: "Trabajador autorizado en alturas", nombre_cert: "TRABAJADOR AUTORIZADO", codigo: "4270", horas: "40", programa: "TRABAJO EN ALTURAS", vigencia: 12, tipo_formacion: "alturas", area: "Trabajo en alturas" },
+    { id: 3, titulo: "Seguridad en minería subterránea", nombre_cert: "SEGURIDAD EN MINERÍA SUBTERRÁNEA", codigo: "", horas: "40", programa: "MINERÍA SUBTERRÁNEA", vigencia: 12, tipo_formacion: "mineria_subterranea", area: "Minería" },
+    { id: 4, titulo: "Operación minera a cielo abierto", nombre_cert: "OPERACIÓN MINERA A CIELO ABIERTO", codigo: "", horas: "40", programa: "MINERÍA A CIELO ABIERTO", vigencia: 12, tipo_formacion: "mineria_cielo_abierto", area: "Minería" },
+    { id: 5, titulo: "Manejo defensivo", nombre_cert: "MANEJO DEFENSIVO", codigo: "", horas: "8", programa: "SEGURIDAD VIAL", vigencia: 12, tipo_formacion: "otro", area: "Seguridad vial" }
   ];
   function semilla() {
     const h = hoy();
@@ -57,16 +57,30 @@ async function huella(t) { const b = await crypto.subtle.digest("SHA-256", new T
   function est(id, nombre, doc, estado, dep, mun, curso, empresa) {
     return { id, nombre, tipo_doc: "CC", documento: doc, correo: "", telefono: "", estado, empresa_id: 0, empresa, nit: "", departamento: dep, municipio: mun, curso_solicitado: curso, matriculas: estado === "aprobado" ? [{ curso_id: curso, progreso: 60, nota: null }] : [], registro: hoy() + " 09:30:00" };
   }
+  // Resoluciones de la demostración (editables): se guardan con los demás datos de ejemplo.
+  let RES_DB = null;
+  const radicados = () => Object.assign({}, RADICADOS, {
+    resoluciones: (RES_DB || RADICADOS.resoluciones).map(r => Object.assign({ cursos: [], areas: [], activa: true }, r, { impreso: L().impreso(r.radicado) })),
+    cursos: CURSOS.map(c => ({ id: c.id, titulo: c.titulo, nombre_cert: c.nombre_cert, area: c.area })),
+    areas: [...new Set(CURSOS.map(c => c.area))]
+  });
   function aplicar(r) {
     r.departamento = L().deptoCodigo(r.departamento); r.municipio = r.departamento ? L().municipioCodigo(r.departamento, r.municipio) : "";
     if (!RADICADOS.tipos[r.tipo_formacion]) r.tipo_formacion = L().tipoPorTexto((r.programa || "") + " " + (r.curso || ""));
-    const { res, error } = L().resolucionPara(RADICADOS, r.tipo_formacion, r.departamento);
+    const eleg = r.resolucion_elegida !== undefined ? String(r.resolucion_elegida || "") : (String(r.resolucion || "").startsWith("m:") ? r.resolucion.slice(2) : "");
+    delete r.resolucion_elegida;
+    const { res, error, por } = L().resolucionPara(radicados(), r.tipo_formacion, r.departamento, { curso: r.curso, resolucion: eleg });
     if (error) return error;
-    if (res) { r.resolucion = res.id; r.mintrabajo = res.impreso; r.ciudad = res.sede; }
+    if (res) { r.resolucion = (por === "manual" ? "m:" : "") + res.id; r.mintrabajo = res.impreso; r.ciudad = res.sede; }
     else { r.resolucion = ""; r.mintrabajo = r.mintrabajo || RADICADOS.defecto.mintrabajo; r.ciudad = r.ciudad || RADICADOS.defecto.ciudad; }
     return null;
   }
-  const leer = () => { try { const d = JSON.parse(localStorage.getItem(CLAVE)); if (d && d.certificados) return d; } catch (e) { /* nuevo */ } const d = semilla(); guardar(d); return d; };
+  const leer = () => {
+    let d = null; try { d = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { /* nuevo */ }
+    if (!d || !d.certificados) { d = semilla(); guardar(d); }
+    if (!Array.isArray(d.resoluciones)) d.resoluciones = RADICADOS.resoluciones.map(r => Object.assign({}, r));
+    RES_DB = d.resoluciones; return d;
+  };
   const guardar = d => localStorage.setItem(CLAVE, JSON.stringify(d));
   const err = (msg, status) => { const e = new root.SARApi.ErrorApi(msg, status || 422); throw e; };
   const pausa = () => new Promise(ok => setTimeout(ok, 220));
@@ -78,7 +92,7 @@ async function huella(t) { const b = await crypto.subtle.digest("SHA-256", new T
     empresa: u.empresa_id ? (db.empresas.find(e => e.id === u.empresa_id) || {}).nombre : u.empresa
   });
   const buscarEn = (txt, q) => !q || txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
-  const CAMPOS = ["codigo", "tipo_formacion", "departamento", "municipio", "mintrabajo", "ciudad", "tipo_documento", "numero_documento", "nombre_completo", "programa", "curso", "codigo_curso", "intensidad_horas", "fecha_expedicion", "fecha_vencimiento", "empresa", "nit_empresa", "arl", "sector", "correo"];
+  const CAMPOS = ["codigo", "resolucion_elegida", "tipo_formacion", "departamento", "municipio", "mintrabajo", "ciudad", "tipo_documento", "numero_documento", "nombre_completo", "programa", "curso", "codigo_curso", "intensidad_horas", "fecha_expedicion", "fecha_vencimiento", "empresa", "nit_empresa", "arl", "sector", "correo"];
 
   const Demo = {
     estado: () => ({ ok: true, plataforma: "SAR Plataforma", version: "demo", sitio: "Instituto SAR (demostración)", institucion: "Ingeniería & Servicios SAR", api_activa: true, https: true }),
@@ -93,7 +107,7 @@ async function huella(t) { const b = await crypto.subtle.digest("SHA-256", new T
         err("Usuario o contraseña incorrectos.", 401);
       }
       if (ruta === "/salir") return { ok: true };
-      if (ruta === "/config") return { usuario: { id: 1, nombre: "Administrador (demo)" }, ajustes: { inst: "Ingeniería & Servicios SAR", pref: "SAR", programa: "TRABAJO EN ALTURAS", vigencia: 12, mintrabajo: RADICADOS.defecto.mintrabajo, ciudad: RADICADOS.defecto.ciudad }, radicados: RADICADOS, tipos_documento: { CC: "cedula de ciudadanía", CE: "cédula de extranjería", TI: "tarjeta de identidad", PPT: "permiso por protección temporal", PEP: "permiso especial de permanencia", PA: "pasaporte" }, verificar: "https://demo.institutosar/certificados/", cursos: CURSOS, empresas: db.empresas };
+      if (ruta === "/config") return { usuario: { id: 1, nombre: "Administrador (demo)" }, ajustes: { inst: "Ingeniería & Servicios SAR", pref: "SAR", programa: "TRABAJO EN ALTURAS", vigencia: 12, mintrabajo: RADICADOS.defecto.mintrabajo, ciudad: RADICADOS.defecto.ciudad }, radicados: radicados(), tipos_documento: { CC: "cedula de ciudadanía", CE: "cédula de extranjería", TI: "tarjeta de identidad", PPT: "permiso por protección temporal", PEP: "permiso especial de permanencia", PA: "pasaporte" }, verificar: "https://demo.institutosar/certificados/", cursos: CURSOS, empresas: db.empresas };
       if (ruta === "/resumen") {
         const n = e => db.certificados.filter(x => x.estado === e).length, u = e => db.estudiantes.filter(x => x.estado === e).length;
         return { cert_pendientes: n("pendiente"), cert_aprobados: n("aprobado"), cert_anulados: n("anulado"), est_pendientes: u("pendiente"), est_aprobados: u("aprobado"), cursos: CURSOS.length, ultimos: db.certificados.slice().reverse().slice(0, 5) };
@@ -147,6 +161,23 @@ async function huella(t) { const b = await crypto.subtle.digest("SHA-256", new T
         guardar(db);
         const nom = { aprobado: "Aprobado", rechazado: "Rechazado", suspendido: "Suspendido", pendiente: "Pendiente de aprobación" };
         return { ok: true, msg: "Estado actualizado: " + nom[c.estado] + ".", estudiante: estFila(db, u) };
+      }
+      if (ruta === "/resoluciones" && metodo === "GET") return radicados();
+      if ((m = ruta.match(/^\/resoluciones(?:\/([a-z0-9_]{1,36}))?(\/borrar)?$/)) && metodo === "POST") {
+        const id = m[1] || "", ant = id ? db.resoluciones.find(x => x.id === id) : null;
+        if (id && !ant) err("La resolución no existe.", 404);
+        if (m[2]) { db.resoluciones = db.resoluciones.filter(x => x.id !== id); guardar(db); RES_DB = db.resoluciones; return { ok: true, msg: "Resolución borrada.", radicados: radicados() }; }
+        const r = Object.assign({}, ant || {}, c);
+        r.nombre = String(r.nombre || "").trim(); r.radicado = String(r.radicado || "").trim().replace(/\s+/g, " "); r.sede = String(r.sede || "").trim();
+        if (!r.nombre) err("Escriba un nombre para la resolución.");
+        if (r.radicado.split(" ").length < 2) err("Escriba el número del radicado con espacios, como aparece en el oficio.");
+        if (!r.sede) err("Escriba la sede que se imprime en el certificado.");
+        r.programa = String(r.programa || "").toUpperCase(); r.tipo = RADICADOS.tipos[r.tipo] && r.tipo !== "otro" ? r.tipo : "";
+        r.deptos = (r.deptos || []).map(String); r.cursos = (r.cursos || []).map(Number).filter(Boolean); r.areas = r.areas || []; r.activa = r.activa !== false;
+        delete r.impreso;
+        if (ant) Object.assign(ant, r); else { r.id = "r" + Date.now().toString(36); db.resoluciones.push(r); }
+        guardar(db); RES_DB = db.resoluciones;
+        return { ok: true, msg: "Resolución guardada.", radicados: radicados() };
       }
       if (ruta === "/empresas") {
         if (!String(c.nombre || "").trim()) err("Escriba la razón social.");

@@ -48,7 +48,7 @@
     let j = null;
     try { j = txt ? JSON.parse(txt) : null; } catch (e) { /* no es JSON */ }
     if (!r.ok) {
-      const msg = (j && j.message) || (r.status === 404 ? "La plataforma no tiene activo el plugin SAR Plataforma 3.1 o la dirección no es correcta." : "La plataforma respondió con un error (" + r.status + ").");
+      const msg = (j && j.message) || (r.status === 404 ? "La plataforma no tiene activo el plugin SAR Plataforma 3.2 (o superior) o la dirección no es correcta." : "La plataforma respondió con un error (" + r.status + ").");
       throw new ErrorApi(msg, r.status, j && j.code);
     }
     if (j === null) throw new ErrorApi("La dirección no corresponde a la plataforma SAR (la respuesta no es válida).", r.status, "no_json");
@@ -84,7 +84,7 @@
           if (j && j.plataforma === "SAR Plataforma") { encontrado = { api, j }; break; }
         } catch (e) { if (e.code === "red" || e.code === "tiempo") { red = e; break; } }
       }
-      if (!encontrado) throw red || new ErrorApi("No se encontró la plataforma SAR en esa dirección. Revise que esté bien escrita y que el plugin SAR Plataforma 3.1 esté activo.");
+      if (!encontrado) throw red || new ErrorApi("No se encontró la plataforma SAR en esa dirección. Revise que esté bien escrita y que el plugin SAR Plataforma 3.2 esté activo.");
       if (!encontrado.j.api_activa) throw new ErrorApi("La plataforma tiene desactivada la conexión de la app (Campus SAR › Ajustes).");
       const cambia = ls.getItem(K.url) !== base;
       ls.setItem(K.url, base); ls.setItem(K.api, encontrado.api);

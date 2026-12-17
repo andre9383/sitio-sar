@@ -3,7 +3,7 @@
    sirve para revisar flujos y detectar errores antes de instalar el plugin en el hosting WordPress. */
 import crypto from "node:crypto";
 import semilla from "./semilla.mjs";
-import { aplicarRadicado, deptoCodigo, municipioCodigo } from "./radicados.mjs";
+import { aplicarRadicado, deptoCodigo, municipioCodigo, RESOLUCIONES, normalRes, errorRes, datosRadicados, resolucionPorTexto } from "./radicados.mjs";
 
 const VERSION = 5;
 const AJUSTES = {
@@ -57,7 +57,8 @@ export function estadoInicial() {
   const s = {
     v: VERSION, creado: ahora(), ajustes: { ...AJUSTES },
     usuarios: [], cursos: structuredClone(semilla.cursos), sigLeccion: semilla.siguiente_leccion, sigCurso: semilla.siguiente_curso,
-    matriculas: [], progreso: {}, certificados: [], sesiones: {}, bloqueos: {}, empresas: []
+    matriculas: [], progreso: {}, certificados: [], sesiones: {}, bloqueos: {}, empresas: [],
+    resoluciones: structuredClone(RESOLUCIONES)
   };
   const mk = (o, cuenta) => { const u = { id: id("u"), creado: ahora(), telefono: "", empresa: "", nit: "", curso_solicitado: "", ...o, ...cuenta }; s.usuarios.push(u); return u; };
   mk({ rol: "admin", estado: "aprobado", usuario: "admin", documento: "", tipo_doc: "CC", nombre: "Administrador SAR", correo: "admin@prototipo.sar" }, CUENTAS.admin);
@@ -128,7 +129,7 @@ function solicitarCertificado(s, m, c) {
   });
   const k = s.certificados[s.certificados.length - 1];
   // Radicado según el curso y el lugar de trabajo; si no aplica queda el de alturas y el administrador lo corrige al revisar.
-  if (aplicarRadicado(k, s.ajustes)) { k.mintrabajo = s.ajustes.mintrabajo; k.ciudad = s.ajustes.ciudad; k.resolucion = ""; }
+  if (aplicarRadicado(k, s)) { k.mintrabajo = s.ajustes.mintrabajo; k.ciudad = s.ajustes.ciudad; k.resolucion = ""; }
 }
 const certPublico = k => Object.fromEntries(CAMPOS_CERT.map(c => [c, k[c] ?? ""]));
 
@@ -148,7 +149,13 @@ function validarCert(d, s, idActual) {
   if (r.fecha_vencimiento && r.fecha_expedicion && r.fecha_vencimiento < r.fecha_expedicion) err.push("Vence antes de la activación");
   if (!TIPOS_DOC.includes(r.tipo_documento)) err.push("Tipo de documento desconocido");
   if (r.codigo && s.certificados.some(k => k.codigo === r.codigo && k.id !== idActual)) err.push("El código " + r.codigo + " ya existe");
-  const e = aplicarRadicado(r, s.ajustes); if (e) err.push(e);
+  // Resolución elegida a mano (formulario) o columna «resolucion» del Excel (id, nombre o número); vacía = automática.
+  if (d.resolucion_elegida !== undefined) r.resolucion_elegida = txt(d.resolucion_elegida, 40);
+  else if (r.resolucion && !r.resolucion.startsWith("m:")) {
+    const x = resolucionPorTexto(s, r.resolucion);
+    if (x === null) err.push("No existe la resolución «" + r.resolucion + "»"); else r.resolucion_elegida = x;
+  }
+  const e = aplicarRadicado(r, s); if (e) err.push(e);
   return { r, err };
 }
 function validarCurso(d, s) {
@@ -322,7 +329,7 @@ const admin = {
   async admin_estado(s) {
     return {
       usuarios: s.usuarios.map(pubUsuario), cursos: s.cursos, matriculas: s.matriculas, empresas: s.empresas,
-      certificados: s.certificados, ajustes: s.ajustes, creado: s.creado,
+      certificados: s.certificados, ajustes: s.ajustes, creado: s.creado, radicados: datosRadicados(s),
       talleres: Object.entries(s.progreso).filter(([, p]) => p.estado && ["enviado", "aprobado", "reprobado"].includes(p.estado) && (p.archivo !== undefined || p.respuesta !== undefined) && typeof p.respuesta === "string")
         .map(([k, p]) => { const [uid, lid] = k.split(":"); return { uid, lid, ...p }; })
     };
@@ -422,6 +429,21 @@ const admin = {
     else s.certificados.push({ id: id("k"), uid: (s.usuarios.find(u => u.documento === r.numero_documento) || {}).id || "", curso_id: "", nota: null, creado: ahora(), ...r, origen: r.origen || "manual", estado });
     return { ok: true, codigo: r.codigo, _guardar: true };
   },
+  async res_guardar(s, d) {
+    const lista = s.resoluciones;
+    const ant = d.id ? lista.find(r => r.id === d.id) : null;
+    if (d.id && !ant) throw new Err("La resolución no existe.", 404);
+    const r = normalRes({ ...(ant || {}), ...d, id: ant ? ant.id : "r" + crypto.randomBytes(4).toString("hex") });
+    const e = errorRes(r); if (e) throw new Err(e);
+    delete r.impreso;
+    if (ant) Object.assign(ant, r); else lista.push(r);
+    return { ok: true, resolucion: normalRes(r), radicados: datosRadicados(s), _guardar: true };
+  },
+  async res_borrar(s, d) {
+    if (!s.resoluciones.some(r => r.id === d.id)) throw new Err("La resolución no existe.", 404);
+    s.resoluciones = s.resoluciones.filter(r => r.id !== d.id);
+    return { ok: true, radicados: datosRadicados(s), _guardar: true };
+  },
   async cert_borrar(s, d) { s.certificados = s.certificados.filter(k => k.id !== d.id); return { ok: true, _guardar: true }; },
   async certs_lote(s, d) {
     const filas = Array.isArray(d.filas) ? d.filas.slice(0, 2000) : [];
@@ -452,6 +474,7 @@ const admin = {
 export async function manejar({ accion, datos = {}, token = "" }, store) {
   let s = await store.get("estado");
   if (!s || s.v !== VERSION) { s = estadoInicial(); await store.set("estado", s); }
+  if (!Array.isArray(s.resoluciones)) s.resoluciones = structuredClone(RESOLUCIONES); // datos guardados antes de las resoluciones editables
   const ctx = { token, guardar: false, reemplazo: null };
   try {
     let fn = publicas[accion], res;

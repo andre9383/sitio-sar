@@ -345,5 +345,5 @@
   /* ---------- Exponer utilidades para el panel ---------- */
   let ADM = null;
   window.SAR = { api, esc, dmy, hoy, ic, pintar, toast, cargando, listo, leerForm, ir, TIPOS, TIPOS_DOC, cargarYo, get YO() { return YO; }, get ADM() { return ADM; }, set ADM(v) { ADM = v; }, videoHtml };
-  const s = document.createElement("script"); s.src = "admin.js?v=4"; s.onload = render; document.body.appendChild(s);
+  const s = document.createElement("script"); s.src = "admin.js?v=5"; s.onload = render; document.body.appendChild(s);
 })();

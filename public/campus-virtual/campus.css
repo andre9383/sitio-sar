@@ -284,3 +284,11 @@
 .sarp-radicado.is-error{border-color:#d63638;background:#fcf0f1;color:#8a1f11;font-weight:600}
 .sar-lugar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:560px){.sar-lugar{grid-template-columns:1fr}}
+
+/* Resoluciones MinTrabajo */
+.adm-res-cursos{max-height:340px;overflow:auto;border:1px solid #e2e8e4;border-radius:12px;padding:8px 14px;margin-top:8px;columns:2 300px;column-gap:24px;background:#fff}
+.adm-res-cursos fieldset{break-inside:avoid;border:0;margin:0 0 10px;padding:0}
+.adm-res-cursos legend{font-weight:700;padding:6px 0 2px;font-size:.9rem}
+.adm-res-cursos label,.adm-res-areas label,.adm-res-deptos label{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-weight:400}
+.adm-res-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 16px}
+.adm-res-deptos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 12px;max-height:240px;overflow:auto;border:1px solid #e2e8e4;border-radius:12px;padding:8px 12px;background:#fff}

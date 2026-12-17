@@ -13,7 +13,7 @@
   const EST_USR = { pendiente: "Pendiente de aprobación", aprobado: "Aprobado", rechazado: "Rechazado", suspendido: "Suspendido" };
   let D = null; // datos del panel
 
-  async function cargar() { D = await api("admin_estado"); S.ADM = D; return D; }
+  async function cargar() { D = await api("admin_estado"); S.ADM = D; if (D.radicados) window.SARP_RES = D.radicados; return D; }
   const usr = id => D.usuarios.find(u => u.id === id) || {};
   const curso = id => D.cursos.find(c => c.id === id) || {};
   const leccionesDe = c => (c.modulos || []).flatMap(m => m.lecciones.map(l => ({ ...l, modulo: m.titulo })));
@@ -24,7 +24,7 @@
   function marco(actual, html) {
     const pend = D.usuarios.filter(u => u.estado === "pendiente").length, cp = D.certificados.filter(k => k.estado === "pendiente").length, tp = D.talleres.filter(t => t.estado === "enviado").length;
     const b = n => n ? ` <span class="adm-burbuja">${n}</span>` : "";
-    const items = [["", "Resumen"], ["estudiantes", "Estudiantes" + b(pend)], ["empresas", "Empresas"], ["cursos", "Cursos y lecciones"], ["talleres", "Talleres por revisar" + b(tp)], ["certificados", "Certificados" + b(cp)], ["carga", "Carga masiva (Excel)"], ["ajustes", "Ajustes"]];
+    const items = [["", "Resumen"], ["estudiantes", "Estudiantes" + b(pend)], ["empresas", "Empresas"], ["cursos", "Cursos y lecciones"], ["talleres", "Talleres por revisar" + b(tp)], ["certificados", "Certificados" + b(cp)], ["carga", "Carga masiva (Excel)"], ["resoluciones", "Resoluciones"], ["ajustes", "Ajustes"]];
     S.pintar(`${barraAdmin()}<div class="adm"><nav class="adm-menu" aria-label="Panel"><p class="adm-menu__t">Campus SAR</p>${items.map(([k, t]) => `<a href="#/admin/${k}" class="${k === actual ? "is-actual" : ""}">${t}</a>`).join("")}
       <a href="#/" class="adm-menu__campus">Ver el campus como estudiante →</a></nav><section class="adm-cuerpo">${html}</section></div>`);
   }
@@ -43,6 +43,7 @@
       case "certificados": return vCertificados();
       case "certificado": return vCertForm(id);
       case "carga": return vCarga();
+      case "resoluciones": return id ? vResolucion(id) : vResoluciones();
       case "ajustes": return vAjustes();
       default: return vResumen();
     }
@@ -377,6 +378,7 @@
       <div class="adm-cert"><form class="adm-caja adm-form adm-grid" id="f-cert"><p class="adm-col2 sarc-mini">Los campos corresponden a los <b>recuadros amarillos</b> del formato institucional. El diseño del certificado no cambia.</p>
         <div class="adm-col2 adm-amarillo"><label>Tipo de formación (define el radicado MinTrabajo)</label><select data-campo="tipo_formacion" name="tipo_formacion">${Object.entries(window.SARP_RES.tipos).map(([x, n]) => `<option value="${x}" ${x === k.tipo_formacion ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
         <div class="adm-col2 adm-amarillo"><label>Departamento y municipio del estudiante</label><div class="sar-lugar"><select data-campo="departamento" name="departamento" data-sar-depto aria-label="Departamento"><option value="">— Departamento —</option>${L.deptos().map(d => `<option value="${d.codigo}" ${d.codigo === k.departamento ? "selected" : ""}>${esc(d.nombre)}</option>`).join("")}</select><select data-campo="municipio" name="municipio" data-sar-municipio data-valor="${esc(k.municipio || "")}" aria-label="Municipio"></select></div></div>
+        <div class="adm-col2 adm-amarillo"><label>Resolución MinTrabajo</label><select data-campo="resolucion" name="resolucion">${L.opcionesResolucion(window.SARP_RES, String(k.resolucion || "").startsWith("m:") ? k.resolucion.slice(2) : "")}</select><small>Déjela en «Automática» (se elige por el curso, el área o el tipo) o elija una a mano. Se administran en <a href="#/admin/resoluciones">Resoluciones</a>.</small></div>
         <div class="adm-col2"><div id="c-radicado"></div></div>
         ${CAMPOS.map(campo).join("")}
         ${est && est.id ? `<p class="adm-col2 sarc-mini">Estudiante del campus: <a href="#/admin/estudiantes/${est.id}">${esc(est.nombre)}</a> · ${esc(est.correo || "")}</p>` : ""}
@@ -402,6 +404,7 @@
       if (estado !== "anulado" && rad && rad.error()) return toast(rad.error(), "error");
       if (estado === "anulado" && !confirm("El certificado anulado aparece como ANULADO al verificar el QR. ¿Continuar?")) return;
       cargando(b); const datos = leer(); if (nuevo && !f.codigo.value) datos.codigo = "";
+      datos.resolucion_elegida = datos.resolucion || ""; delete datos.resolucion;
       try { const r = await api("cert_guardar", { id: nuevo ? "" : id, estado, datos }); toast(`Certificado ${r.codigo} guardado (${EST_CERT[estado].toLowerCase()}).`); await cargar(); S.ir("#/admin/certificados"); }
       catch (err) { listo(b); toast(err.message, "error"); }
     };
@@ -487,7 +490,10 @@
           r.dep = L.deptoCodigo(norm(r.departamento)); r.mun = r.dep ? L.municipioCodigo(r.dep, norm(r.municipio)) : "";
           if (norm(r.departamento) && !r.dep) r.err.push("Departamento desconocido: " + norm(r.departamento));
           if (norm(r.municipio) && r.dep && !r.mun) r.warn.push("Municipio no encontrado: " + norm(r.municipio));
-          const x = L.resolucionPara(window.SARP_RES, r.tipo, r.dep); r.res = x.res || null; if (x.error) r.err.push(x.error); }
+          // Columna opcional «resolucion» (código, nombre o número); vacía = automática por curso, área o tipo.
+          const rt = norm(r.resolucion), nn = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+          r.resElegida = ""; if (rt) { const z = window.SARP_RES.resoluciones.find(q => q.id === rt.toLowerCase() || nn(q.nombre) === nn(rt) || q.radicado.replace(/\s+/g, "") === rt.replace(/\s+/g, "")); if (z) r.resElegida = z.id; else r.err.push("No existe la resolución: " + rt); }
+          const x = L.resolucionPara(window.SARP_RES, r.tipo, r.dep, { curso: r.curso, resolucion: r.resElegida }); r.res = x.res || null; if (x.error) r.err.push(x.error); }
         if (r.codigo && codigos.has(r.codigo)) r.warn.push($("sar-upd").checked ? "Ya existe: se actualizará" : "Ya existe: se omitirá");
         const k = r.codigo || r.numero_documento + "|" + r.curso.toLowerCase() + "|" + ymd(r.fecha);
         if (seen.has(k)) r.err.push("Duplicado con fila " + seen.get(k)); else seen.set(k, r._fila);
@@ -505,7 +511,7 @@
       const p = AJ.pref || "SAR", re = new RegExp("^" + p + "(\\d+)$"); let n = Math.max(9999, ...D.certificados.map(k => { const m = String(k.codigo).match(re); return m ? +m[1] : 0; }), ...good.map(r => { const m = String(r.codigo).match(re); return m ? +m[1] : 0; }));
       for (const r of good) if (!r.codigo) r.codigo = p + (++n);
     }
-    const registro = r => ({ codigo: r.codigo, tipo_documento: r.tipo_documento, numero_documento: r.numero_documento, nombre_completo: r.nombre_completo, programa: r.programa || AJ.programa, curso: r.curso, codigo_curso: r.codigo_curso, intensidad_horas: r.intensidad_horas, fecha_expedicion: ymd(r.fecha), fecha_vencimiento: ymd(r.vence), ciudad: r.ciudad || AJ.ciudad, empresa: r.empresa, nit_empresa: r.nit_empresa, arl: r.arl, sector: r.sector, correo: r.correo, origen: norm(r.origen) === "migracion" ? "migracion" : "excel", mintrabajo: r.res ? r.res.impreso : r.mintrabajo || AJ.mintrabajo, tipo_formacion: r.tipo, departamento: r.dep, municipio: r.mun, ...(r.res ? { ciudad: r.res.sede } : {}) });
+    const registro = r => ({ codigo: r.codigo, tipo_documento: r.tipo_documento, numero_documento: r.numero_documento, nombre_completo: r.nombre_completo, programa: r.programa || AJ.programa, curso: r.curso, codigo_curso: r.codigo_curso, intensidad_horas: r.intensidad_horas, fecha_expedicion: ymd(r.fecha), fecha_vencimiento: ymd(r.vence), ciudad: r.ciudad || AJ.ciudad, empresa: r.empresa, nit_empresa: r.nit_empresa, arl: r.arl, sector: r.sector, correo: r.correo, origen: norm(r.origen) === "migracion" ? "migracion" : "excel", mintrabajo: r.res ? r.res.impreso : r.mintrabajo || AJ.mintrabajo, tipo_formacion: r.tipo, departamento: r.dep, municipio: r.mun, resolucion: r.resElegida || "", ...(r.res ? { ciudad: r.res.sede } : {}) });
     let prevUrl = null;
     async function vista(r) { const f = $("sar-prev"); if (prevUrl) URL.revokeObjectURL(prevUrl); if (!r) return f.removeAttribute("src"); const x = registro(r); if (!x.codigo) x.codigo = "(se asigna al guardar)"; prevUrl = URL.createObjectURL(C.pdf(x, await C.cargarFondo()).output("blob")); verPdf(f, prevUrl); }
     $("sar-gen").addEventListener("click", async () => {
@@ -533,6 +539,54 @@
       } catch (e) { status("No se completó: " + e.message); toast(e.message, "error"); }
       listo(b);
     });
+  }
+
+  /* ---------- Resoluciones MinTrabajo ---------- */
+  const TIPOS_RES = () => Object.entries(window.SARP_RES.tipos).filter(([k]) => k !== "otro");
+  function alcance(r) {
+    const R = window.SARP_RES, p = [];
+    if (r.cursos.length) p.push("Cursos: " + r.cursos.map(id => (R.cursos.find(c => String(c.id) === String(id)) || {}).titulo).filter(Boolean).join(", "));
+    if (r.areas.length) p.push("Áreas: " + r.areas.join(", "));
+    if (r.tipo) p.push("Tipo: " + R.tipos[r.tipo]);
+    return p.join(" · ") || "Solo cuando se elige a mano";
+  }
+  function vResoluciones() {
+    const L = window.SARLugar, R = window.SARP_RES;
+    marco("resoluciones", titulo("Resoluciones MinTrabajo", `<a class="sarc-btn sarc-btn--primario sarc-btn--peq" href="#/admin/resoluciones/nueva">+ Agregar resolución</a>`) + `
+      <div class="adm-caja"><p>Cada certificado toma solo su radicado en este orden: <b>1)</b> la resolución elegida a mano en el certificado, <b>2)</b> la asignada al <b>curso</b>, <b>3)</b> la asignada al <b>área</b> del curso, <b>4)</b> la del <b>tipo de formación</b>. Siempre se respeta el departamento donde aplica.</p></div>
+      <div class="adm-tabla-envoltura"><table class="adm-tabla"><thead><tr><th>Resolución</th><th>Radicado</th><th>Sede</th><th>Se aplica a</th><th>Departamentos</th><th>Estado</th><th></th></tr></thead><tbody>
+      ${R.resoluciones.map(r => `<tr><td><b>${esc(r.nombre)}</b>${r.programa ? `<br><small>${esc(r.programa)}</small>` : ""}</td><td>${esc(r.radicado)}<br><small><code>${esc(r.impreso)}</code></small></td><td>${esc(r.sede)}</td><td><small>${esc(alcance(r))}</small></td>
+        <td><small>${esc(r.deptos.length ? r.deptos.map(L.nombreDepto).join(", ") : "Todo el país")}</small></td><td>${r.activa ? chip("Activa", "ok") : chip("Inactiva", "mal")}</td><td><a class="adm-btn" href="#/admin/resoluciones/${esc(r.id)}">Editar</a></td></tr>`).join("") || '<tr><td colspan="7">No hay resoluciones.</td></tr>'}</tbody></table></div>`);
+  }
+  function vResolucion(id) {
+    const L = window.SARLugar, R = window.SARP_RES, nueva = id === "nueva";
+    const r = nueva ? { nombre: "", radicado: "", sede: "", programa: "", tipo: "", deptos: [], cursos: [], areas: [], activa: true } : R.resoluciones.find(x => x.id === id);
+    if (!r) return marco("resoluciones", titulo("Resolución no encontrada"));
+    const porArea = {}; R.cursos.forEach(c => (porArea[c.area] = porArea[c.area] || []).push(c));
+    marco("resoluciones", titulo(nueva ? "Nueva resolución" : "Editar resolución", `<a class="sarc-btn sarc-btn--suave sarc-btn--peq" href="#/admin/resoluciones">← Resoluciones</a>`) + `
+      <form class="adm-caja adm-form adm-grid" id="f-res">
+        <div class="adm-col2"><label>Nombre *</label><input name="nombre" value="${esc(r.nombre)}" maxlength="120" required placeholder="Ejemplo: Espacios confinados · sede Yopal"></div>
+        <div><label>Número del radicado * <small>(con espacios, como en el oficio)</small></label><input name="radicado" value="${esc(r.radicado)}" maxlength="60" required placeholder="08SE 2025 220000 0000 11365"><small>Se imprime: <code id="r-imp">${esc(r.impreso || "—")}</code></small></div>
+        <div><label>Sede que se imprime *</label><input name="sede" value="${esc(r.sede)}" maxlength="80" required placeholder="Yopal Casanare"></div>
+        <div class="adm-col2"><label>Programa de formación <small>(opcional)</small></label><input name="programa" value="${esc(r.programa)}" maxlength="150" style="text-transform:uppercase"></div>
+        <h2 class="adm-col2">¿A qué se aplica?</h2><p class="adm-col2 sarc-mini">Marque cursos, áreas completas o un tipo de formación (puede combinar). Sin nada marcado, solo se usa cuando se elige a mano en un certificado.</p>
+        <div class="adm-col2"><label>Cursos</label><input type="search" id="r-buscar" placeholder="Buscar curso…"><div class="adm-res-cursos">${Object.entries(porArea).map(([a, cs]) => `<fieldset><legend>${esc(a)}</legend>${cs.map(c => `<label class="sarc-check"><input type="checkbox" name="cursos" value="${esc(c.id)}" ${r.cursos.map(String).includes(String(c.id)) ? "checked" : ""}> ${esc(c.titulo)}</label>`).join("")}</fieldset>`).join("")}</div></div>
+        <div class="adm-col2"><label>Áreas completas <small>(también los cursos que se creen después)</small></label><div class="adm-res-areas">${[...new Set([...R.areas, ...r.areas])].map(a => `<label class="sarc-check"><input type="checkbox" name="areas" value="${esc(a)}" ${r.areas.includes(a) ? "checked" : ""}> ${esc(a)}</label>`).join("")}</div></div>
+        <div><label>Tipo de formación</label><select name="tipo"><option value="">— Ninguno —</option>${TIPOS_RES().map(([k, t]) => `<option value="${k}" ${k === r.tipo ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
+        <div><label>Estado</label><label class="sarc-check"><input type="checkbox" name="activa" ${r.activa ? "checked" : ""}> Activa (se aplica en certificados nuevos)</label></div>
+        <div class="adm-col2"><label>Departamentos donde aplica <small>(ninguno marcado = todo el país)</small></label><div class="adm-res-deptos">${L.deptos().map(d => `<label class="sarc-check"><input type="checkbox" name="deptos" value="${d.codigo}" ${r.deptos.includes(d.codigo) ? "checked" : ""}> ${esc(d.nombre)}</label>`).join("")}</div></div>
+        <div class="adm-col2 adm-botones"><button class="sarc-btn sarc-btn--primario sarc-btn--peq">${nueva ? "Crear resolución" : "Guardar cambios"}</button>${nueva ? "" : '<button type="button" class="adm-btn adm-btn--mal" id="r-borrar">Borrar resolución</button>'}</div></form>`);
+    const f = document.getElementById("f-res");
+    f.radicado.addEventListener("input", () => { document.getElementById("r-imp").textContent = L.impreso(f.radicado.value) || "—"; });
+    document.getElementById("r-buscar").addEventListener("input", e => { const t = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); f.querySelectorAll(".adm-res-cursos label").forEach(l => { l.style.display = t && !l.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(t) ? "none" : ""; }); });
+    const marcados = n => [...f.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
+    f.onsubmit = async e => {
+      e.preventDefault(); const b = e.submitter; cargando(b);
+      const d = { id: nueva ? "" : r.id, nombre: f.nombre.value, radicado: f.radicado.value, sede: f.sede.value, programa: f.programa.value, tipo: f.tipo.value, activa: f.activa.checked, cursos: marcados("cursos"), areas: marcados("areas"), deptos: marcados("deptos") };
+      try { await api("res_guardar", d); toast("Resolución guardada."); await cargar(); S.ir("#/admin/resoluciones"); } catch (err) { listo(b); toast(err.message, "error"); }
+    };
+    const bb = document.getElementById("r-borrar");
+    if (bb) bb.onclick = async () => { if (!confirm("¿Borrar la resolución «" + r.nombre + "»? Los certificados ya emitidos no cambian.")) return; try { await api("res_borrar", { id: r.id }); toast("Resolución borrada."); await cargar(); S.ir("#/admin/resoluciones"); } catch (err) { toast(err.message, "error"); } };
   }
 
   /* ---------- Ajustes ---------- */

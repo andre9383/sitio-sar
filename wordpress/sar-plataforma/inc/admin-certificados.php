@@ -147,6 +147,14 @@ function sarp_p_cert_form( $id ) {
 			}
 			if ( 'departamento' === $k ) {
 				echo '<p class="sarp-ubicacion"><label>Departamento y municipio donde se realiza la formación</label>' . sarp_html_ubicacion( 'c[departamento]', 'c[municipio]', (string) ( $r['departamento'] ?? '' ), (string) ( $r['municipio'] ?? '' ), false, 'data-campo="departamento"' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				$eleg = 0 === strpos( (string) ( $r['resolucion'] ?? '' ), 'm:' ) ? substr( $r['resolucion'], 2 ) : '';
+				echo '<p><label for="c-resolucion">Resolución MinTrabajo</label><select id="c-resolucion" name="c[resolucion_elegida]" data-campo="resolucion"><option value="">Automática (según curso, área o tipo)</option>';
+				foreach ( sarp_resoluciones() as $rk => $rv ) {
+					if ( $rv['activa'] || $rk === $eleg ) {
+						printf( '<option value="%s" %s>%s</option>', esc_attr( $rk ), selected( $eleg, $rk, false ), esc_html( $rv['nombre'] ) );
+					}
+				}
+				echo '</select><small class="description">Déjela en «Automática» o elija una para aplicarla a mano. Se administran en Campus SAR › Resoluciones.</small></p>';
 				echo '<div class="sarp-radicado" id="sarp-radicado" aria-live="polite"></div>';
 				continue;
 			}
@@ -226,6 +234,12 @@ function sarp_guardar_certificado( $id, array $in, $decision = 'guardar' ) {
 	}
 	if ( $d['fecha_vencimiento'] && $d['fecha_vencimiento'] < $d['fecha_expedicion'] ) {
 		return new WP_Error( 'fechas', 'La fecha de vencimiento es anterior a la de activación.' );
+	}
+	// Resolución elegida a mano en el formulario (vacío = automática); si no viene, se conserva la guardada.
+	if ( isset( $in['resolucion_elegida'] ) ) {
+		$d['resolucion_elegida'] = sanitize_key( $in['resolucion_elegida'] );
+	} elseif ( $ant ) {
+		$d['resolucion'] = (string) $ant->resolucion;
 	}
 	$ok = sarp_aplicar_resolucion( $d );
 	if ( is_wp_error( $ok ) ) {
@@ -355,7 +369,12 @@ add_action( 'wp_ajax_sarp_carga', function () {
 			$res['errores'][] = ( $d['codigo'] ? $d['codigo'] : $d['numero_documento'] ) . ': faltan datos obligatorios';
 			continue;
 		}
-		// Radicado MinTrabajo según el tipo de formación y el departamento (columna «departamento» del Excel).
+		// Radicado MinTrabajo: columna «resolucion» (código o nombre) si viene; si no, según curso, área, tipo y departamento.
+		$d['resolucion_elegida'] = sarp_resolucion_id_por_texto( $r['resolucion'] ?? '' );
+		if ( ! empty( $r['resolucion'] ) && ! $d['resolucion_elegida'] ) {
+			$res['errores'][] = ( $d['codigo'] ? $d['codigo'] : $d['numero_documento'] ) . ': no existe la resolución «' . sarp_txt( $r['resolucion'], 60 ) . '»';
+			continue;
+		}
 		$ok = sarp_aplicar_resolucion( $d );
 		if ( is_wp_error( $ok ) ) {
 			$res['errores'][] = $d['codigo'] . ': ' . $ok->get_error_message();

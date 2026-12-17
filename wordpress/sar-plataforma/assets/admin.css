@@ -61,3 +61,11 @@
 .sarp-res input{width:100%}
 .sarp-res select{min-width:200px}
 input[readonly]{background:#f0f0f1}
+
+/* Resoluciones MinTrabajo (3.2) */
+.sarp-res-cursos{max-height:320px;overflow:auto;border:1px solid #dcdcde;border-radius:8px;padding:8px 12px;background:#fff;margin-top:6px;columns:2 320px;column-gap:24px}
+.sarp-res-cursos fieldset{break-inside:avoid;margin:0 0 10px}
+.sarp-res-cursos legend{font-weight:600;color:#1d2327;padding:4px 0}
+.sarp-res-cursos label,.sarp-res-areas label{display:block;margin:3px 0}
+.sarp-res-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2px 16px}
+.sarp-res td small code{font-size:11px}

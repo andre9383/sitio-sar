@@ -41,7 +41,53 @@ add_action( 'rest_api_init', function () {
 	) );
 	register_rest_route( SARP_API, '/estudiantes/(?P<id>\d+)/estado', array( 'methods' => 'POST', 'callback' => 'sarp_api_estudiante_estado', 'permission_callback' => $auth, 'args' => $id ) );
 	register_rest_route( SARP_API, '/empresas', array( 'methods' => 'POST', 'callback' => 'sarp_api_empresa_crear', 'permission_callback' => $auth ) );
+	// Resoluciones MinTrabajo: listar, crear, editar y borrar (solo administradores con manage_options).
+	register_rest_route( SARP_API, '/resoluciones', array(
+		array( 'methods' => 'GET', 'callback' => 'sarp_api_resoluciones', 'permission_callback' => $auth ),
+		array( 'methods' => 'POST', 'callback' => 'sarp_api_resolucion_guardar', 'permission_callback' => $auth ),
+	) );
+	register_rest_route( SARP_API, '/resoluciones/(?P<rid>[a-z0-9_]{1,36})', array( 'methods' => 'POST', 'callback' => 'sarp_api_resolucion_guardar', 'permission_callback' => $auth ) );
+	register_rest_route( SARP_API, '/resoluciones/(?P<rid>[a-z0-9_]{1,36})/borrar', array( 'methods' => 'POST', 'callback' => 'sarp_api_resolucion_borrar', 'permission_callback' => $auth ) );
 } );
+
+function sarp_api_resoluciones() {
+	return sarp_datos_resoluciones_js();
+}
+function sarp_api_resolucion_guardar( WP_REST_Request $req ) {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return sarp_api_error( 'Solo el administrador principal puede cambiar las resoluciones.', 403 );
+	}
+	$in = $req->get_json_params();
+	$in = is_array( $in ) ? $in : $req->get_body_params();
+	$d  = array( 'id' => (string) ( $req['rid'] ?? '' ) );
+	foreach ( array( 'nombre', 'radicado', 'sede', 'programa', 'tipo', 'deptos', 'cursos', 'areas', 'activa' ) as $k ) {
+		if ( isset( $in[ $k ] ) ) {
+			$d[ $k ] = $in[ $k ];
+		}
+	}
+	if ( $d['id'] ) { // Lo que no se envía conserva su valor.
+		$ant = sarp_resoluciones()[ $d['id'] ] ?? null;
+		if ( ! $ant ) {
+			return sarp_api_error( 'La resolución no existe.', 404 );
+		}
+		$d = array_merge( $ant, $d );
+	}
+	$r = sarp_resolucion_guardar( $d );
+	if ( is_wp_error( $r ) ) {
+		return sarp_api_error( $r->get_error_message(), 422 );
+	}
+	return array( 'ok' => true, 'msg' => 'Resolución guardada.', 'resolucion' => $r, 'radicados' => sarp_datos_resoluciones_js() );
+}
+function sarp_api_resolucion_borrar( WP_REST_Request $req ) {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return sarp_api_error( 'Solo el administrador principal puede borrar resoluciones.', 403 );
+	}
+	$ok = sarp_resolucion_borrar( (string) $req['rid'] );
+	if ( is_wp_error( $ok ) ) {
+		return sarp_api_error( $ok->get_error_message(), 404 );
+	}
+	return array( 'ok' => true, 'msg' => 'Resolución borrada.', 'radicados' => sarp_datos_resoluciones_js() );
+}
 
 // Cabecera propia del token permitida en peticiones desde un navegador (la app usa conexión nativa).
 add_filter( 'rest_allowed_cors_headers', function ( $h ) {
@@ -200,6 +246,7 @@ function sarp_api_config() {
 			'programa'       => $m['programa'],
 			'vigencia'       => '' !== $m['vigencia'] ? (int) $m['vigencia'] : (int) $s['vigencia'],
 			'tipo_formacion' => $m['tipo_formacion'],
+			'area'           => sarp_area_curso( $c->ID ),
 		);
 	}
 	$emp = array();
@@ -308,7 +355,7 @@ function sarp_api_cert_guardar( WP_REST_Request $req ) {
 		if ( ! $ant ) {
 			return sarp_api_error( 'El certificado no existe.', 404 );
 		}
-		$in = array_merge( $ant, array_intersect_key( $in, $ant + array( 'tipo_formacion' => 1 ) ) );
+		$in = array_merge( $ant, array_intersect_key( $in, $ant + array( 'tipo_formacion' => 1, 'resolucion_elegida' => 1 ) ) );
 	}
 	$in['origen'] = 'app';
 	$res = sarp_guardar_certificado( $id, $in, $dec );
