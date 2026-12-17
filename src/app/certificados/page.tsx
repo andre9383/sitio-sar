@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { Download, LockKeyhole, QrCode } from "lucide-react";
+import { Download, LockKeyhole, QrCode, ShieldCheck } from "lucide-react";
 import { PaginaInterna, tarjeta } from "@/components/sar/pagina";
 import { Verificador } from "./verificador";
 
 export const metadata: Metadata = { title: "Certificados | Instituto SAR" };
+
+const pasos = [
+  "Escanee el código QR impreso en el certificado con la cámara del celular.",
+  "O escriba el código que aparece junto a «CÓDIGO:» (por ejemplo SAR10000) o el número de documento.",
+  "Verá el nombre, el curso, las fechas y si el certificado sigue vigente."
+];
 
 export default function Certificados() {
   return (
@@ -12,10 +18,25 @@ export default function Certificados() {
       titulo="Certificados"
       texto="Escanea el código QR del certificado o escribe su código para comprobar que es auténtico y está vigente."
     >
-      <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+      <div>
         <Verificador />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/plataforma/15b-certificado-pdf.jpg" alt="Ejemplo del certificado en el formato institucional con código QR" className="w-full rounded-2xl border border-linea shadow-lg" />
+      </div>
+      <div className="mt-10">
+        <section className={tarjeta} aria-labelledby="t-como">
+          <h2 id="t-como" className="text-xl font-extrabold">¿Cómo verificar?</h2>
+          <ol className="mt-5 grid gap-6 md:grid-cols-3">
+            {pasos.map((paso, i) => (
+              <li key={paso} className="flex gap-4">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-marca font-bold text-white tabular-nums">{i + 1}</span>
+                <p className="pt-1 text-gris">{paso}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 flex gap-3 rounded-xl bg-fondo px-4 py-3 text-sm text-gris">
+            <ShieldCheck className="mt-0.5 size-5 shrink-0 text-marca" aria-hidden />
+            Solo aparecen los certificados aprobados por el instituto. El número de documento se muestra enmascarado.
+          </p>
+        </section>
       </div>
 
       <div className="mt-14 grid gap-5 md:grid-cols-3">
