@@ -85,7 +85,8 @@
       r.vence = norm(r.fecha_vencimiento) || r.fecha_vencimiento instanceof Date || typeof r.fecha_vencimiento === "number" ? parseDate(r.fecha_vencimiento) : null;
       if (norm(r.fecha_vencimiento) && !r.vence) r.err.push("Fecha de vencimiento inválida");
       if (!r.vence && r.fecha && vig && !norm(r.fecha_vencimiento)) { r.vence = masMeses(r.fecha, vig); r.warn.push(`Vence calculado (+${vig} meses)`); }
-      if (r.vence && r.fecha && r.vence < r.fecha) r.err.push("La fecha de vencimiento es anterior a la de expedición");
+      const migr = norm(r.origen).toLowerCase() === "migracion"; // histórico de la plataforma antigua: se conserva como se expidió
+      if (r.vence && r.fecha && r.vence < r.fecha) (migr ? r.warn : r.err).push("La fecha de vencimiento es anterior a la de expedición");
       if (/Ã|Â|�/.test(r.nombre_completo + r.curso + r.empresa)) r.err.push("Tildes dañadas (guarde el archivo como .xlsx o CSV UTF-8)");
       if (r.intensidad_horas && !/^\d{1,4}$/.test(r.intensidad_horas)) r.warn.push("Horas no numéricas");
       if (!r.programa) r.warn.push("Sin programa");
@@ -104,7 +105,7 @@
       }
       const rr = L.resolucionPara(window.SARP_RES, r.tipo, r.dep, { curso: r.curso, resolucion: r.resElegida });
       r.res = rr.res || null;
-      if (rr.error) r.err.push(rr.error);
+      if (rr.error) (migr ? r.warn : r.err).push(migr ? "Histórico sin departamento: radicado por defecto" : rr.error);
       if (!r.err.length) r.codigo = r.codigo || code(r);
       const k = r.codigo || (r.numero_documento + "|" + r.curso.toLowerCase() + "|" + ymd(r.fecha));
       if (seen.has(k)) r.err.push("Duplicado con fila " + seen.get(k)); else seen.set(k, r._fila);

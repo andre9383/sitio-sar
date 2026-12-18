@@ -210,6 +210,7 @@ function sarp_guardar_empresa( $id, array $in ) {
 			return new WP_Error( 'no_existe', 'La empresa no existe.' );
 		}
 		$wpdb->update( sarp_t( 'empresas' ), $data, array( 'id' => $id ) );
+		sarp_cert_sincronizar_empresa( $id ); // NIT, ARL y sector nuevos en los certificados aún no aprobados
 		return $id;
 	}
 	$wpdb->insert( sarp_t( 'empresas' ), $data + array( 'creado' => current_time( 'mysql' ) ) );
@@ -296,10 +297,27 @@ function sarp_p_ajustes() {
 	$f( 'login_max', 'Intentos fallidos por usuario', 'Al superarlos, la cuenta se bloquea temporalmente.', 'number' );
 	$f( 'login_max_ip', 'Intentos fallidos por conexión (IP)', '', 'number' );
 	$f( 'login_bloqueo', 'Minutos de bloqueo', '', 'number' );
+	echo '<tr><th colspan="2"><h2>Límite de peticiones (protección contra ataques)</h2><p class="description" style="font-weight:normal">Cuenta las visitas y acciones de cada conexión (IP) por minuto, para todos los usuarios: visitantes, estudiantes, administradores y las apps. Si una conexión pasa el límite, se bloquea unos minutos.</p></th></tr>';
+	printf( '<tr><th>Límite de peticiones</th><td><label><input type="checkbox" name="limite_activo" value="1" %s> Activar el límite (recomendado)</label></td></tr>', checked( 1, (int) $s['limite_activo'], false ) );
+	$f( 'limite_min', 'Peticiones por minuto (visitantes, estudiantes y apps)', 'Una persona normal no pasa de 30. Recomendado: 120.', 'number' );
+	$f( 'limite_min_admin', 'Peticiones por minuto (administradores)', 'El panel de WordPress hace más peticiones. Recomendado: 600.', 'number' );
+	$f( 'limite_bloqueo', 'Minutos de bloqueo al pasar el límite', '', 'number' );
 	echo '</table>';
 	submit_button( 'Guardar ajustes' );
 	echo '</form>';
 	echo sarp_html_sesiones_app(); // phpcs:ignore WordPress.Security.EscapeOutput
+	$bl = get_option( 'sarp_bloqueos', array() );
+	echo '<div class="sarp-card"><h2>Conexiones bloqueadas por exceso de peticiones</h2>';
+	if ( $bl ) {
+		echo '<table class="widefat striped"><thead><tr><th>Fecha y hora</th><th>Conexión (IP)</th><th>Peticiones en un minuto</th></tr></thead><tbody>';
+		foreach ( $bl as $b ) {
+			echo '<tr><td>' . esc_html( wp_date( 'd/m/Y H:i', (int) $b['t'] ) ) . '</td><td>' . esc_html( $b['ip'] ) . '</td><td>' . (int) $b['n'] . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	} else {
+		echo '<p>No se ha bloqueado ninguna conexión.</p>';
+	}
+	echo '</div>';
 	echo '<div class="sarp-card"><h2>Páginas</h2><p>Campus: <a href="' . esc_url( sarp_url_campus() ) . '" target="_blank">' . esc_html( sarp_url_campus() ) . '</a> (código corto <code>[sar_campus]</code>)<br>Verificación pública de certificados (destino del código QR): <a href="' . esc_url( sarp_url_verificar() ) . '" target="_blank">' . esc_html( sarp_url_verificar() ) . '</a> (código corto <code>[sar_verificar_certificado]</code>)</p></div></div>';
 }
 add_action( 'admin_post_sarp_ajustes', function () {
@@ -324,6 +342,10 @@ add_action( 'admin_post_sarp_ajustes', function () {
 		'max_archivo_mb'   => max( 1, min( 50, absint( $in['max_archivo_mb'] ?? 5 ) ) ),
 		'api_activa'       => empty( $in['api_activa'] ) ? 0 : 1,
 		'api_dias'         => max( 1, min( 365, absint( $in['api_dias'] ?? 30 ) ) ),
+		'limite_activo'    => empty( $in['limite_activo'] ) ? 0 : 1,
+		'limite_min'       => max( 30, min( 5000, absint( $in['limite_min'] ?? 120 ) ) ),
+		'limite_min_admin' => max( 120, min( 10000, absint( $in['limite_min_admin'] ?? 600 ) ) ),
+		'limite_bloqueo'   => max( 1, min( 1440, absint( $in['limite_bloqueo'] ?? 10 ) ) ),
 	) );
 	sarp_admin_volver( 'sar-ajustes', array( 'msg' => 'Ajustes guardados.' ) );
 } );

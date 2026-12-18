@@ -317,8 +317,8 @@
       ${!ks.length ? `<div class="sarc-card sarc-centro"><div class="sarc-sello">${ic("cert")}</div><h3>Aún no tiene certificados</h3><p>Complete su curso para solicitar el certificado.</p></div>` :
       `<div class="sarc-certs">${ks.map((k, i) => { const ok = k.estado === "aprobado"; const vig = k.fecha_vencimiento ? (k.fecha_vencimiento >= h ? "Vigente hasta " + dmy(k.fecha_vencimiento) : "Vencido el " + dmy(k.fecha_vencimiento)) : "";
         return `<article class="sarc-cert sarc-anim"><div class="sarc-cert__sello">${ic("cert")}</div><div class="sarc-cert__txt"><h3>${esc((k.curso + " " + (k.codigo_curso || "")).trim())}</h3>
-        <p class="sarc-mini">${ok ? `Código <b>${esc(k.codigo)}</b> · Activado ${dmy(k.fecha_expedicion)}${vig ? " · " + vig : ""}` : k.estado === "anulado" ? "Anulado" : "En revisión por el Instituto SAR"}</p></div>
-        ${ok ? `<button type="button" class="sarc-btn sarc-btn--primario sarc-btn--peq" data-pdf="${i}">Descargar PDF</button>` : `<span class="sarc-chip">${k.estado === "anulado" ? "Anulado" : "Pendiente de aprobación"}</span>`}</article>`; }).join("")}</div>`}`);
+        <p class="sarc-mini">${ok ? `Código <b>${esc(k.codigo)}</b> · Activado ${dmy(k.fecha_expedicion)}${vig ? " · " + vig : ""}` : k.estado === "anulado" ? "Anulado" : k.estado === "en_curso" ? "Curso en progreso: sus datos ya quedaron registrados en el certificado" : "En revisión por el Instituto SAR"}</p></div>
+        ${ok ? `<button type="button" class="sarc-btn sarc-btn--primario sarc-btn--peq" data-pdf="${i}">Descargar PDF</button>` : `<span class="sarc-chip">${k.estado === "anulado" ? "Anulado" : k.estado === "en_curso" ? "Se expide al terminar el curso" : "Pendiente de aprobación"}</span>`}</article>`; }).join("")}</div>`}`);
     $app.querySelectorAll("[data-pdf]").forEach(b => b.onclick = async () => {
       const t = b.textContent; b.disabled = true; b.textContent = "Generando…";
       try { await window.SARCert.descargar(ks[+b.dataset.pdf].datos); } catch (e) { toast("No se pudo generar el certificado: " + e.message, "error"); }
