@@ -398,7 +398,7 @@ function sarp_p_lote() {
 		printf( '<option value="%d">%s</option>', (int) $c->ID, esc_html( $c->post_title ) );
 	}
 	echo '</select></label></p>';
-	echo '<p><label for="lote-t"><b>Trabajadores</b> (una persona por línea: <code>nombre completo; documento; correo</code>. El correo es opcional). Puede copiar y pegar desde Excel.</label><textarea id="lote-t" name="lista" class="widefat" rows="12" required placeholder="INGRI PAOLA PINZON APONTE; 1024471379; ingri@correo.com&#10;CARLOS JULIO ACEVEDO; 7251199"></textarea></p>';
+	echo '<p><label for="lote-t"><b>Trabajadores</b> (una persona por línea: <code>nombre completo; documento; correo</code>. El correo es opcional). Puede copiar y pegar desde Excel.</label><textarea id="lote-t" name="lista" class="widefat" rows="12" required placeholder="NOMBRE APELLIDO EJEMPLO; 1000000000; correo@ejemplo.com&#10;OTRO NOMBRE EJEMPLO; 1000000001"></textarea></p>';
 	echo '<p class="description">Las cuentas quedan aprobadas y matriculadas. Quien tenga correo recibe un enlace para crear su contraseña; a quien no, el administrador le asigna una con «Enviar enlace…» o desde Usuarios.</p>';
 	submit_button( 'Inscribir trabajadores' );
 	echo '</form></div>';
