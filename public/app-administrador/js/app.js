@@ -5,6 +5,7 @@
   const $ = (s, el) => (el || document).querySelector(s);
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const EQUIPO = window.sarEscritorio ? "este computador" : "este teléfono";
   const pad = n => String(n).padStart(2, "0");
   const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
   const dmy = ymd => ymd ? ymd.slice(0, 10).split("-").reverse().join("/") : "—";
@@ -85,7 +86,7 @@
       <section class="bienvenida">
         <div class="bienvenida__marca"><img src="img/logo-sar.png" alt="Ingeniería & Servicios SAR"><span class="ceja">App del administrador</span></div>
         <h1 class="h1">${editar ? "Cambiar la plataforma" : "Conecte su plataforma"}</h1>
-        <p class="bienvenida__intro">Escriba la dirección (link) de la página web donde instaló la plataforma SAR. Se guarda en este teléfono y la puede cambiar cuando quiera en <b>Ajustes</b>.</p>
+        <p class="bienvenida__intro">Escriba la dirección (link) de la página web donde instaló la plataforma SAR. Se guarda en ${EQUIPO} y la puede cambiar cuando quiera en <b>Ajustes</b>.</p>
         <form class="tarjeta" id="f-url" novalidate>
           <label class="campo"><span>Dirección de la plataforma</span>
             <input id="url" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://www.institutosar.edu.co" value="${esc(actual)}" required></label>
@@ -127,7 +128,7 @@
           <label class="campo"><span>Contraseña</span><input name="clave" type="password" autocomplete="current-password" required></label>
           ${Api.esDemo ? '<p class="peq texto-gris">Modo demostración: use el usuario de prueba que le entregó el instituto.</p>' : ""}
           <button class="btn btn--primario btn--bloque" type="submit">Ingresar</button>
-          <p class="peq texto-gris" style="margin:12px 0 0">La contraseña no se guarda en el teléfono: la app recibe una llave de sesión segura que vence sola.</p>
+          <p class="peq texto-gris" style="margin:12px 0 0">La contraseña no se guarda en ${EQUIPO}: la app recibe una llave de sesión segura que vence sola.</p>
         </form>
       </section>`, { sinBarra: true, nav: false });
     $("#f-ing").addEventListener("submit", async ev => {
@@ -730,7 +731,7 @@
         <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.1 · Ingeniería & Servicios SAR<br>Conectada a la plataforma SAR (plugin «SAR Plataforma» 3.2 o superior)</p>
       </section>`, { titulo: "Ajustes", menu: "ajustes" });
     $("#recargar", v).addEventListener("click", async e => ocupado(e.currentTarget, async () => { try { await cargarConfig(true); aviso("Datos actualizados."); } catch (err) { fallo(err); } }));
-    $("#salir", v).addEventListener("click", async e => { if (!confirm("¿Cerrar la sesión en este teléfono?")) return; await ocupado(e.currentTarget, () => Api.salir()); config = null; ir("ingreso"); });
+    $("#salir", v).addEventListener("click", async e => { if (!confirm("¿Cerrar la sesión en " + EQUIPO + "?")) return; await ocupado(e.currentTarget, () => Api.salir()); config = null; ir("ingreso"); });
     const re = $("#reiniciar", v); if (re) re.addEventListener("click", () => { window.SARDemo.reiniciar(); config = null; aviso("Demostración reiniciada."); ir("inicio"); });
   }
 
