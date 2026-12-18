@@ -18,6 +18,11 @@
 .sarp-chip{display:inline-block;background:#eaf6ee;color:var(--p);border-radius:99px;padding:2px 8px;font-size:12px;margin:1px 0}
 .sarp-estado{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;background:#f0f0f1}
 .sarp-estado--pendiente{background:#fff4d6;color:#7a5600}
+.sarp-estado--en_curso{background:#e3eefc;color:#1d4f91}
+.sarp-falta input,.sarp-falta select{border-color:#d63638!important;background:#fff6f6}
+.sarp-falta__txt{color:#b32d2e;font-weight:600}
+.sarp-faltan{margin:8px 0!important}
+.sarp-auto{background:#f0f6fc;border-left:3px solid #2271b1;padding:6px 10px}
 .sarp-estado--aprobado{background:#dff3e6;color:#0b5d2a}
 .sarp-estado--rechazado,.sarp-estado--anulado,.sarp-estado--suspendido{background:#fbe4e2;color:#8a1f17}
 .sarp-tabla td{vertical-align:middle}

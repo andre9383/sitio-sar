@@ -10,6 +10,24 @@ add_action( 'plugins_loaded', function () {
 		sarp_tablas();
 		sarp_roles();
 		update_option( 'sarp_db_version', SARP_VERSION );
+		update_option( 'sarp_cert_completar', 1, false ); // crea los certificados de las matrículas que ya estaban activas
+	}
+} );
+
+/** Matrículas activas de antes de la versión 3.3 sin certificado: se les crea, con los datos de su inscripción. */
+add_action( 'admin_init', function () {
+	if ( ! get_option( 'sarp_cert_completar' ) ) {
+		return;
+	}
+	global $wpdb;
+	$m = sarp_t( 'matriculas' );
+	$d = sarp_t( 'diplomas' );
+	$rows = $wpdb->get_results( "SELECT m.user_id, m.curso_id, m.empresa_id FROM $m m LEFT JOIN $d d ON d.user_id=m.user_id AND d.curso_id=m.curso_id WHERE m.estado='activa' AND d.id IS NULL LIMIT 300" ); // phpcs:ignore
+	foreach ( $rows as $r ) {
+		sarp_cert_de_inscripcion( (int) $r->user_id, (int) $r->curso_id, (int) $r->empresa_id );
+	}
+	if ( count( $rows ) < 300 ) {
+		delete_option( 'sarp_cert_completar' );
 	}
 } );
 
@@ -71,8 +89,11 @@ function sarp_tablas() {
 		aprobado_en datetime DEFAULT NULL,
 		creado datetime NOT NULL,
 		creado_por bigint(20) unsigned NOT NULL DEFAULT 0,
+		editados varchar(255) NOT NULL DEFAULT '',
+		actualizado datetime DEFAULT NULL,
 		PRIMARY KEY  (id),
 		UNIQUE KEY codigo (codigo),
+		KEY user_curso (user_id,curso_id),
 		KEY numero_documento (numero_documento),
 		KEY user_id (user_id),
 		KEY estado (estado)

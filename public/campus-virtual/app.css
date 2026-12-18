@@ -70,7 +70,7 @@ body{margin:0; background:#f7faf8; font-family:"Open Sans",system-ui,sans-serif;
 .adm-btn--mal:hover{background:#fdecea; border-color:#b3261e}
 .adm-btn .sarc-i{width:1em; height:1em}
 .adm-chip{display:inline-block; padding:2px 10px; border-radius:999px; font-size:.78rem; font-weight:700; white-space:nowrap}
-.adm-chip--ok{background:#e3f4e8; color:#0b5d2a}.adm-chip--aviso{background:#fff1d6; color:#7a4d00}.adm-chip--mal{background:#fde2df; color:#8c1d16}
+.adm-chip--ok{background:#e3f4e8; color:#0b5d2a}.adm-chip--aviso{background:#fff1d6; color:#7a4d00}.adm-chip--mal{background:#fde2df; color:#8c1d16}.adm-chip--info{background:#e3eefc; color:#1d4f91}
 .adm-ok{color:#0b7a34; font-weight:700}.adm-aviso{color:#8a5a00; font-weight:700}.adm-mal{color:#b3261e; font-weight:700}
 .adm-form label{display:block; font-weight:600; font-size:.9rem; margin:.7rem 0 .25rem}
 .adm-form label small{font-weight:400; color:var(--sarc-gris)}
@@ -93,6 +93,9 @@ body{margin:0; background:#f7faf8; font-family:"Open Sans",system-ui,sans-serif;
 .adm-apilado .adm-prev{position:static; max-width:760px}
 .adm-abrir-pdf{margin:10px 0}
 .adm-amarillo input,.adm-amarillo select{background:#fffbe6!important; border-color:#ecd98b!important}
+.adm-falta input,.adm-falta select{background:#fff3f2!important; border-color:#d63638!important}
+.adm-falta__txt{color:#b32d2e; font-weight:600}
+.adm-auto{background:#f0f6fc; border-left:3px solid #2271b1; padding:8px 12px; border-radius:6px}
 .adm-prev{position:sticky; top:12px}
 .adm-prev iframe{width:100%; aspect-ratio:792/612; border:1px solid var(--sarc-linea); border-radius:10px; background:#f2f2f2}
 /* Editor de curso */

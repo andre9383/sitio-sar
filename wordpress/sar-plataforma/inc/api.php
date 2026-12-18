@@ -302,6 +302,8 @@ function sarp_api_cert_fila( $r ) {
 	$o['departamento_nombre'] = sarp_depto_nombre( $o['departamento'] );
 	$o['municipio_nombre']    = sarp_municipio_nombre( $o['municipio'] );
 	$o['verificar']           = sarp_url_verificar( $o['codigo'] );
+	$o['faltantes']           = array_values( sarp_cert_faltantes( $r ) );
+	$o['editados']            = sarp_cert_editados( $r );
 	return $o;
 }
 
@@ -345,11 +347,11 @@ function sarp_api_cert_guardar( WP_REST_Request $req ) {
 	$in  = $req->get_json_params();
 	$in  = is_array( $in ) ? $in : $req->get_body_params();
 	$dec = sanitize_key( (string) ( $in['decision'] ?? 'guardar' ) );
-	if ( ! in_array( $dec, array( 'guardar', 'aprobar', 'anular' ), true ) ) {
+	if ( ! in_array( $dec, array( 'guardar', 'aprobar', 'anular', 'resincronizar' ), true ) ) {
 		return sarp_api_error( 'Acción no válida.' );
 	}
 	$id = isset( $req['id'] ) ? (int) $req['id'] : 0;
-	if ( $id && 'anular' !== $dec ) {
+	if ( $id && ! in_array( $dec, array( 'anular', 'resincronizar' ), true ) ) {
 		// Los campos que la app no envía conservan su valor.
 		$ant = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . sarp_t( 'diplomas' ) . ' WHERE id=%d', $id ), ARRAY_A ); // phpcs:ignore
 		if ( ! $ant ) {

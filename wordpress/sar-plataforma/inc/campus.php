@@ -29,6 +29,8 @@ function sarp_matricular( $uid, $curso_id, $empresa_id = 0 ) {
 		if ( $empresa_id && (int) $m->empresa_id !== (int) $empresa_id ) {
 			$wpdb->update( sarp_t( 'matriculas' ), array( 'empresa_id' => (int) $empresa_id ), array( 'id' => $m->id ) );
 		}
+		// El certificado se crea (o se actualiza) con los datos de la inscripción, sin escribirlos a mano.
+		sarp_cert_de_inscripcion( $uid, $curso_id, $empresa_id ? $empresa_id : (int) $m->empresa_id );
 		return (int) $m->id;
 	}
 	$wpdb->insert( sarp_t( 'matriculas' ), array(
@@ -39,7 +41,9 @@ function sarp_matricular( $uid, $curso_id, $empresa_id = 0 ) {
 		'inicio'     => current_time( 'mysql' ),
 		'creado_por' => get_current_user_id(),
 	) );
-	return (int) $wpdb->insert_id;
+	$mid = (int) $wpdb->insert_id;
+	sarp_cert_de_inscripcion( $uid, $curso_id, $empresa_id );
+	return $mid;
 }
 function sarp_progreso_curso( $uid, $curso_id ) {
 	global $wpdb;
@@ -834,11 +838,13 @@ function sarp_v_certificados() {
 		$vig = $r->fecha_vencimiento ? ( $r->fecha_vencimiento >= $hoy ? 'Vigente hasta ' . sarp_dmy( $r->fecha_vencimiento ) : 'Vencido el ' . sarp_dmy( $r->fecha_vencimiento ) ) : '';
 		echo '<article class="sarc-cert sarc-anim"><div class="sarc-cert__sello">' . sarp_icono( 'cert' ) . '</div><div class="sarc-cert__txt">'; // phpcs:ignore
 		echo '<h3>' . esc_html( trim( $r->curso . ' ' . $r->codigo_curso ) ) . '</h3>';
-		echo '<p class="sarc-mini">' . ( $ok ? 'Código <b>' . esc_html( $r->codigo ) . '</b> · Activado ' . esc_html( sarp_dmy( $r->fecha_expedicion ) ) . ( $vig ? ' · ' . esc_html( $vig ) : '' ) : 'En revisión por el Instituto SAR' ) . '</p></div>';
+		echo '<p class="sarc-mini">' . ( $ok ? 'Código <b>' . esc_html( $r->codigo ) . '</b> · Activado ' . esc_html( sarp_dmy( $r->fecha_expedicion ) ) . ( $vig ? ' · ' . esc_html( $vig ) : '' ) : ( 'en_curso' === $r->estado ? 'Curso en progreso: sus datos ya quedaron registrados en el certificado' : 'En revisión por el Instituto SAR' ) ) . '</p></div>';
 		if ( $ok ) {
 			printf( '<button type="button" class="sarc-btn sarc-btn--primario sarc-btn--peq" data-sar-cert="%s">Descargar PDF</button>', esc_attr( wp_json_encode( sarp_cert_publico( $r ) ) ) );
+		} elseif ( 'en_curso' === $r->estado ) {
+			echo '<span class="sarc-chip">Se expide al terminar el curso</span>';
 		} else {
-			echo '<span class="sarc-chip">Pendiente de aprobación</span>';
+			echo '<span class="sarc-chip">' . ( 'anulado' === $r->estado ? 'Anulado' : 'Pendiente de aprobación' ) . '</span>';
 		}
 		echo '</article>';
 	}

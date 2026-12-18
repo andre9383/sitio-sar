@@ -64,18 +64,19 @@ function sarp_p_certificados() {
 	echo '<ul class="subsubsub"><li><a href="' . esc_url( $base ) . '" class="' . ( ! $estado ? 'current' : '' ) . '">Todos</a> | </li>';
 	foreach ( sarp_estados_cert() as $k => $v ) {
 		$n = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $t WHERE estado=%s", $k ) ); // phpcs:ignore
-		echo '<li><a href="' . esc_url( add_query_arg( 'estado', $k, $base ) ) . '" class="' . ( $estado === $k ? 'current' : '' ) . '">' . esc_html( strtok( $v, ' ' ) ) . ' <span class="count">(' . esc_html( number_format_i18n( $n ) ) . ')</span></a>' . ( 'anulado' !== $k ? ' | ' : '' ) . '</li>';
+		echo '<li><a href="' . esc_url( add_query_arg( 'estado', $k, $base ) ) . '" class="' . ( $estado === $k ? 'current' : '' ) . '">' . esc_html( sarp_estado_cert_corto( $k ) ) . ' <span class="count">(' . esc_html( number_format_i18n( $n ) ) . ')</span></a>' . ( 'anulado' !== $k ? ' | ' : '' ) . '</li>';
 	}
 	echo '</ul><form method="get" class="search-box"><input type="hidden" name="page" value="sar-certificados"><input type="search" name="s" value="' . esc_attr( $q ) . '" placeholder="Código, documento, nombre o empresa"> <button class="button">Buscar</button></form>';
 	echo '<table class="widefat striped sarp-tabla"><thead><tr><th>Código</th><th>Estudiante</th><th>Curso</th><th>Activación</th><th>Vence</th><th>Empresa</th><th>Estado</th><th></th></tr></thead><tbody>';
 	foreach ( $rows as $r ) {
 		$json = wp_json_encode( sarp_cert_publico( $r ) );
 		printf(
-			'<tr><td><code>%s</code></td><td><b>%s</b><br><small>%s %s</small></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td><span class="sarp-estado sarp-estado--%s">%s</span></td><td><a class="button button-small %s" href="%s">%s</a> <button type="button" class="button button-small" data-sar-cert="%s">PDF</button></td></tr>',
+			'<tr><td><code>%s</code></td><td><b>%s</b><br><small>%s %s</small></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td><span class="sarp-estado sarp-estado--%s">%s</span>%s</td><td><a class="button button-small %s" href="%s">%s</a> <button type="button" class="button button-small" data-sar-cert="%s">PDF</button></td></tr>',
 			esc_html( $r->codigo ), esc_html( $r->nombre_completo ), esc_html( $r->tipo_documento ), esc_html( $r->numero_documento ),
 			esc_html( trim( $r->curso . ' ' . $r->codigo_curso . ( $r->intensidad_horas ? ' - ' . $r->intensidad_horas . ' h' : '' ) ) ),
 			esc_html( sarp_dmy( $r->fecha_expedicion ) ), esc_html( sarp_dmy( $r->fecha_vencimiento ) ), esc_html( $r->empresa ),
-			esc_attr( $r->estado ), esc_html( strtok( sarp_estados_cert()[ $r->estado ] ?? $r->estado, ' ' ) ),
+			esc_attr( $r->estado ), esc_html( sarp_estado_cert_corto( $r->estado ) ),
+			( 'anulado' !== $r->estado && sarp_cert_faltantes( $r ) ) ? '<br><small class="sarp-falta__txt">Falta: ' . esc_html( implode( ', ', sarp_cert_faltantes( $r ) ) ) . '</small>' : '',
 			'pendiente' === $r->estado ? 'button-primary' : '', esc_url( add_query_arg( 'editar', $r->id, $base ) ), 'pendiente' === $r->estado ? 'Revisar y aprobar' : 'Editar',
 			esc_attr( $json )
 		);
@@ -121,7 +122,20 @@ function sarp_p_cert_form( $id ) {
 		$u = get_userdata( (int) $r['user_id'] );
 		echo ' · Estudiante del campus: <a href="' . esc_url( admin_url( 'admin.php?page=sar-estudiantes&ver=' . (int) $r['user_id'] ) ) . '">' . esc_html( $u ? $u->display_name : '#' . $r['user_id'] ) . '</a>' . ( null !== $r['nota'] ? ' · Nota final ' . (int) $r['nota'] . '%' : '' );
 	}
-	echo '</p><p class="description">Solo se editan los datos que van en los recuadros amarillos del formato institucional. El diseño, los logos, las firmas y los textos fijos no cambian.</p>';
+	echo '</p>';
+	$falta = sarp_cert_faltantes( $r );
+	if ( $falta && 'anulado' !== $r['estado'] ) {
+		echo '<div class="notice notice-warning inline sarp-faltan"><p><b>Faltan datos en la inscripción:</b> ' . esc_html( implode( ', ', $falta ) ) . '. Complételos aquí antes de aprobar (los campos vacíos están marcados en rojo).</p></div>';
+	}
+	if ( ! empty( $r['user_id'] ) && ! empty( $r['curso_id'] ) && in_array( $r['estado'], array( 'en_curso', 'pendiente' ), true ) ) {
+		$ed  = sarp_cert_editados( $r );
+		$lab = array();
+		foreach ( $ed as $k ) {
+			$lab[] = $campos[ $k ][0] ?? $k;
+		}
+		echo '<p class="description sarp-auto">Los datos se tomaron automáticamente de la inscripción del estudiante y se actualizan si cambian su cuenta o su empresa. Lo que usted edite aquí se conserva' . ( $lab ? ' (editado a mano: <b>' . esc_html( implode( ', ', $lab ) ) . '</b>)' : '' ) . '.</p>';
+	}
+	echo '<p class="description">Solo se editan los datos que van en los recuadros amarillos del formato institucional. El diseño, los logos, las firmas y los textos fijos no cambian.</p>';
 	$grupos = array(
 		'Radicado MinTrabajo y lugar' => array( 'tipo_formacion', 'departamento', 'mintrabajo', 'ciudad' ),
 		'Estudiante'        => array( 'nombre_completo', 'tipo_documento', 'numero_documento' ),
@@ -167,9 +181,11 @@ function sarp_p_cert_form( $id ) {
 				continue;
 			}
 			$tipo = in_array( $k, array( 'fecha_expedicion', 'fecha_vencimiento' ), true ) ? 'date' : 'text';
-			printf( '<p><label for="c-%1$s">%2$s</label><input type="%3$s" id="c-%1$s" name="c[%1$s]" value="%4$s" maxlength="%5$d" data-campo="%1$s" %6$s></p>',
+			$vacio = isset( $falta[ $k ] ) && 'anulado' !== $r['estado'];
+			printf( '<p%7$s><label for="c-%1$s">%2$s%8$s</label><input type="%3$s" id="c-%1$s" name="c[%1$s]" value="%4$s" maxlength="%5$d" data-campo="%1$s" %6$s></p>',
 				esc_attr( $k ), esc_html( $lab ), esc_attr( $tipo ), esc_attr( $val ), (int) $campos[ $k ][1],
-				in_array( $k, array( 'nombre_completo', 'numero_documento', 'curso', 'fecha_expedicion', 'codigo' ), true ) ? 'required' : '' );
+				in_array( $k, array( 'nombre_completo', 'numero_documento', 'curso', 'fecha_expedicion', 'codigo' ), true ) ? 'required' : '',
+				$vacio ? ' class="sarp-falta"' : '', $vacio ? ' <span class="sarp-falta__txt">· falta en la inscripción</span>' : '' );
 		}
 		echo '</fieldset>';
 	}
@@ -179,6 +195,9 @@ function sarp_p_cert_form( $id ) {
 		echo '<button class="button button-hero" name="decision" value="guardar">Guardar sin aprobar</button> ';
 	}
 	echo '<button type="button" class="button button-hero" id="sarp-cert-pdf">Descargar PDF</button>';
+	if ( ! empty( $r['user_id'] ) && ! empty( $r['curso_id'] ) && in_array( $r['estado'], array( 'en_curso', 'pendiente' ), true ) && sarp_cert_editados( $r ) ) {
+		echo ' <button class="button-link" name="decision" value="resincronizar" formnovalidate onclick="return confirm(\'¿Descartar lo editado a mano y volver a tomar los datos de la inscripción?\')">Volver a tomar los datos de la inscripción</button>';
+	}
 	if ( $r['id'] && 'anulado' !== $r['estado'] ) {
 		echo ' <button class="button-link sarp-peligro" name="decision" value="anular" onclick="return confirm(\'¿Anular este certificado? Dejará de ser descargable y la verificación por QR dirá que no es válido.\')">Anular</button>';
 	}
@@ -216,6 +235,16 @@ function sarp_guardar_certificado( $id, array $in, $decision = 'guardar' ) {
 		}
 		$wpdb->update( $t, array( 'estado' => 'anulado' ), array( 'id' => $id ) );
 		return array( 'id' => $id, 'msg' => 'Certificado anulado.', 'estado' => 'anulado' );
+	}
+	if ( 'resincronizar' === $decision ) {
+		// Descarta las ediciones manuales y vuelve a tomar los datos de la inscripción del estudiante.
+		if ( ! $ant || ! $ant->user_id || ! $ant->curso_id || ! in_array( $ant->estado, array( 'en_curso', 'pendiente' ), true ) ) {
+			return new WP_Error( 'no_aplica', 'Solo se pueden volver a tomar los datos de un certificado del campus que aún no está aprobado.' );
+		}
+		$wpdb->update( $t, array( 'editados' => '' ), array( 'id' => $id ) );
+		$m = sarp_matricula( (int) $ant->user_id, (int) $ant->curso_id );
+		sarp_cert_de_inscripcion( (int) $ant->user_id, (int) $ant->curso_id, $m ? (int) $m->empresa_id : 0 );
+		return array( 'id' => $id, 'msg' => 'Se volvieron a tomar los datos de la inscripción.', 'estado' => $ant->estado );
 	}
 	$d = array();
 	foreach ( sarp_campos_cert() as $k => $c ) {
@@ -260,6 +289,17 @@ function sarp_guardar_certificado( $id, array $in, $decision = 'guardar' ) {
 	}
 	if ( isset( $in['correo'] ) && is_email( $in['correo'] ) ) {
 		$d['correo'] = sanitize_email( $in['correo'] );
+	}
+	// Campos cambiados a mano: la sincronización con la inscripción ya no los sobrescribe.
+	if ( $ant ) {
+		$editados = sarp_cert_editados( $ant );
+		foreach ( array( 'tipo_formacion', 'departamento', 'municipio', 'tipo_documento', 'numero_documento', 'nombre_completo', 'programa', 'curso', 'codigo_curso', 'intensidad_horas', 'empresa', 'nit_empresa', 'arl', 'sector', 'fecha_expedicion', 'fecha_vencimiento' ) as $k ) {
+			if ( array_key_exists( $k, $d ) && (string) $d[ $k ] !== (string) $ant->$k && ! in_array( $k, $editados, true ) ) {
+				$editados[] = $k;
+			}
+		}
+		$d['editados']    = implode( ',', $editados );
+		$d['actualizado'] = current_time( 'mysql' );
 	}
 	if ( $ant ) {
 		if ( false === $wpdb->update( $t, $d, array( 'id' => $id ) ) ) {
