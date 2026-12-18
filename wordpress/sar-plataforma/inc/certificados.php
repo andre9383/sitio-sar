@@ -237,20 +237,21 @@ function sarp_verificar() {
 	// phpcs:enable
 	$q   = substr( $q, 0, 40 );
 	$out = '<div class="sarc sarc-verificar"><div class="sarc-head sarc-anim"><span class="sarc-eyebrow">Verificación en línea</span><h1>Verificar un certificado</h1><p>Escanee el código QR del certificado o escriba el código (por ejemplo SAR9342) o el número de documento.</p></div>'
+		. '<div class="sarc-verificar__grid"><div class="sarc-verificar__principal">'
 		. '<form method="get" class="sarc-card sarc-form sarc-buscar sarc-anim" role="search"><label for="sarc-q" class="screen-reader-text">Código o documento</label>'
 		. '<input id="sarc-q" name="codigo" value="' . esc_attr( $q ) . '" maxlength="40" required placeholder="Código del certificado o número de documento" autocomplete="off">'
 		. '<button class="sarc-btn sarc-btn--primario" type="submit">Verificar</button></form>';
 	if ( strlen( $q ) < 4 ) {
-		return $out . '</div>';
+		return $out . '</div>' . sarp_enlaces_ministerios_html() . '</div></div>';
 	}
 	// Límite por conexión para impedir que se recorra toda la base de datos.
 	if ( ! sarp_limite( 'verificar_' . sarp_ip(), 60, HOUR_IN_SECONDS ) ) {
-		return $out . '<div class="sarc-aviso sarc-aviso--error">Demasiadas consultas desde esta conexión. Intente de nuevo en una hora.</div></div>';
+		return $out . '<div class="sarc-aviso sarc-aviso--error">Demasiadas consultas desde esta conexión. Intente de nuevo en una hora.</div></div>' . sarp_enlaces_ministerios_html() . '</div></div>';
 	}
 	global $wpdb;
 	$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . sarp_t( 'diplomas' ) . " WHERE estado='aprobado' AND (codigo=%s OR numero_documento=%s) ORDER BY fecha_expedicion DESC LIMIT 30", strtoupper( $q ), $q ) ); // phpcs:ignore
 	if ( ! $rows ) {
-		return $out . '<div class="sarc-resultado-v is-mal sarc-anim"><div class="sarc-resultado-v__icono">✕</div><div><h2>No se encontró un certificado válido</h2><p>No hay ningún certificado aprobado con el dato «' . esc_html( $q ) . '». Revise el código o comuníquese con el Instituto SAR.</p></div></div></div>';
+		return $out . '<div class="sarc-resultado-v is-mal sarc-anim"><div class="sarc-resultado-v__icono">✕</div><div><h2>No se encontró un certificado válido</h2><p>No hay ningún certificado aprobado con el dato «' . esc_html( $q ) . '». Revise el código o comuníquese con el Instituto SAR.</p></div></div></div>' . sarp_enlaces_ministerios_html() . '</div></div>';
 	}
 	$hoy  = current_time( 'Y-m-d' );
 	$inst = sarp_ajustes()['inst'];
@@ -271,5 +272,39 @@ function sarp_verificar() {
 			. '<dt>Código</dt><dd><code>' . esc_html( $r->codigo ) . '</code></dd>'
 			. '</dl><p class="sarc-mini">Expedido por ' . esc_html( $inst ) . '.</p></div></article>';
 	}
-	return $out . '</div>';
+	return $out . '</div>' . sarp_enlaces_ministerios_html() . '</div></div>';
+}
+
+/* ---------- Consultas oficiales de los ministerios, al costado de la verificación ---------- */
+/** Enlaces externos (se pueden cambiar con el filtro «sarp_enlaces_ministerios»). */
+function sarp_enlaces_ministerios() {
+	return apply_filters( 'sarp_enlaces_ministerios', array(
+		array(
+			'entidad' => 'Ministerio de Trabajo',
+			'titulo'  => 'Centros de entrenamiento',
+			'texto'   => 'Consulte en el Ministerio de Trabajo los centros de entrenamiento autorizados.',
+			'url'     => 'https://app2.mintrabajo.gov.co/CentrosEntrenamiento/consulta_ext.aspx',
+		),
+		array(
+			'entidad' => 'Ministerio de Transporte',
+			'titulo'  => 'Conductores capacitados (SISCONMP)',
+			'texto'   => 'Consulte en el Ministerio de Transporte los conductores capacitados registrados en el SISCONMP.',
+			'url'     => 'https://web.mintransporte.gov.co/SISCONMP/Consultas/ConsultaConductoresCapacitados.aspx',
+		),
+	) );
+}
+
+function sarp_enlaces_ministerios_html() {
+	$items = '';
+	foreach ( sarp_enlaces_ministerios() as $e ) {
+		$items .= '<li><a class="sarc-ministerio" href="' . esc_url( $e['url'] ) . '" target="_blank" rel="noopener noreferrer">'
+			. '<span class="sarc-ministerio__entidad">' . esc_html( $e['entidad'] ) . '</span>'
+			. '<strong>' . esc_html( $e['titulo'] ) . '</strong>'
+			. '<span class="sarc-ministerio__texto">' . esc_html( $e['texto'] ) . '</span>'
+			. '<span class="sarc-ministerio__ir">Abrir consulta <span aria-hidden="true">↗</span><span class="screen-reader-text"> (se abre en una pestaña nueva)</span></span></a></li>';
+	}
+	return '<aside class="sarc-card sarc-ministerios sarc-anim" aria-labelledby="sarc-ministerios-t">'
+		. '<span class="sarc-eyebrow">Consultas oficiales</span><h2 id="sarc-ministerios-t">Consulte también en los ministerios</h2>'
+		. '<ul>' . $items . '</ul>'
+		. '<p class="sarc-mini">Son sitios del Gobierno de Colombia; se abren en una pestaña nueva.</p></aside>';
 }
