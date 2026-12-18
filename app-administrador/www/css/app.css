@@ -208,3 +208,8 @@ select:disabled { background: var(--fondo-2); }
 .checks__t { margin: 10px 0 2px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--verde); }
 .item__txt small + small { white-space: normal; }
 .item--res .item__txt b, .item--res .item__txt small { white-space: normal; }
+
+/* Aviso: correo de recuperación del administrador */
+.alerta-correo { border: 1px solid #f3c7c7; background: var(--rojo-suave); border-radius: var(--radio); padding: 14px 16px; margin: 0 0 16px; }
+.alerta-correo b { color: var(--rojo); display: block; font-size: 16px; }
+.alerta-correo p { margin: 6px 0 12px; color: var(--tinta); font-size: 14.5px; }
