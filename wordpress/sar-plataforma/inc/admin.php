@@ -210,6 +210,7 @@ function sarp_guardar_empresa( $id, array $in ) {
 			return new WP_Error( 'no_existe', 'La empresa no existe.' );
 		}
 		$wpdb->update( sarp_t( 'empresas' ), $data, array( 'id' => $id ) );
+		sarp_cert_sincronizar_empresa( $id ); // NIT, ARL y sector nuevos en los certificados aún no aprobados
 		return $id;
 	}
 	$wpdb->insert( sarp_t( 'empresas' ), $data + array( 'creado' => current_time( 'mysql' ) ) );

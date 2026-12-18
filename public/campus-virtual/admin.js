@@ -9,7 +9,7 @@
     ["fecha_expedicion", "Fecha de activación"], ["fecha_vencimiento", "Vence"], ["ciudad", "Ciudad"], ["empresa", "Empresa"], ["nit_empresa", "NIT"], ["arl", "ARL"], ["sector", "Sector"],
     ["codigo", "Código del certificado (QR)"]
   ];
-  const EST_CERT = { pendiente: "Pendiente", aprobado: "Aprobado", anulado: "Anulado" };
+  const EST_CERT = { en_curso: "En curso", pendiente: "Pendiente", aprobado: "Aprobado", anulado: "Anulado" };
   const EST_USR = { pendiente: "Pendiente de aprobación", aprobado: "Aprobado", rechazado: "Rechazado", suspendido: "Suspendido" };
   let D = null; // datos del panel
 
@@ -19,7 +19,10 @@
   const leccionesDe = c => (c.modulos || []).flatMap(m => m.lecciones.map(l => ({ ...l, modulo: m.titulo })));
   const chip = (t, cls) => `<span class="adm-chip adm-chip--${cls}">${esc(t)}</span>`;
   const chipUsr = e => chip(EST_USR[e] || e, { aprobado: "ok", pendiente: "aviso", rechazado: "mal", suspendido: "mal" }[e]);
-  const chipCert = e => chip(EST_CERT[e] || e, { aprobado: "ok", pendiente: "aviso", anulado: "mal" }[e]);
+  const chipCert = e => chip(EST_CERT[e] || e, { aprobado: "ok", pendiente: "aviso", anulado: "mal", en_curso: "info" }[e]);
+  // Campos que salen de la inscripción y deben estar diligenciados (se marcan si faltan; nunca se inventan).
+  const CLAVE_CERT = { nombre_completo: "Nombre", numero_documento: "Documento", curso: "Curso", empresa: "Empresa", nit_empresa: "NIT", arl: "ARL", sector: "Sector" };
+  const faltan = k => Object.entries(CLAVE_CERT).filter(([c]) => !String(k[c] ?? "").trim());
 
   function marco(actual, html) {
     const pend = D.usuarios.filter(u => u.estado === "pendiente").length, cp = D.certificados.filter(k => k.estado === "pendiente").length, tp = D.talleres.filter(t => t.estado === "enviado").length;
@@ -143,7 +146,7 @@
     marco("empresas", titulo("Empresas") + `<div class="adm-dos"><div class="adm-caja"><h2>Empresas registradas</h2><table class="adm-tabla"><thead><tr><th>Empresa</th><th>NIT</th><th>ARL</th><th>Sector</th><th>Trabajadores</th><th></th></tr></thead><tbody>
       ${D.empresas.map(e => `<tr><td><b>${esc(e.nombre)}</b></td><td>${esc(e.nit)}</td><td>${esc(e.arl)}</td><td>${esc(e.sector)}</td><td>${D.usuarios.filter(u => u.nit && u.nit === e.nit).length}</td><td class="adm-nowrap"><button class="adm-btn" data-ed="${e.id}">Editar</button><button class="adm-btn adm-btn--mal" data-del="${e.id}">Eliminar</button></td></tr>`).join("") || '<tr><td colspan="6">Sin empresas.</td></tr>'}</tbody></table>
       <form class="adm-form adm-grid" id="f-emp" style="margin-top:1rem"><input type="hidden" name="id"><h3 class="adm-col2">Agregar / editar empresa</h3><div><label>Nombre *</label><input name="nombre" required></div><div><label>NIT</label><input name="nit"></div><div><label>ARL</label><input name="arl"></div><div><label>Sector</label><input name="sector"></div><div class="adm-col2"><button class="sarc-btn sarc-btn--primario sarc-btn--peq">Guardar empresa</button></div></form>
-      <p class="sarc-mini">La ARL y el sector de la empresa se copian al certificado cuando un trabajador de esa empresa termina el curso.</p></div>
+      <p class="sarc-mini">La empresa, el NIT, la ARL y el sector se copian al certificado de cada trabajador desde que se inscribe; si los cambia aquí, se actualizan en los certificados que aún no están aprobados.</p></div>
       <form class="adm-caja adm-form" id="f-lote"><h2>Inscribir trabajadores de una empresa</h2><label>Empresa</label><select name="empresa" required>${D.empresas.map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join("")}</select>
         <label>Curso</label><select name="curso" required>${opcionesCursos()}</select><label>Trabajadores (estudiantes aprobados)</label>
         <div class="adm-checks">${D.usuarios.filter(u => u.rol === "estudiante" && u.estado === "aprobado").map(u => `<label class="sarc-check"><input type="checkbox" name="u" value="${u.id}"> ${esc(u.nombre)} <small>${esc(u.empresa || "")}</small></label>`).join("") || "<p>No hay estudiantes aprobados.</p>"}</div>
@@ -342,10 +345,10 @@
     const f = vCertificados.filtro || "";
     const lista = D.certificados.filter(k => !f || k.estado === f).sort((a, b) => (a.estado === "pendiente" ? -1 : 0) - (b.estado === "pendiente" ? -1 : 0) || String(b.creado).localeCompare(String(a.creado)));
     marco("certificados", titulo("Certificados", `<a class="sarc-btn sarc-btn--primario sarc-btn--peq" href="#/admin/certificado/nuevo">Nuevo certificado</a><a class="sarc-btn sarc-btn--suave sarc-btn--peq" href="#/admin/carga">Carga masiva (Excel)</a><button class="sarc-btn sarc-btn--suave sarc-btn--peq" id="exportar">Exportar a Excel (CSV)</button>`) + `
-      <div class="adm-filtros">${[["", "Todos"], ["pendiente", "Pendientes"], ["aprobado", "Aprobados"], ["anulado", "Anulados"]].map(([k, t]) => `<button class="adm-filtro ${k === f ? "is-actual" : ""}" data-f="${k}">${t} (${D.certificados.filter(x => !k || x.estado === k).length})</button>`).join("")}
+      <div class="adm-filtros">${[["", "Todos"], ["en_curso", "En curso"], ["pendiente", "Pendientes"], ["aprobado", "Aprobados"], ["anulado", "Anulados"]].map(([k, t]) => `<button class="adm-filtro ${k === f ? "is-actual" : ""}" data-f="${k}">${t} (${D.certificados.filter(x => !k || x.estado === k).length})</button>`).join("")}
       <input type="search" id="buscar-k" class="adm-buscar" placeholder="Buscar por código, documento, nombre o empresa"></div>
       <div class="adm-tabla-envoltura"><table class="adm-tabla" id="tabla-k"><thead><tr><th>Código</th><th>Nombre</th><th>Documento</th><th>Curso</th><th>Activación</th><th>Vence</th><th>Origen</th><th>Estado</th><th></th></tr></thead><tbody>
-      ${lista.map(k => `<tr data-txt="${esc((k.codigo + " " + k.numero_documento + " " + k.nombre_completo + " " + k.empresa).toLowerCase())}"><td><b>${esc(k.codigo)}</b></td><td>${esc(k.nombre_completo)}</td><td>${esc(k.tipo_documento + " " + k.numero_documento)}</td><td>${esc(k.curso)} ${esc(k.codigo_curso || "")}</td><td>${dmy(k.fecha_expedicion)}</td><td>${dmy(k.fecha_vencimiento) || "—"}</td><td><small>${esc(k.origen || "")}</small></td><td>${chipCert(k.estado)}</td>
+      ${lista.map(k => `<tr data-txt="${esc((k.codigo + " " + k.numero_documento + " " + k.nombre_completo + " " + k.empresa).toLowerCase())}"><td><b>${esc(k.codigo)}</b></td><td>${esc(k.nombre_completo)}</td><td>${esc(k.tipo_documento + " " + k.numero_documento)}</td><td>${esc(k.curso)} ${esc(k.codigo_curso || "")}</td><td>${dmy(k.fecha_expedicion)}</td><td>${dmy(k.fecha_vencimiento) || "—"}</td><td><small>${esc(k.origen || "")}</small></td><td>${chipCert(k.estado)}${k.estado !== "anulado" && faltan(k).length ? `<br><small class="adm-falta__txt">Falta: ${faltan(k).map(x => x[1]).join(", ")}</small>` : ""}</td>
         <td class="adm-nowrap"><a class="adm-btn ${k.estado === "pendiente" ? "adm-btn--ok" : ""}" href="#/admin/certificado/${k.id}">${k.estado === "pendiente" ? "Revisar y aprobar" : "Editar"}</a><button class="adm-btn" data-pdf="${k.id}">PDF</button></td></tr>`).join("") || '<tr><td colspan="9">Sin certificados.</td></tr>'}</tbody></table></div>`);
     $app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { vCertificados.filtro = b.dataset.f; vCertificados(); });
     document.getElementById("buscar-k").oninput = e => { const q = e.target.value.toLowerCase().trim(); $app.querySelectorAll("#tabla-k tbody tr[data-txt]").forEach(tr => tr.hidden = q && !tr.dataset.txt.includes(q)); };
@@ -371,9 +374,13 @@
       if (c === "tipo_documento") input = `<select data-campo="${c}" name="${c}">${Object.entries(S.TIPOS_DOC).map(([x, n]) => `<option value="${x}" ${x === k[c] ? "selected" : ""}>${x} · ${n}</option>`).join("")}</select>`;
       else if (c.startsWith("fecha")) input = `<input type="date" data-campo="${c}" name="${c}" value="${esc(k[c] || "")}">`;
       else input = `<input data-campo="${c}" name="${c}" value="${esc(k[c] || "")}" ${c === "codigo" && nuevo ? 'placeholder="Automático (siguiente consecutivo)"' : ""}>`;
-      return `<div class="adm-amarillo ${["nombre_completo", "curso", "empresa", "mintrabajo", "programa", "ciudad"].includes(c) ? "adm-col2" : ""}"><label>${t}</label>${input}</div>`;
+      const vacio = !nuevo && k.estado !== "anulado" && CLAVE_CERT[c] && !String(k[c] ?? "").trim();
+      return `<div class="adm-amarillo ${["nombre_completo", "curso", "empresa", "mintrabajo", "programa", "ciudad"].includes(c) ? "adm-col2" : ""} ${vacio ? "adm-falta" : ""}"><label>${t}${vacio ? ' <span class="adm-falta__txt">· falta en la inscripción</span>' : ""}</label>${input}</div>`;
     };
     marco("certificados", titulo(nuevo ? "Nuevo certificado" : "Certificado " + esc(k.codigo) + " " + chipCert(k.estado), `<a class="sarc-btn sarc-btn--suave sarc-btn--peq" href="#/admin/certificados">← Certificados</a>`) + `
+      ${!nuevo && k.estado !== "anulado" && faltan(k).length ? `<div class="sarc-aviso sarc-aviso--error"><b>Faltan datos en la inscripción:</b> ${faltan(k).map(x => x[1]).join(", ")}. Complételos aquí antes de aprobar (los campos vacíos están marcados en rojo).</div>` : ""}
+      ${k.estado === "en_curso" ? `<div class="sarc-aviso sarc-aviso--info">Certificado creado automáticamente al inscribir al estudiante, con los datos de su inscripción. Pasará a «pendiente» cuando termine el curso; puede corregir los datos desde ya.</div>` : ""}
+      ${k.uid && k.curso_id && ["en_curso", "pendiente"].includes(k.estado) ? `<p class="sarc-mini adm-auto">Los datos se toman de la inscripción y se actualizan si cambian la cuenta del estudiante o su empresa. Lo que usted edite aquí se conserva${(k.editados || []).length ? ` (editado a mano: <b>${(k.editados || []).map(c => esc((CAMPOS.find(x => x[0] === c) || [c, c])[1])).join(", ")}</b>)` : ""}.</p>` : ""}
       ${k.estado === "pendiente" ? `<div class="sarc-aviso sarc-aviso--info">Solicitud creada automáticamente al completar el curso${k.nota != null ? " con nota " + k.nota + " %" : ""}. Revise los datos (empresa, NIT, ARL, sector, código del curso, horas) y apruebe para habilitar la descarga y la verificación por QR.</div>` : ""}
       <div class="adm-cert"><form class="adm-caja adm-form adm-grid" id="f-cert"><p class="adm-col2 sarc-mini">Los campos corresponden a los <b>recuadros amarillos</b> del formato institucional. El diseño del certificado no cambia.</p>
         <div class="adm-col2 adm-amarillo"><label>Tipo de formación (define el radicado MinTrabajo)</label><select data-campo="tipo_formacion" name="tipo_formacion">${Object.entries(window.SARP_RES.tipos).map(([x, n]) => `<option value="${x}" ${x === k.tipo_formacion ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
@@ -383,6 +390,8 @@
         ${CAMPOS.map(campo).join("")}
         ${est && est.id ? `<p class="adm-col2 sarc-mini">Estudiante del campus: <a href="#/admin/estudiantes/${est.id}">${esc(est.nombre)}</a> · ${esc(est.correo || "")}</p>` : ""}
         <div class="adm-col2 adm-botones">${k.estado !== "aprobado" ? '<button class="sarc-btn sarc-btn--primario sarc-btn--peq" name="estado" value="aprobado">Guardar y aprobar</button>' : '<button class="sarc-btn sarc-btn--primario sarc-btn--peq" name="estado" value="aprobado">Guardar</button>'}
+          ${!nuevo && ["en_curso", "pendiente"].includes(k.estado) ? `<button class="adm-btn" name="estado" value="${k.estado}">Guardar sin aprobar</button>` : ""}
+          ${!nuevo && k.uid && k.curso_id && ["en_curso", "pendiente"].includes(k.estado) && (k.editados || []).length ? '<button class="adm-btn" name="estado" value="resincronizar">Volver a tomar los datos de la inscripción</button>' : ""}
           ${!nuevo && k.estado === "aprobado" ? '<button class="adm-btn" name="estado" value="pendiente">Volver a pendiente</button>' : ""}${nuevo ? '<button class="adm-btn" name="estado" value="pendiente">Guardar como pendiente</button>' : ""}
           ${!nuevo && k.estado !== "anulado" ? '<button class="adm-btn adm-btn--mal" name="estado" value="anulado">Anular</button>' : ""}
           <button type="button" class="adm-btn" id="c-pdf">Descargar PDF</button>${!nuevo ? '<button type="button" class="adm-btn adm-btn--mal" id="c-borrar">Eliminar</button>' : ""}</div></form>
@@ -403,9 +412,14 @@
       e.preventDefault(); const b = e.submitter; const estado = b.value;
       if (estado !== "anulado" && rad && rad.error()) return toast(rad.error(), "error");
       if (estado === "anulado" && !confirm("El certificado anulado aparece como ANULADO al verificar el QR. ¿Continuar?")) return;
+      if (estado === "resincronizar") {
+        if (!confirm("¿Descartar lo editado a mano y volver a tomar los datos de la inscripción?")) return;
+        cargando(b); try { await api("cert_guardar", { id, estado }); toast("Se volvieron a tomar los datos de la inscripción."); await cargar(); vCertForm(id); } catch (err) { listo(b); toast(err.message, "error"); }
+        return;
+      }
       cargando(b); const datos = leer(); if (nuevo && !f.codigo.value) datos.codigo = "";
       datos.resolucion_elegida = datos.resolucion || ""; delete datos.resolucion;
-      try { const r = await api("cert_guardar", { id: nuevo ? "" : id, estado, datos }); toast(`Certificado ${r.codigo} guardado (${EST_CERT[estado].toLowerCase()}).`); await cargar(); S.ir("#/admin/certificados"); }
+      try { const r = await api("cert_guardar", { id: nuevo ? "" : id, estado, datos }); toast(`Certificado ${r.codigo} guardado (${(EST_CERT[estado] || estado).toLowerCase()}).`); await cargar(); S.ir("#/admin/certificados"); }
       catch (err) { listo(b); toast(err.message, "error"); }
     };
   }
@@ -481,7 +495,8 @@
         const fv = r.fecha_vencimiento; r.vence = norm(fv) || fv instanceof Date || typeof fv === "number" ? parseDate(fv) : null;
         if (norm(fv) && !r.vence) r.err.push("Fecha de vencimiento inválida");
         if (!r.vence && r.fecha && vig && !norm(fv)) { r.vence = masMeses(r.fecha, vig); r.warn.push(`Vence calculado (+${vig} meses)`); }
-        if (r.vence && r.fecha && r.vence < r.fecha) r.err.push("Vence antes de la expedición");
+        const migr = norm(r.origen).toLowerCase() === "migracion";
+        if (r.vence && r.fecha && r.vence < r.fecha) (migr ? r.warn : r.err).push("Vence antes de la expedición");
         if (/Ã|Â|�/.test(r.nombre_completo + r.curso + r.empresa)) r.err.push("Tildes dañadas (guarde como .xlsx o CSV UTF-8)");
         if (r.intensidad_horas && !/^\d{1,4}$/.test(r.intensidad_horas)) r.warn.push("Horas no numéricas");
         if (!r.programa) r.warn.push("Sin programa (se usa el de Ajustes)");
@@ -493,7 +508,7 @@
           // Columna opcional «resolucion» (código, nombre o número); vacía = automática por curso, área o tipo.
           const rt = norm(r.resolucion), nn = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
           r.resElegida = ""; if (rt) { const z = window.SARP_RES.resoluciones.find(q => q.id === rt.toLowerCase() || nn(q.nombre) === nn(rt) || q.radicado.replace(/\s+/g, "") === rt.replace(/\s+/g, "")); if (z) r.resElegida = z.id; else r.err.push("No existe la resolución: " + rt); }
-          const x = L.resolucionPara(window.SARP_RES, r.tipo, r.dep, { curso: r.curso, resolucion: r.resElegida }); r.res = x.res || null; if (x.error) r.err.push(x.error); }
+          const x = L.resolucionPara(window.SARP_RES, r.tipo, r.dep, { curso: r.curso, resolucion: r.resElegida }); r.res = x.res || null; if (x.error) (migr ? r.warn : r.err).push(migr ? "Histórico sin departamento: radicado por defecto" : x.error); }
         if (r.codigo && codigos.has(r.codigo)) r.warn.push($("sar-upd").checked ? "Ya existe: se actualizará" : "Ya existe: se omitirá");
         const k = r.codigo || r.numero_documento + "|" + r.curso.toLowerCase() + "|" + ymd(r.fecha);
         if (seen.has(k)) r.err.push("Duplicado con fila " + seen.get(k)); else seen.set(k, r._fila);

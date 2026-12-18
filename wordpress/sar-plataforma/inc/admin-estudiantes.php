@@ -246,6 +246,7 @@ add_action( 'admin_post_sarp_guardar_est', function () {
 	update_user_meta( $uid, 'sar_telefono', sarp_txt( $in['telefono'] ?? '', 20 ) );
 	update_user_meta( $uid, 'sar_empresa_id', absint( $in['empresa'] ?? 0 ) );
 	sarp_guardar_lugar_usuario( $uid, $in['departamento'] ?? '', $in['municipio'] ?? '' );
+	sarp_cert_sincronizar_usuario( $uid, true ); // los certificados en curso o pendientes toman los datos nuevos
 	sarp_admin_volver( 'sar-estudiantes', array( 'ver' => $uid, 'msg' => 'Datos guardados.' ) );
 } );
 
