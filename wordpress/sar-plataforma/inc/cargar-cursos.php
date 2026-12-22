@@ -101,22 +101,23 @@ function sarp_cargar_paquete( array $d ) {
 	// Datos del curso: solo se llena lo que está vacío; lo que ya escribió el administrador se respeta.
 	$post = get_post( $curso );
 	$upd  = array();
-	if ( '' === trim( $post->post_excerpt ) ) {
+	if ( '' !== $resumen && '' === trim( $post->post_excerpt ) ) {
 		$upd['post_excerpt'] = $resumen;
 	}
-	if ( '' === trim( $post->post_content ) ) {
+	if ( '' !== $resumen && '' === trim( $post->post_content ) ) {
 		$upd['post_content'] = '<p>' . esc_html( $resumen ) . '</p>';
 	}
 	if ( $upd ) {
 		wp_update_post( wp_slash( array( 'ID' => $curso ) + $upd ) );
 	}
-	$foto  = preg_match( '/^[a-z0-9-]+\.jpg$/', (string) ( $d['portada'] ?? '' ) ) ? SARP_URL . 'assets/cursos/' . $d['portada'] : '';
+	$foto  = preg_match( '#^(diapositivas/)?[a-z0-9-]+\.(jpg|webp)$#', (string) ( $d['portada'] ?? '' ) ) ? SARP_URL . 'assets/cursos/' . $d['portada'] : '';
 	$metas = array(
 		'_sar_area'       => sarp_txt( $d['area'] ?? '', 120 ),
 		'_sar_nivel'      => sarp_txt( $d['nivel'] ?? '', 60 ),
 		'_sar_horas'      => absint( $d['horas'] ?? 0 ) ? absint( $d['horas'] ) : '',
 		'_sar_aprenderas' => sanitize_textarea_field( implode( "\n", (array) ( $d['aprenderas'] ?? array() ) ) ),
 		'_sar_portada'    => $foto,
+		'_sar_sin_fuentes' => empty( $d['sin_fuentes'] ) ? '' : '1',
 		'_sar_programa'   => 'SEGURIDAD Y SALUD EN EL TRABAJO', // igual que los cursos iniciales; si no, saldría «TRABAJO EN ALTURAS»
 	);
 	foreach ( $metas as $k => $v ) {
@@ -148,7 +149,7 @@ function sarp_cargar_paquete( array $d ) {
 				'post_type'    => 'sar_leccion',
 				'post_status'  => $ant ? $ant->post_status : 'draft',
 				'post_title'   => sarp_txt( $l['titulo'], 200 ),
-				'post_content' => wp_kses_post( (string) ( $l['contenido'] ?? '' ) ),
+				'post_content' => wp_kses_post( str_replace( '{{ASSETS}}', SARP_URL . 'assets/cursos/', (string) ( $l['contenido'] ?? '' ) ) ),
 				'menu_order'   => $orden,
 			);
 			$id = $ant ? wp_update_post( wp_slash( array( 'ID' => $ant->ID ) + $datos ), true ) : wp_insert_post( wp_slash( $datos ), true );
@@ -190,9 +191,12 @@ function sarp_huella_leccion( $id ) {
 }
 
 /** Publica las lecciones cargadas de un curso. Exige las horas, porque salen en el certificado. */
-function sarp_publicar_paquete( $curso ) {
+function sarp_publicar_paquete( $curso, $revisado = false ) {
 	if ( ! absint( get_post_meta( $curso, '_sar_horas', true ) ) ) {
 		return new WP_Error( 'sarp_horas', 'Escriba la intensidad en horas antes de publicar: ese dato sale en el certificado.' );
+	}
+	if ( get_post_meta( $curso, '_sar_sin_fuentes', true ) && ! $revisado ) {
+		return new WP_Error( 'sarp_revision', 'Este curso viene del PowerPoint y no tiene fuentes. Marque que lo revisó completo antes de publicar.' );
 	}
 	$n = 0;
 	foreach ( sarp_lecciones( $curso, 'draft' ) as $l ) {
@@ -214,6 +218,9 @@ function sarp_p_cargar_cursos() {
 	echo '<div class="sarp-card"><h2>Cursos listos para cargar</h2>'
 		. '<p>Al cargar un curso, sus lecciones quedan en <b>borrador</b>: los estudiantes todavía no las ven. Ábralo en el campus para revisarlo y publíquelo cuando esté listo.</p>'
 		. '<p>Los textos marcados <b>Por verificar</b> no tienen fuente. Solo los ve usted: aunque publique el curso, el estudiante no los recibe.</p>';
+	echo '<form method="post" action="' . esc_url( $url ) . '" style="margin:0 0 14px">';
+	wp_nonce_field( 'sarp_cargar_todos' );
+	echo '<input type="hidden" name="action" value="sarp_cargar_todos"><button class="button button-primary">Cargar en borrador todos los que faltan</button></form>';
 	echo '<table class="widefat striped"><thead><tr><th>Curso</th><th>Lecciones</th><th>Por verificar</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>';
 	foreach ( sarp_paquetes() as $nombre => $d ) {
 		$ls    = array_merge( ...array_column( $d['modulos'], 'lecciones' ) );
@@ -243,7 +250,7 @@ function sarp_p_cargar_cursos() {
 		if ( $borr ) {
 			echo '<form method="post" action="' . esc_url( $url ) . '" style="margin-top:6px">';
 			wp_nonce_field( 'sarp_publicar_curso' );
-			printf( '<input type="hidden" name="action" value="sarp_publicar_curso"><input type="hidden" name="curso" value="%d"><label>Intensidad (horas) <input type="number" min="1" max="2000" class="small-text" name="horas" value="%s" required></label> <button class="button button-primary">Publicar lecciones</button></form>', (int) $curso, esc_attr( get_post_meta( $curso, '_sar_horas', true ) ) );
+			printf( '<input type="hidden" name="action" value="sarp_publicar_curso"><input type="hidden" name="curso" value="%d"><label>Intensidad (horas) <input type="number" min="1" max="2000" class="small-text" name="horas" value="%s" required></label> %s<button class="button button-primary">Publicar lecciones</button></form>', (int) $curso, esc_attr( get_post_meta( $curso, '_sar_horas', true ) ), get_post_meta( $curso, '_sar_sin_fuentes', true ) ? '<br><label><input type="checkbox" name="revisado" value="1" required> Lo revisé completo y apruebo su contenido (viene del PowerPoint, sin fuentes)</label><br>' : '' );
 		}
 		echo '</td></tr>';
 	}
@@ -275,6 +282,29 @@ add_action( 'admin_post_sarp_cargar_curso', function () {
 	sarp_admin_volver( 'sar-cargar-cursos', array( 'msg' => $msg ) );
 } );
 
+add_action( 'admin_post_sarp_cargar_todos', function () {
+	sarp_exigir( 'sarp_cargar_todos' );
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 300 ); // phpcs:ignore
+	}
+	$n      = 0;
+	$fallos = array();
+	foreach ( sarp_paquetes() as $d ) {
+		$curso = sarp_curso_por_titulo( $d['titulo'] );
+		$ya    = $curso ? array_filter( sarp_lecciones( $curso, array( 'publish', 'draft', 'pending', 'private' ) ) ) : array();
+		if ( $ya ) { // Ya tiene lecciones: no se toca. Si el hosting corta la carga, se repite y sigue donde iba.
+			continue;
+		}
+		$r = sarp_cargar_paquete( $d );
+		if ( is_wp_error( $r ) ) {
+			$fallos[] = $d['titulo'] . ': ' . $r->get_error_message();
+		} else {
+			$n++;
+		}
+	}
+	sarp_admin_volver( 'sar-cargar-cursos', $fallos ? array( 'err' => sprintf( 'Se cargaron %d cursos. Fallaron: %s', $n, implode( ' | ', $fallos ) ) ) : array( 'msg' => sprintf( 'Se cargaron %d cursos en borrador.', $n ) ) );
+} );
+
 add_action( 'admin_post_sarp_publicar_curso', function () {
 	sarp_exigir( 'sarp_publicar_curso' );
 	$curso = absint( $_POST['curso'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification
@@ -285,6 +315,6 @@ add_action( 'admin_post_sarp_publicar_curso', function () {
 	if ( $horas ) {
 		update_post_meta( $curso, '_sar_horas', $horas );
 	}
-	$n = sarp_publicar_paquete( $curso );
+	$n = sarp_publicar_paquete( $curso, ! empty( $_POST['revisado'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 	sarp_admin_volver( 'sar-cargar-cursos', is_wp_error( $n ) ? array( 'err' => $n->get_error_message() ) : array( 'msg' => sprintf( 'Se publicaron %d lecciones de «%s».', $n, get_the_title( $curso ) ) ) );
 } );

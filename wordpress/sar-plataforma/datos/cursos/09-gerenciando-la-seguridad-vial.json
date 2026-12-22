@@ -1,0 +1,168 @@
+{
+ "slug": "09-gerenciando-la-seguridad-vial",
+ "titulo": "Gerenciando la seguridad vial",
+ "area": "Seguridad vial",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 9",
+ "resumen": "Proporcionarle al actor vial, los conocimientos legales, culturales y normativos, para que complementado con las técnicas de conducir, obtenga las competencias para movilizarse en el espacio público de acuerdo con el Plan Estratégico de Seguridad Vial de la Empresa.",
+ "aprenderas": [
+  "Proporcionar al actor vial los conocimientos mínimos legales, culturales y normativos asociados a las seguridad vial.",
+  "Conocer los aspectos administrativos y técnicos de la Seguridad Vial en nuestro país.",
+  "Tomar conciencia de los controles a aplicar para la prevención de accidentes de tránsito",
+  "Entender los beneficios de la aplicación de la revisión preoperacional del vehículo"
+ ],
+ "portada": "diapositivas/09-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Seguridad vial",
+   "lecciones": [
+    {
+     "clave": "P09-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Conocimientos previos y objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 9 (diapositivas 3 a 7), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<p>INVENTARIO DE CONOCIMIENTOS PREVIOS</p>\n<h3>Que sabes de…</h3>\n<ul><li>Que es la Seguridad Vial?</li><li>Cuales son los riesgos de la conducción?</li><li>Que es una inspección preoperacional?</li><li>Que es un accidente de transito?</li><li>Que debe hacer un conductor involucrado en un accidente de transito?</li></ul>\n<h3>Objetivos general</h3>\n<p>Proporcionarle al actor vial, los conocimientos legales, culturales y normativos, para que complementado con las técnicas de conducir, obtenga las competencias para movilizarse en el espacio público de acuerdo con el Plan Estratégico de Seguridad Vial de la Empresa.</p>\n<h3>Objetivos específicos</h3>\n<ul><li>Proporcionar al actor vial los conocimientos mínimos legales, culturales y normativos asociados a las seguridad vial.</li><li>Conocer los aspectos administrativos y técnicos de la Seguridad Vial en nuestro país.</li><li>Tomar conciencia de los controles a aplicar para la prevención de accidentes de tránsito</li><li>Entender los beneficios de la aplicación de la revisión preoperacional del vehículo</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P09-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Qué es la seguridad vial",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 9 (diapositivas 8 a 10), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Qué es la seguridad vial?</h3>\n<p>Conjunto de medidas, disposiciones, normas, entre otras, que existen en torno a la circulación de personas y automóviles por las calles y autovías, y que tiene la clara misión de prevenir accidentes de tránsito que involucren a los sujetos mencionados.</p>\n<h3>Sabias que ..?</h3>\n<ul><li>Cada año, cerca de 1,3 millones de personas fallecen en accidente de tránsito.</li><li>Entre 20 y 50 millones de personas más sufren traumatismos no mortales provocados por accidentes de tránsito.</li><li>Colombia ocupa el 4 lugar en accidentes de transito en el continente americano, después de EE.UU, México y Brasil.</li><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> En el 2014 murieron 5502 personas por accidente de transito en Colombia</li><li>La siniestralidad laboral vial se a incrementado en todo el mundo, y Colombia no escapa de esta estadística siendo mas propenso el sector privado</li></ul>\n<h3>Por que nos accidentamos..?</h3>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Según el Ministerio de transportes estas son las principales</p></div>\n<p>causas de accidentes de tránsito en Colombia:</p>\n<ul><li>Exceso de velocidad</li><li>Fallas mecánicas</li><li>Embriaguez</li><li>Desobedecer señales</li><li>Transitar fuera de carril</li><li>Peatón que cruza sin observar</li><li>Impericia en el manejo</li><li>No respetar prelación</li><li>Distraerse</li><li>No guardar distancia</li></ul>",
+     "pendientes": [
+      "En el 2014 murieron 5502 personas por accidente de transito en Colombia",
+      "Según el Ministerio de transportes estas son las principales"
+     ]
+    },
+    {
+     "clave": "P09-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Política pública y Plan Estratégico de Seguridad Vial",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 9 (diapositivas 11 a 17), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>La seguridad vial como política pública en Colombia</h3>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Plan Nacional de Seguridad Vial: PNSV 2013–2022:</p></div>\n<p>Este Plan Nacional, busca articular, coordinar, establecer los lineamientos estratégicos de funcionamiento de la seguridad vial, en el cual se presentan los tres factores básicos del tránsito, el ser humano, el vehículo y el entorno; durante las tres etapas de un siniestro,esdecir antes de la colisión o choque, durante la colisión o choque propiamente tal, y después de la colisión o choque.</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> META: Reducir al 50% las cifras arrojadas por la accidentalidad vial. Es una política mundial: Decenio de acción por la seguridad vial de la ONU</p></div>\n<div class=\"sar-revision\"><h3>Expedición de la norma Ley 1503 de 2011</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> De acuerdo con la Ley 1503 de 29 Diciembre 2011 por el cual se reglamenta, que estará a cargo de todo entidad, organización o empresa del sector público o privado que para cumplir sus fines misionales 'o en el desarrollo' de sus actividades posea, fabrique, ensamble, comercialice, contrate, o administre flotas de vehículos automotores o no automotores superiores o diez (10) unidades bebe diseñar e implementar un Programa Estratégico de Seguridad Vial.</p></div>\n<h3>El fin último de la educación vial es el logro de una óptima seguridad vial</h3>\n<p>Por ello, la educación vial debe:</p>\n<ul><li>1. Ser permanente, acompañando el desarrollo de la persona en todas sus etapas de crecimiento.</li><li>2. Ser integral, transmitiendo conocimientos, habilidades y comportamientos positivos.</li><li>3. Estar basada en valores fundamentales, como lo son la solidaridad, el respeto mutuo, la tolerancia, la justicia, etc.</li><li>4. Lograr la convivencia en paz entre todos los actores de la vía.</li></ul>\n<h3>Que es el plan estrategico de seguridad vial?</h3>\n<p>El PESV es un instrumento de planificación que oficialmente consignado en un documento, contiene las acciones, mecanismos, estrategias y medidas, que deberán adoptar las diferentes entidades, organizaciones o empresas del sector publico o privado existentes en Colombia, encaminados a alcanzar la SEGURIDAD VIAL.</p>\n<h3>Líneas de acción del PESV</h3>\n<p>Vehículos Seguros</p>\n<p>Gestión Institucional</p>\n<p>Infraestructura Segura</p>\n<p>Atención a Victimas</p>\n<p>Comportamiento Humano</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/09-015.webp\" alt=\"Diapositiva 15: Líneas de acción del PESV\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Temas claves y objetivos del PESV</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/09-016.webp\" alt=\"Diapositiva 16: Política pública y Plan Estratégico de Seguridad Vial\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Qué es la seguridad vial?</h3>\n<p>Es el conjunto de acciones y mecanismos que garantizan el buen funcionamiento de la circulación del tránsito, mediante la utilización de conocimientos (leyes, reglamentos y disposiciones) y normas de conducta, bien sea como peatón, pasajero o conductor, a fin de usar correctamente la vía pública o privadas previniendo los accidentes de tránsito.</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Artículo 55 CNT: Comportamiento del conductor, pasajero o peatón. Toda persona que tome parte en el tránsito como conductor, pasajero o peatón, debe comportarse en forma que no obstaculice, perjudique o ponga en riesgo a las demás y debe conocer y cumplir las normas y señales de tránsito que le sean aplicables, así como obedecer las indicaciones que le den las autoridades de tránsito.</p></div>",
+     "pendientes": [
+      "Plan Nacional de Seguridad Vial: PNSV 2013–2022:",
+      "META: Reducir al 50% las cifras arrojadas por la accidentalidad vial. Es una política mundial: Decenio de acción por la seguridad vial de la ONU",
+      "De acuerdo con la Ley 1503 de 29 Diciembre 2011 por el cual se reglamenta, que estará a cargo de todo entidad, organización o empresa del sector público o privado que para cumplir sus fines misionales 'o en el desarrollo' de sus actividades posea, fabrique, ensamble, comercialice, contrate, o administre flotas de vehículos automotores o no automotores superiores o diez (10) unidades bebe diseñar e implementar un Programa Estratégico de Seguridad Vial.",
+      "Artículo 55 CNT: Comportamiento del conductor, pasajero o peatón. Toda persona que tome parte en el tránsito como conductor, pasajero o peatón, debe comportarse en forma que no obstaculice, perjudique o ponga en riesgo a las demás y debe conocer y cumplir las normas y señales de tránsito que le sean aplicables, así como obedecer las indicaciones que le den las autoridades de tránsito."
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Accidentes de tránsito",
+   "lecciones": [
+    {
+     "clave": "P09-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Accidente y sus causas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 9 (diapositivas 18 a 21), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Accidente</h3>\n<p>Dentro del concepto jurídico el término “ACCIDENTE”, es un acto de causalidad, de carencia de intencionalidad; pero este hecho se origina ante una CAUSAL de culpa como la imprudencia, impericia, negligencia o violación a las normas de tránsito por parte de alguno de los participantes llámese peatón, conductor, la vía o el vehículo.</p>\n<p>RESPONSABILIDADES EN UN ACCIDETE DE TRANSITO</p>\n<p>Administrativa</p>\n<p>Civil</p>\n<p>Penal</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/09-018.webp\" alt=\"Diapositiva 18: Accidente\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Que es un accidente de transito?</h3>\n<p>Es un evento INVOLUNTARIO generado al menos por un vehículo en movimiento que causa daños humanos, materiales, económicos y además afecta la normal circulación de los demás usuarios de la vía</p>\n<h3>Causas del accidente</h3>\n<p>Un accidente es el resultado de una cadena de acontecimientos LEY CAUSA – EFECTO Existen dos causas fundamentales para que ocurran los accidentes: ACCIONES INSEGURAS y CONDICIONES INSEGURAS</p>\n<p>Conductor</p>\n<p>Depende de la actitud de las personas. Ej. Conducir distraído, Rebasar en curvas, Exceso de velocidad, etc. Es decir (Desobediencia a las normas)</p>\n<p>Comportamiento</p>\n<p>inseguro</p>\n<p>Rutas</p>\n<p>Vehículo</p>\n<p>ACCIDENTE</p>\n<p>Condiciones</p>\n<p>inseguras</p>\n<p>Dependen del medio físico que nos rodea Ej. Caminos con baches y/o fango, Oscuridad, Lluvia, Neblina, etc. En cuanto a vehículos: Llantas lizas, Frenos en mal estado, Luces deficientes, etc.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/09-020.webp\" alt=\"Diapositiva 20: Causas del accidente\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Ejercicio</h3>\n<p>Identifique comportamientos inseguros y condiciones inseguras en las siguientes imágenes.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/09-021.webp\" alt=\"Diapositiva 21: Ejercicio\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P09-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Factores, prevención y tipos de accidentes",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 9 (diapositivas 22 a 25), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Factores que influyen en los accidentes de transito</h3>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 94 %</p></div>\n<ul><li>FACTOR HUMANO</li><li>IMPRUDENCIA</li><li>NEGLIGENCIA</li><li>IMPERICIA</li><li>FACTOR MECANICO</li><li>DIRECCION</li><li>SUSPENSION</li><li>FRENOS</li><li>LLANTAS</li><li>ELEMENTOS DEL VEHICULO</li><li>FACTOR FISICO</li><li>CONDICIONES DE LA VIA</li><li>LIQUIDOS EN LA VIA</li><li>HUNDIMIENTOS</li><li>DERRUMBES</li><li>OBSTACULOS EN LA VIA</li></ul>\n<h3>La fórmula de la prevención</h3>\n<p>Contiene 3 etapas interrelacionadas:</p>\n<ul><li>Reconocer el peligro: Piense lo que va a pasar tan anticipadamente como sea posible. Esto es adelantársele a la situación. Nunca suponga que todo saldrá bien.</li><li>Entender la defensa: Existen formas definidas para hacer frente a situaciones específicas. Es saber lo que tenemos que hacer para evitar el accidente. Aplíquelas cuando se presente la situación!</li><li>Actuar a tiempo: Una vez que ha visto el peligro y que conoce su defensa para evitarlo, Actúe! Nunca adopte la actitud de “aguardar y ver qué pasa”.</li></ul>\n<h3>Tipos de accidentes de transito</h3>\n<h4>ATROPELLO</h4>\n<p>Generalmente, el encuentro de un vehículo con un peatón se ha llamado atropello; afinando el termino diremos que bajo esta denominación se encuentran los accidentes en que un vehículo embiste a un peatón con cualquier parte de su estructura.</p>\n<h4>CAIDA</h4>\n<p>Es el hecho de descender o desprenderse un pasajero del vehículo que lo transporta.</p>\n<p>COLISION</p>\n<p>Embestimiento de dos o más vehículos estando en movimiento.</p>\n<h4>CHOQUE</h4>\n<p>Embestimiento de un vehículo en movimiento contra otro detenido o contra obstáculos físicos.</p>\n<h4>VOLCAMIENTO</h4>\n<p>Giro de un vehículo en movimiento sobre su eje longitudinal o transversal respecto a su sentido de marcha, proceso durante el cual apoya cualquier parte de su estructura después de abandonar la posición normal de rodaje.</p>\n<h4>OTROS</h4>\n<p>Cualquier accidente de tránsito no incluido dentro de la tipificación dada.</p>",
+     "pendientes": [
+      "94 %"
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Normas de tránsito",
+   "lecciones": [
+    {
+     "clave": "P09-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Autoridades de tránsito y sanciones",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 9 (diapositivas 26 a 29), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Autoridad de transito</h3>\n<p>Es importante señalar que los Organismos de Tránsito son unidades administrativas municipales distritales o departamentales, encargados de organizar y dirigir lo relacionado con el tránsito y transporte en su respectiva jurisdicción.</p>\n<div class=\"sar-revision\"><h3>Autoridades de transito</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> </p><table><tbody><tr><td>Autoridades de regulación normativa</td><td>Autoridades de supervisión</td><td>Autoridades de control operativo</td></tr><tr><td>Son aquellas de carácter administrativo facultadas por la constitución o la ley para expedir normas regulatorias del tránsito, dentro de estas se encuentran:\n\nEl congreso de la republica, el presidente de la republica, el ministerio de transporte, los gobernadores, alcaldes dentro de su jurisdicción y los organismos de transito de carácter departamental municipal o distrital.</td><td>Son aquellas autoridades públicas facultadas por las normas para imponer sanciones ante la comisión de infracciones de transito, entre ellas se encuentran los organismos de transito, los corregidores o quien haga su veces en cada ente territorial y la superintendencia de puertos y transportes.</td><td>Hacen parte de las autoridades de control operativo los siguientes: la dirección de transito y transporte de la policía nacional, ya sean estos de las áreas de transito y trasporte vinculados por los entes territoriales como empleados públicos investidos de autoridad y de forma excepcional las fuerzas militares, quienes solo podrán ejecutar la labor de regular el transito, en aquellas áreas donde no haya presencia de autoridad de transito.</td></tr></tbody></table></div>\n<h3>Clases de sanciones</h3>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> El Código Nacional de Tránsito en su Articulo 122 habla sobre los tipos de sanciones que son:</p></div>\n<ul><li>Amonestación</li><li>Multa</li><li>Retención preventiva de la licencia de transito</li><li>Suspensión de la licencia de conducción</li><li>Suspensión o cancelación del permiso o registro</li><li>Inmovilización del vehículo</li><li>Retención preventiva del vehículo</li><li>Cancelación definitiva de la licencia de conducción</li></ul>\n<p>Comparendo: Orden formal de notificación para el presunto contraventor o implicado para que se presente ante la autoridad de transito por la comisión de una infracción y aclaración de tiempo, modo y lugar que dio origen a la imposición del mismo.</p>\n<p>Infracción: Transgresión o violación de una norma de tránsito. Habrá dos tipos de infracciones: simple y compleja. Será simple cuando se trate de violación a la mera norma. Será compleja si se produce un daño material.</p>\n<ul><li>Amonestación: Esta sanción consiste en la asistencia a cursos obligatorios de educación vial la no asistencia dará una sanción con una multa de 5 SMDLV.</li><li>Multa: Es una sanción de tipo pecuniario, que se impone por la autoridad de transito de acuerdo a la infracción cometida luego de haber efectuado el procedimiento administrativo.</li></ul>",
+     "pendientes": [
+      "Autoridades de regulación normativa Autoridades de supervisión Autoridades de control operativo Son aquellas de carácter administrativo facultadas por la constitución o la ley para expedir normas regulatorias del tránsito, dentro de estas se encuentran:\n\nEl congreso de la republica, el presidente de la republica, el ministerio de transporte, los gobernadores, alcaldes dentro de su jurisdicción y los organismos de transito de carácter departamental municipal o distrital. Son aquellas autoridades públicas facultadas por las normas para imponer sanciones ante la comisión de infracciones de transito, entre ellas se encuentran los organismos de transito, los corregidores o quien haga su veces en cada ente territorial y la superintendencia de puertos y transportes. Hacen parte de las autoridades de control operativo los siguientes: la dirección de transito y transporte de la policía nacional, ya sean estos de las áreas de transito y trasporte vinculados por los entes territoriales como empleados públicos investidos de autoridad y de forma excepcional las fuerzas militares, quienes solo podrán ejecutar la labor de regular el transito, en aquellas áreas donde no haya presencia de autoridad de transito.",
+      "El Código Nacional de Tránsito en su Articulo 122 habla sobre los tipos de sanciones que son:"
+     ]
+    },
+    {
+     "clave": "P09-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Prelación y límites de velocidad",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 9 (diapositivas 30 a 31), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<div class=\"sar-revision\"><h3>Prelación en las vías del territorio nacional art 105 CNT clasificación y uso de las vías</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Para efectos de determinar su prelación, las vías se clasifican así:</p></div>\n<div class=\"sar-revision\"><ol><li><strong class=\"sar-rev-etq\">Por verificar</strong> Dentro del perímetro urbano:</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Vía de metro o metrovía</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Vía troncal</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Férreas</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Autopistas</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Arterias</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Principales</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Secundarias</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Colectoras</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Ordinarias</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Locales</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Privadas</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Ciclorrutas</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Peatonales</li></ol></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 2. En las zonas rurales:</p></div>\n<div class=\"sar-revision\"><ul><li><strong class=\"sar-rev-etq\">Por verificar</strong> Carreteras Principales</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Carreteras Secundarias</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Carreteables</li></ul></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Vía: Zona de uso público o privado, abierta al público, destinada al tránsito de vehículos, personas y animales.</p></div>\n<div class=\"sar-revision\"><h3>Limites de velocidad Ley 1239 de 2008</h3></div>\n<div class=\"sar-revision\"><ul><li><strong class=\"sar-rev-etq\">Por verificar</strong> Límites de velocidad en vías urbanas y carreteras municipales.</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Particulares 80 Km/h</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Servicio publico 60 Km/h</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Límites de velocidad en carreteras nacionales y departamentales.</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Particulares 120 Km/h</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Servicio publico 80 Km/h</li></ul></div>",
+     "pendientes": [
+      "Para efectos de determinar su prelación, las vías se clasifican así:",
+      "Dentro del perímetro urbano:",
+      "Vía de metro o metrovía",
+      "Vía troncal",
+      "Férreas",
+      "Autopistas",
+      "Arterias",
+      "Principales",
+      "Secundarias",
+      "Colectoras",
+      "Ordinarias",
+      "Locales",
+      "Privadas",
+      "Ciclorrutas",
+      "Peatonales",
+      "2. En las zonas rurales:",
+      "Carreteras Principales",
+      "Carreteras Secundarias",
+      "Carreteables",
+      "Vía: Zona de uso público o privado, abierta al público, destinada al tránsito de vehículos, personas y animales.",
+      "Límites de velocidad en vías urbanas y carreteras municipales.",
+      "Particulares 80 Km/h",
+      "Servicio publico 60 Km/h",
+      "Límites de velocidad en carreteras nacionales y departamentales.",
+      "Particulares 120 Km/h",
+      "Servicio publico 80 Km/h"
+     ]
+    },
+    {
+     "clave": "P09-M3-L3",
+     "tipo": "lectura",
+     "titulo": "Señales y demarcaciones viales",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 9 (diapositivas 32 a 37), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Señales de transito</h3>\n<p>Son dispositivos físicos o marcas especiales cuyo objetivo es informar, prevenir e indicar la forma correcta como deben circular los usuarios en las vías publicas o privadas abiertas al publico y se clasifican en cuatro grupo:</p>\n<ul><li>Reglamentarias</li><li>Preventivas</li><li>Informativas</li><li>Transitorias</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/09-033.webp\" alt=\"Diapositiva 33: Señales y demarcaciones viales\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Demarcaciones viales</h3>\n<p>Las marcas viales consisten en líneas, palabras, letras y figuras pintadas sobre la calzada que constituyen la señalización horizontal. Pueden utilizarse solas o reforzar otra señalización.</p>\n<div class=\"sar-revision\"><h3>Demarcaciones viales art 1383 de 2010</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Las marcas sobre el pavimento, o marcas viales, tienen por objeto regular la circulación y advertir o guiar a los usuarios de la vía y pueden emplearse solas o con otros medios de señalización, a fin de reforzar o precisar sus indicaciones.</p></div>\n<div class=\"sar-revision\"><ul><li><strong class=\"sar-rev-etq\">Por verificar</strong> Delimitar carriles y separar sentidos de circulación.</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Regular la circulación y reforzar las indicaciones de otras señales.</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Advertir y orientar a los conductores y usuarios de la vía dándoles información.</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Delimitar las zonas excluidas de la circulación y las reservadas a algunos vehículos.</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Permitir un mejor aprovechamiento de la calzada disponible.</li></ul></div>\n<p>LINEA AMARILLA</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/09-036.webp\" alt=\"Diapositiva 36: Señales y demarcaciones viales\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/09-037.webp\" alt=\"Diapositiva 37: Señales y demarcaciones viales\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": [
+      "Las marcas sobre el pavimento, o marcas viales, tienen por objeto regular la circulación y advertir o guiar a los usuarios de la vía y pueden emplearse solas o con otros medios de señalización, a fin de reforzar o precisar sus indicaciones.",
+      "Delimitar carriles y separar sentidos de circulación.",
+      "Regular la circulación y reforzar las indicaciones de otras señales.",
+      "Advertir y orientar a los conductores y usuarios de la vía dándoles información.",
+      "Delimitar las zonas excluidas de la circulación y las reservadas a algunos vehículos.",
+      "Permitir un mejor aprovechamiento de la calzada disponible."
+     ]
+    },
+    {
+     "clave": "P09-M3-L4",
+     "tipo": "lectura",
+     "titulo": "Documentación obligatoria para conducir",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 9 (diapositivas 38 a 43), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Documentación obligatoria para la conducción</h3>\n<ul><li>Licencia de transito</li><li>Seguro obligatorio (SOAT) / fecha de vencimiento</li><li>Seguridad social (ARL, EPS, AFP)</li><li>Licencia de conducción</li><li>Certificado revisión técnico mecánica.</li></ul>\n<p>LICENCIA DE TRANSITO</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> La diapositiva 39 mostraba fotos de documentos personales y no se incluyó. Reemplácela por un modelo sin datos.</p></div>\n<p>SOAT</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> La diapositiva 40 mostraba fotos de documentos personales y no se incluyó. Reemplácela por un modelo sin datos.</p></div>\n<p>Licencia de conducción</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> La diapositiva 41 mostraba fotos de documentos personales y no se incluyó. Reemplácela por un modelo sin datos.</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> La diapositiva 42 mostraba fotos de documentos personales y no se incluyó. Reemplácela por un modelo sin datos.</p></div>\n<p>CERTIFICADO REVISION TECNICO MECANICA</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> La diapositiva 43 mostraba fotos de documentos personales y no se incluyó. Reemplácela por un modelo sin datos.</p></div>",
+     "pendientes": [
+      "Diapositiva 39: documento con datos personales",
+      "Diapositiva 40: documento con datos personales",
+      "Diapositiva 41: documento con datos personales",
+      "Diapositiva 42: documento con datos personales",
+      "Diapositiva 43: documento con datos personales"
+     ]
+    },
+    {
+     "clave": "P09-M3-L5",
+     "tipo": "lectura",
+     "titulo": "Conocimientos finales",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 9 (diapositivas 44 a 45), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<p>INVENTARIO DE CONOCIMIENTOS FINALES</p>\n<h3>Que sabes de…</h3>\n<ul><li>Que es la Seguridad Vial?</li><li>Cuales son los riesgos de la conducción?</li><li>Que es una inspección preoperacional?</li><li>Que es un accidente de transito?</li><li>Que debe hacer un conductor involucrado en un accidente de transito?</li></ul>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

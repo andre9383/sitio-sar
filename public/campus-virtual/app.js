@@ -165,7 +165,8 @@
   /* ---------- Con sesión (estudiante) ---------- */
   function barra() {
     const u = YO.usuario, adm = u.rol === "admin";
-    return `<nav class="sarc-barra" aria-label="Campus"><a class="sarc-barra__marca" href="#/"><span>Campus</span> SAR</a><div class="sarc-barra__links">
+    const vista = /^deploy-preview-/.test(location.hostname) ? '<div class="sarc-aviso sarc-aviso--info">Vista previa para revisar: usa datos de prueba propios. Lo que cambie aquí no toca los certificados reales.</div>' : "";
+    return `${vista}<nav class="sarc-barra" aria-label="Campus"><a class="sarc-barra__marca" href="#/"><span>Campus</span> SAR</a><div class="sarc-barra__links">
       <a href="#/">Mis cursos</a><a href="#/certificados">Mis certificados</a><a href="#/catalogo">Catálogo</a>
       <a href="#/perfil">${ic("usuario")} ${esc(u.nombre.split(" ")[0])}</a>
       ${adm ? `<a href="#/admin/certificados">Administrar certificados</a><a href="#/admin">Panel del campus</a>` : ""}
@@ -218,7 +219,7 @@
       </div></section>
       <div class="sarc-dos"><div>
         ${c.aprenderas && c.aprenderas.length ? `<div class="sarc-card sarc-anim"><h2 class="sarc-h3">Lo que aprenderá</h2><ul class="sarc-checks sarc-checks--2">${c.aprenderas.map(a => `<li>${ic("ok")} ${esc(a)}</li>`).join("")}</ul></div>` : ""}
-        ${c.contenido_borrador && c.modulos.length ? '<div class="sarc-aviso sarc-aviso--info">Contenido en borrador: los estudiantes no lo ven. Los textos en recuadro amarillo no tienen fuente y el estudiante nunca los recibe.</div>' : ""}
+        ${c.contenido_borrador && c.modulos.length ? '<div class="sarc-aviso sarc-aviso--info">Contenido en borrador: los estudiantes no lo ven. Los textos en recuadro amarillo están por verificar y el estudiante nunca los recibe.' + (c.sin_fuentes ? " Este curso se armó con el texto del PowerPoint original, sin fuentes ni evaluación: revíselo completo antes de publicarlo." : "") + '</div>' : ""}
         <h2 class="sarc-h2">Contenido del curso</h2>
         ${c.modulos.map((mod, i) => { const ok = mod.lecciones.filter(l => hecha(l, p[l.id])).length; const abierto = sig ? mod.lecciones.some(l => l.id === sig.id) : i === 0;
           return `<details class="sarc-modulo sarc-anim" ${abierto ? "open" : ""}><summary><span class="sarc-modulo__n">${i + 1}</span><span class="sarc-modulo__t">${esc(mod.titulo)}<small>${ok} de ${mod.lecciones.length} completadas</small></span></summary>

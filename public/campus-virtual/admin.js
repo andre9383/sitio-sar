@@ -201,6 +201,7 @@
           <input data-k="portada" value="${esc(c.portada)}" placeholder="o pegue la dirección https:// de una imagen"></div>
         <div><label class="sarc-check"><input type="checkbox" data-k="publicado" ${c.publicado ? "checked" : ""}> Publicado (visible en el catálogo)</label></div>
         <div><label class="sarc-check"><input type="checkbox" data-k="contenido_borrador" ${c.contenido_borrador ? "checked" : ""}> Lecciones en borrador (los estudiantes no las ven)</label></div>
+        ${c.sin_fuentes ? `<div class="adm-col2"><label class="sarc-check"><input type="checkbox" data-k="revisado" ${c.revisado ? "checked" : ""}> Revisé este curso completo y apruebo su contenido <small>(viene del PowerPoint, sin fuentes; se exige para publicar las lecciones)</small></label></div>` : ""}
         <div><label class="sarc-check"><input type="checkbox" data-k="inscripcion" ${c.inscripcion !== "cerrada" ? "checked" : ""}> Acepta inscripciones</label></div>
       </div>
       <h2 class="adm-h2">Módulos y lecciones</h2>

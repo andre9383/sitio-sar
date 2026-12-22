@@ -1,0 +1,53 @@
+{
+ "slug": "02-comite-de-convivencia-laboral",
+ "titulo": "Cómo hacer del comité de convivencia laboral una estrategia efectiva para el control del riesgo psicosocial",
+ "area": "Bienestar, psicosocial y ética",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 2",
+ "resumen": "Dar a conocer los aspectos de mayor importancia sobre los principios fundamentales, la conformación y el funcionamiento del Comité de Convivencia en el Trabajo como elemento clave para el desarrollo eficiente del Sistema de Gestión en Seguridad y Salud en el Trabajo y la prevención del acoso laboral.",
+ "aprenderas": [
+  "Definir qué es acoso laboral.",
+  "Especificar como se conforma el comité de",
+  "convivencia laboral.",
+  "Conocer las funciones de los miembros del comité de",
+  "Convivencia Laboral y orientar las acciones a",
+  "desarrollar en la empresa desde cada uno de sus roles."
+ ],
+ "portada": "diapositivas/02-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Acoso laboral",
+   "lecciones": [
+    {
+     "clave": "P02-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Conocimientos previos y objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 2 (diapositivas 3 a 6), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Que tanto sabemos de acoso laboral?</h3>\n<ul><li>¿El acoso laboral es siempre de un jefe hacia un subordinado?</li><li>¿Qué situaciones pueden darse?</li><li>Creo que estoy sufriendo moobing y quiero denunciar, ¿qué pruebas acepta un juez?</li><li>¿Qué puedo hacer ante una situación de acoso en mi trabajo?</li><li>¿Cómo podemos distinguir un conflicto laboral normal de una situación de acoso?</li></ul>\n<h3>Objetivo general</h3>\n<ul><li>Dar a conocer los aspectos de mayor importancia sobre los</li><li>principios fundamentales, la conformación y el funcionamiento del</li><li>Comité de Convivencia en el Trabajo como elemento clave</li><li>para el desarrollo eficiente del Sistema de Gestión en Seguridad y</li><li>Salud en el Trabajo y la prevención del acoso laboral.</li></ul>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<ul><li>Definir qué es acoso laboral.</li><li>Especificar como se conforma el comité de</li><li>convivencia laboral.</li><li>Conocer las funciones de los miembros del comité de</li><li>Convivencia Laboral y orientar las acciones a</li><li>desarrollar en la empresa desde cada uno de sus roles.</li></ul>\n<h3>Conceptos y definiciones</h3>\n<p>ASPECTOS GENERALES</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P02-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Qué es el acoso laboral y sus modalidades",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 2 (diapositivas 7 a 11), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Para reflexionar</h3>\n<p>El ACOSO LABORAL es una de las causas que provoca en las personas estrés, niveles de ira, ansiedad o el deseo de abandonar la empresa ya que los trabajadores no encuentran un apoyo por parte de los jefes o de la legislación.</p>\n<p>El acoso laboral puede llegar hacer sutil y es fácil de que pase desapercibido por el resto de los trabajadores.</p>\n<h3>Que es el acoso laboral?</h3>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> La Ley 1010 de 2006 y la Resolución 2646 de 2008 definen el acoso laboral como:</p></div>\n<p>Toda conducta persistente y demostrable, ejercida sobre un empleado, trabajador por parte de un empleador, un jefe o superior jerárquico inmediato o mediato, un compañero de trabajo o subalterno, encaminada a infundir miedo, intimidación, terror, y angustia, a causar perjuicio laboral, generar desmotivación en el trabajo, o inducir la renuncia del mismo.</p>\n<h3>Que es el acoso laboral ?</h3>\n<p>Empleador, jefe o superior jerárquico o inmediato</p>\n<p>Un compañero de trabajo</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/02-009.webp\" alt=\"Diapositiva 9: Que es el acoso laboral ?\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Modalidades de acoso laboral</h3>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/02-010.webp\" alt=\"Diapositiva 10: Modalidades de acoso laboral\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/02-011.webp\" alt=\"Diapositiva 11: Modalidades de acoso laboral\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": [
+      "La Ley 1010 de 2006 y la Resolución 2646 de 2008 definen el acoso laboral como:"
+     ]
+    },
+    {
+     "clave": "P02-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Conductas de acoso laboral y análisis de casos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 2 (diapositivas 12 a 14), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Conductas que se constituyen en acoso laboral</h3>\n<ul><li>Acto de agresión física. (Maltrato Laboral)</li><li>Expresiones injuriosas o ultrajantes – palabras soeces o con alusión a la raza, el género, origen familiar o nacional, preferencia política o el estatus social. (Maltrato Laboral)</li><li>Comentarios hostiles y humillantes de descalificación profesional. (Maltrato Laboral)</li><li>Injustificadas amenazas de despido. (Maltrato laboral)</li><li>La descalificación humillante en presencia de compañeros de propuestas u opiniones de trabajo. (Persecución Laboral)</li><li>Burlas sobre la apariencia física o de la forma de vestir – en público. (Discriminación Laboral)</li><li>Imposición de deberes ostensiblemente extraños a las obligaciones laborales, exigencias desproporcionada sobre el cumplimiento de labores. (Inequidad Laboral)</li><li>Exigencia de laborar en horarios excesivos respecto a la jornada laboral. (Inequidad Laboral)</li></ul>\n<ul><li>Trato notoriamente discriminatorio respecto a los demás empleados en cuanto al otorgamiento de derechos e imposición de deberes laborales. (Discriminación Laboral)</li><li>La negativa a suministrar materiales e información absolutamente indispensable para el cumplimiento de labores. (Entorpecimiento Laboral)</li></ul>\n<p>La negativa claramente injustificada a otorgar permisos, licencias por enfermedad, ordinarias y vacaciones, cuando se dan las condiciones legales reglamentaria o convencionales para pedirlos. (Desprotección Laboral)</p>\n<p>Envío de anónimos, llamadas telefónicas o mensajes virtuales con contenido injurioso, ofensivo o intimidatorio. (Maltrato Laboral)</p>\n<h3>Analisis de casos</h3>\n<p>ACOSO LABORAL</p>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

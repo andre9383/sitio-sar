@@ -297,3 +297,6 @@
 .sarc-contenido .sar-cita{display:inline-block; font-style:normal; font-size:.76em; line-height:1.35; color:var(--sarc-verde); background:#eef7f1; border-radius:6px; padding:1px 7px; vertical-align:baseline}
 .sarc-contenido .sar-revision{background:#fff8e1; border:1.5px dashed #d9a400; border-radius:12px; padding:12px 16px; margin:1em 0}
 .sarc-contenido .sar-rev-etq{display:inline-block; font-size:.72em; letter-spacing:.04em; text-transform:uppercase; color:#6b4e00; background:#ffe49a; border-radius:6px; padding:1px 7px; margin-right:4px}
+.sarc-contenido .sar-diapo img{display:block; width:100%; height:auto; border:1px solid var(--sarc-linea)}
+.sarc-contenido h4{margin:1.3em 0 .3em}
+.sarc-contenido table{display:block; overflow-x:auto}

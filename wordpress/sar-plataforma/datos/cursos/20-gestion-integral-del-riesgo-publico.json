@@ -1,0 +1,110 @@
+{
+ "slug": "20-gestion-integral-del-riesgo-publico",
+ "titulo": "Gestión integral del riesgo público",
+ "area": "Riesgos laborales por fuente",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 20",
+ "resumen": "",
+ "aprenderas": [],
+ "portada": "diapositivas/20-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P20-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Introducción y riesgo público",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 20 (diapositivas 4 a 7), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Introducción</h3>\n<p>América Latina es una región en la que los ambientes son diversos, y las culturas muy variadas.</p>\n<p>Por esta y otras razones, la penetración de conductas violentas copiadas de los conflictos del mundo moderno y adaptado a nuestras crisis sociales y de valores hacen que exista una cultura violenta en algunos países y Colombia no esta ajeno a eso.</p>\n<h3>Riesgo público</h3>\n<p>Podemos determinar como Riesgo Público, todos los actos de peligro y vulnerabilidad generados por factores naturales o humanos a que estamos expuestos en el diario vivir.</p>\n<p>De hecho el solo estar vivo ya estamos expuestos al riesgo.</p>\n<p>De acuerdo con las estadísticas el riesgo público se configura como uno de los principales factores que influyen en la generación de eventos mortales en la población trabajadora del país.</p>\n<p>Las mismas investigaciones señalan que si bien es cierto que la connotación “público” quiere decir que todos estamos expuestos a distintas situaciones, es un mito que no se pueda intervenir.</p>\n<p>Desde la gestión administrativa sí se pueden emprender estrategias para disminuir la vulnerabilidad que se presenta por fuera de las instalaciones de las empresas, asociadas a tránsito y violencia, en especial de aquellos trabajadores que se encuentran en jornada o funciones laborales.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P20-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Criminalidad y sus factores",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 20 (diapositivas 8 a 11), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Riesgo publico</h3>\n<p>Impacto del</p>\n<p>El impacto es de todo orden.</p>\n<p>En los trabajadores las consecuencias de lesiones físicas son muy importantes, pero las secuelas psicológicas son aún mayores.</p>\n<h3>Tasa de criminalidad en Latinoamérica</h3>\n<p>Fuente Insight Crime</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/20-009.webp\" alt=\"Diapositiva 9: Tasa de criminalidad en Latinoamérica\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Fuente Insight Crime</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/20-010.webp\" alt=\"Diapositiva 10: Tasa de criminalidad en Latinoamérica\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Bajos niveles de crecimiento económico y elevados niveles de desempleo, crecimiento acelerado de grandes ciudades y áreas metropolitanas, ausencia de infraestructura urbana y servicios sociales básicos;</p>\n<p>Ausencia de organizaciones comunitarias en barrios pobres y periferia de las grandes ciudades y áreas metropolitanas; Creciente disponibilidad de armas y drogas;</p>\n<p>Creciente presencia y fortalecimiento del crimen organizado; incremento de la “cultura de la violencia”, reforzada por el crimen organizado y por los medios de comunicación masiva, la policía y los servicios de seguridad privada;</p>\n<p>Bajo nivel de eficacia de control y corrupción en instituciones del sistema de justicia penal y mal sistema de educación pública, son varias de las causas que promueven el incremento de violencia y crimen en Latinoamérica</p>\n<p>CAUSAS DE LOS ALTOS ÍNDICES</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P20-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Rutina, protección y amenazas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 20 (diapositivas 12 a 14), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>La rutina</h3>\n<p>Las amenazas y los riesgos están latentes en trabajos y rutinas que hacemos a diario, muchas de ellas en forma mecánica, factor que nos hace bajar la guardia dejándonos en condiciones vulnerables ante una eventualidad.</p>\n<p>El trabajo diario, los desplazamientos por calles y carreteras, trabajos en oficinas y fuera de ellas, incluso los trabajos en el hogar, generan en algún grado, un tipo de riesgo, con consecuencias que pueden ser fatales.</p>\n<h3>Necesidad de protección</h3>\n<p>La necesidad de protección del ser humano se remonta desde la aparición del mismo, y la seguridad ha evolucionado con el hombre de acuerdo con sus requerimientos en protección, a nivel personal, empresarial y colectivo.</p>\n<h3>Amenazas</h3>\n<p>De manera directa, los trabajadores se pueden ver afectados por cuatro tipos de amenazas:</p>\n<ul><li>Individual y selectiva</li><li>Indiscriminada</li><li>En razón de su cargo</li><li>Agresión Externa en contra de la empresa</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/20-014.webp\" alt=\"Diapositiva 14: Amenazas\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Agresiones y delitos",
+   "lecciones": [
+    {
+     "clave": "P20-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Agresión externa",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 20 (diapositivas 15 a 18), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Agresión externa en contra de la empresa</h3>\n<p>Una agresión externa en contra de la empresa, en donde el trabajador es simplemente una víctima incógnita, indirecta y presencial.</p>\n<p>Los atentados a las instalaciones de las empresas, o los atracos armados a las oficinas de atención al público, son dos de los tipos de agresión criminal más común.</p>\n<h3>En razón a su cargo</h3>\n<p>Un segundo tipo de amenaza, se produce en razón de su cargo, que lo convierte en un elemento atractivo al agresor.</p>\n<p>Los ejecutivos de primer nivel en las empresas, representantes legales, o Directores de área que son visibles por las responsabilidades implícitas del cargo, son el blanco más frecuente.</p>\n<h3>Individual y selectiva</h3>\n<ul><li>Una tercera individual y selectiva, producto de hábitos personales y situaciones de su ambiente sociofamiliar.</li><li>Este tipo de conducta generalmente es producto de un resentimiento personal o un ajuste de cuentas.</li></ul>\n<p>Las motivaciones del agresor pueden ser muy variadas, van desde el simple interés económico para obtener un dinero rápido, hasta el uso de las vías de hecho para resolver un conflicto</p>\n<h3>Indiscriminada</h3>\n<p>Una cuarta es indiscriminada, consecuencia de estar en el momento menos oportuno, en el sitio menos adecuado y a la hora menos indicada.</p>\n<p>En la permanente dinámica de un ambiente de tensión en el que vivimos, los actos terroristas, por ejemplo, son impredecibles y se pueden presentar en cualquier lugar del área urbana.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P20-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Atracos, secuestro y extorsión",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 20 (diapositivas 19 a 21), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Atracos callejeros</h3>\n<p>Otro tipo de agresiones con objetivos diferentes, como atracos callejeros, pueden involucrar involuntariamente a los trabajadores.</p>\n<p>Las lesiones y los daños psicológicos de este tipo de eventos, son accidentes de trabajo, y deben ser considerados como tales, en la gestión de los responsables de los programas de seguridad y salud en el trabajo en las empresas.</p>\n<p>A través de la historia de nuestras sociedades, el atraco ha sido la conducta delincuencial mas común, pero igualmente es el riesgo de agresión mas frecuente en causar lesiones severas.</p>\n<h3>Secuestro</h3>\n<ul><li>Hasta hace algunos años, en Colombia, el secuestro fue el riesgo de mayor impacto en las empresas, considerando que sus ejecutivos eran el blanco mas frecuente.</li><li>Hoy por hoy y con las medidas de las autoridades esta frecuencia ha bajado.</li><li>Secuestro Express</li><li>Pesca Milagrosa</li><li>Paseo Millonario</li></ul>\n<h3>Extorsión</h3>\n<p>La extorsión ha sido, en Colombia, también una forma de vida para aquellos quienes han pertenecido a organizaciones al margen de la ley, y que hoy se encuentran aparentemente retirados, o reincorporados a la sociedad.</p>\n<p>Este riesgo es hoy el de mayor frecuencia en las empresas, y que está afectando de manera más directa a los trabajadores.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P20-M2-L3",
+     "tipo": "lectura",
+     "titulo": "Atracos a empresas y delitos internos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 20 (diapositivas 22 a 23), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Atracos a empresas</h3>\n<p>Dependiendo del objeto social de la empresa, y de las actividades que desarrolla, el atraco tiene mayor o menor incidencia en los riesgos de los trabajadores.</p>\n<p>Desde una ventanilla de atención al público en donde se recaudan dineros, pasando por actividades de mensajeros, cobradores, vendedores y transportadores, hasta ejecutivos víctimas de este tipo de agresión por el atractivo económico.</p>\n<h3>Los delitos internos</h3>\n<p>Existen algunas conductas internas en las empresas consideradas como delitos y que desencadenan riesgos laborales por el desenlace en resentimientos individuales, producto de conductas irregulares o el descubrimiento y el miedo a la investigación administrativa de tales irregularidades.</p>\n<p>Nos referimos a fraudes, estafas, comportamientos corruptos, y otras conductas. Estas situaciones son incubadoras de otras que pueden terminar en actos de agresión, por muy variadas razones.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P20-M2-L4",
+     "tipo": "lectura",
+     "titulo": "Violencia y acoso en el trabajo",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 20 (diapositivas 24 a 25), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Violencia en los puestos de trabajo</h3>\n<ul><li>Pensemos por un momento en conductas individuales internas, de trabajadores en contra de otros trabajadores, o de superiores sobre sus gobernados y viceversa.</li><li>Nos referimos a agresiones directas, presiones psicológicas, o sabotajes para disfrazar accidentes.</li></ul>\n<p>Los casos más frecuentes han sido en contra de funcionarios de recursos humanos en quienes es más visible la responsabilidad de decisiones de contratación, promoción o despidos</p>\n<h3>Acoso laboral</h3>\n<p>Si bien este tipo de conducta y otras similares aún no han sido consideradas como de “RIESGO PÚBLICO”, no la podemos ignorar.</p>\n<p>Situaciones de acoso generan sentimientos de impotencia que se acumulan con el tiempo y pueden desbordar en conductas agresivas en contra del acosador o del ambiente en el que se desarrolló este tipo de conducta.</p>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Prevención",
+   "lecciones": [
+    {
+     "clave": "P20-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Preincidentes y situaciones de violencia",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 20 (diapositivas 26 a 27), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Preincidentes</h3>\n<p>Son aquellos factores que ocurren antes de que el hecho pase. Situaciones o actos sospechosos que nos pueden estar alertando de que estamos en terreno de riesgo, por ejemplo:</p>\n<ul><li>Un carro inusual abandonado en la vía pública.</li><li>Una calle sola y al final dos personas paradas en la esquina.</li><li>Un vehículo que nos adelanta, abusando de la velocidad.</li><li>Una amenaza de paro armado en determinada zona.</li></ul>\n<p>Son señales que nos están alertando de que algo puede pasar; de ahí que sea tan importante, asegurarnos de tener información previa del sitio que vamos a visitar, además de aplicar estrategias.</p>\n<h3>Que hacer en situaciones de violencia</h3>\n<ul><li>Analice las dimensiones del problema y mire el grado de desventaja en que se encuentra frente al agresor.</li><li>Es importante conservar la calma pues el agresor intimida a partir del pánico para obtener sus objetivos.</li><li>Evite pensar que lo peor está por suceder y confíe que saldrá bien librado de la situación.</li><li>Abstenerse de mirar al victimario a los ojos, es posible que piense que lo estamos retando. Lo mejor es mirarlo a la altura de los hombros.</li><li>Dele a entender al agresor que para lograr lo que quiere no es necesario recurrir a más violencia.</li><li>Recuerde que realmente lo que está en juego es su vida.</li><li>Intentar identificar señales en el cuerpo del agresor que puedan servir para la investigación (cicatrices, lunares, tatuajes, piercing).</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P20-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Recomendaciones para trabajadores y empresas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 20 (diapositivas 28 a 32), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Recomendaciones para trabajadores</h3>\n<ul><li>Evite transitar por lugares con poca iluminación</li><li>Prefiera transitar por lugares donde hay locales comerciales y un buen número de personas.</li><li>Observe si alguien lo sigue (desconfíe si alguien desconocido se acerca demasiado).</li><li>Evite llevar joyas o elementos que llamen la atención de \"los amigos de lo ajeno\"</li></ul>\n<ul><li>Evite utilizar el teléfono celular en la calle (sobre todo si este tiene un costo alto)</li><li>Reporte a las autoridades sobre actos sospechosos.</li><li>Guarde en diferentes lugares su dinero.</li><li>Permanezca atento a realizar todas sus transacciones con dinero, muchas pérdidas suceden por descuido propio.</li></ul>\n<h3>Recomendaciones para empresas</h3>\n<ul><li>Diseñando rutas y horarios seguros para los vehículos de la empresa.</li><li>Capacitando al personal en comportamientos seguros para áreas donde predominen delitos callejeros, por ejemplo, la preferencia del uso de celulares y accesorios de baja gama.</li><li>Estableciendo tiempos reales de desplazamiento, incluyendo en ellos espacios para congestiones viales y disminución de velocidad por lluvia.</li><li>Instalando sistemas de seguimiento satelital que midan la velocidad en tiempo real de los vehículos de la empresa.</li></ul>\n<h3>Recomendaciones en relacion a riesgo publico</h3>\n<ul><li>Tener una actitud responsable frente al Riesgo Público, siendo consiente que través de la prevención se puede evitar.</li><li>Es importante estar informado de lo que sucede en el entorno. Esto permitirá reconocer los peligros y amenazas para evitarlos.</li><li>Tener presente el respeto a la dignidad de las personas evitar situaciones que puedan causar riesgo público.</li><li>Participar en los simulacros de la empresa para saber como se debe responder ante situaciones criticas.</li></ul>\n<ul><li>Ser un buen observador detectando situaciones potencialmente peligrosas.</li><li>Comportarse con sencillez y humildad y no andar ostentando riquezas o logros esto evitará ser blanco de un asalto o secuestro, recuerde siempre hay alguien escuchando.</li></ul>\n<p>Es importante cambiar rutinas, debido a que las personas que cometen delitos analizan muy bien a las victimas y por ello pueden cometer agresiones. Por esto es que generalmente cuando un delincuente comete un delito nunca se equivoca.</p>\n<p>La información personal es confidencial, no debe contar su vida personal a todas las personas que lo rodean y lo mismo debe hacer en las redes sociales.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P20-M3-L3",
+     "tipo": "lectura",
+     "titulo": "Conclusiones",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 20 (diapositivas 33 a 33), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Conclusiones</h3>\n<ul><li>La vida es lo mas preciado que una persona tiene, por eso hay que cuidarla.</li><li>Actúa con calma y tranquilidad y asume acciones de prevención para evitar ser victima de Riesgo Público.</li><li>Recuerda tu familia y las personas que te quieren y estiman que te esperan en casa.</li></ul>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

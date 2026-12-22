@@ -65,23 +65,32 @@ export function ocultarRevision(h) {
   }
   return x;
 }
+const RUTA_CURSOS = "/campus-virtual/cursos/";
+const huella = x => crypto.createHash("sha1").update(JSON.stringify(x)).digest("hex").slice(0, 16);
+const textoCurso = c => c.modulos.map(m => [m.titulo, m.lecciones.map(({ id, ...l }) => l)]);
 /* Llena el curso del catálogo con el mismo título. Queda con contenido_borrador: solo lo ve el administrador
-   hasta que lo publique. No toca un curso que ya tenga lecciones. Devuelve true si cambió algo. */
-function cargarPaquetes(s) {
+   hasta que lo publique. No toca un curso que ya tenga lecciones, salvo un borrador cargado desde un paquete que
+   nadie ha editado y cuyo paquete cambió. Devuelve true si cambió algo. */
+export function cargarPaquetes(s, lista = paquetes) {
   let cambio = false;
   s.paquetes = s.paquetes || [];
-  for (const p of paquetes) {
-    if (s.paquetes.includes(p.slug)) continue;
-    s.paquetes.push(p.slug); cambio = true;
-    let c = s.cursos.find(x => x.titulo === p.titulo);
-    if (c && c.modulos.length) continue;
+  s.cargas = s.cargas || {};
+  for (const p of lista) {
+    const version = huella(p), previa = s.cargas[p.slug];
+    if (previa ? previa.version === version : s.paquetes.includes(p.slug)) continue;
+    if (!previa) s.paquetes.push(p.slug);
+    cambio = true;
+    let c = previa ? s.cursos.find(x => x.id === previa.curso) : s.cursos.find(x => x.titulo === p.titulo);
+    if (previa && (!c || !c.contenido_borrador || huella(textoCurso(c)) !== previa.contenido)) { previa.version = version; continue; }
+    if (!previa && c && c.modulos.length) continue;
     if (!c) { c = { id: "c" + (s.sigCurso++), titulo: p.titulo, descripcion: "", codigo_curso: "", vigencia: "", publicado: true, inscripcion: "abierta" }; s.cursos.push(c); }
     Object.assign(c, {
       slug: p.slug, area: c.area || p.area, nivel: c.nivel || p.nivel, horas: c.horas || p.horas, resumen: c.resumen || p.resumen,
-      aprenderas: c.aprenderas && c.aprenderas.length ? c.aprenderas : p.aprenderas, portada: "/campus-virtual/cursos/" + p.portada,
-      programa: c.programa || "SEGURIDAD Y SALUD EN EL TRABAJO", contenido_borrador: true,
-      modulos: p.modulos.map(m => ({ titulo: m.titulo, lecciones: m.lecciones.map(({ pendientes, ...l }) => ({ ...structuredClone(l), id: "l" + (s.sigLeccion++) })) }))
+      aprenderas: c.aprenderas && c.aprenderas.length ? c.aprenderas : p.aprenderas, portada: RUTA_CURSOS + p.portada,
+      programa: c.programa || "SEGURIDAD Y SALUD EN EL TRABAJO", contenido_borrador: true, sin_fuentes: !!p.sin_fuentes, revisado: false,
+      modulos: p.modulos.map(m => ({ titulo: m.titulo, lecciones: m.lecciones.map(({ pendientes, ...l }) => ({ ...structuredClone(l), contenido: l.contenido.replaceAll("{{ASSETS}}", RUTA_CURSOS), id: "l" + (s.sigLeccion++) })) }))
     });
+    s.cargas[p.slug] = { curso: c.id, version, contenido: huella(textoCurso(c)) };
   }
   return cambio;
 }
@@ -235,11 +244,12 @@ function validarCurso(d, s) {
     resumen: txt(d.resumen, 600), descripcion: limpiarHtml(d.descripcion), aprenderas: (Array.isArray(d.aprenderas) ? d.aprenderas : []).map(x => txt(x, 200)).filter(Boolean).slice(0, 20),
     portada: /^(\/campus-virtual\/|https:\/\/)/.test(d.portada || "") ? txt(d.portada, 500) : "/campus-virtual/cursos/portada-generica.jpg",
     codigo_curso: txt(d.codigo_curso, 30), programa: txt(d.programa, 150), vigencia: d.vigencia === "" || d.vigencia == null ? "" : Math.max(0, Math.min(120, parseInt(d.vigencia, 10) || 0)),
-    publicado: !!d.publicado, contenido_borrador: !!d.contenido_borrador, inscripcion: d.inscripcion === "cerrada" ? "cerrada" : "abierta"
+    publicado: !!d.publicado, contenido_borrador: !!d.contenido_borrador, revisado: !!d.revisado, inscripcion: d.inscripcion === "cerrada" ? "cerrada" : "abierta"
   };
   if (!c.titulo) throw new Err("El curso necesita un título");
   const previo = d.id ? s.cursos.find(x => x.id === d.id) : null;
   if (previo && previo.contenido_borrador && !c.contenido_borrador && !+c.horas) throw new Err("Escriba la intensidad en horas antes de publicar el contenido: ese dato sale en el certificado");
+  if (previo && previo.sin_fuentes && !c.contenido_borrador && !c.revisado) throw new Err("Este curso viene del PowerPoint y no tiene fuentes. Confirme que lo revisó completo antes de publicar las lecciones");
   c.modulos = (Array.isArray(d.modulos) ? d.modulos : []).slice(0, 40).map(m => ({
     titulo: txt(m.titulo, 200) || "Módulo",
     lecciones: (Array.isArray(m.lecciones) ? m.lecciones : []).slice(0, 80).map(l => {
@@ -560,12 +570,17 @@ const admin = {
     if (d.registro_abierto !== undefined) a.registro_abierto = !!d.registro_abierto;
     return { ok: true, _guardar: true };
   },
-  async restablecer(s, d, ctx) { ctx.reemplazo = estadoInicial(); return { ok: true }; }
+  async restablecer(s, d, ctx, store) {
+    await store.set("respaldo-antes-de-restablecer-" + Date.now(), s);
+    ctx.reemplazo = estadoInicial(); return { ok: true };
+  }
 };
 
 /* ---------- punto de entrada ---------- */
-export async function manejar({ accion, datos = {}, token = "" }, store) {
+// cargarCursos: solo en producción y en el almacén de vistas previas (ver sar.mjs). Antes de cargar se guarda un respaldo.
+export async function manejar({ accion, datos = {}, token = "" }, store, { cargarCursos = false } = {}) {
   let s = await store.get("estado");
+  if (s && s.v !== VERSION) await store.set("respaldo-antes-de-version-" + VERSION + "-" + Date.now(), s);
   if (!s || s.v !== VERSION) { s = estadoInicial(); await store.set("estado", s); }
   if (!Array.isArray(s.resoluciones)) s.resoluciones = structuredClone(RESOLUCIONES); // datos guardados antes de las resoluciones editables
   // Matrículas activas sin certificado (de antes del certificado automático): se crea con los datos de la inscripción.
@@ -573,7 +588,10 @@ export async function manejar({ accion, datos = {}, token = "" }, store) {
     for (const m of s.matriculas.filter(m => m.estado === "activa")) if (!s.certificados.some(k => k.uid === m.uid && k.curso_id === m.curso)) certDeInscripcion(s, m.uid, m.curso, m.empresa);
     s.certAuto = 1; await store.set("estado", s);
   }
-  if (cargarPaquetes(s)) await store.set("estado", s);
+  if (cargarCursos) {
+    const antes = structuredClone(s);
+    if (cargarPaquetes(s)) { await store.set("respaldo-antes-de-cursos-" + Date.now(), antes); await store.set("estado", s); }
+  }
   const ctx = { token, guardar: false, reemplazo: null };
   try {
     let fn = publicas[accion], res;

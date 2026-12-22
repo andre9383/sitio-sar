@@ -1,0 +1,92 @@
+{
+ "slug": "39-analisis-y-resolucion-de-conflictos",
+ "titulo": "Análisis y resolución de conflictos en las organizaciones",
+ "area": "Bienestar, psicosocial y ética",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 39",
+ "resumen": "Este curso parte de la idea de que el conflicto es algo conveniente cuando somos capaces de entender su naturaleza y buscar formas para entenderlo. Aprenderemos la negociación de ganancia dentro del contexto de la organización. Se busca desarrollar las competencias genéricas que involucran el manejo de conflicto en forma adecuada, teniendo como método principal la apertura hacia el otro y el respeto hacia su persona.",
+ "aprenderas": [
+  "Manejar la negociación y gestión de conflicto en el equipo.",
+  "Conocer las estrategias para minimizar el conflicto.",
+  "Manejar las técnicas de manejo del conflicto",
+  "Identificar ambiente de trabajo y conflicto",
+  "Comprometer el equipo al cambio."
+ ],
+ "portada": "diapositivas/39-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P39-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos e introducción",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 39 (diapositivas 3 a 6), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<ul><li>Este curso parte de la idea de que el conflicto es algo conveniente cuando somos capaces de entender su naturaleza y buscar formas para entenderlo.</li><li>Aprenderemos la negociación de ganancia dentro del contexto de la organización.</li></ul>\n<p>Se busca desarrollar las competencias genéricas que involucran el manejo de conflicto en forma adecuada, teniendo como método principal la apertura hacia el otro y el respeto hacia su persona.</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<ul><li>Manejar la negociación y gestión de conflicto en el equipo.</li><li>Conocer las estrategias para minimizar el conflicto.</li><li>Manejar las técnicas de manejo del conflicto</li><li>Identificar ambiente de trabajo y conflicto</li><li>Comprometer el equipo al cambio.</li></ul>\n<h3>Introducción</h3>\n<p>El manejo de conflictos se considera, por especialistas del “management”, entre las habilidades principales que debe tener un directivo, en cualquier nivel que trabaje.</p>\n<p>Se considera que los conflictos pueden: retrasar decisiones, limitar resultados, afectar relaciones, ofrecer una imagen negativa sobre la organización y llegar a destruirlas. Pero, también pueden: revelar deficiencias, expresar “crisis de desarrollo” (cuando el crecimiento no ha estado acompañado de cambios de estructura y de procesos de trabajo); evidenciar errores en decisiones; ofrecer señales de problemas que, de superarse, proporcionarían buenas oportunidades de mejoramiento.</p>\n<p>El conflicto no es algo que deba manejar y resolver por sí solo el gerente del proyecto; el conflicto entre miembros del equipo debe ser manejado por las personas involucradas, si se conducen en forma apropiada, pueden ser benéficos. El gerente junto con su equipo de trabajo debe estimular la discusión y hacer quelas personas aclaren sus puntos de vista.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P39-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Qué es el conflicto",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 39 (diapositivas 7 a 9), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>¿Qué es el conflicto?</h3>\n<p>Es una construcción social, propia del ser humano, diferenciada de la violencia, que puede ser positiva o negativa según como se determine, con posibilidades de ser conducida, transformada y superada por las mismas partes, con o sin ayuda de terceros.</p>\n<h3>Premisas del conflicto</h3>\n<ul><li>Es inherente a la sociedad</li><li>Constituye una posible fuente de cambio</li><li>Expresa relaciones entre dos o más partes</li><li>Implica un problema de poder</li><li>No implica ruptura de la interacción</li><li>Obedece a causas múltiples</li><li>Es un proceso altamente dinámico</li></ul>\n<h3>Abordaje positivo del conflicto</h3>\n<ul><li>Se ve como una oportunidad y no como un problema.</li><li>Estimula a los individuos a ser constructivos y no destructivos.</li><li>Se ve como una posibilidad de aprendizaje.</li><li>Genera opciones diferentes a la violencia.</li><li>Se ve como una oportunidad de entender al otro.</li><li>Fomenta el dialogo critico pero constructivo.</li><li>Se pueden concebir diferentes y nuevas formas de comunicación.</li><li>Aceptamos y entendemos las diferencias.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P39-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Fases, escalada y estructura",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 39 (diapositivas 10 a 12), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Fases del conflicto</h3>\n<ul><li>Inexistente: Entre las personas no existe ningún tipo de problema o desacuerdo.</li><li>Incipiente: Se produce una situación que causa desacuerdo entre las personas.</li><li>Latente: Las partes admiten que existe un desacuerdo entre ellas.</li><li>Manifiesto: Las diferencias son visibles y abiertas, aparecen comportamientos con diferentes grados de intensidad.</li></ul>\n<h3>Escalada del conflicto</h3>\n<p>Discusión: Existen diferencias entre las partes, éstas se comunican.</p>\n<p>Polarización: Entre las partes existe una distancia emocional importante, hay dificultades para comunicarse, surgen estereotipos, el respeto disminuye y hay dificultades para establecer acuerdos.</p>\n<ul><li>Segregación: La distancia emocional es intensa pudiendo llegar a producirse una ruptura comunicativa total.</li><li>Ejercicio Violento: La amenaza y la enemistad están presentes y en muchas ocasiones se recurre a distintas formas de violencia.</li><li>Destrucción: Se intenta acabar con el conflicto por medio de la eliminación del oponente.</li></ul>\n<h3>La estructura del conflicto</h3>\n<ul><li>PERSONAS</li><li>¿Quiénes están directa o indirectamente involucrados?</li><li>¿De que manera se comunican?</li></ul>\n<h4>problemas</h4>\n<p>Es el Qué. Tipos de Conflictos: de intereses, valores, fines y medios, atributos, comunicaciones e irreales</p>\n<h4>procesos</h4>\n<p>Es el Cómo. Modo en que el conflicto se desarrolla y sobre todo el modo en que la gente trata de resolverlo</p>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Diagnóstico y negociación",
+   "lecciones": [
+    {
+     "clave": "P39-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Diagnóstico del conflicto y sus etapas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 39 (diapositivas 13 a 20), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>El diagnostico de un conflicto y su solución</h3>\n<ul><li>ETAPA 1</li><li>ETAPA 2</li><li>ETAPA 3</li></ul>\n<p>DEFINIR INVOLUCRADOS</p>\n<p>DEFINIR EN QUE CONSISTE Y CUALES SON SUS CAUSAS</p>\n<p>SABER COMO SE DESARROLLA EL CONFLICTO</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/39-013.webp\" alt=\"Diapositiva 13: El diagnostico de un conflicto y su solución\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Etapa 4 etapa 5 etapa 6</h3>\n<p>El diagnostico de un Conflicto y su solución</p>\n<p>DESARROLLAR ACTITUDES PARA RESOLVER EL CONFLICTO</p>\n<p>CRITERIOS PARA LA SOLUCION</p>\n<p>ESTABLECER OPCIONES Y ACUERDOS</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/39-014.webp\" alt=\"Diapositiva 14: Etapa 4 etapa 5 etapa 6\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Aspectos de cada etapa</h3>\n<p>Etapa 1 (Personas):</p>\n<ol><li>Quienes están directa o indirectamente involucrados</li><li>Que poder tienen</li><li>De que manera se comunican</li><li>Como les afecta el conflicto</li><li>Como perciben el conflicto</li></ol>\n<ul><li>Etapa 2: ( Problema)</li><li>Que le preocupa a cada parte y que propone para resolver</li><li>Cuales son las necesidades e intereses particulares que están en juego</li><li>Como se están sintiendo y que sentimientos expresan.</li><li>Que intereses y necesidades comparten las partes</li><li>Que intereses y necesidades deben tomarse en cuenta para que las partes lleguen a un acuerdo.</li></ul>\n<ul><li>Etapa 3 (proceso)</li><li>Que asunto empezó el conflicto</li><li>Que efectos ha tenido en las personas y en el grupo</li><li>Describir cuales otros problemas han surgido a partir del conflicto</li><li>Como se ha tratado el conflicto y qué nivel de división o discordia existe entre los involucrados</li><li>Que tipo de comunicación han utilizado durante el conflicto.</li></ul>\n<ul><li>Etapa 4 (Actitudes y condiciones)</li><li>Cooperar</li><li>Escuchar, respetar y tolerar</li><li>Centrarse en el presente</li><li>Propiciar la participación de todos</li><li>Mantener el equilibrio personal</li><li>Controlar emociones desequilibrantes como la ira.</li></ul>\n<ul><li>Etapa 5 (Reglas de Juego)</li><li>Concentrarse en las necesidades de cada parte y las compartidas por ambos</li><li>Concentrarse en los intereses y no en las posiciones</li><li>Desarrollar el poder constructivo</li></ul>\n<ul><li>Etapa 6 (Opciones y Acuerdos)</li><li>Buscar diferentes opciones para solucionarlo</li><li>Es necesario construir opciones conjuntamente para desarrollar acuerdos y alternativas factibles.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P39-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Percepciones y negociación",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 39 (diapositivas 21 a 23), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Como las percepciones influyen en la forma de abordar un conflicto?</h3>\n<ul><li>Experimentamos y observamos datos distintos</li><li>Nos interesamos en cosas distintas</li><li>Recolectamos evidencias para apoyar puntos de vista anteriores</li><li>Ignoramos o desechamos datos que no corresponden a estos puntos de vista</li><li>Selectivamente filtramos nuevos datos</li><li>Selectivamente recordamos según nuestras preferencias.</li></ul>\n<h3>Negociación de conflictos</h3>\n<p>Método para llegar a un acuerdo en presencia de elementos tanto competitivos como cooperativos</p>\n<h3>Pautas para una negociación exitosa</h3>\n<ul><li>Ampliar el conocimiento sobre el otro</li><li>Conocer lo que queremos</li><li>Controlar factores emocionales</li><li>Pensar en el compromiso</li><li>Buscar un sitio neutral</li><li>Manejar la originalidad</li><li>Mantener buenas relaciones</li><li>Centrarse en el proceso, pero sin perder de vista el resultado</li><li>Escuchar</li><li>Manejar las diferencias</li><li>No engañar</li><li>No desperdiciar información</li><li>Revisar todos los puntos antes de cerrar la negociación</li><li>Llegar a acuerdos para resolver futuros desacuerdos</li><li>Autoevaluar la negociación</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Talleres",
+   "lecciones": [
+    {
+     "clave": "P39-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Talleres: primera parte",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 39 (diapositivas 24 a 27), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Talleres</h3>\n<ul><li>DINAMICA DE GRUPOS DE 4 PERSONAS</li><li>ANALISIS DE LAS FASES DEL CONFLICTO</li><li>DRAMATIZAR EL CONTENIDO</li><li>DAR CONCLUSION</li></ul>\n<ul><li>EL CICLO DEL CONFLICTO</li></ul>\n<p>La experiencia de cada uno de nosotros en las situaciones de conflicto, parece que sigue una serie de fases que hacen que perpetuemos el ciclo. El ciclo puede ser positivo o negativo. Examinando el ciclo junto con los estudiantes, podremos proporcionarles un vocabulario y un mapa que represente la forma en que el conflicto opera en nuestras vidas.</p>\n<ul><li>Fase 1: actitudes y creencias</li></ul>\n<p>El ciclo empieza por nosotros y por nuestras actitudes y creencias sobre el conflicto. Como hemos visto, nuestras creencias y actitudes tienen su origen en diversas fuentes, como por ejemplo:</p>\n<ul><li>Los mensajes que hemos recibido en la infancia sobre los conflictos</li><li>Los modelos de conducta de padres, profesores y amigos</li><li>Las actitudes y conductas vistas en los medios de comunicación (televisión, películas, etc.)</li><li>Nuestras propias experiencias con los conflictos</li><li>Nuestras actitudes y creencias afectan a la forma en que respondemos cuando ocurre un conflicto.</li></ul>\n<ul><li>Fase 2: el conflicto</li></ul>\n<p>En el siguiente paso del ciclo, el conflicto ocurre. El conflicto es un proceso inherente a las relaciones sociales, es inevitable en todo marco de relación, se produce entre niños en el patio de la escuela y entre países a nivel internacional. Es un fenómeno, por lo tanto ubicuo y universal.</p>\n<ul><li>Fase 3: la respuesta</li></ul>\n<p>La respuesta es el punto donde empezamos a actuar. Podemos empezar a gritar, o podemos intentar hablar sobre la situación, o podemos simplemente abandonar. Con nuestro sistema de actitudes y creencias personal, a menudo reaccionamos de la misma manera sin importar cual es el conflicto en cuestión. De este modo, estas reacciones nos pueden decir mucho sobre nosotros mismos y sobre nuestros patrones en situaciones de conflicto.</p>\n<ul><li>Fase 4: el resultado</li></ul>\n<p>La respuesta llevará siempre al mismo resultado. La consecuencia servirá para reforzar la creencia y de este modo el ciclo se mantiene. En la mayoría de los casos, el resultado del ciclo del conflicto refuerza nuestro sistema de creencias y lleva a la perpetuación del mismo patrón.</p>\n<ul><li>Cambiando el Patrón</li></ul>\n<p>Si queremos aprender del conflicto y cambiar nuestros patrones, necesitamos cuatro cosas:</p>\n<ul><li> Tomar conciencia</li><li> Buena disposición</li><li> Habilidades</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P39-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Talleres: segunda parte",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 39 (diapositivas 28 a 31), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Talleres</h3>\n<ul><li>Tomar conciencia</li></ul>\n<p>Para romper el patrón que nos mantiene en el conflicto y para resolver el conflicto de una manera productiva, primero necesitamos tomar conciencia de las creencias y respuestas que perpetúan nuestra conducta negativa. La reflexión es un paso vital para lograr esta toma de conciencia. Podemos preguntarnos a nosotros mismos:</p>\n<p> ¿Cómo respondemos normalmente a las situaciones de conflicto?, ¿Cómo sentimos y reaccionamos?, ¿negamos que haya un conflicto?, ¿asumimos que no hay modo de que las cosas vayan bien?</p>\n<p> ¿Qué puede ayudar a que el conflicto se resuelva de otra manera?</p>\n<p>Las respuestas a estas preguntas pueden llevarnos a nuevas ideas sobre nuestros sentimientos, reacciones y creencias. Ayudados por este nuevo entendimiento, podemos empezar a identificar nuevas alternativas de respuesta al conflicto. Con el nuevo conocimiento de que no tenemos por qué responder de maneras que prolonguen o empeoren el problema, podemos volver hacia la otra persona</p>\n<p>e intentar otra respuesta. Si no es posible, podemos dar un paso adelante en el conocimiento de nosotros mismos y de nuestras opciones, sabiendo que, aunque el conflicto es inevitable, no tiene por qué ser destructivo.</p>\n<ul><li>Buena disposición</li></ul>\n<p>El hecho de tomar conciencia por si sólo, no es suficiente para cambiar nuestro patrón habitual de comportamiento ante los conflictos. Semejante cambio, también requiere un compromiso personal y buena voluntad para cambiar, a niveles diferentes:</p>\n<p> Debemos estar dispuestos a experimentar e intentar nuevos modos de acercamiento al conflicto</p>\n<p> Debemos estar dispuestos a examinar y quizás a cambiar partes de nuestro sistema de creencias, y tomar nota de qué partes de la estructura no nos sirve en las situaciones de conflicto.</p>\n<ul><li> Debemos estar dispuestos a enfocar el conflicto y nuestro papel dentro de el de un modo completamente diferente.</li><li> Debemos estar abiertos a la crítica constructiva de los otros.</li></ul>\n<ul><li>Habilidades</li></ul>\n<p>Una vez que hemos tomado la decisión de que hacer un cambio es deseable, debemos aprender las habilidades necesarias requeridas para producir el cambio. Hay tres habilidades necesarias para la resolución de conflictos:</p>\n<ul><li> La habilidad de mandar un mensaje efectivo, un mensaje en el que se expresen claramente sentimientos y necesidades.</li><li> La habilidad para escuchar eficazmente.</li><li> La habilidad para escoger el enfoque adecuado en situaciones diferentes.</li></ul>\n<ul><li>Habilidades</li></ul>\n<p>Una vez que hemos tomado la decisión de que hacer un cambio es deseable, debemos aprender las habilidades necesarias requeridas para producir el cambio. Hay tres habilidades necesarias para la resolución de conflictos:</p>\n<ul><li> La habilidad de mandar un mensaje efectivo, un mensaje en el que se expresen claramente sentimientos y necesidades.</li><li> La habilidad para escuchar eficazmente.</li><li> La habilidad para escoger el enfoque adecuado en situaciones diferentes.</li></ul>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

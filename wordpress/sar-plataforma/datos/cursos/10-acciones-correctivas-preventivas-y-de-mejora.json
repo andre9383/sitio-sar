@@ -1,0 +1,107 @@
+{
+ "slug": "10-acciones-correctivas-preventivas-y-de-mejora",
+ "titulo": "Gerenciando las acciones correctivas, preventivas y de mejora",
+ "area": "Gestión del SG-SST",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 10",
+ "resumen": "Presentar conceptos básicos para la identificación, investigación y gestión de las causas raíz de no conformidades potenciales o reales y la generación de acciones que generen mejora continua en cada uno de los procesos asociados al Sistema Integrado de Gestión.",
+ "aprenderas": [
+  "Conocer los principios normativos y técnicos para el desarrollo de acciones conducentes al mejoramiento continuo del SGSST",
+  "Identificar las características y alcances de las acciones correctivas, preventivas y de mejora.",
+  "Asimilar la importancia de desarrollar acciones de aseguramiento y fortalecimiento del SGSST"
+ ],
+ "portada": "diapositivas/10-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P10-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos y normatividad",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 10 (diapositivas 3 a 7), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Presentar conceptos básicos para la identificación, investigación y gestión de las causas raíz de no conformidades potenciales o reales y la generación de acciones que generen mejora continua en cada uno de los procesos asociados al Sistema Integrado de Gestión.</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<ul><li>Conocer los principios normativos y técnicos para el desarrollo de acciones conducentes al mejoramiento continuo del SGSST</li><li>Identificar las características y alcances de las acciones correctivas, preventivas y de mejora.</li><li>Asimilar la importancia de desarrollar acciones de aseguramiento y fortalecimiento del SGSST</li></ul>\n<h3>Qué norma reglamenta las acciones correctivas, preventivas y de mejora?</h3>\n<ul><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> ISO 9001: 2015</li><li>10.2 No Conformidad y Acción Correctiva.</li><li>10.3 Mejora Continua</li><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> Dec. 1072 de 2015</li><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> Artículo 2.2.4.6.33. Acciones preventivas y correctivas</li><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> Artículo 2.2.4.6.34. Mejora continua</li></ul>\n<p>NORMA COL</p>",
+     "pendientes": [
+      "ISO 9001: 2015",
+      "Dec. 1072 de 2015",
+      "Artículo 2.2.4.6.33. Acciones preventivas y correctivas",
+      "Artículo 2.2.4.6.34. Mejora continua"
+     ]
+    },
+    {
+     "clave": "P10-M1-L2",
+     "tipo": "lectura",
+     "titulo": "No conformidad, responsabilidades y levantamiento de ACPM",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 10 (diapositivas 8 a 12), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Concepto de “no conformidad”</h3>\n<p>Acción</p>\n<p>Correctiva</p>\n<p>REAL</p>\n<p>Corrección</p>\n<p>NO CONFORMIDAD</p>\n<p>Preventiva</p>\n<p>POTENCIAL</p>\n<p>Incumplimiento a</p>\n<p>la Norma</p>\n<ul><li>1. Acción para eliminar una no conformidad detectada</li><li>2. Acción para eliminar una Causa de una no conformidad y evitar que vuelva a ocurrir</li><li>3. Acción tomada para eliminar la Causa de una no conformidad potencial</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/10-008.webp\" alt=\"Diapositiva 8: Concepto de “no conformidad”\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Responsabilidades</h3>\n<ul><li>RESPONSABLE DEL SGSST</li></ul>\n<p>Seguimiento y verificación del cierre efectivo de las acciones correctivas o preventivas.</p>\n<ul><li>LIDERES DE PROCESO Y TRABAJADORES</li></ul>\n<p>Reportar y generar oportunidades de mejora de los procesos.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/10-009.webp\" alt=\"Diapositiva 9: Responsabilidades\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Levantamiento de ACPM</h3>\n<p>ACCIONES CORRECTIVAS</p>\n<ul><li>La identificación de Productos o servicios no Conformes repetitivos por la misma causa.</li><li>La presentación de quejas repetitivas por la misma causa.</li><li>El incumplimiento de requisitos del Sistema integrado de Gestión.</li><li>Accidentes de Trabajo</li><li>Incumplimiento de con proveedores</li><li>Observaciones criticas de Inspecciones</li><li>Reporte de condiciones inseguras de trabajo</li><li>incumplimiento de requisitos de orden legal o reglamentario.</li><li>incumplimiento de requisitos de naturaleza institucional.</li><li>Incumplimiento correspondiente a los Indicadores de Gestión.</li><li>Resultados desfavorables generados en la Revisión Gerencial.</li></ul>\n<p>ACCIONES PREVENTIVAS</p>\n<ul><li>Resultados alarmantes generados en los Análisis de Datos</li><li>Identificación de peligros</li><li>Incidentes de Trabajo</li><li>Cambios en los aspectos estructurales</li><li>Cambios en los aspectos tecnológicos</li><li>Resultados de las Revisiones gerenciales</li><li>Solicitudes o sugerencias externas</li><li>Lecciones aprendidas</li><li>Observaciones generales</li></ul>\n<h3>Ciclo PHVA de las acciones correcitvas, preventivas y de mejora</h3>\n<p>Tomar acciones que contribuyan a la eliminación de la causa(s) raíz de la no conformidad</p>\n<ul><li>Identificación de la no conformidad real o potencial</li><li>Análisis de la solución inmediata</li></ul>\n<p>ACTUAR</p>\n<p>PLANEAR</p>\n<ul><li>Verificación y seguimiento a la ejecución del Plan de mejora</li><li>Análisis de la eliminación de la causa raíz</li><li>Ejecución de la solución inmediata</li><li>Análisis de las causas raíz de la no conformidad</li><li>Definición y ejecución del Plan de mejora</li></ul>\n<p>VERIFICAR</p>\n<p>HACER</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/10-011.webp\" alt=\"Diapositiva 11: Ciclo PHVA de las acciones correcitvas, preventivas y de mejora\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "No conformidades",
+   "lecciones": [
+    {
+     "clave": "P10-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Acción correctiva y corrección",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 10 (diapositivas 13 a 18), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<div class=\"sar-revision\"><h3>No conformidad</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Según la norma ISO 9000:2015 una No Conformidad es un incumplimiento de un requisito del sistema, sea este especificado o no. Se conoce como requisito una necesidad o expectativa establecida, generalmente explícita u obligatoria.</p></div>\n<h3>Accion correctiva</h3>\n<p>Conjunto de acciones tomadas para eliminar la(s) causa(s) de una no conformidad detectada u otra situación indeseable. En una acción correctiva el problema existe pero la solución se implanta para que dicho problema no vuelva a presentarse</p>\n<ul><li>Nota 1. Puede haber más de una causa para una no conformidad.</li><li>Nota 2. La acción correctiva se toma para prevenir que algo vuelva a producirse, mientras que la acción preventiva se toma para prevenir que algo suceda.</li></ul>\n<h3>Correccion</h3>\n<p>Acción tomada para eliminar una no conformidad detectada en forma inmediata y puntual. Puede entenderse como un correctivo provisional.</p>\n<h3>Accion correctiva vs correccion</h3>\n<p>ACCION CORRECTIVA</p>\n<p>Atacan la causa de la no conformidad.</p>\n<p>CORRECCION</p>\n<p>Atacan la no conformidad</p>\n<h3>Accion correctiva</h3>\n<p>La implementación eficaz de una acción correctiva se basa en un pormenorizado análisis que permita encontrar la causa raíz del problema, lo que evita la recurrencia de la no conformidad.</p>\n<p>Vale decir, una vez realizada la investigación, y el remedio instaurado, el problema no debe volver a presentarse.</p>\n<h4>IDENTIFICAR LA NO CONFORMIDAD</h4>\n<p>SEGUIMIENTO A LA IMPLANTACIÓN Y EFICACIA DE LA ACCIÓN CORRECTIVA</p>\n<p>ANÁLISIS DE LAS CAUSAS</p>\n<p>No</p>\n<p>PLANTEAR ACCIONES CORRECTIVAS</p>\n<p>PROPONER UNA NUEVA ACCIÓN CORRECTIVA</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/10-017.webp\" alt=\"Diapositiva 17: Accion correctiva\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Cuando se debe implementar una Acción Correctiva</p>\n<ol><li>Cuando se presenten inconsistencia en la operación y/o aplicación de los procesos del SGSST.</li><li>Cuando el incumplimiento de la normatividad en Riesgos Laborales se recurrente.</li><li>Cuando haya un incumplimiento con lo planificado (Planes de trabajo anual, programas, objetivos, etc.)</li></ol>",
+     "pendientes": [
+      "Según la norma ISO 9000:2015 una No Conformidad es un incumplimiento de un requisito del sistema, sea este especificado o no. Se conoce como requisito una necesidad o expectativa establecida, generalmente explícita u obligatoria."
+     ]
+    },
+    {
+     "clave": "P10-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Acción preventiva",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 10 (diapositivas 19 a 22), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Accion preventiva</h3>\n<p>Acción tomada para eliminar la causa de una no conformidad potencial u otra situación potencialmente no deseable.</p>\n<p>Las acciones preventivas son aquellas que se ejecutan para reducir las probabilidades de que ocurra un problema potencial. Estas acciones están basadas en un entendimiento de las posibles causas que pudieran conducir a una situación problemática.</p>\n<h3>No conformidad potencial</h3>\n<p>Probable incumplimiento de un requisito, detectado durante las actividades de planificación o re planificación de los procesos, al presentarse cambios, o mediante el análisis de los datos arrojados.</p>\n<h3>Accion preventiva</h3>\n<p>Cuando se debe implementar una Acción Preventiva</p>\n<ol><li>Cuando detectamos una posible falla en la ejecución de las actividades en Riesgos Laborales</li><li>Cuando hay la posibilidad que se presente un problema en la ejecución de las actividades del SGSST (problema potencial).</li><li>No ha ocurrido pero puede ocurrir y el no prevenirlo puede generar costos a la organización (Pérdida de dinero, tiempo, recursos materiales o humanos).</li></ol>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Análisis de causas",
+   "lecciones": [
+    {
+     "clave": "P10-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Lluvia de ideas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 10 (diapositivas 23 a 25), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Lluvia de ideas</h3>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Fue propuesta en 1939 por Alex F. Osborn, quien comenzó a utilizar un procedimiento que permitiera el surgimiento de ideas creativas y originales como método de resolución de problemas.</p></div>\n<p>Técnica de pensamiento creativo utilizada para estimular la producción de un elevado número de ideas, por parte de un grupo, acerca de un problema y de sus soluciones o, en general, sobre un tema que requiere de ideas originales.</p>\n<p>Objetivo lluvia de ideas:</p>\n<p>Identificar las causas de un problema. Proponer acciones de mejora por medio de la expresión de un gran numero de ideas que sean aportadas por los integrantes del grupo.</p>\n<p>Cuando debe ser utilizada?:</p>\n<p>Cuando exista la necesidad de:</p>\n<ul><li>Generar un numero extenso de ideas.</li><li>Propiciar la creatividad de las personas.</li><li>Involucrar a todos en el proceso.</li></ul>\n<p>Instructivo:</p>\n<ul><li>Elegir facilitador que anote las ideas.</li><li>Anotar en un portafolio la frase que representa el problema.</li><li>Pedir a los participantes las ideas.</li><li>El facilitador anota todas las ideas sin emitir juicio alguno.</li><li>Se agrupan las ideas se analizan según sea su importancia.</li><li>Se discrimina las duplicaciones existentes.</li></ul>",
+     "pendientes": [
+      "Fue propuesta en 1939 por Alex F. Osborn, quien comenzó a utilizar un procedimiento que permitiera el surgimiento de ideas creativas y originales como método de resolución de problemas."
+     ]
+    },
+    {
+     "clave": "P10-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Espina de pescado",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 10 (diapositivas 26 a 31), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Espina de pescado</h3>\n<p>La metodología de IshiKawa o espina de pescado, concebido por el químico japonés Dr. Kaoru Ishikawa, es un diagrama causal que representa gráficamente las relaciones múltiples de causa- efecto, es aplicada en la identificación de causas para control de calidad y también se utiliza en el análisis causal de incidentes o accidentes.</p>\n<p>Objetivo:</p>\n<ul><li>Expresar en forma gráfica el conjunto de factores causales que intervienen para que se produzca un (problema) y comprender la forma en que aquellos se interrelacionan.</li><li>Cuando debe ser utilizado?</li><li>El Diagrama de Causa-Efecto es utilizado para identificar las posibles causas de un problema específico.</li><li>Cuando existen ideas sobre las causas que originaron el problema.</li><li>Cuando el problema esté bien definido.</li></ul>\n<p>Instructivo:</p>\n<ul><li>Hacer un diagrama en blanco.</li><li>Escribir de forma concisa el problema o efecto, y registrarlo en la parte extrema derecha.</li><li>Escribir las categorías que se consideren apropiadas al problema: máquina, mano de obra, materiales, métodos, medio ambiente son las más comunes y se aplican en muchos procesos.</li><li>Realizar una lluvia de ideas de posibles causas y relacionarlas con cada categoría, Si una o más de las causas identificas es muy compleja, esta puede descomponerse en subcausas.</li><li>MANO DE OBRA</li><li>EFECTO</li><li>MAQUINA</li><li>MEDIO AMBIENTE</li><li>MATERIALES</li><li>METODOS</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/10-028.webp\" alt=\"Diapositiva 28: Espina de pescado\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Instructivo:</p>\n<ul><li>Preguntarse ¿por qué? a cada causa, no más de dos o tres veces.</li><li>Una vez que se han identificado y clasificado todos los factores que intervienen en una característica de calidad, se selecciona aquélla de mayor importancia con el fin de establecer la medida correctiva apropiada (por consenso o votación).</li><li>MANO DE OBRA</li><li>EFECTO</li><li>MAQUINA</li><li>MEDIO AMBIENTE</li><li>MATERIALES</li><li>METODOS</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/10-029.webp\" alt=\"Diapositiva 29: Espina de pescado\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Mano de obra: Las distintas habilidades de los empleados así como la falta de capacitación y actualización, falta de colaboración, desmotivación, etc.</p>\n<p>Materias primas: Son los insumos necesarios para producir el servicio, pueden ser datos, información, documentos, etc. Al faltar alguno de ellos o contener errores se puede producir un servicio no conforme.</p>\n<p>Maquinaria y equipo: Identificar los recursos necesarios para producir el servicio, ya sea que el equipo no funcione en forma óptima o que el software no sea el adecuado, equipos de computo obsoletos; el resultado podrá producir algún problema de calidad.</p>\n<ul><li>Métodos de trabajo: Los métodos de trabajo pueden no estar establecidos, o ser demasiado complicados, o procedimientos incompletos, etc.</li><li>Medio Ambiente: Este puede ser una causa importante que influya en la calidad del servicio, especialmente el clima laboral.</li></ul>\n<p>Ahora lo tengo claro</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/10-031.webp\" alt=\"Diapositiva 31: Espina de pescado\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P10-M3-L3",
+     "tipo": "lectura",
+     "titulo": "Árbol de causas, 5 porqués y 5W-2H",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 10 (diapositivas 32 a 36), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Arbol de causas</h3>\n<p>Se trata de un diagrama que refleja la reconstrucción de la cadena de antecedentes del accidente, indicando las conexiones cronológicas y lógicas existentes entre ellos.</p>\n<p>El árbol causal refleja gráficamente todos los hechos recogidos y las relaciones existentes sobre ellos, facilitando, de manera notable, la detección de causas aparentemente ocultas y que el proceso metodológico seguido nos lleva a descubrir.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/10-032.webp\" alt=\"Diapositiva 32: Arbol de causas\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>ARBOL DE CAUSAS</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/10-033.webp\" alt=\"Diapositiva 33: Árbol de causas, 5 porqués y 5W-2H\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>5 Por qué?</h3>\n<p>Objetivo:</p>\n<p>Es una técnica de preguntas utilizada durante la etapa de análisis de problemas para encontrar las causas posibles de un problema.. El objetivo final de los 5 Porqué es determinar la causa raíz de un defecto o problema.</p>\n<p>Cuando conducía una motocicleta de la compañía un trabajador se dirigía a entregar una culata de motor, en una curva pierde el control, resbala, cae y es arrollado por un camión que venía en sentido contrario muriendo instantáneamente:</p>\n<h3>5W – 2H</h3>\n<ul><li>¿Qué? - what</li><li>¿Por qué? - why</li><li>¿Quién? - who</li><li>¿Dónde? - where</li><li>¿Cuándo? - when</li><li>¿Cómo? - how</li><li>¿Cuánto? - how much</li></ul>\n<p>Objetivo:</p>\n<p>La metodología 5W 2H se le debe aplicar a cada ¿Por qué? identificado, hasta reconocer la causas generadoras del accidente.</p>\n<ul><li>¿Qué? Lo que ocurrió en el accidente. Caída de motocicleta y es arrollado por un camión.</li><li>¿Quién? (Persona accidentada)</li><li>¿Dónde? (Localización), donde pierde el control de la motocicleta.</li><li>¿Cuándo? (Tiempo, secuencia, hora del accidente, tiempo transcurrido de su jornada de trabajo.)</li><li>¿Cómo? (Describa el método o las circunstancias que ocasionaron</li><li>el accidente)</li><li>¿Cuánto? (Discrimine los costos que causó el accidente.)</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P10-M3-L4",
+     "tipo": "lectura",
+     "titulo": "Redacción de hallazgos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 10 (diapositivas 37 a 39), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Redaccion de hallazgos</h3>\n<p>Tenga en cuenta a la hora de redactar un Hallazgo lo Siguiente:</p>\n<ul><li>Redactar basado en hechos y evidencias precisas</li><li>Comparar los hallazgos con criterios</li><li>Identificar si es un caso aislado, si es parcial o total</li><li>Revisar el impacto que tiene en la Organización</li><li>Tenga en cuenta la metodología 5W-2H</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/10-037.webp\" alt=\"Diapositiva 37: Redaccion de hallazgos\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Tenga en cuenta a la hora de redactar un Hallazgo lo Siguiente:</p>\n<ul><li>Correcto</li><li>Incorrecto</li><li>Determinar cantidades</li><li>Precisar Fecha</li><li>Términos absolutos</li><li>Código, numero, y nombre de documentos asociados</li><li>Términos como; algunos, bastantes, pocos, vais, en ocasiones, en el futuro, en el pasado, nadie, ninguno, todos, siempre, nunca, etc.</li></ul>\n<p>Tenga en cuenta a la hora de redactar un Hallazgo lo Siguiente:</p>\n<ul><li>Lugar: Descripción del lugar / área / departamento / dirección donde se localiza el hallazgo.</li><li>Descripción: Naturaleza del Hallazgo.</li><li>Evidencia: Pruebas con las que se cuenta para demostrar el Hallazgo.</li><li>Referencia: Incumplimiento, Cumplimiento o Peligro de incumplimiento en relación a un criterio definido o una situacion potencial.</li><li>Recomendación: Consejo que puede o no darse en relación al hallazgo y su forma de solucionarlo.</li></ul>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

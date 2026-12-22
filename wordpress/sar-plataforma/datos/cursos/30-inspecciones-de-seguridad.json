@@ -1,0 +1,158 @@
+{
+ "slug": "30-inspecciones-de-seguridad",
+ "titulo": "Mejores prácticas para el desarrollo de las inspecciones de seguridad",
+ "area": "Gestión del SG-SST",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 30",
+ "resumen": "Suministrar a los participantes un método para identificar peligros y evaluar y controlar los riesgos físicos, químicos, mecánicos, eléctricos, biológico, físico – químicos, ergonómicos, Psicolaborales, Administrativos, humano, públicos relacionados con las diversas actividades que se desarrollan en sus empresas",
+ "aprenderas": [
+  "Definir que es una inspección de seguridad y cuales son los tipos existentes.",
+  "Explicar el proceso de inspección y sus beneficios.",
+  "Suministrar pautas para la elaboración de las listas de chequeo."
+ ],
+ "portada": "diapositivas/30-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P30-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Suministrar a los participantes un método para identificar peligros y evaluar y controlar los riesgos físicos, químicos, mecánicos, eléctricos, biológico, físico – químicos, ergonómicos, Psicolaborales, Administrativos, humano, públicos relacionados con las diversas actividades que se desarrollan en sus empresas</p>\n<h3>Objetivos específicos</h3>\n<ul><li>Definir que es una inspección de seguridad y cuales son los tipos existentes.</li><li>Explicar el proceso de inspección y sus beneficios.</li><li>Suministrar pautas para la elaboración de las listas de chequeo.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P30-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Áreas críticas, condiciones subestándar y pérdidas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 6 a 11), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Areas y partes criticas</h3>\n<p>Áreas de la empresa, componentes de las maquinas, equipos, materiales, o estructuras que tienen la probabilidad de ocasionar perdidas, si se deterioran, fallan o se utilizan en forma inadecuada.</p>\n<h3>Condiciones subestándar</h3>\n<p>Toda circunstancia física que presente una desviación de lo estándar o establecido y que facilite la ocurrencia de un accidente.</p>\n<h3>Historial de pérdida</h3>\n<p>Gravedad, magnitud y frecuencia de las perdidas ocasionadas por los accidentes que hayan ocurrido anteriormente.</p>\n<h3>Pérdida</h3>\n<p>Toda lesión personal o daño ocasionado a la propiedad, al ambiente o al proceso.</p>\n<h3>Potencial de pérdida</h3>\n<p>Gravedad, magnitud y frecuencia de las perdidas que pueden ocasionar un accidente</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P30-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Normatividad vigente",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 12 a 13), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<div class=\"sar-revision\"><h3>Res. 2013 de 1986 COPASO</h3></div>\n<div class=\"sar-revision\"><ul><li><strong class=\"sar-rev-etq\">Por verificar</strong> Res. 2346 de 2007</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> HISTORIAS CLINICAS</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> OCUPACIONALES</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Ley 1562 de 2012</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> SISTEMA GENERAL DE</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> RIESGOS LABORALES</li></ul></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 01</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 02</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 03</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 04</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 05</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 06</p></div>\n<div class=\"sar-revision\"><ul><li><strong class=\"sar-rev-etq\">Por verificar</strong> Res. 0312 de 2019</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Estándares Mínimos del</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> SGSST</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Res. 1016 de 1989</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> PROGRA DE SALUD</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> OCUPACIONAL</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> Res. 1401 de 2007</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> INVESTIGACION DE</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> ACCIDENTE DE TRABAJO</li></ul></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Res. 1409 de 2012</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> TRBAJO SEGURO EN ALTURAS</p></div>\n<div class=\"sar-revision\"><figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-012.webp\" alt=\"Diapositiva 12: Res. 2013 de 1986 COPASO\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure></div>",
+     "pendientes": [
+      "Res. 2346 de 2007",
+      "HISTORIAS CLINICAS",
+      "OCUPACIONALES",
+      "Ley 1562 de 2012",
+      "SISTEMA GENERAL DE",
+      "RIESGOS LABORALES",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "Res. 0312 de 2019",
+      "Estándares Mínimos del",
+      "SGSST",
+      "Res. 1016 de 1989",
+      "PROGRA DE SALUD",
+      "OCUPACIONAL",
+      "Res. 1401 de 2007",
+      "INVESTIGACION DE",
+      "ACCIDENTE DE TRABAJO",
+      "Res. 1409 de 2012",
+      "TRBAJO SEGURO EN ALTURAS"
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Observación preventiva",
+   "lecciones": [
+    {
+     "clave": "P30-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Ver, observar y técnica de observación",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 14 a 19), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>El ver y el observar</h3>\n<p>El ver tiene relación con el mirar, con el experimentar a través de los ojos, usando el sentido de la vista. En esencia, es un proceso fisiológico.</p>\n<p>El observar es más parte de un proceso psicológico. El observar no se limita al sentido de la vista. Se refiere a percibir o identificar a través de varios La observación incluye el fijarse y el percibir, el comprender la importancia de lo que se observa.</p>\n<h3>Tecnica de observacion</h3>\n<p>OBSERVAR - LOS PELIGROS EN EL ÁREA DE TRABAJO: actos, situaciones y energías que puedan generar lesiones a los trabajadores</p>\n<p>PENSAR : ¿que lesiones se pueden generar si sucediera un imprevisto?, y ¿Cómo podría hacerse el trabajo aplicando la prevención de riesgos?</p>\n<p>Actuar en eliminar, minimizar y controlar los riesgos hasta que sean tolerados por los trabajadores y la organización.</p>\n<h3>Equipo de proteccion individual</h3>\n<p>POSICION DE LOS TRABAJADORES</p>\n<p>REACCION DE LAS PERSONAS</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-017.webp\" alt=\"Diapositiva 17: Equipo de proteccion individual\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Herramientas y equipo de trabajo</h3>\n<p>PROCEDIMIENTOS DE TRABAJO</p>\n<p>ESTANDARES DE ORDEN Y LIMPIEZA</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-018.webp\" alt=\"Diapositiva 18: Herramientas y equipo de trabajo\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Inspecciones de seguridad",
+   "lecciones": [
+    {
+     "clave": "P30-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Qué es una inspección y por qué se hace",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 20 a 24), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Que es una inspección de seguridad ?</h3>\n<p>La inspección de seguridad es una técnica analítica de seguridad que consiste en un análisis, realizado mediante observación directa de las instalaciones, equipos y procesos productivos (condiciones, características, metodología del trabajo, actitudes, aptitudes, comportamiento humano…) para identificar los peligros existentes y evaluar los riesgos en los diferentes puestos de trabajo.</p>\n<h3>Por que se deben hacer las inspecciones de seguridad ?</h3>\n<ul><li>Las condiciones cambian</li><li>Las acciones de la personas influyen significativamente</li><li>Responsabilidad moral y legal de la organización para con sus trabajadores</li><li>Desgaste normal de partes o piezas</li><li>Problemas de diseño de lugares de trabajo</li><li>Acostumbramiento a los riesgos</li></ul>\n<h3>4. Mantienen procesos de mejora continua de las condiciones de trabajo</h3>\n<p>3. Fomentan la interacción de la seguridad y salud en el trabajo con otras áreas de la empresa.</p>\n<p>2. Verifican procedimientos y normas de trabajo, determinando acciones de control preventivas o correctivas.</p>\n<p>1. Permiten detectar y controlar condiciones subestándares</p>\n<p>BENEFICIOS de las INSPECCIONES DE SEGURIDAD?</p>\n<h3>A donde están dirigidas las inspecciones de seguridad ?</h3>\n<p>Eliminar las condiciones y métodos inseguros.</p>\n<p>Condiciones y métodos inseguros de trabajo.</p>\n<p>Por que existen estas condiciones y métodos inseguros</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-023.webp\" alt=\"Diapositiva 23: A donde están dirigidas las inspecciones de seguridad ?\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Descubrir las causas de potenciales accidentes o enfermedades laborales</h3>\n<ul><li>FINALIDAD DE LAS</li><li>INSPECCIONES DE</li><li>SEGURIDAD</li></ul>\n<p>(Que pueden involucrar perdidas en personas, equipo, material y medio ambiente)</p>\n<p>CAUSAS</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P30-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Objetivos y tipos de inspecciones",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 25 a 29), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivos de las inspecciones</h3>\n<p>Identificar problemas potenciales en el puesto o área de trabajo</p>\n<p>Deficiencia de los equipos y herramientas</p>\n<p>Acciones sub estándar de los trabajadores</p>\n<p>Deficiencia de acciones correctiva y preventivas</p>\n<p>Fortalezas de los trabajadores</p>\n<p>Auto evaluación del proceso de Gestión en SST</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-025.webp\" alt=\"Diapositiva 25: Objetivos de las inspecciones\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Tipos de inspecciones</h3>\n<ul><li>INFORMALES O</li><li>NO PLANEADAS</li><li>PLANEADAS</li></ul>\n<h3>Inspecciones informales</h3>\n<p>También denominadas No Planeadas. Se hacen a medida que se realizan las actividades rutinarias y detectan solo los problemas que son muy obvios, aquellos con los que se encuentran en su camino.</p>\n<p>Sus características son:</p>\n<ul><li>Se realizan sin un cronograma previo.</li><li>No son detalladas.</li><li>Pueden ser realizadas por cualquier persona sin requerir de un proceso de entrenamiento en seguridad.</li><li>Se reportan de inmediato las condiciones sub-estándar encontradas.</li><li>No requiere un informe especial con los resultados obtenidos.</li></ul>\n<h3>Inspecciones planeadas</h3>\n<p>Recorrido sistemático por un área, esto es con una periodicidad, instrumentos y responsables determinados previamente a su realización, durante el cual se pretende identificar condiciones subestándar.</p>\n<h4>INSPECCIONES GENERALES</h4>\n<p>Se dirigen al reconocimiento de las posibles fallas o factores de riesgo presentes en las instalaciones en general (internas y externas). Se realiza frecuentemente en forma mensual.</p>\n<h4>INSPECCIONES DE PARTES CRITICAS</h4>\n<p>Una parte crítica es aquella área, equipo o maquinaria, que puede causar un problema mayor que otras partes de él, cuando se han gastado, dañado o no funciona correctamente y cuya falla afecta en gran porcentaje o en forma total a la producción, a la propiedad y a la vez crea un riesgo grave para la vida de los trabajadores.</p>\n<h4>INSPECCIONES ESPECIALES</h4>\n<p>Se planean con motivo de procesos de permisos para tareas de alto riesgo, tales como: trabajos en caliente, en espacios confinados, en alturas, energías peligrosas y en Investigación de incidentes o accidentes ocurridos.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-028.webp\" alt=\"Diapositiva 28: Inspecciones planeadas\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Recorrido sistemático por un área, esto es con una periodicidad, instrumentos y responsables determinados previamente a su realización, durante el cual se pretende identificar condiciones subestándar.</p>\n<h4>INSPECCIONES DE ORDEN Y ASEO</h4>\n<p>Las evaluaciones de \"orden y limpieza\" son una parte vital de las inspecciones planificadas. Esto incluye tanto a la limpieza como al orden.</p>\n<h4>INSPECCIONES DE MANTENIMIENTO PREVENTIVO</h4>\n<p>Las inspecciones de mantenimiento preventivo no elimina la necesidad de las inspecciones de partes críticas de maquinarias y equipos. Un programa de mantenimiento preventivo es incompleto, si no se ha realizado un inventario de partes críticas que permita identificar y evaluar situaciones con alto potencial de daño.</p>\n<h4>INSPECCIONES PREOPERACIONAL DE EQUIPOS</h4>\n<p>Estas inspecciones se ejecutan antes de entren en operación los equipos o maquinarias. Las maquinarias pesadas requieren evaluar el nivel de aceite de motor, nivel de presión de los neumáticos, sistema hidráulico, entre otros.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-029.webp\" alt=\"Diapositiva 29: Inspecciones planeadas\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P30-M3-L3",
+     "tipo": "lectura",
+     "titulo": "Características, requisitos y gerentes",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 30 a 33), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Características and requisitos</h3>\n<p>Utilizan un sistema definido para la priorización</p>\n<p>Las personas requieren entrenamiento previo</p>\n<h4>Orientadas por listas de chequeo</h4>\n<p>Permiten la participación de los trabajadores, sus jefes y supervisores.</p>\n<h4>Cronograma y planeación</h4>\n<p>Requieren de un informe final detallado con los resultados obtenidos.</p>\n<p>Todos estos aspectos deberán estar contemplados en un procedimiento, definido por la empresa, diseñado en el diseño e implementación del SGSST</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Resolución 11 del 27 de Marzo de 2017</p></div>\n<p>Tienen objetivos definidos para la priorización</p>\n<p>30</p>\n<div class=\"sar-revision\"><figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-030.webp\" alt=\"Diapositiva 30: Características and requisitos\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure></div>\n<h3>Gerentes</h3>\n<p>LIDERES DEL SGSST</p>\n<p>TRABAJADORES</p>\n<p>JEFES DE AREAS</p>\n<p>SUPERVISORES</p>\n<p>¿Quienes deben realizar las</p>\n<p>INSPECCIONES DE SEGURIDAD?</p>\n<p>La normatividad y la legislación que establece los parámetros para el desarrollo de los Sistemas de Gestión en Seguridad y Salud en el Trabajo establecen que todos los componentes de una organización tienen la responsabilidad de participar en el desarrollo de las actividades de intervención de los riesgos. Una de esas actividades son las inspecciones de seguridad.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-031.webp\" alt=\"Diapositiva 31: Gerentes\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<ul><li>La política preventiva de la empresa.</li><li>La peligrosidad de los factores de riesgo.</li><li>Tipo de tarea.</li><li>Objetivos y metas del SGSST.</li></ul>\n<p>Depende de:</p>\n<p>Se Realiza necesariamente:</p>\n<ul><li>Cada que ocurre un siniestro.</li><li>Dentro de los sistemas de permiso para tareas de alto riesgo.</li><li>Al comienzo de una tarea calificada de alto riesgo.</li><li>Periódicamente para verificar el estado de las instalaciones.</li><li>Periódicamente para verificar condiciones generales de seguridad, orden y aseo, entre otras.</li></ul>\n<p>¿Cada cuanto se deben realizar las</p>\n<p>INSPECCIONES DE SEGURIDAD?</p>\n<p>La normatividad y la legislación que establece los parámetros para el desarrollo de los Sistemas de Gestión en Seguridad y Salud en el Trabajo establecen que todos los componentes de una organización tienen la responsabilidad de participar en el desarrollo de las actividades de intervención de los riesgos. Una de esas actividades son las inspecciones de seguridad.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-032.webp\" alt=\"Diapositiva 32: Características, requisitos y gerentes\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": [
+      "Resolución 11 del 27 de Marzo de 2017"
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Cómo realizar la inspección",
+   "lecciones": [
+    {
+     "clave": "P30-M4-L1",
+     "tipo": "lectura",
+     "titulo": "Proceso: calificar y planear",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 34 a 36), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Proceso de la inspeccion</h3>\n<p>No existe un solo procedimiento para desarrollar las inspecciones, pero este proceso de inspección posee las etapas para cumplir con la finalidad de este herramienta de Gestión de Riesgos: identificar y controlar los peligros en las organización.</p>\n<h3>Calificar</h3>\n<p>INSPECCIONAR</p>\n<p>Proceso de las</p>\n<p>INSPECCIONES PLANEADAS</p>\n<p>INFORME</p>\n<p>PREPARAR</p>\n<p>SEGUIMIENTO</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-035.webp\" alt=\"Diapositiva 35: Calificar\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Planear</h3>\n<ul><li>Elaborar un cronograma de las inspecciones a realizar.</li><li>Construir una actitud positiva, preparándose para reconocer las debilidades y las fortalezas que encuentre durante la inspección</li><li>Definir el instrumento que va a utilizar.</li><li>Asumir que los instrumentos diseñados para registrar la inspección son una guía.</li><li>Definir los instrumentos de medición y los elementos de protección</li><li>Revisar los informes de inspecciones previas, identificando el enfoque utilizado, los aspectos críticos señalados y los puestos o áreas de trabajo que fueron objeto de inspección</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P30-M4-L2",
+     "tipo": "lectura",
+     "titulo": "Inspeccionar y calificar",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 37 a 39), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Inspeccionar</h3>\n<ul><li>Se debe hacer la revisión exhaustiva de las instalaciones, maquinarias, herramientas, mobiliario y los comportamientos objeto de la inspección.</li><li>Debe realizar una revisión cuidadosa e integral, poniendo el énfasis en aquellas cosas o procesos que podrían no ser observadas en la cotidianidad</li><li>La observación debe contener los aspectos positivos y negativos para su registro en donde lleva las anotaciones</li><li>Se debe identificar los actos y condiciones sub-estándar</li><li>Las causas básicos de los actos y condiciones , están dadas por factores humanos y del trabajo</li><li>Revisar los informes de inspecciones previas, identificando el enfoque utilizado, los aspectos críticos señalados y los puestos o áreas de trabajo que fueron objeto de inspección</li></ul>\n<h3>Calificar</h3>\n<ul><li>El propósito de esta etapa es el desarrollo de una lista completa de todas las excepciones y observaciones durante la inspección y para clasificación de los peligros. Para este punto, la lista debe incluir todas las deficiencias, incluyendo aquellos que cree que puede llegar a ser para la atención de la organización.</li><li>Revisar los resultado de la inspección: primero clasificar los peligros para determinar la categoría de riesgo (alto, medio, bajo).</li></ul>\n<p>Clasificar los peligros:</p>\n<ul><li>A = alta (mayor)</li><li>B = medio (graves)</li><li>C = Baja (menor)</li></ul>\n<h4>MEDIO</h4>\n<p>Fuente, condición o práctica que podría causar lesiones graves con baja o daños a la propiedad considerable.</p>\n<h4>ALTO</h4>\n<p>Fuente, condición o práctica que causan muertes, lesiones muy graves con incapacidades permanentes o una gran pérdida en bienes.</p>\n<h4>BAJO</h4>\n<p>Fuente, condición o práctica que causan muertes, lesiones muy graves con incapacidades permanentes o una gran pérdida en bienes.</p>\n<p>Clasificación de los Riesgos</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-039.webp\" alt=\"Diapositiva 39: Inspeccionar y calificar\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P30-M4-L3",
+     "tipo": "lectura",
+     "titulo": "Informe y seguimiento",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 40 a 42), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Informe</h3>\n<ul><li>Breve, no extenderse más allá de lo necesario y suficiente para dar a conocer lo observado</li><li>Registro fotográfico que soporte lo observado</li><li>Que permita identificar rápidamente la situación y ubicación del problema, sus causas, posibles soluciones</li><li>Clasificar y ponderar los peligros observados</li><li>Clasificar y ponderar las áreas</li><li>Clasificar y ponderar los puestos de trabajo críticos de las áreas prioritarias</li><li>Claridad en la gravedad de la pérdida, probabilidad de ocurrencia, costo de la corrección, alternativas y grados probables de control, que justifiquen el control solicitado</li><li>Listar las acciones correctivas o preventivas que se han tomado y se deben tomar con su respectivo plan de acción</li></ul>\n<h3>Seguimiento</h3>\n<ul><li>Las acciones casi nunca son definitivas, ni las únicas a realizar pero se debe planificar el seguimiento y control para garantizar el cumplimiento de los planes de acción definidos en las acciones correctivas y preventivas.</li><li>Garantizar que las recomendaciones han sido del conocimiento directivo, operativo y administrativo</li><li>Garantizar que los recursos técnicos, financieros y el talento humano es acorde a los planes de acción</li><li>Verificar el cumplimiento o implementación de las recomendaciones establecidas</li><li>Comprobar que las acciones o recomendaciones implementadas impactaron en la disminución y control del riesgo observado</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Programa de inspecciones",
+   "lecciones": [
+    {
+     "clave": "P30-M5-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivo, listas de chequeo e indicadores",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 30 (diapositivas 43 a 47), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo</h3>\n<p>Respaldo Gerencial</p>\n<p>Listado de áreas por inspeccionar</p>\n<p>Responsables de ejecución</p>\n<p>Sistema de clasificación CAS</p>\n<p>Periodicidad de ejecución</p>\n<p>Lista de Verificación – Check List</p>\n<p>Guías para la realización de las inspecciones</p>\n<p>Desarrollo de acciones correctivas</p>\n<p>Informes</p>\n<p>Capacitación y entrenamiento</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/30-043.webp\" alt=\"Diapositiva 43: Objetivo\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Lista de chequeo</h3>\n<p>Área</p>\n<p>Responsable de la ejecución</p>\n<h4>Aspectos a inspeccionar</h4>\n<p>Las listas de verificación son formatos que contienen los aspectos que se deben inspeccionar en las diferentes áreas para facilitar la recopilación, codificación y análisis de la información.</p>\n<h4>Fecha de Realización</h4>\n<p>No se puede dar un formato general para aplicar a todas las variantes ya que depende de las características particulares de la misma.</p>\n<h3>Ventajas de las lista de chequeo</h3>\n<p>Evitan pasar por alto situaciones de riesgo importantes.</p>\n<p>Posibilitan la estandarización del proceso, permitiendo llegar a resultados similares, independientemente de la persona que inspeccione.</p>\n<p>Aseguran mayor confiabilidad.</p>\n<p>Permite focalizar la inspección por áreas y tipo de riesgos.</p>\n<h3>Indicadores de gestión</h3>\n<p>INDICADORES</p>\n<p>Indicadores de</p>\n<p>Impacto</p>\n<h3>Consejos para la ejecucion</h3>\n<ul><li>Tome notas</li><li>No moleste</li><li>Evite toda conversación</li><li>Revise todos los lugares</li><li>Sea constructivo</li><li>Busque motivos</li><li>Notifique a los jefes de departamento</li><li>Prepare las recomendaciones</li></ul>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

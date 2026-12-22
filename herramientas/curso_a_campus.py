@@ -245,6 +245,13 @@ def convertir(curso, datos):
     return salida
 
 
+def escribir_prototipo():
+    """Junta todos los paquetes, uno por línea, en el módulo que carga el prototipo."""
+    todos = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(SALIDA.glob("*.json"))]
+    PROTOTIPO.write_text("// Generado por herramientas/curso_a_campus.py. No editar a mano.\nexport default [\n"
+                         + ",\n".join(json.dumps(p, ensure_ascii=False) for p in todos) + "\n];\n", encoding="utf-8")
+
+
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
@@ -256,9 +263,7 @@ def main():
     SALIDA.mkdir(parents=True, exist_ok=True)
     destino = SALIDA / f"{datos.resolve().name}.json"
     destino.write_text(json.dumps(paquete, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    todos = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(SALIDA.glob("*.json"))]
-    PROTOTIPO.write_text("// Generado por herramientas/curso_a_campus.py. No editar a mano.\nexport default "
-                         + json.dumps(todos, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    escribir_prototipo()
     ls = [l for m in paquete["modulos"] for l in m["lecciones"]]
     print(f"{destino.relative_to(RAIZ)}: {len(ls)} lecciones, {sum(len(l['pendientes']) for l in ls)} textos por verificar, "
           f"{sum(len(l.get('preguntas', [])) for l in ls)} preguntas, {sum(l['minutos'] for l in ls)} minutos estimados de lectura y evaluación")

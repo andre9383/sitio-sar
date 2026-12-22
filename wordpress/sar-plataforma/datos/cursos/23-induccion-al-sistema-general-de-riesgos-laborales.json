@@ -1,0 +1,115 @@
+{
+ "slug": "23-induccion-al-sistema-general-de-riesgos-laborales",
+ "titulo": "Inducción al Sistema General de Riesgos Laborales",
+ "area": "Gestión del SG-SST",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 23",
+ "resumen": "Revisar y analizar los aspectos mas importantes vinculados a las nuevas disposiciones normativas y las principales características del SGRL (Sistema General de Riesgos Laborales) de nuestro país.",
+ "aprenderas": [
+  "Revisar los cambios normativos generados por las nuevas disposiciones de norma",
+  "Reconocer los nuevos lineamientos que rigen la dinámica del SGRL",
+  "Ahondar en los aspectos mas importantes relacionados con el Sistema General de Riesgos Laborales"
+ ],
+ "portada": "diapositivas/23-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Seguridad social",
+   "lecciones": [
+    {
+     "clave": "P23-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 23 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Revisar y analizar los aspectos mas importantes vinculados a las nuevas disposiciones normativas y las principales características del SGRL (Sistema General de Riesgos Laborales) de nuestro país.</p>\n<h3>Objetivos específicos</h3>\n<ul><li>Revisar los cambios normativos generados por las nuevas disposiciones de norma</li><li>Reconocer los nuevos lineamientos que rigen la dinámica del SGRL</li><li>Ahondar en los aspectos mas importantes relacionados con el Sistema General de Riesgos Laborales</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P23-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Seguridad social y sus administradoras",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 23 (diapositivas 6 a 12), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>¿Qué es la seguridad social?</h3>\n<p>Sistema de protección que busca EVITAR las consecuencias de algunos riesgos que el Estado ha identificado como AMPARABLES</p>\n<h3>¿Cuál es la filosofia de la seguridad social?</h3>\n<ul><li>Derecho de carácter general e irrenunciable, por el que todo individuo tiene derecho a que el estado le compense por sufrir los riesgos sociales mencionados y le garantice la atención oportuna de los mismos.</li><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> (Artículo 48 Constitución Nacional)</li></ul>\n<h3>Sistema de seguridad social integral</h3>\n<h4>Sistema de Seguridad Social Integral</h4>\n<p>Trabajadores con contrato de trabajo y trabajadores independientes cotizantes</p>\n<ul><li>Salud</li><li>Afiliación a EPS (Entidad promotora de Salud)</li><li>POS (Plan Obligatorio de Salud)</li></ul>\n<p>Cesantías</p>\n<p>Pensiones</p>\n<p>Afiliación a AFP (Administrador de fondos de pensiones)</p>\n<p>Caja de Compensación Familiar</p>\n<p>ICBF</p>\n<p>Riesgo laborales</p>\n<p>Afiliación a AFP (Administrador de fondos de pensiones)</p>\n<p>SENA</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/23-008.webp\" alt=\"Diapositiva 8: Sistema de seguridad social integral\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Aspectos importantes del sistema de seguridad social integral?</h3>\n<p>Objeto</p>\n<ul><li>Garantizar el mejoramiento de la calidad de vida</li><li>Generar una cobertura integral de las contingencias (salud-trabajo)</li></ul>\n<p>Principios</p>\n<ul><li>Efectividad</li><li>Universalidad</li><li>Solidaridad</li><li>Integralidad</li><li>Unidad</li><li>Participación</li></ul>\n<h3>Administradora de fondos de pensiones (AFP)</h3>\n<p>Es una entidad, PUBLICA o PRIVADA, que tiene como objetivo administrar los aportes que mensualmente realizan los trabajadores y las empresas. Estas instituciones brindan una rentabilidad, para garantizar al trabajador un retiro laboral digno.</p>\n<h3>Entidad promotora de salud (EPS)</h3>\n<p>Es un entidad, PUBLICA o PRIVADA, que tiene como objetivo brindar servicios de salud, en prevención y atención de los trabajadores y sus beneficiarios, en enfermedades de origen común o general y en maternidad.</p>\n<h3>Administradora de riesgos laborales (ARL)</h3>\n<p>Es una entidad, PUBLICA o PRIVADA, que tiene como objetivo prevenir, proteger y atender a los trabajadores de los accidentes de trabajo y las enfermedades de origen laboral que puedan ocurrir en el trabajo.</p>",
+     "pendientes": [
+      "(Artículo 48 Constitución Nacional)"
+     ]
+    },
+    {
+     "clave": "P23-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Sistema de Seguridad Social y Sistema General de Riesgos Laborales",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 23 (diapositivas 13 a 15), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Sistema de seguridad social</h3>\n<p>PENSIONES</p>\n<ul><li>Administradora de fondo de pensiones – AFP</li><li>Invalidez, vejez y muerte – IVM</li><li>Cotización a cargo de la empresa y el trabajador</li></ul>\n<p>SALUD</p>\n<ul><li>Entidad promotora de salud - EPS</li><li>Enfermedad general y maternidad - EGM</li><li>Cotización a cargo de la empresa y el trabajador.</li></ul>\n<p>ARL</p>\n<ul><li>Administradora de riesgos laborales</li><li>Accidente de trabajo y enfermedad de origen laboral – ATEL</li><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> Cotización según Tipo de riesgo de la empresa, 100% aportes la Empresa</li></ul>\n<h3>Sistema general de riesgos laborales</h3>\n<p>Se define como el conjunto de entidades públicas y privadas, normas y procedimientos destinados a prevenir, proteger y atender a los trabajadores de los efectos de las enfermedades y los accidentes que puedan ocurrirles con ocasión o como consecuencia del trabajo que desarrollan.</p>",
+     "pendientes": [
+      "Cotización según Tipo de riesgo de la empresa, 100% aportes la Empresa"
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Marco legal",
+   "lecciones": [
+    {
+     "clave": "P23-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Antecedentes legales y normativos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 23 (diapositivas 16 a 17), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Antecedentes legales y normativos</h3>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 1984</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> DECRETO 614 / 1984:</p></div>\n<p>Por el cual se determinan las bases para la organización y administración de Salud Ocupacional en Colombia.</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 1989</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> RESOLUCIÓN 1016 / 1989:</p></div>\n<p>Por la cual se reglamenta la organización, funcionamiento y forma de los Programas de Salud Ocupacional que deben desarrollar los patronos o empleadores en el país.</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 1994</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> DECRETO LEY 1295 / 94:</p></div>\n<p>Por el cual se determina la organización y administración del Sistema General de Riesgos Profesionales</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 2012</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> LEY 1562 / 2012:</p></div>\n<p>Por el cual se modifica el Sistema General de Riesgos Laborales y se dictan otras disposiciones en materia de salud de salud ocupacional</p>\n<div class=\"sar-revision\"><figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/23-016.webp\" alt=\"Diapositiva 16: Antecedentes legales y normativos\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 2014</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> DECRETO 1443 / 2014:</p></div>\n<p>Por el cual se dictan disposiciones para la implementación del Sistema de Gestión de la Seguridad y Salud en el Trabajo (SG-SST)</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 2015</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> DECRETO 1072 /2015:</p></div>\n<p>Por medio del cual se expide el Decreto Único Reglamentario del Sector Trabajo.</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 2019</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> RESOLUCION 0312 / 2019:</p></div>\n<p>Por la cual se definen los Estándares Mínimos del Sistema de Gestión de la Seguridad y Salud en el Trabajo para los empleadores</p>",
+     "pendientes": [
+      "1984",
+      "DECRETO 614 / 1984:",
+      "1989",
+      "RESOLUCIÓN 1016 / 1989:",
+      "1994",
+      "DECRETO LEY 1295 / 94:",
+      "2012",
+      "LEY 1562 / 2012:",
+      "2014",
+      "DECRETO 1443 / 2014:",
+      "2015",
+      "DECRETO 1072 /2015:",
+      "2019",
+      "RESOLUCION 0312 / 2019:"
+     ]
+    },
+    {
+     "clave": "P23-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Sistema General de Riesgos Laborales",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 23 (diapositivas 18 a 25), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Sistema general de riesgos laborales</h3>\n<p>Objetivos</p>\n<ul><li>Establecer las actividades de promoción y prevención tendientes a mejorar las condiciones de trabajo y salud de la población trabajadora, protegiéndola contra los riesgos derivados de la organización del trabajo que puedan afectar la salud individual o colectiva en los lugares de trabajo.</li><li>Fijar las prestaciones de atención de la salud de los trabajadores y las prestaciones económicas por incapacidad temporal a que haya lugar frente a las contingencias de accidente y enfermedad laborales (ALEL)</li></ul>\n<p>Objetivos</p>\n<ul><li>Reconocer y pagar a los afiliados las prestaciones económicas por incapacidad permanente parcial o invalidez, que se deriven de las contingencias de los ALEL y muerte de origen profesional.</li><li>Fortalecer las actividades tendientes a establecer el origen de los ALEL y el control de los agentes de riesgos ocupacionales.</li></ul>\n<p>Obligaciones del empleador</p>\n<ul><li>El pago de la totalidad de la cotización de los trabajadores a su servicio</li><li>Trasladar el monto de las cotizaciones a la entidad ARL</li><li>correspondiente, dentro de los plazos que para el efecto señale el reglamento;</li><li>Procurar el cuidado integral de la salud de los trabajadores y de los ambientes de trabajo.</li><li>Programar, ejecutar y controlar el cumplimiento del Sistema de Gestión en Seguridad y Salud en el Trabajo de la empresa, y procurar su financiación.</li></ul>\n<p>Obligaciones del empleador</p>\n<ul><li>Notificar a la entidad administradora (ARL) a la que se encuentre afiliado, los accidentes laboral y las enfermedades laborales.</li><li>Facilitar la capacitación de los trabajadores a su cargo en materia de salud ocupacional</li><li>Informar a la ARL a la que esta afiliado, las novedades laborales de sus trabajadores, incluido el nivel de ingreso y sus cambios, las vinculaciones y retiros.</li></ul>\n<p>Obligaciones del Trabajador</p>\n<ul><li>Procurar el cuidado integral de su salud.</li><li>Suministrar información clara, veraz y completa sobre su estado de salud</li><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> Colaborar y velar por el cumplimiento de las obligaciones contraídas por los empleadores en este decreto.</li><li>Cumplir las normas, reglamentos e instrucciones de los programas de salud ocupacional de la empresa.</li></ul>\n<p>Obligaciones del Trabajador</p>\n<ul><li>Participar en la prevención de los riesgos laborales a través de los comités paritarios de seguridad y salud en el trabajo, o como vigías ocupacionales.</li><li>Los pensionados por invalidez por riesgos laborales, deberán mantener actualizada la información sobre su domicilio, teléfono y demás datos que sirvan para efectuar las visitas de reconocimiento.</li><li>Los pensionados por invalidez por riesgos profesionales, deberán informar a la entidad ARL correspondiente, del momento en el cual desaparezca o se modifique la causa por la cual se otorgó la pensión.</li></ul>\n<p>Derechos del Empleador con su ARL</p>\n<ul><li>Asesoría técnica básica para el diseño del Sistema de Gestión en Seguridad y Salud en el Trabajo en la respectiva empresa.</li><li>La capacitación básica para el montaje de la Brigada de Primeros Auxilios, del Comité Paritario de Salud Ocupacional o Vigías Ocupacionales en aquellas empresas de menos de 10 trabajadores.</li><li>Fomento de estilos de trabajo y de vida saludable de acuerdo con los perfiles epidemiológicos de las empresas</li></ul>",
+     "pendientes": [
+      "Colaborar y velar por el cumplimiento de las obligaciones contraídas por los empleadores en este decreto."
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Accidente y enfermedad laboral",
+   "lecciones": [
+    {
+     "clave": "P23-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Incidente y accidente laboral",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 23 (diapositivas 26 a 29), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Que es un incidente laboral ?</h3>\n<p>Incidente:</p>\n<ul><li>Evento relacionado con el trabajo en el que ocurrió o pudo haber ocurrido lesión o enfermedad o víctima mortal</li><li>Un accidente es un incidente que da lugar a lesión, enfermedad o víctima mortal</li><li>Casi-accidente es un incidente que no hay lesión, enfermedad o víctima mortal</li><li>Situación de emergencia es un tipo particular de incidente</li></ul>\n<h3>Que es un accidente laboral ?</h3>\n<p>Es todo suceso repentino que sobrevenga por causa o con ocasión del trabajo, y que produzca en el trabajador una lesión orgánica, una perturbación funcional o psiquiátrica, una invalidez o la muerte”.</p>\n<p>“…aquel que se produce durante la ejecución de órdenes del empleador, o durante la ejecución de una labor bajo su autoridad, aún fuera del lugar y horas de trabajo”.</p>\n<p>“… el que se produzca durante el traslado de los trabajadores desde su residencia a los lugares de trabajo o viceversa, cuando el transporte lo suministre el empleador”.</p>\n<p>“También se considera accidente de trabajo el ocurrido durante el ejercicio de la función sindical aunque el trabajador se encuentre en permiso sindical siempre que el accidente se produzca en cumplimiento de dicha función.</p>\n<p>De igual forma se considera accidente de trabajo el que se produzca por la ejecución de actividades recreativas, deportivas o culturales, cuando se actué por cuenta o en representación del empleador o de la empresa usuaria cuando se trate de trabajadores de la empresa de servicios temporales que se encuentren en misión.</p>\n<h3>Accidente laboral</h3>\n<p>En las empresas con más de cincuenta (50) trabajadores que laboren cuarenta y ocho (48) horas a la semana, estos tendrán derecho a que dos (2) horas de dicha jornada, por cuenta del empleador, se dediquen exclusivamente a actividades recreativas, culturales, deportivas o de capacitación.</p>\n<p>Excepciones</p>\n<ol><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> El que se produzca por la ejecución de actividades diferentes para las que fue contratado el trabajador, tales como labores recreativas, deportivas o culturales, incluidas las previstas en el artículo 21 de la Ley 50 de 1990, así se produzcan durante la jornada laboral, a menos que actúe por cuenta o en representación del empleador”.</li><li>El sufrido por el trabajador, fuera de la empresa, durante los permisos remunerados o sin remuneración, así se trate de permisos sindicales.”</li></ol>",
+     "pendientes": [
+      "El que se produzca por la ejecución de actividades diferentes para las que fue contratado el trabajador, tales como labores recreativas, deportivas o culturales, incluidas las previstas en el artículo 21 de la Ley 50 de 1990, así se produzcan durante la jornada laboral, a menos que actúe por cuenta o en representación del empleador”."
+     ]
+    },
+    {
+     "clave": "P23-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Enfermedad laboral",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 23 (diapositivas 30 a 30), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<div class=\"sar-revision\"><h3>Enfermedad laboral</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Es enfermedad laboral la contraída como resultado de la exposición a factores de riesgo inherentes a la actividad laboral o del medio en el que el trabajador se ha visto obligado a trabajar (artículo 4 de la ley 1562 de 2012).</p></div>",
+     "pendientes": [
+      "Es enfermedad laboral la contraída como resultado de la exposición a factores de riesgo inherentes a la actividad laboral o del medio en el que el trabajador se ha visto obligado a trabajar (artículo 4 de la ley 1562 de 2012)."
+     ]
+    }
+   ]
+  }
+ ]
+}
