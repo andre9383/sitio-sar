@@ -67,10 +67,13 @@ add_action( 'init', function () {
 add_filter( 'login_errors', function ( $msg ) {
 	// Los avisos propios (bloqueo, cuenta pendiente o inactiva) se muestran; cualquier otro error queda genérico
 	// para no revelar si un usuario existe.
-	foreach ( array( 'Demasiados intentos fallidos', 'pendiente de aprobación', 'no está activa' ) as $propio ) {
+	foreach ( array( 'Demasiados intentos fallidos', 'pendiente de aprobación', 'no está activa', 'Ya se enviaron varios enlaces' ) as $propio ) {
 		if ( false !== strpos( wp_strip_all_tags( (string) $msg ), $propio ) ) {
 			return $msg;
 		}
+	}
+	if ( isset( $_REQUEST['action'] ) && in_array( $_REQUEST['action'], array( 'lostpassword', 'retrievepassword' ), true ) ) { // phpcs:ignore
+		return 'No se pudo enviar el enlace. Revise que escribió bien su usuario o correo; si el problema sigue, el sitio no está enviando correos (vea «Correos del sistema» en el manual).';
 	}
 	return 'Usuario o contraseña incorrectos.';
 }, 99 );
@@ -141,3 +144,137 @@ add_action( 'template_redirect', function () {
 function sarp_clave_valida( $clave ) {
 	return is_string( $clave ) && strlen( $clave ) >= 8 && strlen( $clave ) <= 100 && preg_match( '/[A-Za-z]/', $clave ) && preg_match( '/\d/', $clave );
 }
+
+/* ---------- 5. Límite de peticiones para todos los usuarios (protección contra ataques) ----------
+ * Cuenta las peticiones que llegan a WordPress por cada conexión (IP) en ventanas de un minuto.
+ * Si una conexión supera el límite, queda bloqueada unos minutos y recibe el código 429 («demasiadas peticiones»).
+ * Aplica a visitantes, estudiantes, administradores, la API de las apps, el ingreso y los formularios.
+ * Los administradores tienen un límite más alto porque el panel de WordPress hace más peticiones.
+ */
+function sarp_limite_exento() {
+	if ( ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_cron() ) {
+		return true;
+	}
+	// Peticiones que el propio servidor se hace a sí mismo (tareas programadas, revisión de salud del sitio).
+	$srv = isset( $_SERVER['SERVER_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_ADDR'] ) ) : '';
+	$propia = $srv && $srv === sarp_ip() && ! in_array( $srv, array( '127.0.0.1', '::1' ), true );
+	return (bool) apply_filters( 'sarp_limite_exento', $propia );
+}
+
+function sarp_limite_responder( $min ) {
+	$msg = sprintf( 'Demasiadas peticiones desde su conexión. Por seguridad, espere %d minutos e intente de nuevo.', $min );
+	status_header( 429 );
+	nocache_headers();
+	header( 'Retry-After: ' . ( $min * 60 ) );
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore
+	$json = false !== strpos( $uri, '/wp-json/' ) || false !== strpos( $uri, 'rest_route=' ) || wp_doing_ajax()
+		|| false !== stripos( isset( $_SERVER['HTTP_ACCEPT'] ) ? (string) wp_unslash( $_SERVER['HTTP_ACCEPT'] ) : '', 'application/json' ); // phpcs:ignore
+	if ( $json ) {
+		header( 'Content-Type: application/json; charset=utf-8' );
+		echo wp_json_encode( array( 'code' => 'sar_limite', 'message' => $msg, 'data' => array( 'status' => 429 ) ) );
+	} else {
+		header( 'Content-Type: text/html; charset=utf-8' );
+		echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espere un momento</title></head>'
+			. '<body style="font-family:system-ui,sans-serif;max-width:560px;margin:12vh auto;padding:0 20px;color:#10221b"><h1 style="color:#055048">Espere un momento</h1><p>'
+			. esc_html( $msg ) . '</p></body></html>';
+	}
+	exit;
+}
+
+add_action( 'init', function () {
+	$s = sarp_ajustes();
+	if ( empty( $s['limite_activo'] ) || sarp_limite_exento() ) {
+		return;
+	}
+	$ip  = sarp_ip();
+	$blk = 'sarp_blk_' . md5( $ip );
+	$min = max( 1, (int) $s['limite_bloqueo'] );
+	if ( get_transient( $blk ) ) {
+		sarp_limite_responder( $min );
+	}
+	$admin = is_user_logged_in() && ( current_user_can( SARP_CAP ) || current_user_can( 'edit_posts' ) );
+	$max   = (int) ( $admin ? $s['limite_min_admin'] : $s['limite_min'] );
+	// Ventana fija de un minuto: la clave cambia cada minuto, así el contador no se alarga solo.
+	$k = 'sarp_rq_' . md5( $ip . '|' . (int) floor( time() / 60 ) );
+	$n = (int) get_transient( $k ) + 1;
+	set_transient( $k, $n, 120 );
+	if ( $n > $max ) {
+		set_transient( $blk, 1, $min * MINUTE_IN_SECONDS );
+		sarp_limite_registrar( $ip, $n );
+		sarp_limite_responder( $min );
+	}
+}, 0 );
+
+/** Guarda los últimos bloqueos (IP parcialmente oculta) para verlos en Campus SAR › Ajustes. */
+function sarp_limite_registrar( $ip, $n ) {
+	$lista = get_option( 'sarp_bloqueos', array() );
+	$lista = is_array( $lista ) ? $lista : array();
+	array_unshift( $lista, array( 'ip' => sarp_ip_oculta( $ip ), 'n' => (int) $n, 't' => time() ) );
+	update_option( 'sarp_bloqueos', array_slice( $lista, 0, 30 ), false );
+}
+function sarp_ip_oculta( $ip ) {
+	if ( false !== strpos( $ip, ':' ) ) {
+		return implode( ':', array_slice( explode( ':', $ip ), 0, 3 ) ) . ':…';
+	}
+	$p = explode( '.', $ip );
+	return $p[0] . '.' . ( $p[1] ?? '0' ) . '.' . ( $p[2] ?? '0' ) . '.***';
+}
+
+// «¿Olvidó su contraseña?»: máximo 5 solicitudes por conexión y 3 por usuario cada hora (evita llenar el correo).
+add_action( 'lostpassword_post', function ( $errors, $user_data = null ) {
+	if ( ! sarp_limite( 'clave_ip_' . sarp_ip(), 5, HOUR_IN_SECONDS ) || ( $user_data && ! sarp_limite( 'clave_u_' . $user_data->ID, 3, HOUR_IN_SECONDS ) ) ) {
+		$errors->add( 'sarp_limite', 'Ya se enviaron varios enlaces para cambiar la contraseña. Revise su correo (también la carpeta de spam) o espere una hora.' );
+	}
+}, 10, 2 );
+
+/* ---------- 6. Correo de recuperación obligatorio para administradores ----------
+ * Quien administra el campus debe tener un correo real registrado: es la única forma de recuperar
+ * la cuenta si olvida la contraseña («¿Olvidó su contraseña?» envía el enlace a ese correo).
+ */
+function sarp_correo_recuperacion_ok( $correo ) {
+	$correo = strtolower( trim( (string) $correo ) );
+	if ( ! is_email( $correo ) ) {
+		return false;
+	}
+	$dom = substr( strrchr( $correo, '@' ), 1 );
+	if ( in_array( $dom, array( 'example.com', 'example.org', 'example.net', 'localhost', 'correo.com', 'ejemplo.com', 'email.com', 'test.com' ), true ) ) {
+		return false;
+	}
+	return ! preg_match( '/\.(local|test|invalid|localhost|example)$/', $dom );
+}
+function sarp_admin_sin_correo( $user = null ) {
+	$user = $user ? $user : wp_get_current_user();
+	return $user && $user->exists() && ( user_can( $user, SARP_CAP ) || user_can( $user, 'manage_options' ) ) && ! sarp_correo_recuperacion_ok( $user->user_email );
+}
+
+add_action( 'admin_init', function () {
+	if ( wp_doing_ajax() || ! sarp_admin_sin_correo() ) {
+		return;
+	}
+	$pag = $GLOBALS['pagenow'] ?? '';
+	if ( in_array( $pag, array( 'profile.php', 'admin-post.php', 'admin-ajax.php' ), true ) ) {
+		return;
+	}
+	wp_safe_redirect( admin_url( 'profile.php?sarp_correo=1#email' ) );
+	exit;
+} );
+add_action( 'admin_notices', function () {
+	if ( ! sarp_admin_sin_correo() ) {
+		return;
+	}
+	echo '<div class="notice notice-error"><p><b>Registre su correo electrónico para poder recuperar la contraseña.</b> Escriba un correo real que usted revise en el campo «Correo electrónico» de esta página y pulse «Actualizar perfil». El correo queda guardado de inmediato y le llega un mensaje de aviso. Mientras no lo registre, las demás pantallas del panel quedan en espera.</p></div>';
+} );
+// Si el correo actual no sirve (vacío o de ejemplo), el nuevo se guarda de inmediato: un enlace de confirmación
+// no podría llegar a ninguna parte y el administrador quedaría sin poder usar el panel.
+add_action( 'personal_options_update', function () {
+	if ( sarp_admin_sin_correo() ) {
+		remove_action( 'personal_options_update', 'send_confirmation_on_profile_email' );
+	}
+}, 1 );
+add_action( 'profile_update', function ( $uid, $antes ) {
+	$u = get_userdata( $uid );
+	if ( $u && ! sarp_correo_recuperacion_ok( $antes->user_email ) && sarp_correo_recuperacion_ok( $u->user_email ) && ( user_can( $u, SARP_CAP ) || user_can( $u, 'manage_options' ) ) ) {
+		wp_mail( $u->user_email, 'Correo de recuperación registrado · ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+			"Hola {$u->display_name}:\n\nEste correo quedó registrado para recuperar su cuenta de administrador ({$u->user_login}) en " . home_url( '/' ) . ".\nSi olvida la contraseña, use «¿Olvidó su contraseña?» en " . wp_lostpassword_url() . " y le llegará aquí un enlace para crear una nueva.\n\nSi usted no hizo este cambio, comuníquese de inmediato con el instituto." );
+	}
+}, 10, 2 );

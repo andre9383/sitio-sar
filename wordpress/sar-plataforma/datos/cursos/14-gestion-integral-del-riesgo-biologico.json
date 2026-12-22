@@ -1,0 +1,99 @@
+{
+ "slug": "14-gestion-integral-del-riesgo-biologico",
+ "titulo": "Gestión integral del riesgo biológico",
+ "area": "Riesgos laborales por fuente",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 14",
+ "resumen": "Formar a los trabajadores y empresarios que realizan trabajos, procesos u operaciones que implican el someterse a riesgos biológicos en las medidas necesarias para que los realicen de forma segura e identifiquen las situaciones de riesgo que puedan surgir al respecto.",
+ "aprenderas": [
+  "Comprender y asimilar el concepto de accidente biológico, sabiendo identificar cuales son las exposiciones de riesgo y diferenciar entre los fluidos que se consideran potencialmente infecciosos de los que no lo son.",
+  "Conocer los posibles daños a la salud derivados de los accidentes biológicos y los factores de los que dependen el riesgo de infección por accidente.",
+  "Entender los principios de la prevención de los accidentes y enfermedades laborales resultados de la exposición a riesgos biológicos.",
+  "Adquirir habilidades dirigidas a evitar la producción de accidentes biológicos mediante procedimientos de trabajo seguros y utilización de dispositivos de seguridad."
+ ],
+ "portada": "diapositivas/14-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P14-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 14 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Formar a los trabajadores y empresarios que realizan trabajos, procesos u operaciones que implican el someterse a riesgos biológicos en las medidas necesarias para que los realicen de forma segura e identifiquen las situaciones de riesgo que puedan surgir al respecto.</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<p>Comprender y asimilar el concepto de accidente biológico, sabiendo identificar cuales son las exposiciones de riesgo y diferenciar entre los fluidos que se consideran potencialmente infecciosos de los que no lo son.</p>\n<ul><li>Conocer los posibles daños a la salud derivados de los accidentes biológicos y los factores de los que dependen el riesgo de infección por accidente.</li><li>Entender los principios de la prevención de los accidentes y enfermedades laborales resultados de la exposición a riesgos biológicos.</li><li>Adquirir habilidades dirigidas a evitar la producción de accidentes biológicos mediante procedimientos de trabajo seguros y utilización de dispositivos de seguridad.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P14-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Riesgo biológico, infección y agente biológico",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 14 (diapositivas 6 a 8), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Qué es el riesgo biológico ?</h3>\n<p>Se considera, según lo establecido en la “Guía Técnica para el análisis de exposición a factores de riesgo ocupacionales” que riesgos biológicos son aquellos representados y originados por microorganismos, toxinas, secreciones biológicas, tejidos y órganos corporales y animales, presentes en determinados ambientes laborales, que al entrar en contacto con el organismo pueden desencadenar enfermedades infecciosas, reacciones alérgicas, intoxicaciones o efectos negativos en la salud de los trabajadores.</p>\n<h3>Qué es una infección?</h3>\n<p>Las infecciones son enfermedades transmisibles originadas por la penetración en el organismo de microbios o gérmenes (virus, bacterias, parásitos, hongos).</p>\n<h3>Que es un agente biológico?</h3>\n<p>Microorganismos, con inclusión de los genéticamente modificados, cultivos celulares y endoparásitos humanos, susceptibles de originar cualquier tipo de infección, alergia o toxicidad.</p>\n<p>Que es un microrganismo?</p>\n<p>toda entidad microbiológica, celular o no, capaz de reproducirse o de transferir material genético.</p>\n<p>Que es un cultivo celular?</p>\n<p>el resultado del crecimiento in vitro de células obtenidas de organismos multicelulares.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/14-008.webp\" alt=\"Diapositiva 8: Que es un agente biológico?\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P14-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Características",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 14 (diapositivas 9 a 10), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Características</h3>\n<ul><li>Son mayormente organismos microscópicos vivos, algunos de ellos de tipo infeccioso y parasitarios que alteran la salud.</li><li>Para ingresar al trabajador, se necesita tener contacto con una fuente infecciosa.</li><li>Entran al organismo humano por diferentes vías.</li><li>Se desarrollan en condiciones de humedad, temperatura y presencia de nutrientes.</li><li>No son percibidos por nuestros sentidos, por lo que no nos ponen en sobre aviso de la existencia de un determinado contaminante.</li></ul>\n<p>Los agentes biológicos presentan cuatro características que los identifican: contagiosidad, patogenicidad, virulencia y poder de invasión.</p>\n<ul><li>Contagiosidad</li><li>Es la capacidad que tiene un agente patógeno para propagarse</li><li>Patogenicidad</li><li>Es la capacidad de un agente infeccioso de producir la enfermedad en un huésped susceptible.</li><li>Virulencia</li><li>Es el grado de patogenicidad de un agente infeccioso, indicado por las tasas de letalidad y por su capacidad de invadir y lesionar los tejidos del huésped.</li><li>Poder de invasión</li><li>Es la aptitud del agente para propagarse después de su penetración en el organismo.</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Contaminantes biológicos",
+   "lecciones": [
+    {
+     "clave": "P14-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Tipos de contaminantes biológicos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 14 (diapositivas 11 a 17), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Contaminantes biologicos</h3>\n<p>VIRUS</p>\n<p>HONGOS</p>\n<p>BACTERIAS</p>\n<p>ANIMALES VIVOS</p>\n<p>OTROS</p>\n<p>PARASITOS</p>\n<p>RIKKETSIAS</p>\n<p>ARTROPODOS</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/14-011.webp\" alt=\"Diapositiva 11: Contaminantes biologicos\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Virus</h3>\n<p>Parásitos intracelulares compuestos de material genético, rodeados de una cubierta proteica protectora.</p>\n<p>Fuera del huésped son inertes, pero dentro entra en una fase dinámica en la que pueden replicarse, llevando a cabo lo que no pueden hacer por si solos.</p>\n<p>Se propagan pasando de una persona a otro, causando nuevas enfermedades</p>\n<p>Las enfermedades virales pueden ser endémicas o epidémicas. Ejemplos son: Fiebre Amarilla, Rabia, SIDA, Hepatitis, Gripe Aviar, Influenza</p>\n<h3>Hongos</h3>\n<ul><li>Microorganismos de carácter vegetal que se desarrollan constituyendo filamentos.</li><li>Penetran en el organismo a través de la piel o de distintos órganos como el aparato respiratorio.</li><li>Producen enfermedades como las candidiasis, que afectan a la piel.</li></ul>\n<h3>Bacterias</h3>\n<p>Son microbios unicelulares, de muy pequeños tamaños (alrededor de 5 milésimas de milímetro).</p>\n<p>Algunas producen esporas resistentes a las condiciones adversas del medio en el que se encuentran, (incluso soportan 100 º C de temperatura) que penetran en el organismo convirtiéndose de nuevo en bacterias y produciendo una enfermedad.</p>\n<p>Ejemplos de enfermedades producidas serían Tétanos, tuberculosis. Cólera, lepra, peste, disentería, sífilis, fiebre tifoidea, brucelosis, muchas formas de neumonía</p>\n<h3>Protozoos</h3>\n<ul><li>Son organismos unicelulares que pueden penetrar en el hombre produciendo infección.</li><li>Pueden producir quistes. Resisten incluso varias semanas a la intemperie.</li><li>Son introducidos en el organismo por alimentos contaminados.</li><li>Ejemplos de enfermedades por protozoos son la amibiasis</li></ul>\n<h3>Parasitos, gusanos</h3>\n<ul><li>Desarrollan algunas de las fases de su ciclo de vida en el interior del cuerpo humano. (huevo, larva y adulto)</li><li>Penetran en el organismo por vía dérmica, respiratoria o digestiva.</li></ul>\n<p>Se fijan, en los pulmones, intestinos o a otros órganos siguiendo su ciclo de reproducción, poniendo huevos que son expulsados al exterior en forma de larvas y así repiten el ciclo.</p>\n<p>Ejemplos son las lombrices intestinales o la solitaria (tenia)</p>\n<h3>Cultivos celulares</h3>\n<p>Son microorganismos que se mantienen artificialmente vivos en el laboratorio, separando de su organismo huésped a un grupo de células que se alimentan, crecen, reproducen y mueren.</p>\n<p>Ejemplo:</p>\n<ul><li>Hongos para la fabricación de quesos, fermentos para yogurt.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P14-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Clasificación de los agentes biológicos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 14 (diapositivas 18 a 19), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Clasificación de los agentes biológicos</h3>\n<p>Sistema de grupo de riesgo de la OMS.</p>\n<ul><li>Grupo de riesgo i. (Bajo riesgo individual y comunitario).Aquellos que resulta poco probable que causen enfermedad en el hombre.</li><li>Grupo de riesgo ii. (Riesgo individual moderado, riesgo comunitario limitado). Un patógeno que puede causar enfermedad humana o animal pero que es poco probable sea un riesgo grave para el personal de laboratorio, la comunidad, la ganadería o el medio ambiente. Las exposiciones de laboratorio pueden producir infección grave, pero son posibles el tratamiento efectivo y las medidas preventivas y es limitado el riesgo de difusión.</li><li>Grupo de riesgo iii. (Riesgo individual alto, riesgo comunitario bajo). Aquellos que producen generalmente enfermedad humana grave, con riesgo de que se propague a la colectividad y existiendo profilaxis o tratamiento eficaz.</li><li>Grupo de riesgo iv. (Elevado riesgo individual y comunitario). Aquellos que causando enfermedad grave en el hombre suponen un serio peligro para los trabajadores, con muchas probabilidades de que se propague a la colectividad y sin que exista generalmente profilaxis o tratamiento eficaz.</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Vías de ingreso y transmisión",
+   "lecciones": [
+    {
+     "clave": "P14-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Fuentes y vías de ingreso",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 14 (diapositivas 20 a 21), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Fuentes de los factores de riesgo biológicos</h3>\n<ul><li>Endógena cuando proviene de las secreciones o la flora propia de la persona.</li><li>Exógena cuando el factor de riesgo biológico proviene del exterior, es decir, se encuentra en el entorno (tierra, agua, aire, flora), en los alimentos, en los equipos y materiales, en las basuras y en otras personas o animales colonizados o infectados.</li></ul>\n<h3>Vias de ingreso</h3>\n<h4>APARATO OCULAR</h4>\n<p>Si bien el aparato lacrimal de los humanos segrega lisozimas que protegen contra infecciones, existen agentes que soportan la acción de estas enzimas y colonizan la zona ocular, algunos agentes irritan la córnea, causando severas molestias y en ciertos casos daño severo al globo ocular.</p>\n<h4>VIA SANGUINEA</h4>\n<p>Muchos venenos y agentes microbianos ingresan al organismo huésped a través de un elemento hueco filamentoso como son los colmillos, lancetas, aparatos picador-succionador.</p>\n<h4>PARENTERAL</h4>\n<p>Muchos venenos y agentes microbianos ingresan al organismo huésped a través de un elemento hueco filamentoso como son los colmillos, lancetas, aparatos picador-succionador.</p>\n<h4>APARATO RESPIRATORIO</h4>\n<p>Conformado por nariz, boca, tráquea, árbol bronquial y sistema alveolar. Superficie estimada 90 m2.</p>\n<h4>APARATO RESPIRATORIO</h4>\n<p>El canal auditivo es una buena vía de ingreso por la cual los microorganismos alcanzan la zona encefálica y respiratoria, afortunadamente las infecciones e infestaciones auditivas son dolorosas y no pasan inadvertidas, lo que permite el tratamiento precoz.</p>\n<h4>APARATO DIGESTIVO</h4>\n<p>Por deglución de alimentos contaminados los agentes biológicos alcanzan la zona intestinal, si bien tenemos una barrera natural como son los jugos gástricos del estómago que matan una gran cantidad de microorganismos vegetativos,</p>\n<h4>MICROHERIDAS</h4>\n<p>Son excelentes puertas de entrada para los microorganismos, ya que eliminan las barreras conformadas por la piel y mucosas.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P14-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Mecanismos de transmisión",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 14 (diapositivas 22 a 24), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Mecanismos de transmision</h3>\n<p>Conjunto de medios o sistemas que facilitan el contacto del agente infeccioso con el sujeto receptor. Pueden presentarse de dos formas: directa e indirecta</p>\n<h3>Transmisión directa</h3>\n<p>MORDEDURAS, ARAÑAZOS, CONTACTO FÍSICO</p>\n<p>Paso directo desde la fuente al receptor.</p>\n<h3>Transmisión indirecta</h3>\n<p>El agua: Al ser utilizada como bebida y limpieza generan riesgos de carácter general, comunes a toda industria; así, por su origen (superficial o subterránea). Ej: infiltración, escorrentías</p>\n<p>El aire: Cuando el agente patógeno se presenta en suspensión como los polvos vegetales y otros microorganismos como los patógenos respiratorios que penetran en el hombre por inhalación.</p>\n<ul><li>EL suelo: Derivados del contacto del trabajador con suelo contaminado, tales como: basuras,</li><li>los procedentes de heces y orinas de animales infectados.</li><li>Picaduras de animales</li><li>venenosos como arañas, escorpiones, serpientes.</li></ul>\n<p>Animales y las materias primas:</p>\n<p>Los vertebrados superiores (domésticos o salvajes) afectados, generan el riesgo de zoonosis.</p>\n<p>Los invertebrados que actúan como vehículos de transmisión de la enfermedad, transportando el patógeno desde el agua, el suelo o desde otros animales hasta el hombre, o bien contaminando el agua de bebida.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P14-M3-L3",
+     "tipo": "lectura",
+     "titulo": "Trabajadores expuestos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 14 (diapositivas 25 a 25), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Trabajadores expuestos</h3>\n<table><tbody><tr><td>Actividad</td><td>Enfermedades</td><td>Transmisión</td></tr><tr><td>Laboratorio</td><td>Hepatitis, SIDA\nZoonosis</td><td>Cultivos ,gérmenes clínicos, Animales experimentales, Material biológico</td></tr><tr><td>Personal sanitario</td><td>Hepatitis, SIDA, Herpes\nTuberculosis, otras infecciones</td><td>Enfermos, Líquidos biológicos\nMaterial/instrumental contaminado</td></tr><tr><td>Personal de atención a grupos</td><td>Hepatitis, SIDA, Tuberculosis</td><td>Pinchazos, Contacto con sangre y enfermos</td></tr><tr><td>Agricultura y ganadería</td><td>Zoonosis, Tétanos, Parasitosis</td><td>Animales, Suelo, agua, herramientas\nMosquitos</td></tr><tr><td>Industrias lácteas</td><td>Brucelosis, Tuberculosis bovina</td><td>Animales, Leche</td></tr><tr><td>Industrias cárnicas</td><td>Zoonosis</td><td>Animales</td></tr><tr><td>Industrias de la lana</td><td>Carbunco (Ántrax), Fiebre Q</td><td>Lanas animales</td></tr><tr><td>Industria del curtido</td><td>Carbunco (Ántrax), Fiebre Q</td><td>Pieles animales</td></tr></tbody></table>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

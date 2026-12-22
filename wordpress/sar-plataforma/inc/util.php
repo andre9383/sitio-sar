@@ -28,6 +28,10 @@ function sarp_ajustes() {
 		'max_archivo_mb'   => 5,
 		'api_activa'       => 1,   // app Android del administrador
 		'api_dias'         => 30,  // días que dura la sesión de la app
+		'limite_activo'    => 1,   // límite de peticiones por conexión (todos los usuarios)
+		'limite_min'       => 120, // peticiones por minuto: visitantes, estudiantes y apps
+		'limite_min_admin' => 600, // peticiones por minuto: administradores e instructores en el panel
+		'limite_bloqueo'   => 10,  // minutos de bloqueo al superar el límite
 	);
 	$s = get_option( 'sarp_ajustes', array() );
 	return wp_parse_args( is_array( $s ) ? array_intersect_key( $s, $def ) : array(), $def );

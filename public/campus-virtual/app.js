@@ -33,7 +33,7 @@
     if (!r.ok || !j) throw new Error((j && j.error) || "El servidor respondió " + r.status);
     return j;
   }
-  function cerrarSesionLocal() { token = ""; YO = null; ADM = null; localStorage.removeItem("sar_token"); sessionStorage.removeItem("sar_token"); }
+  function cerrarSesionLocal() { window.SARAsistente.olvidar(); token = ""; YO = null; ADM = null; localStorage.removeItem("sar_token"); sessionStorage.removeItem("sar_token"); }
   async function cargarYo() { YO = await api("yo"); return YO; }
   const ir = h => { if (location.hash === h) render(); else location.hash = h; };
   function toast(m, t = "ok") { const e = document.getElementById("toast"); e.textContent = m; e.className = "toast is-" + t + " is-on"; clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("is-on"), 4200); }
@@ -165,7 +165,8 @@
   /* ---------- Con sesión (estudiante) ---------- */
   function barra() {
     const u = YO.usuario, adm = u.rol === "admin";
-    return `<nav class="sarc-barra" aria-label="Campus"><a class="sarc-barra__marca" href="#/"><span>Campus</span> SAR</a><div class="sarc-barra__links">
+    const vista = /^deploy-preview-/.test(location.hostname) ? '<div class="sarc-aviso sarc-aviso--info">Vista previa para revisar: usa datos de prueba propios. Lo que cambie aquí no toca los certificados reales.</div>' : "";
+    return `${vista}<nav class="sarc-barra" aria-label="Campus"><a class="sarc-barra__marca" href="#/"><span>Campus</span> SAR</a><div class="sarc-barra__links">
       <a href="#/">Mis cursos</a><a href="#/certificados">Mis certificados</a><a href="#/catalogo">Catálogo</a>
       <a href="#/perfil">${ic("usuario")} ${esc(u.nombre.split(" ")[0])}</a>
       ${adm ? `<a href="#/admin/certificados">Administrar certificados</a><a href="#/admin">Panel del campus</a>` : ""}
@@ -218,6 +219,7 @@
       </div></section>
       <div class="sarc-dos"><div>
         ${c.aprenderas && c.aprenderas.length ? `<div class="sarc-card sarc-anim"><h2 class="sarc-h3">Lo que aprenderá</h2><ul class="sarc-checks sarc-checks--2">${c.aprenderas.map(a => `<li>${ic("ok")} ${esc(a)}</li>`).join("")}</ul></div>` : ""}
+        ${c.contenido_borrador && c.modulos.length ? '<div class="sarc-aviso sarc-aviso--info">Contenido en borrador: los estudiantes no lo ven. Los textos en recuadro amarillo están por verificar y el estudiante nunca los recibe.' + (c.sin_fuentes ? " Este curso se armó con el texto del PowerPoint original, sin fuentes ni evaluación: revíselo completo antes de publicarlo." : "") + '</div>' : ""}
         <h2 class="sarc-h2">Contenido del curso</h2>
         ${c.modulos.map((mod, i) => { const ok = mod.lecciones.filter(l => hecha(l, p[l.id])).length; const abierto = sig ? mod.lecciones.some(l => l.id === sig.id) : i === 0;
           return `<details class="sarc-modulo sarc-anim" ${abierto ? "open" : ""}><summary><span class="sarc-modulo__n">${i + 1}</span><span class="sarc-modulo__t">${esc(mod.titulo)}<small>${ok} de ${mod.lecciones.length} completadas</small></span></summary>
@@ -225,6 +227,14 @@
         ${!c.modulos.length ? "<p>Este curso aún no tiene lecciones publicadas.</p>" : ""}
       </div><aside class="sarc-card sarc-lateral sarc-anim"><h2 class="sarc-h3">Acerca del curso</h2><div class="sarc-contenido">${c.descripcion || `<p>${esc(c.resumen || "")}</p>`}</div>
         <dl class="sarc-datos">${c.horas ? `<dt>Intensidad</dt><dd>${esc(c.horas)} horas</dd>` : ""}<dt>Lecciones</dt><dd>${ls.length}</dd><dt>Certificado</dt><dd>Al completar el curso y ser aprobado por el Instituto SAR</dd></dl></aside></div>`);
+    ponerAsistente(c);
+  }
+
+  // Chat de ayuda (asistente.js, el mismo del plugin). No aparece en las evaluaciones ni sin clave configurada.
+  function ponerAsistente(c, l) {
+    if (!YO.ajustes.asistente || !c.modulos.length || (l && l.tipo === "evaluacion")) return;
+    window.SARAsistente.montar($app, { titulo: c.titulo, clave: YO.usuario.id + "_" + c.id, leccion: !!l,
+      enviar: (pregunta, historial) => api("asistente", { curso: c.id, leccion: l ? l.id : "", pregunta, historial }) });
   }
 
   function videoHtml(url) {
@@ -256,6 +266,7 @@
       ${l.tipo === "evaluacion" ? evaluacionHtml(l, pl, m2, resultado) : ""}${l.tipo === "taller" ? tallerHtml(l, pl, m2) : ""}
       <nav class="sarc-pasos">${prev ? `<a class="sarc-btn sarc-btn--suave" href="#/leccion/${c.id}/${prev.id}">← Anterior</a>` : "<span></span>"}
       ${next ? `<a class="sarc-btn sarc-btn--primario" href="#/leccion/${c.id}/${next.id}">Siguiente: ${esc(next.titulo)} →</a>` : `<a class="sarc-btn sarc-btn--primario" href="#/curso/${c.id}">Volver al curso</a>`}</nav></article></div>`);
+    ponerAsistente(c, l);
     const fq = document.getElementById("f-quiz");
     if (fq) {
       fq.addEventListener("change", e => { if (e.target.type === "radio") e.target.closest("fieldset").querySelectorAll(".sarc-opcion").forEach(x => x.classList.toggle("is-elegida", x.contains(e.target))); });
@@ -317,8 +328,8 @@
       ${!ks.length ? `<div class="sarc-card sarc-centro"><div class="sarc-sello">${ic("cert")}</div><h3>Aún no tiene certificados</h3><p>Complete su curso para solicitar el certificado.</p></div>` :
       `<div class="sarc-certs">${ks.map((k, i) => { const ok = k.estado === "aprobado"; const vig = k.fecha_vencimiento ? (k.fecha_vencimiento >= h ? "Vigente hasta " + dmy(k.fecha_vencimiento) : "Vencido el " + dmy(k.fecha_vencimiento)) : "";
         return `<article class="sarc-cert sarc-anim"><div class="sarc-cert__sello">${ic("cert")}</div><div class="sarc-cert__txt"><h3>${esc((k.curso + " " + (k.codigo_curso || "")).trim())}</h3>
-        <p class="sarc-mini">${ok ? `Código <b>${esc(k.codigo)}</b> · Activado ${dmy(k.fecha_expedicion)}${vig ? " · " + vig : ""}` : k.estado === "anulado" ? "Anulado" : "En revisión por el Instituto SAR"}</p></div>
-        ${ok ? `<button type="button" class="sarc-btn sarc-btn--primario sarc-btn--peq" data-pdf="${i}">Descargar PDF</button>` : `<span class="sarc-chip">${k.estado === "anulado" ? "Anulado" : "Pendiente de aprobación"}</span>`}</article>`; }).join("")}</div>`}`);
+        <p class="sarc-mini">${ok ? `Código <b>${esc(k.codigo)}</b> · Activado ${dmy(k.fecha_expedicion)}${vig ? " · " + vig : ""}` : k.estado === "anulado" ? "Anulado" : k.estado === "en_curso" ? "Curso en progreso: sus datos ya quedaron registrados en el certificado" : "En revisión por el Instituto SAR"}</p></div>
+        ${ok ? `<button type="button" class="sarc-btn sarc-btn--primario sarc-btn--peq" data-pdf="${i}">Descargar PDF</button>` : `<span class="sarc-chip">${k.estado === "anulado" ? "Anulado" : k.estado === "en_curso" ? "Se expide al terminar el curso" : "Pendiente de aprobación"}</span>`}</article>`; }).join("")}</div>`}`);
     $app.querySelectorAll("[data-pdf]").forEach(b => b.onclick = async () => {
       const t = b.textContent; b.disabled = true; b.textContent = "Generando…";
       try { await window.SARCert.descargar(ks[+b.dataset.pdf].datos); } catch (e) { toast("No se pudo generar el certificado: " + e.message, "error"); }

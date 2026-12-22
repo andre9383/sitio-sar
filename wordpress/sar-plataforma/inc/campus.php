@@ -29,6 +29,8 @@ function sarp_matricular( $uid, $curso_id, $empresa_id = 0 ) {
 		if ( $empresa_id && (int) $m->empresa_id !== (int) $empresa_id ) {
 			$wpdb->update( sarp_t( 'matriculas' ), array( 'empresa_id' => (int) $empresa_id ), array( 'id' => $m->id ) );
 		}
+		// El certificado se crea (o se actualiza) con los datos de la inscripción, sin escribirlos a mano.
+		sarp_cert_de_inscripcion( $uid, $curso_id, $empresa_id ? $empresa_id : (int) $m->empresa_id );
 		return (int) $m->id;
 	}
 	$wpdb->insert( sarp_t( 'matriculas' ), array(
@@ -39,7 +41,9 @@ function sarp_matricular( $uid, $curso_id, $empresa_id = 0 ) {
 		'inicio'     => current_time( 'mysql' ),
 		'creado_por' => get_current_user_id(),
 	) );
-	return (int) $wpdb->insert_id;
+	$mid = (int) $wpdb->insert_id;
+	sarp_cert_de_inscripcion( $uid, $curso_id, $empresa_id );
+	return $mid;
 }
 function sarp_progreso_curso( $uid, $curso_id ) {
 	global $wpdb;
@@ -174,6 +178,9 @@ function sarp_campus() {
 			sarp_v_catalogo();
 		} else {
 			sarp_v_inicio();
+		}
+		if ( $curso || $leccion ) {
+			sarp_ia_montar( $curso, $leccion );
 		}
 	}
 	echo '</div>';
@@ -547,7 +554,16 @@ function sarp_v_leccion( $leccion_id ) {
 			if ( 'video' === $tipo ) {
 				echo sarp_video_html( get_post_meta( $l->ID, '_sar_video', true ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 			}
-			echo '<div class="sarc-contenido">' . apply_filters( 'the_content', $l->post_content ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			$contenido = $l->post_content;
+			if ( current_user_can( SARP_CAP ) ) {
+				$rev = sarp_contar_revision( $contenido );
+				if ( 'publish' !== $l->post_status || $rev ) {
+					echo '<div class="sarc-aviso sarc-aviso--info">' . ( 'publish' !== $l->post_status ? 'Lección en borrador: los estudiantes no la ven. ' : '' ) . ( $rev ? 'Tiene ' . (int) $rev . ' textos por verificar (recuadros amarillos). El estudiante no los recibe.' : '' ) . '</div>';
+				}
+			} else {
+				$contenido = sarp_ocultar_revision( $contenido );
+			}
+			echo '<div class="sarc-contenido">' . apply_filters( 'the_content', $contenido ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			if ( 'evaluacion' === $tipo ) {
 				sarp_v_evaluacion( $l, $pl, $m );
 			} elseif ( 'taller' === $tipo ) {
@@ -834,11 +850,13 @@ function sarp_v_certificados() {
 		$vig = $r->fecha_vencimiento ? ( $r->fecha_vencimiento >= $hoy ? 'Vigente hasta ' . sarp_dmy( $r->fecha_vencimiento ) : 'Vencido el ' . sarp_dmy( $r->fecha_vencimiento ) ) : '';
 		echo '<article class="sarc-cert sarc-anim"><div class="sarc-cert__sello">' . sarp_icono( 'cert' ) . '</div><div class="sarc-cert__txt">'; // phpcs:ignore
 		echo '<h3>' . esc_html( trim( $r->curso . ' ' . $r->codigo_curso ) ) . '</h3>';
-		echo '<p class="sarc-mini">' . ( $ok ? 'Código <b>' . esc_html( $r->codigo ) . '</b> · Activado ' . esc_html( sarp_dmy( $r->fecha_expedicion ) ) . ( $vig ? ' · ' . esc_html( $vig ) : '' ) : 'En revisión por el Instituto SAR' ) . '</p></div>';
+		echo '<p class="sarc-mini">' . ( $ok ? 'Código <b>' . esc_html( $r->codigo ) . '</b> · Activado ' . esc_html( sarp_dmy( $r->fecha_expedicion ) ) . ( $vig ? ' · ' . esc_html( $vig ) : '' ) : ( 'en_curso' === $r->estado ? 'Curso en progreso: sus datos ya quedaron registrados en el certificado' : 'En revisión por el Instituto SAR' ) ) . '</p></div>';
 		if ( $ok ) {
 			printf( '<button type="button" class="sarc-btn sarc-btn--primario sarc-btn--peq" data-sar-cert="%s">Descargar PDF</button>', esc_attr( wp_json_encode( sarp_cert_publico( $r ) ) ) );
+		} elseif ( 'en_curso' === $r->estado ) {
+			echo '<span class="sarc-chip">Se expide al terminar el curso</span>';
 		} else {
-			echo '<span class="sarc-chip">Pendiente de aprobación</span>';
+			echo '<span class="sarc-chip">' . ( 'anulado' === $r->estado ? 'Anulado' : 'Pendiente de aprobación' ) . '</span>';
 		}
 		echo '</article>';
 	}

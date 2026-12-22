@@ -2,8 +2,11 @@
 import { getStore } from "@netlify/blobs";
 import { manejar } from "./core.mjs";
 
-export default async (req) => {
-  const store = getStore({ name: "sar-prototipo", consistency: "strong" });
+export default async (req, context) => {
+  // El almacén es de todo el sitio: las vistas previas usan uno aparte para no tocar los datos reales de producción.
+  const entorno = context?.deploy?.context;
+  const vistaPrevia = entorno === "deploy-preview" || entorno === "branch-deploy" || entorno === "preview-server";
+  const store = getStore({ name: vistaPrevia ? "sar-prototipo-vistas" : "sar-prototipo", consistency: "strong" });
   const almacen = {
     get: k => store.get(k, { type: "json" }),
     set: (k, v) => store.setJSON(k, v)
@@ -19,7 +22,7 @@ export default async (req) => {
     try { pedido = await req.json(); } catch { return new Response(JSON.stringify({ error: "JSON inválido" }), { status: 400, headers: cab }); }
   } else return new Response(null, { status: 405, headers: cab });
   const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  const r = await manejar({ accion: String(pedido.accion || ""), datos: pedido.datos || {}, token }, almacen);
+  const r = await manejar({ accion: String(pedido.accion || ""), datos: pedido.datos || {}, token }, almacen, { cargarCursos: vistaPrevia || entorno === "production", ip: context?.ip || "" });
   return new Response(JSON.stringify(r.body), { status: r.status, headers: cab });
 };
 

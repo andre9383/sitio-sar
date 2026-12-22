@@ -1,0 +1,110 @@
+{
+ "slug": "19-gestion-integral-del-riesgo-mecanico",
+ "titulo": "Gestión integral del riesgo mecánico",
+ "area": "Riesgos laborales por fuente",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 19",
+ "resumen": "Formar a los trabajadores y empresarios que realizan trabajos, procesos u operaciones que implican el someterse a riesgos MECANICOS en las medidas necesarias para que los realicen de forma segura e identifiquen las situaciones de riesgo que puedan surgir al respecto.",
+ "aprenderas": [
+  "Comprender y asimilar el concepto de accidente por RIESGOS MECANICO, sabiendo identificar cuales son las exposiciones de riesgo y diferenciar entre distintos mecanismos en que se puede presentar esta condición de riesgo.",
+  "Conocer los posibles daños a la salud derivados de los riesgos mecánicos.",
+  "Entender los principios de la prevención de los accidentes y enfermedades laborales resultados de la exposición a riesgos mecánicos.",
+  "Adquirir habilidades dirigidas a evitar la producción de accidentes por Riesgos Mecánicos mediante procedimientos de trabajo seguros y utilización de dispositivos de seguridad."
+ ],
+ "portada": "diapositivas/19-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P19-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 19 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Formar a los trabajadores y empresarios que realizan trabajos, procesos u operaciones que implican el someterse a riesgos MECANICOS en las medidas necesarias para que los realicen de forma segura e identifiquen las situaciones de riesgo que puedan surgir al respecto.</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<p>Comprender y asimilar el concepto de accidente por RIESGOS MECANICO, sabiendo identificar cuales son las exposiciones de riesgo y diferenciar entre distintos mecanismos en que se puede presentar esta condición de riesgo.</p>\n<ul><li>Conocer los posibles daños a la salud derivados de los riesgos mecánicos.</li><li>Entender los principios de la prevención de los accidentes y enfermedades laborales resultados de la exposición a riesgos mecánicos.</li></ul>\n<p>Adquirir habilidades dirigidas a evitar la producción de accidentes por Riesgos Mecánicos mediante procedimientos de trabajo seguros y utilización de dispositivos de seguridad.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P19-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Qué es el riesgo mecánico",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 19 (diapositivas 6 a 10), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Qué es el riesgo mecanico ?</h3>\n<p>Se denomina riesgo mecánico al conjunto de factores físicos que pueden dar lugar a una lesión por la acción mecánica de elementos de máquinas, herramientas, piezas a trabajar o materiales proyectados, sólidos o fluidos.</p>\n<h3>Qué es el riesgo mecanico?</h3>\n<p>Las formas elementales del riesgo mecánico son:</p>\n<ul><li>Aplastamiento.</li><li>Cizallamiento.</li><li>Corte.</li><li>Enganche.</li><li>Atrapamiento o arrastre.</li><li>Impacto.</li><li>Perforación o punzonamiento.</li><li>Fricción o abrasión.</li><li>Proyección de sólidos o fluidos.</li></ul>\n<h3>Qué es el riesgo mecánico ?</h3>\n<p>Son objetos, máquinas, equipos y herramientas que por sus condiciones de funcionamiento, diseño o por la forma, tamaño, ubicación y disposición tienen la capacidad potencial de entrar en contacto con las personas o materiales, provocando lesiones en los primeros o daños en los segundos.</p>\n<h3>Como identificarlos ?</h3>\n<p>MAQUINAS COMPLEJAS</p>\n<p>EQUIPOS</p>\n<p>SIMPLES</p>\n<p>PROCESOS</p>\n<p>INDUSTRIALES</p>\n<p>TRANSFORMACION</p>\n<p>DE ENERGIA</p>\n<p>HERRAMIENTAS MANUALES Y DE POTENCIA</p>\n<p>TRANSMISION DE</p>\n<p>ENERGIA</p>\n<p>GENERACION</p>\n<h3>Tipos de lesiones relacionadas con el riesgo mecánico</h3>\n<p>Amputaciones</p>\n<p>Heridas abiertas</p>\n<p>Heridas superficiales</p>\n<p>Fracturas</p>\n<p>Traumas</p>\n<p>Quemaduras</p>\n<p>Laceraciones</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/19-010.webp\" alt=\"Diapositiva 10: Tipos de lesiones relacionadas con el riesgo mecánico\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P19-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Máquinas y sus principales riesgos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 19 (diapositivas 11 a 13), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Qué es una maquina?</h3>\n<ul><li>Todos los elementos que son movidos por una fuerza no humana.</li><li>Mecanismo que transforma una fuerza aplicada en otra resultante.</li></ul>\n<h3>Qué hace a una maquina riesgosa?</h3>\n<p>Espacio que ocupa</p>\n<p>Practica de Uso</p>\n<p>Diseño</p>\n<p>Condiciones de Uso</p>\n<p>Componentes</p>\n<p>Partes</p>\n<p>Tiempo de Vida Útil</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/19-012.webp\" alt=\"Diapositiva 12: Qué hace a una maquina riesgosa?\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Principales riesgos en las máquinas</h3>\n<p>Movimientos de rotación</p>\n<p>Movimientos de rotación-deslizamiento</p>\n<p>Movimientos reciprocantes o deslizantes</p>\n<p>Movimientos Oscilantes</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/19-013.webp\" alt=\"Diapositiva 13: Principales riesgos en las máquinas\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P19-M1-L4",
+     "tipo": "lectura",
+     "titulo": "Dispositivos y guardas de seguridad",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 19 (diapositivas 14 a 20), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Dispositivos de seguridad de las maquinarias</h3>\n<p>Son los dispositivos con capacidad de parar un mecanismo cualquiera con el fin de eliminar o reducir el riesgo de atrapamiento.</p>\n<p>Están constituidos por interconexiones mecánicas, eléctricas o electrónicas que forman sistemas. Funcionan con frenos o barreras que retiran las manos de la zona de peligro en el punto de operación o con dobles comandos de arranque para que las manos no entren en contacto con la zona de peligro durante el proceso de alimentación.</p>\n<p>TIPOS DE DISPOSITIVOS DE SEGURIDAD</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/19-015.webp\" alt=\"Diapositiva 15: Dispositivos y guardas de seguridad\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>PULSADOR DOBLE COMANDO</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/19-016.webp\" alt=\"Diapositiva 16: Dispositivos y guardas de seguridad\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Pulsador cabeza de hongo</h3>\n<p>Barrera Fotoeléctrica</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/19-017.webp\" alt=\"Diapositiva 17: Pulsador cabeza de hongo\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Guardas de seguridad</h3>\n<h4>GUARDAS DE SEGURIDAD</h4>\n<p>Son barreras que se instalan en las máquinas para proteger al trabajador de las partes en movimiento (Guardas, pantallas, mallas). Estas deben prevenir el contacto de cualquier parte del cuerpo o vestido; su instalación debe garantizar que no se pueden retirar fácilmente y que tampoco impongan dificultades en la operación o generen nuevos riesgos; algunos ejemplos son: Carcazas, pantallas, puertas, cubiertas.</p>\n<h3>Sistemas de transmision de fuerza</h3>\n<p>Son los mecanismos de la máquina que permiten su movimiento y comprenden, básicamente, a los engranajes, poleas y volantes.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/19-019.webp\" alt=\"Diapositiva 19: Sistemas de transmision de fuerza\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Punta o zona de peligro</h3>\n<p>Punto de operación de la maquinaria donde existe el riesgo de:</p>\n<ul><li>Punto de Operación</li><li>Cortes</li><li>Atrapamiento</li><li>Aplastamiento</li><li>Órganos de Mando</li><li>Accionamientos inadvertidos</li><li>Accionamientos sin advertir la presencia de otros</li></ul>\n<p>Sistema de Transmisión de Potencia</p>\n<p>Proyección partes en movimiento</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P19-M1-L5",
+     "tipo": "lectura",
+     "titulo": "Causas de las lesiones por riesgo mecánico",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 19 (diapositivas 21 a 23), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Lesiones por riesgo mecanico principales causas</h3>\n<ul><li>Intervención manual en el punto de operación</li><li>Aproximación al punto de operación por necesidades de fabricación</li><li>Falla en la comunicación entre operarios</li><li>Puesta en marcha imprevista de la máquina por activación de dispositivo</li></ul>\n<ul><li>Desplazamiento de mesas, carros, ajustes de piezas</li><li>El cambio automático de útiles</li><li>Bancadas móviles contra objetos fijos</li><li>Atrapamiento de ropa holgada, pelo</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Anatomía del riesgo mecánico",
+   "lecciones": [
+    {
+     "clave": "P19-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Atrapamientos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 19 (diapositivas 24 a 26), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Atrapamientos</h3>\n<p>CAUSAS:</p>\n<ul><li>Intervención manual en el punto de operación.</li><li>Aproximación al punto de operación por necesidades de fabricación.</li><li>Falla en la comunicación entre operarios</li><li>Puesta en marcha imprevista de la máquina por activación de dispositivo.</li><li>Desplazamiento de mesas, carros, ajustes de piezas, etc.</li><li>El cambio automático de útiles.</li><li>Bancadas móviles contra objetos fijos.</li><li>Atrapamiento de ropa holgada, pelo, etc.</li></ul>\n<p>MEDIDAS DE CONTROL:</p>\n<ul><li>Antes de arrancar una máquina, asegúrese siempre de que está libre de peligro (resguardos y sistemas de seguridad estén colocados y funcionen correctamente).</li><li>No distraiga su atención mientras opera maquinas.</li><li>Nunca coloque las manos en partes en movimiento.</li><li>No trate de sacar piezas elaboradas, ni medirlas, ni limpiarlas con la máquina en funcionamiento.</li><li>Nunca trate de apresurar la detención de una máquina frenándola con la mano u otro elemento.</li></ul>\n<p>MEDIDAS DE CONTROL:</p>\n<ul><li>Cuando trabaje en máquinas en funcionamiento, no use mangas colgantes u otras ropas sueltas, anillos, pulseras, cadenas, pelo o barba larga.</li><li>Cuando limpie una máquina, asegúrese siempre que está apagada correctamente.</li><li>Nunca remueva o interfiera la protección o defensa de una máquina sin permiso. Informe inmediatamente, una defensa dañada.</li><li>Aplicar técnicas de bloqueo y etiquetado al momento de realizar mantenimientos.</li><li>Conozca como parar rápidamente la máquina en una emergencia.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P19-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Aplastamiento",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 19 (diapositivas 27 a 29), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Aplastamiento</h3>\n<p>CAUSAS:</p>\n<ul><li>Introducción de miembros del cuerpo en áreas de trabajo que tengan movimiento de traslación lineal.</li><li>Enredo de ropa holgada, pulseras, etc.</li><li>Colocarse debajo o lateralmente en el manejo de cargas.</li><li>Aproximación al punto de operación.</li><li>Puesta en marcha imprevista de la máquina por activación de dispositivo.</li></ul>\n<p>MEDIDAS DE CONTROL:</p>\n<ul><li>Identifique, señalice, demarque e informe a los trabajadores sobre los puntos de aplastamiento en sus procesos.</li><li>Antes de arrancar una máquina, asegúrese siempre de que está libre de peligro (resguardos y sistemas de seguridad estén colocados y funcionen correctamente).</li><li>Nunca coloque su cuerpo debajo o entre equipo energizado a menos que se le haya quitado completamente la energía.</li></ul>\n<p>MEDIDAS DE CONTROL:</p>\n<ul><li>No distraiga su atención mientras opera maquinas. Tenga cuidado al colocar los dedos en algún lugar.</li><li>No introduzca sus extremidades en puntos de aplastamiento (limpieza, ajuste, lubricación, etc.)</li><li>Coloque protección en partes donde los mecanismos puedan generar aplastamientos.</li><li>Consiga ayuda o use las herramientas para mover artículos grandes y/o pesados.</li><li>Aplicar técnicas de bloqueo y etiquetado al momento de realizar mantenimientos.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P19-M2-L3",
+     "tipo": "lectura",
+     "titulo": "Proyección de partículas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 19 (diapositivas 30 a 34), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Proyeccion de particulas</h3>\n<p>CAUSAS:</p>\n<p>Lesiones producidas por piezas, fragmentos o pequeñas partículas de material, proyectadas por una máquina, herramientas o materia prima a conformar.</p>\n<p>MEDIDAS DE CONTROL:</p>\n<p>A - Protecciones Colectivas:</p>\n<ul><li>Pantallas situadas entre el trabajador y la pieza/herramienta, que detengan las proyecciones. Cambiarlas cuando dificulten la visibilidad.</li><li>Sistemas de extracción con la potencia suficiente para absorber las partículas que se produzcan.</li><li>Pantallas que aíslen el puesto de trabajo (protección frente a terceras personas).</li><li>En máquinas automatizadas, pantallas protectoras que encierren completamente la zona en que se producen las proyecciones.</li></ul>\n<p>B - Equipos de Protección Individual:</p>\n<ul><li>Aplicarlas cuando no sea posible aplicar las protecciones colectivas.</li><li>En protección de los ojos, se utilizarán gafas de seguridad resistentes a impactos.</li><li>En protección de la cara, se utilizarán pantallas, abatibles o fijas, según las necesidades.</li><li>En protección de las manos, se utilizarán guantes de protección.</li><li>En protección corporal, se utilizarán delantales, manguitos, polainas, siempre que las proyecciones puedan alcanzar otras partes del cuerpo.</li><li>Los equipos de protección individual deberán estar certificados.</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/19-031.webp\" alt=\"Diapositiva 31: Proyeccion de particulas\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>MEDIDAS DE CONTROL:</p>\n<p>Protecciones Colectivas:</p>\n<ul><li>Pantallas situadas entre el trabajador y la pieza/herramienta, que detengan las proyecciones. Cambiarlas cuando dificulten la visibilidad.</li><li>Sistemas de extracción con la potencia suficiente para absorber las partículas que se produzcan.</li><li>Pantallas que aíslen el puesto de trabajo (protección frente a terceras personas).</li><li>En máquinas automatizadas, pantallas protectoras que encierren completamente la zona en que se producen las proyecciones.</li></ul>\n<p>MEDIDAS DE CONTROL:</p>\n<p>Equipos de Protección Individual:</p>\n<ul><li>Aplicarlas cuando no sea posible aplicar las protecciones colectivas.</li><li>En protección de los ojos, se utilizarán gafas de seguridad resistentes a impactos.</li><li>En protección de la cara, se utilizarán pantallas, abatibles o fijas, según las necesidades.</li><li>En protección de las manos, se utilizarán guantes de protección.</li><li>En protección corporal, se utilizarán delantales, manguitos, polainas, siempre que las proyecciones puedan alcanzar otras partes del cuerpo.</li><li>Los equipos de protección individual deberán estar certificados.</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/19-034.webp\" alt=\"Diapositiva 34: Proyección de partículas\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P19-M2-L4",
+     "tipo": "lectura",
+     "titulo": "Corte",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 19 (diapositivas 35 a 37), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Corte</h3>\n<p>CAUSAS:</p>\n<p>Por exposición a bordes filosos o herramientas cortantes de tipo rotacional (sierra circular), traslacional (caladora) o manual (cuchillo).</p>\n<p>MEDIDAS DE CONTROL:</p>\n<ul><li>Identifique, señalice, demarque e informe a los trabajadores sobre los puntos de corte en sus procesos.</li><li>Antes de arrancar una máquina, asegúrese siempre de que está libre de peligro (resguardos y sistemas de seguridad estén colocados y funcionen correctamente).</li><li>No distraiga su atención mientras opera maquinas.</li><li>Nunca coloque las manos en partes en movimiento. No trate de limpiar o hacer mantenimiento con la máquina en funcionamiento. asegúrese siempre que está apagada correctamente.</li></ul>\n<p>MEDIDAS DE CONTROL:</p>\n<ul><li>Nunca trate de apresurar la detención de una máquina frenándola con la mano u otro elemento.</li><li>Cuando trabaje en máquinas en funcionamiento, no use mangas colgantes u otras ropas sueltas, anillos, pulseras, cadenas, pelo o barba larga.</li><li>Coloque protección en partes donde los mecanismos puedan generar cortes. No las remueva sin permiso.</li><li>Aplicar técnicas de bloqueo y etiquetado al momento de realizar mantenimientos.</li><li>Conozca como parar rápidamente la máquina en una emergencia.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P19-M2-L5",
+     "tipo": "lectura",
+     "titulo": "Punzonamiento",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 19 (diapositivas 38 a 40), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Punzonamiento</h3>\n<p>CAUSAS:</p>\n<p>Por exposición a bordes o herramientas punzantes cortantes de tipo rotacional (volantas con pernos salientes), traslacional (remachadora) o manual (cincel).</p>\n<p>MEDIDAS DE CONTROL:</p>\n<ul><li>Identifique, señalice, demarque e informe a los trabajadores sobre los puntos punzantes en sus procesos.</li><li>Antes de arrancar una máquina, asegúrese siempre de que está libre de peligro (resguardos y sistemas de seguridad estén colocados y funcionen correctamente).</li><li>No distraiga su atención mientras opera maquinas. No introduzca sus manos en puntos de punzonamiento.</li></ul>\n<p>MEDIDAS DE CONTROL:</p>\n<ul><li>Nunca trate de apresurar la detención de una máquina frenándola con la mano u otro elemento.</li><li>Cuando trabaje en máquinas en funcionamiento, no use mangas colgantes u otras ropas sueltas, anillos, pulseras, cadenas, pelo o barba larga.</li><li>Coloque protección en partes donde los mecanismos puedan generar punzonamiento. No las remueva sin permiso.</li><li>Aplicar técnicas de bloqueo y etiquetado al momento de realizar mantenimientos.</li><li>Conozca como parar rápidamente la máquina en una emergencia.</li></ul>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

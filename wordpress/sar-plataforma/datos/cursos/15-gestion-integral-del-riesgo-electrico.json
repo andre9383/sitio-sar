@@ -1,0 +1,100 @@
+{
+ "slug": "15-gestion-integral-del-riesgo-electrico",
+ "titulo": "Gestión integral del riesgo eléctrico",
+ "area": "Riesgos laborales por fuente",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 15",
+ "resumen": "Reducir el impacto negativo que tiene para la salud de los trabajadores, la familia y la competitividad empresarial, la exposición al Riesgo Eléctrico y que pueden derivar en accidentes de trabajo y/o enfermedades profesionales.",
+ "aprenderas": [
+  "Identificar los principales conceptos relacionados con la electricidad y el riesgo eléctrico, así como conceptos específicos de prevención.",
+  "Conocer y aplicar las medidas de protección frente a riesgos eléctricos y emplear las cinco reglas de oro de seguridad en trabajos eléctricos.",
+  "Entender los principios de la prevención de los accidentes y enfermedades laborales resultados de la exposición a riesgos eléctricos.",
+  "Clasificar los equipos de protección individual y las herramientas específicas para riesgo eléctrico.",
+  "Actuar en caso de accidentes eléctricos y gestionar las intervenciones de primeros auxilios según la causa del accidente."
+ ],
+ "portada": "diapositivas/15-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P15-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Introducción y objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 15 (diapositivas 3 a 6), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Introducción</h3>\n<p>Los accidentes relacionados con la manipulación de la energía eléctrica tienen consecuencias graves tales como quemaduras severas, amputaciones, daños de órganos vitales y en los peores casos, la muerte.</p>\n<p>Lo anterior ha conducido a que La ley y las normas se hagan cada día más exigentes buscando que se preserve la vida, la salud y la integridad de las personas.</p>\n<h3>Objetivo general</h3>\n<p>Reducir el impacto negativo que tiene para la salud de los trabajadores, la familia y la competitividad empresarial, la exposición al Riesgo Eléctrico y que pueden derivar en accidentes de trabajo y/o enfermedades profesionales.</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<ul><li>Identificar los principales conceptos relacionados con la electricidad y el riesgo eléctrico, así como conceptos específicos de prevención.</li><li>Conocer y aplicar las medidas de protección frente a riesgos eléctricos y emplear las cinco reglas de oro de seguridad en trabajos eléctricos.</li><li>Entender los principios de la prevención de los accidentes y enfermedades laborales resultados de la exposición a riesgos eléctricos.</li><li>Clasificar los equipos de protección individual y las herramientas específicas para riesgo eléctrico.</li><li>Actuar en caso de accidentes eléctricos y gestionar las intervenciones de primeros auxilios según la causa del accidente.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P15-M1-L2",
+     "tipo": "lectura",
+     "titulo": "La electricidad y el manejo del riesgo",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 15 (diapositivas 7 a 11), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>La electricidad</h3>\n<ul><li>La electricidad es flujo de electrones que circula de un punto a otro a través de un conductor.</li><li>Los conductores incluyen: metales, agua, el suelo y el cuerpo humano.</li><li>La electricidad debe tener un circuito completo o una trayectoria para fluir.</li></ul>\n<h3>Manejo de riesgos</h3>\n<p>El manejo de los riesgos eléctricos es un aspecto que cobra cada día más importancia dentro de las diferentes empresas, las cuales deben adoptar las medidas necesarias para que se disminuyan al mínimo los accidentes de tipo eléctrico y sus efectos.</p>\n<h3>Manejo del riesgo</h3>\n<p>Un primer paso necesario para el manejo del riesgo eléctrico es el entendimiento de su naturaleza. No se puede manejar el riesgo eléctrico si no se comprende su magnitud.</p>\n<p>Normalmente tendemos a asociar el riesgo eléctrico solo con el fenómeno del paso de la corriente a través del cuerpo o choque eléctrico, sin embargo, existen otros riesgos como el arco eléctrico y la explosión que son igualmente peligrosos para las personas, y por lo tanto, deben ser comprendidos.</p>\n<h3>Manejo de los riesgos eléctricos</h3>\n<ul><li>RIESGOS ELÉCTRICOS</li><li>Todo conductor eléctrico se debe considerar energizado a menos que se demuestre lo contrario.</li><li>Todo trabajo eléctrico debe ser realizado por personal competente.</li><li>El ser humano es conductor de corriente eléctrica al estar en contacto directo con elemento energizado no aterrizado.</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/15-010.webp\" alt=\"Diapositiva 10: Manejo de los riesgos eléctricos\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<ul><li>La intensidad de la corriente (I)</li><li>La resistencia del cuerpo humano al pasaje de la corriente (R)</li><li>El tiempo que esté sometido el ser humano al contacto eléctrico.)</li><li>El recorrido de la corriente por el cuerpo humano.</li></ul>\n<p>Los efectos de la corriente sobre la salud depende de varias circunstancias, de las cuales destacamos:</p>\n<p>La corriente que circula por un circuito eléctrico se relaciona con la tensión aplicada a ese circuito a través de la llamada «Ley de Ohm»:</p>\n<p>I = V / R</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/15-011.webp\" alt=\"Diapositiva 11: Manejo de los riesgos eléctricos\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P15-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Corriente, circuito y choque eléctrico",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 15 (diapositivas 12 a 17), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Tipos de corriente</h3>\n<p>CORRIENTE CONTINUA: La corriente directa circula siempre en un solo sentido, es decir, del polo negativo al positivo.</p>\n<h4>CORRIENTE CONTINUA</h4>\n<p>CORRIENTE ALTERNA: La corriente alterna cambia su sentido de circulación periódicamente y, por tanto, su polaridad.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/15-012.webp\" alt=\"Diapositiva 12: Tipos de corriente\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Componentes del circuito eléctrico</h3>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/15-013.webp\" alt=\"Diapositiva 13: Componentes del circuito eléctrico\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>El choque eléctrico</h3>\n<p>El choque eléctrico es la estimulación física que ocurre cuando la corriente eléctrica circula por el cuerpo. El efecto que tiene depende de la magnitud de la corriente y de las condiciones físicas de la persona.</p>\n<p>Las corrientes muy elevadas, si bien no producen fibrilación, son peligrosas debido a que generan quemaduras de tejidos y órganos debido al calentamiento por efecto joule.</p>\n<p>Si la energía eléctrica transformada en calor en el cuerpo humano es elevada, el calentamiento puede ocasionar daños graves en órganos vitales.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/15-015.webp\" alt=\"Diapositiva 15: El choque eléctrico\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Tipos de contacto</h3>\n<h4>Contacto Directo</h4>\n<p>Cuando un conductor energizado puede ser tocado por una persona o por un objeto conductor en contacto con su cuerpo, se facilita la circulación de corriente por éste.</p>\n<h4>Contacto Indirecto</h4>\n<p>Se da por fallas al interior de los equipos, donde algún conductor energizado queda en contacto con partes metálicas del mismo.</p>\n<h3>Arco eléctrico</h3>\n<p>Descarga eléctrica que se forma entre dos electrodos sometidos a una diferencia de potencialidad y colocados en el seno de una atmósfera gaseosa enrarecida, normalmente a baja presión o al aire libre.</p>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Efectos de la corriente",
+   "lecciones": [
+    {
+     "clave": "P15-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Factores que intervienen en los riesgos eléctricos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 15 (diapositivas 18 a 19), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Factores que intervienen en los riesgos electricos</h3>\n<ul><li>TIEMPO DE EXPOSICIÓN AL RIESGO</li><li>Nivel de Seguridad (&lt;10 mA): de 1 a 2 s</li><li>Nivel de Intensidad Soportable (&gt;10 mA y &lt;30 mA): 5 s</li><li>Nivel de Intensidad Insoportable (&gt; 30 mA): 10 s</li><li>NATURALEZA DE LA CORRIENTE Alterna Continua Estática</li><li>TENSIÓN APLICADA (Voltaje) Baja Tensión Mediana Tensión Alta Tensión</li></ul>\n<p>Factores necesarios para la circulación de una corriente eléctrica a través del cuerpo humano:</p>\n<ul><li>Que el cuerpo humano sea conductor.</li><li>Que dicho circuito esté formado en parte por el propio cuerpo humano.</li><li>La existencia entre dos puntos de entrada y salida de la corriente en el cuerpo con una diferencia de potencial (voltaje) distinta de cero.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P15-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Efectos de la corriente eléctrica",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 15 (diapositivas 20 a 24), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Efectos de la corriente electrica</h3>\n<ul><li>DIRECTOS</li><li>Inmediatos</li><li>Asfixia</li><li>Paro Cardiaco</li><li>Tetanización</li><li>Quemaduras</li><li>Fibrilación ventricular</li><li>No Inmediatos</li><li>Trastornos Nerviosos</li><li>Trastornos Cardiovasculares</li><li>Manifestaciones Renales</li><li>Trastornos Sensoriales, Oculares y Auditivos</li></ul>\n<h3>Efectos fisicos inmediatos</h3>\n<ul><li>FIBRILACIÓN VENTRICULAR: Se caracteriza por una acción independiente de las fibras musculares del corazón que produce una contracción descoordinada.</li><li>ASFIXIA: La asfixia se produce cuando la corriente eléctrica atraviesa el tórax. La caja torácica queda contraída por una tetanización del diafragma torácico.</li><li>PARO CARDIACO: Se produce cuando la corriente pasa por el corazón. Los músculos se contraen como respuesta a estímulos eléctricos del sistema nervioso.</li></ul>\n<ul><li>QUEMADURAS: Pueden ser internas o externas, según el paso de la intensidad de la corriente.</li><li>TETANIZACIÓN: Sacudidas por contracciones musculares intensas. Consiste en la anulación de la capacidad de reacción muscular que impide la separación voluntaria del punto de contacto.</li></ul>\n<h3>Efectos fisicos no inmediatos</h3>\n<ul><li>Trastornos nerviosos: Pequeñas hemorragias fruto de la desintegración de la sustancia nerviosa ya sea central o medular. Neurosis de tipo funcional transitorias o permanentes.</li><li>Trastornos cardiovasculares: Pérdida del ritmo cardíaco y de la conducción aurículo− ventricular e intraventricular, insuficiencias coronarias agudas, infarto de miocardio, taquicardias, vértigo, cefaleas rebeldes.</li><li>Manifestaciones renales: Bloqueo de los riñones la eliminación de mioglobina, hemoglobina y sustancias tóxicas.</li><li>Trastornos sensoriales, oculares y auditivos: Manifestaciones inflamatorias del fondo y segmento anterior del ojo. Pequeñas pérdidas auditivas hasta la sordera total.</li></ul>\n<h3>Efectos fisicos indirectos</h3>\n<ul><li>Quemaduras por Arco Eléctrico</li><li>Proyecciones de Partículas.</li><li>Incendios y Explosiones.</li><li>Golpes contra objetos</li><li>Caídas</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Prevención",
+   "lecciones": [
+    {
+     "clave": "P15-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Peligros eléctricos y conexión a tierra",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 15 (diapositivas 25 a 28), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Como trabaja la electricidad</h3>\n<ul><li>Cuando las herramientas eléctricas funcionan correctamente se mantiene un circuito completo entre la herramienta y la fuente de energía.</li><li>Sin embargo, si la herramienta tiene daños, la persona puede hacer contacto con la electricidad y puede convertirse en una trayectoria para la corriente.</li><li>¡La persona recibirá un choque eléctrico!</li></ul>\n<h3>Peligros eléctricos</h3>\n<ul><li>Conectar a tierra incorrectamente</li><li>Partes eléctricas expuestas</li><li>Cableado inadecuado</li><li>Líneas de tendido eléctrico</li><li>Capa aislante dañada</li><li>Circuitos sobrecargados</li><li>Condiciones húmedas</li><li>Herramientas y equipo dañado</li></ul>\n<h3>Conectar a tierra</h3>\n<p>Conectar a tierra es el proceso que se usa para eliminar el voltaje que no se desea.</p>\n<p>La conexión a tierra es una conexión eléctrica física a la tierra.</p>\n<p>El equipo eléctrico debe estar conectado a tierra apropiadamente.</p>\n<p>Conectar a tierra reduce el riesgo de recibir un choque, quemadura o ser electrocutado.</p>\n<h3>Conectar a tierra indebidamente</h3>\n<p>CONECTAR TIERRA:</p>\n<ul><li>La clavija regresa de forma segura a tierra la corriente que se escapó.</li><li>Nunca le quite la clavija a tierra al enchufe.</li><li>Si usted quita la clavija a tierra, entonces elimina una característica de seguridad muy importante</li><li>Usted puede recibir una ¡descarga eléctrica!</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P15-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Primeros auxilios en caso de electrocución",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 15 (diapositivas 29 a 30), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Primeros auxilios en caso de electrocución</h3>\n<ul><li>No debemos tocar el cuerpo del afectado ni el elemento eléctrico hasta que no lo hayamos retirado del circuito eléctrico.</li><li>Aflojar su ropa.</li><li>En los casos graves, la víctima presenta una sensible palidez y su pulso es débil.</li><li>Se observan las quemaduras que pudieron haberse producido así como fracturas o golpes.</li></ul>\n<ul><li>Lo trasladamos urgentemente al Centro Médico, acostado y con los pies elevados para favorecer la circulación encefálica.</li><li>Una fuerte descarga puede producir heridas internas, por lo que se debe tratar de mover a la víctima lo menos posible.</li><li>Aún si la descarga ha sido pequeña, el accidentado debe ser valorado por un profesional.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P15-M3-L3",
+     "tipo": "lectura",
+     "titulo": "EPP y las 5 reglas de oro",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 15 (diapositivas 31 a 37), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>EPP para trabajos en electricidad</h3>\n<ul><li>Casco industrial dieléctrico.</li><li>Botas industriales con puntera dieléctrica.</li><li>Guantes industriales con resistencia eléctrica.</li></ul>\n<h3>Las 5 reglas de oro ante el riesgo eléctrico</h3>\n<p>La electricidad es una importante fuente de riesgos para los trabajadores. En todas las tareas en que sea necesario manipular una instalación eléctrica, hay que asegurarse de el trabajo se realiza sin tensión. Para ello se deben seguir estos cinco pasos, conocidos como las reglas de oro de la seguridad eléctrica.</p>\n<p>Una vez acabados los trabajos, para poder dar tensión a la instalación con seguridad hay que seguir los mismos cinco pasos, pero en orden inverso.</p>\n<h3>Desconectar la energía electrica</h3>\n<p>Hay que desconectar la energía eléctrica para dejarla sin tensión</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/15-033.webp\" alt=\"Diapositiva 33: Desconectar la energía electrica\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Prevenir cualquier reconexion</h3>\n<p>Los dispositivos utilizados para desconectar la instalación deben asegurarse contra cualquier posible reconexión. Asimismo, hay que señalizar adecuadamente la realización de trabajos en la instalación.</p>\n<h3>Comprobar la ausencia de tension</h3>\n<p>Hay que comprobar que efectivamente, la instalación no tiene tensión con la ayuda de un voltímetro o con destornillador medidor de tensión</p>\n<h3>Poner a tierra</h3>\n<ul><li>Hay que cortocircuitar y poner a tierra la instalación para que, en</li><li>caso de realimentación accidental, la descarga no llegue nunca al</li><li>trabajador.</li></ul>\n<h3>Proteger y señalizar</h3>\n<p>Hay que proteger la zona de trabajo ante elementos posibles en tensión, y señalizarla para delimitar el lugar donde se realizan los trabajos.</p>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

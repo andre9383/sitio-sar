@@ -1,0 +1,115 @@
+{
+ "slug": "17-gestion-integral-del-riesgo-locativo",
+ "titulo": "Gestión integral del riesgo locativo",
+ "area": "Riesgos laborales por fuente",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 17",
+ "resumen": "Conocer los factores de riesgo que existen en los diferentes centros de trabajo ya que solo de esta forma podremos proponer y adoptar ...",
+ "aprenderas": [
+  "Dar a conocer elementos teorico-practicos que permitan reconocer el riesgo locativo en el entorno laboral, desarrollando las medidas preventivas"
+ ],
+ "portada": "diapositivas/17-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P17-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Conocer los factores de riesgo que existen en los diferentes centros de trabajo ya que solo de esta forma podremos proponer y adoptar ...</p>\n<h3>Objetivos especificios</h3>\n<p>Dar a conocer elementos teorico-practicos que permitan reconocer el riesgo locativo en el entorno laboral, desarrollando las medidas preventivas</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P17-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Definiciones importantes",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 6 a 7), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Definiciones importantes</h3>\n<ul><li>Peligro: Situación, condición o energía que al liberarse de forma no controlada tiene el potencial de causar daño</li><li>Riesgo: Es la probabilidad que un peligro resulte en un daño</li><li>Condición Insegura: Cualquier objeto, sustancia o energía que se encuentra sin alguna medida de control y con alto potencial de causar daño.</li></ul>\n<ul><li>Línea de Peligro: Dirección que puede tener la energía que tiene el potencial de causar daño.</li><li>Comportamiento Riesgoso: Es cualquier acción observada o falta de acción que aumenta la probabilidad de que se produzca un daño.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P17-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Toma de decisiones y autorización a parar el trabajo",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 8 a 9), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Toma de decisiones</h3>\n<ul><li>Las respuestas cualitativas a estas preguntas son a menudo suficientes para tomar buenas decisiones.</li><li>Sin embargo, si se busca información más detallada sobre la cual basar las decisiones, pueden y a veces deben utilizar métodos cuantitativos de evaluación de riesgos.</li><li>Pero el proceso debe proponer ideas de cómo reforzar la comunicación, lograr la participación, entrenamiento, y, quizás lo más importante, cuándo PARAR EL TRABAJO.</li></ul>\n<h3>Autorización a parar el trabajo</h3>\n<ul><li>Es esencial que todas las personas involucradas en una actividad estén completamente consientes que tienen la responsabilidad y la autoridad de parar el trabajo si tienen alguna duda sobre la seguridad de la operación.</li><li>Los supervisores desempeñan un papel crucial en esta decisión.</li><li>Deben aclarar a todos los trabajadores que los apoyarán completamente al tomar la acción de parar el trabajo.</li><li>No hay que esperar a que otro PARE EL TRABAJO y no excusa para no parar.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P17-M1-L4",
+     "tipo": "lectura",
+     "titulo": "Qué es el riesgo locativo y cómo se clasifica",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 10 a 13), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Que es un riesgo locativo?</h3>\n<p>Condiciones de la zona geográfica, las instalaciones o áreas de trabajo, que bajo circunstancias no adecuadas pueden ocasionar accidentes de trabajo o perdidas para la empresa. Se incluye las diferentes condiciones de orden y aseo, la falta de dotación, señalización o ubicación adecuada de extintores, la carencia de señalización de vías de evacuación, estado de vías de transito, techos, puestas, paredes.</p>\n<p>El factor de riesgo locativo es una de las causas mas importantes de accidentes de trabajo, ya que constituyen una condición permanente de la labor. Por lo tanto las características positivas o negativas, que posean son una constante durante toda la jornada laboral, y de ellas dependerá, en alto grado la seguridad, el bienestar y la productividad de los trabajadores.</p>\n<h3>Clasificación del riesgo locativo</h3>\n<p>La clasificación se establece según la fuente generadora:</p>\n<ul><li>Estructura de la locación</li><li>Distribución de espacios</li><li>Techos o cubiertas</li><li>Pisos</li><li>Distribución de maquinas y equipos</li></ul>\n<ul><li>Escaleras y barandas</li><li>Puertas</li><li>Áreas de Circulación Interna</li><li>Paredes</li><li>Servicios (baños, cuartos de cambio y suministros de agua)</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Control de los riesgos",
+   "lecciones": [
+    {
+     "clave": "P17-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Por qué ocurren los accidentes y cómo se controlan",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 14 a 17), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>¿Por qué ocurren los accidentes?</h3>\n<p>Para que exista un comportamiento o condición peligrosa o riesgosa, accidente o pérdida, ¿qué debe estar presente?:</p>\n<ul><li>¡UN PELIGRO!</li><li>UN RIESGO</li><li>¡UNA ACTITUD!</li></ul>\n<p>Todas las lesiones, enfermedades y pérdidas son el resultado de la exposición a peligros y de asumir riesgos.</p>\n<p>¡No hay excepciones!</p>\n<h3>Control de los riesgos</h3>\n<ul><li>Una vez que se haya reconocido los peligros y se hayan evaluado los riesgos, deben ser controlados.</li></ul>\n<p>Se controla los riesgos de las maneras:</p>\n<ul><li>Creando un ambiente de trabajo seguro,</li><li>Utilizando prácticas de trabajo seguras, y</li><li>Usando el EPP necesario</li></ul>\n<p>Controlando los peligros reduce el riesgo de lesión o muerte.</p>\n<h3>Métodos de control de riesgos</h3>\n<ul><li>Para combatir los riesgos de accidente, resulta prioritaria la aplicación de medidas técnicas y organizativas.</li><li>Estas están destinadas a eliminar los peligros en su origen o a proteger a los trabajadores mediante disposiciones de protección colectivas.</li><li>Cuando estas medidas se revelan insuficientes, se impone la utilización del EPP a fin de prevenir los riesgos residuales ineludibles.</li></ul>\n<h4>Orden que muestra la diapositiva</h4>\n<ol><li>Eliminación del peligro</li><li>Aislamiento del peligro</li><li>Alejamiento del trabajador (protección colectiva)</li><li>Protección del trabajador (protección personal)</li></ol>\n<h3>Control de los riesgos identificados</h3>\n<p>Por lo general, hay tres categorías generales de medidas de control:</p>\n<ul><li>controles de ingeniería,</li><li>controles administrativos, y</li><li>equipo de protección personal (EPP).</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P17-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Controles de ingeniería: eliminación y sustitución",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 18 a 21), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Controles de ingeniería</h3>\n<p>Estos controles se centran en la fuente del peligro, a diferencia de otros tipos de controles que se centran generalmente en el trabajador expuesto.</p>\n<p>El concepto básico detrás de los controles de ingeniería es que, hasta donde sea factible:</p>\n<ul><li>el ambiente de trabajo, y</li><li>el trabajo mismo</li><li>deben ser diseñados para eliminar los peligros o para reducir la exposición.</li></ul>\n<p>Existen distintas medidas de control de ingeniería.</p>\n<p>También se les denominan “controles mecánicos” y consisten en:</p>\n<ul><li>Eliminación</li><li>Sustitución</li><li>Confinamiento,</li><li>Aislamiento, y</li><li>Ventilación.</li></ul>\n<h3>Eliminación</h3>\n<ul><li>La eliminación de un peligro concreto o de un procedimiento de trabajo peligroso, o evitar que se dé, es el método de control más eficaz.</li><li>Es importante considerar la salud y la seguridad cuando los procedimientos de trabajo se encuentran todavía en su fase de planificación.</li><li>Las tareas y actividades deben cumplir con las normas de seguridad, es decir, deben ser concebidas con la protección adecuada para eliminar el peligro.</li></ul>\n<h3>Sustitución</h3>\n<p>Si no se puede eliminar completamente un peligro o un procedimiento de trabajo peligroso, hay que tratar de reemplazarlo por un sustituto más seguro.</p>\n<p>Algunos ejemplos de modificación de un procedimiento de trabajo y/o del equipo utilizado consisten en utilizar:</p>\n<ul><li>Motores eléctricos en lugar de motores de diésel o gasolina para eliminar los humos peligrosos y/o ruido;</li><li>Equipo de corte o pulido “que no produzca polvo”;</li><li>Recipientes cubiertos para transportar materiales que emiten vapores.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P17-M2-L3",
+     "tipo": "lectura",
+     "titulo": "Confinamiento, aislamiento y ventilación",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 22 a 25), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Confinamiento</h3>\n<ul><li>Si no se pude eliminar o sustituir un peligro o un proceso de trabajo peligroso, el siguiente método óptimo de control o lucha es confinarlo - encerramiento - para que los trabajadores no estén expuestos.</li><li>Se pueden \"confinar\" áreas enteras de una fábrica haciendo que los trabajadores las hagan funcionar desde una sala de control.</li><li>La protección de las máquinas es otra forma de confinamiento que impide que los trabajadores entren en contacto con partes peligrosas de las máquinas.</li></ul>\n<h3>Aislamiento</h3>\n<ul><li>El aislamiento puede ser un método eficaz de control si se puede trasladar un trabajo peligroso a una zona del lugar del trabajo en el que estará expuesto un número menor de personas, o</li><li>Bien si se puede trasladar un trabajo a un turno en el que habrá menos personas expuestas.</li></ul>\n<ul><li>En cualquier caso, el acceso a la zona de trabajo peligrosa debe estar limitado al menor número de personas que sea posible a fin de disminuir las exposiciones.</li><li>Es también importante limitar el tiempo y concentración a las que están expuestos los trabajadores que deben estar en la zona peligrosa.</li></ul>\n<h3>Ventilación</h3>\n<p>Se puede utilizar la ventilación en el lugar de trabajo por dos motivos:</p>\n<ul><li>Para evitar que el ambiente sea demasiado caliente, frío, seco o húmedo;</li><li>Para evitar que los contaminantes en la atmósfera lleguen a la zona de respiración de los trabajadores.</li></ul>\n<p>Por lo general, existen dos sistemas de ventilación:</p>\n<ul><li>Ventilación por extracción local, y</li><li>Ventilación general.</li></ul>\n<p>Sea cual fuere, se debe utilizar la ventilación junto con otros métodos de control.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P17-M2-L4",
+     "tipo": "lectura",
+     "titulo": "Controles administrativos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 26 a 28), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Controles administrativos</h3>\n<ul><li>Los controles administrativos procuran cambiar las causas de los comportamientos superficiales y raíz.</li><li>Los controles administrativos tienden a limitar el tiempo de exposición a los peligros.</li><li>Los controles administrativos se deben utilizar junto con otros métodos de control para disminuir la exposición a los peligros.</li></ul>\n<ul><li>Siguiendo las prácticas seguras de trabajo establecidas para realizar una tarea, los trabajadores pueden reducir aun más su exposición al peligro.</li><li>Los controles administrativos disminuyen el tiempo de exposición a un peligro.</li><li>No eliminan las exposiciones.</li></ul>\n<p>Algunos ejemplos de controles administrativos son:</p>\n<ul><li>El sistema de permisos de trabajo</li><li>Los procedimientos escritos</li><li>Las inspecciones y auditorias</li><li>Seguridad Basada en el comportamiento.</li><li>Sistema Operaciones Seguras</li><li>Operaciones libres de incidentes</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P17-M2-L5",
+     "tipo": "lectura",
+     "titulo": "Equipo de protección personal",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 29 a 30), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Equipo de protección personal</h3>\n<ul><li>El equipo de protección personal (EPP) es el método menos eficaz de combatir los peligros y minimizar la exposición a los riesgos.</li><li>El EPP sólo se debe utilizar si no puede combatir los peligros mediante controles de ingeniería y/o administrativo.</li><li>Se deben utilizar únicamente como complemento de los otros métodos de control.</li></ul>\n<ul><li>Ahora bien, si es imposible disminuir los peligros hasta el punto que los trabajadores no estén expuestos, es OBLIGATORIO usar el EPP.</li><li>El EPP puede ser muy incómodo, disminuir el rendimiento laboral y dar lugar a nuevos riesgos para la salud y la seguridad.</li><li>El EPP alza una barrera entre el trabajador y el peligro.</li><li>El EPP no elimina ni el peligro, ni la exposición.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P17-M2-L6",
+     "tipo": "lectura",
+     "titulo": "Otros métodos de control",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 31 a 35), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Otros métodos de control</h3>\n<p>Limpieza general:</p>\n<ul><li>Mantener limpio y organizado el lugar de trabajo es un método importante de control de los peligros.</li><li>Si el lugar de trabajo está limpio, disminuye el peligro de incendio.</li><li>Además es barato, pues las máquinas y las herramientas que se limpian periódicamente necesitan menos atención.</li><li>Al mismo tiempo, si el lugar de trabajo es agradable aumenta la productividad.</li></ul>\n<p>Las buenas prácticas de trabajo comprenden:</p>\n<ul><li>Adecuada limpieza a intervalos periódicos</li><li>Adecuada eliminación de los desechos y basuras</li><li>Limpieza adecuada e inmediata de todos los derrames</li><li>Almacenamiento y etiquetado correcto de los materiales.</li></ul>\n<p>¿Son las señales de advertencia un método de lucha contra los riesgos?</p>\n<p>¡No!</p>\n<p>Muchas veces, se cree que demuestra interés o compromiso por la seguridad colocando señales de advertencia por todo el lugar de trabajo:</p>\n<ul><li>“No remueva los protectores de las máquinas”</li><li>“La seguridad es primero”</li><li>“Utilice el EPP”</li></ul>\n<ul><li>Ahora bien, las señales de advertencia no le protegen y no eliminan los peligros.</li><li>Una advertencia puede ser, como mucho, recordatorio de posibles peligros.</li><li>Si se utilizan como recordatorios, hay que cambiar las señales de vez en cuando y estar colocadas donde se puedan ver fácilmente.</li><li>Porque, si no, los trabajadores se pueden acostumbrar a ellas y dejan de verlas.</li></ul>\n<p>Higiene personal</p>\n<ul><li>Por último, la higiene personal también es muy importante como método de control de los peligros.</li><li>Se debe facilitar locales en los que los trabajadores puedan lavarse y/o ducharse todos los días al acabar el turno, sea cual fuere el trabajo que realizan.</li><li>Lavarse de vez en cuando las manos, comer y fumar alejado de la zona de trabajo ayuda a no ingerir productos contaminantes.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P17-M2-L7",
+     "tipo": "lectura",
+     "titulo": "Cómo elegir los métodos de control",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 17 (diapositivas 36 a 36), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>¿Cómo elegir los métodos de control?</h3>\n<ul><li>Ningún método de control puede proteger completamente de todos los peligros.</li><li>Cuando se eligen los métodos de control, es importante considerar en que forma se expondrán probablemente los trabajadores al peligro.</li><li>Con esta información, podrá decidir cual sea la mejor protección.</li></ul>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}
