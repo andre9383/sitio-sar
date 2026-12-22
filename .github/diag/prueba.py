@@ -42,5 +42,17 @@ def probar(nombre, texto):
     print("LOG:", "\n".join(l for l in sh("logcat", "-d").stdout.splitlines() if re.search(r"Capacitor|chromium|AndroidRuntime", l))[-3500:], flush=True)
 print(sh("install", "-r", apk).stdout)
 print(sh("shell", "dumpsys", "package", "com.google.android.webview").stdout.count("versionName"), re.findall(r"versionName=\S+", sh("shell", "dumpsys", "package", "com.google.android.webview").stdout))
-casos = [("completa", "https://www.institutosar.edu.co"), ("vacia", None), ("http", "http://www.institutosar.edu.co"), ("interna", "https://www.institutosar.edu.co/inicio/")]
-for c in casos: probar(*c)
+sh("shell", "pm", "clear", P)
+print("=== abrir sin escribir nada", flush=True)
+sh("shell", "monkey", "-p", P, "-c", "android.intent.category.LAUNCHER", "1")
+for _ in range(20):
+    time.sleep(4); x = dump()
+    if "Bienvenido" in x or "Probar y guardar" in x: break
+print("PANTALLA:", textos(x)); foto("nueva-inicio")
+if "Bienvenido" in x:
+    campos = [n for n in re.findall(r"<node[^>]*>", x) if "android.widget.EditText" in n]
+    for n, v in zip(campos, ["prueba.inexistente", "no-es-una-clave"]):
+        a = list(map(int, re.findall(r"\d+", re.search(r'bounds="([^"]+)"', n)[1])))
+        sh("shell", "input", "tap", str((a[0]+a[2])//2), str((a[1]+a[3])//2)); time.sleep(2)
+        sh("shell", "input", "text", v); sh("shell", "input", "keyevent", "111"); time.sleep(2)
+    sh("shell", "input", "keyevent", "66"); time.sleep(4); foto("nueva-ingreso"); print("INGRESO:", textos(dump()))
