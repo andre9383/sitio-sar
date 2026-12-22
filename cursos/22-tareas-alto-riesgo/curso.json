@@ -1,0 +1,448 @@
+{
+ "slug": "gestion-de-tareas-de-alto-riesgo",
+ "titulo": "Gestión de tareas de alto riesgo",
+ "area": "Tareas de alto riesgo y operación segura",
+ "nivel": "Intermedio",
+ "horas": "",
+ "codigo_curso": "",
+ "programa": "SEGURIDAD Y SALUD EN EL TRABAJO",
+ "resumen": "Reconoce las tareas de alto riesgo, aplica las reglas vigentes para cada una y gestiona sus peligros con análisis, permisos y controles.",
+ "aprenderas": [
+  "Reconocer las tareas de alto riesgo y las normas colombianas que las regulan",
+  "Distinguir las medidas de prevención y de protección en trabajo en alturas",
+  "Clasificar un espacio confinado por tipo y grado de peligro",
+  "Aplicar en orden los pasos de bloqueo y etiquetado",
+  "Leer etiquetas y Fichas de Datos de Seguridad",
+  "Preparar un análisis de peligros y un permiso de trabajo"
+ ],
+ "portada": "{{ASSETS}}confinamiento.jpg",
+ "fuentes": {
+  "F01": {
+   "corto": "Res. 4272 de 2021",
+   "titulo": "Requisitos mínimos de seguridad para el desarrollo de trabajo en alturas. Ministerio del Trabajo",
+   "url": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/8_RESOLUCIONES/RESOLUCIONES%202021/MT%20Resoluci%C3%B3n%204272%20de%202021%20(Desarrollo%20de%20trabajo%20en%20alturas).pdf"
+  },
+  "F02": {
+   "corto": "Res. 0491 de 2020",
+   "titulo": "Requisitos mínimos de seguridad para trabajos en espacios confinados. Ministerio del Trabajo",
+   "url": "https://www.ins.gov.co/Normatividad/Resoluciones/RESOLUCI%C3%93N%20491%20DE%202020.pdf"
+  },
+  "F03": {
+   "corto": "Res. 2605 de 2020",
+   "titulo": "Corrige yerros de la Resolución 0491 de 2020. Ministerio del Trabajo",
+   "url": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/8_RESOLUCIONES/RESOLUCIONES%202020/MT%20Resoluci%C3%B3n%202605%20de%202020%20(Yerros%20mecanogr%C3%A1ficos).pdf"
+  },
+  "F04": {
+   "corto": "Dec. 1072 de 2015",
+   "titulo": "Decreto Único Reglamentario del Sector Trabajo",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=72173"
+  },
+  "F05": {
+   "corto": "Dec. 1496 de 2018",
+   "titulo": "Adopta el Sistema Globalmente Armonizado de Clasificación y Etiquetado de Productos Químicos",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=87910"
+  },
+  "F06": {
+   "corto": "Ley 55 de 1993",
+   "titulo": "Aprueba el Convenio 170 de la OIT sobre seguridad en la utilización de los productos químicos en el trabajo",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=37687"
+  },
+  "F07": {
+   "corto": "Res. 2400 de 1979",
+   "titulo": "Disposiciones sobre vivienda, higiene y seguridad en los establecimientos de trabajo",
+   "url": "https://minvivienda.gov.co/sites/default/files/normativa/2400%20-%201979.pdf"
+  },
+  "F08": {
+   "corto": "OSHA 1910.147",
+   "titulo": "The control of hazardous energy (lockout/tagout). Norma de Estados Unidos, referencia técnica no obligatoria en Colombia",
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147"
+  }
+ },
+ "conservar": {
+  "M03-L02": [
+   "Pasos propuestos para el ATS"
+  ]
+ },
+ "reemplazos": {
+  "M03-L04": [
+   [
+    "La norma de alturas sí exige",
+    "La norma de alturas exige"
+   ]
+  ],
+  "M02-L03": [
+   [
+    "podrás reconocer las operaciones que se consideran trabajo en caliente y aplicar las reglas básicas",
+    "podrás aplicar las reglas básicas"
+   ],
+   [
+    "Algunos de sus artículos pueden haber sido modificados; revisa su vigencia antes de publicar. [SIN FUENTE]",
+    "Algunos de sus artículos pueden haber sido modificados: confirma su vigencia antes de aplicarlos."
+   ]
+  ],
+  "M02-L05": [
+   [
+    "El curso original invitaba a pensar en el autocuidado frente a los químicos. Revisa",
+    "Piensa en tu autocuidado frente a los químicos. Revisa"
+   ]
+  ]
+ },
+ "fotos": {
+  "M02-L01": {
+   "archivo": "pared.jpg",
+   "alt": "Trabajador que pinta una pared de pie sobre el techo de una camioneta"
+  },
+  "M02-L02": {
+   "archivo": "ventilacion.jpg",
+   "alt": "Trabajador que ventila un pozo con un ventilador y una manguera amarilla"
+  },
+  "M02-L03": {
+   "archivo": "soldadura.jpg",
+   "alt": "Trabajo de soldadura"
+  },
+  "M02-L04": {
+   "archivo": "guarda.jpg",
+   "alt": "Equipo encerrado con una reja de protección amarilla"
+  },
+  "M02-L05": {
+   "archivo": "epp.jpg",
+   "alt": "Dos trabajadores con delantal, guantes, botas y gafas de protección"
+  }
+ },
+ "evaluaciones": [
+  {
+   "modulo": "M01",
+   "clave": "M01-EV",
+   "titulo": "Comprueba lo aprendido: conceptos básicos",
+   "minutos": 5,
+   "texto": "Cuatro preguntas sobre el módulo 1. Puedes repetirla las veces que necesites.",
+   "nota_minima": 75,
+   "intentos": 0,
+   "final": false,
+   "preguntas": [
+    {
+     "pregunta": "¿Cómo define el Decreto 1072 el riesgo?",
+     "opciones": [
+      "La fuente o situación con potencial de causar daño",
+      "La combinación de la probabilidad de un evento peligroso y la severidad del daño",
+      "Cualquier accidente que ya ocurrió",
+      "El juicio sobre si algo es tolerable"
+     ],
+     "correcta": 1,
+     "explicacion": "Decreto 1072 de 2015, p. 87: combina probabilidad y severidad. La fuente con potencial de daño es el peligro."
+    },
+    {
+     "pregunta": "Una tarea se hace muy pocas veces y la organización la define como no rutinaria por eso. ¿Es correcto?",
+     "opciones": [
+      "No, toda tarea de la empresa es rutinaria",
+      "No, solo son no rutinarias las emergencias",
+      "Sí, la baja frecuencia de ejecución permite definirla así",
+      "Solo si la hace un contratista"
+     ],
+     "correcta": 2,
+     "explicacion": "Decreto 1072 de 2015, p. 86: una actividad puede definirse como no rutinaria por su baja frecuencia de ejecución."
+    },
+    {
+     "pregunta": "¿Con qué frecuencia mínima se actualiza la identificación de peligros?",
+     "opciones": [
+      "Cada año",
+      "Cada tres años",
+      "Cada cinco años",
+      "Solo cuando hay un accidente mortal"
+     ],
+     "correcta": 0,
+     "explicacion": "Decreto 1072 de 2015, p. 92: como mínimo cada año, y también tras un accidente mortal, un evento catastrófico o cambios en procesos, instalaciones o equipos."
+    },
+    {
+     "pregunta": "¿Qué tipo de control es un permiso de trabajo?",
+     "opciones": [
+      "De ingeniería",
+      "De sustitución",
+      "De eliminación",
+      "Administrativo"
+     ],
+     "correcta": 3,
+     "explicacion": "Decreto 1072 de 2015, p. 96: los permisos de trabajo están entre los controles administrativos."
+    }
+   ]
+  },
+  {
+   "modulo": "M02",
+   "clave": "M02-EV",
+   "titulo": "Comprueba lo aprendido: las tareas de alto riesgo",
+   "minutos": 8,
+   "texto": "Seis preguntas sobre el módulo 2. Puedes repetirla las veces que necesites.",
+   "nota_minima": 70,
+   "intentos": 0,
+   "final": false,
+   "preguntas": [
+    {
+     "pregunta": "¿Qué medida de protección contra caídas es pasiva?",
+     "opciones": [
+      "El arnés de cuerpo completo",
+      "El conector",
+      "La red de seguridad",
+      "El punto de anclaje"
+     ],
+     "correcta": 2,
+     "explicacion": "Resolución 4272 de 2021, pp. 3 y 7: las pasivas capturan al trabajador sin que él intervenga, como las redes. Las otras son activas."
+    },
+    {
+     "pregunta": "Un silo tiene una pequeña abertura de entrada y salida. ¿De qué tipo es ese espacio confinado?",
+     "opciones": [
+      "Tipo 1",
+      "Tipo 2",
+      "Grado C",
+      "No es un espacio confinado"
+     ],
+     "correcta": 1,
+     "explicacion": "Resolución 0491 de 2020, p. 3: el tipo 2 es cerrado, con una pequeña abertura; el silo es uno de sus ejemplos."
+    },
+    {
+     "pregunta": "La medición indica 18 % de oxígeno. ¿Qué significa?",
+     "opciones": [
+      "Es aire respirable",
+      "La atmósfera está enriquecida de oxígeno",
+      "La atmósfera es inerte",
+      "La atmósfera es deficiente de oxígeno"
+     ],
+     "correcta": 3,
+     "explicacion": "Resolución 0491 de 2020, p. 4: por debajo de 19,5 % la atmósfera es deficiente de oxígeno."
+    },
+    {
+     "pregunta": "¿Con qué se enciende un soplete?",
+     "opciones": [
+      "Con un encendedor de fricción",
+      "Con fósforos",
+      "Con otro soplete encendido",
+      "Con un cigarrillo"
+     ],
+     "correcta": 0,
+     "explicacion": "Resolución 2400 de 1979, p. 115: no se usan fósforos, sino un encendedor de fricción."
+    },
+    {
+     "pregunta": "¿Qué diferencia hay entre una tarjeta y un candado de bloqueo?",
+     "opciones": [
+      "Ninguna, son equivalentes",
+      "La tarjeta solo advierte; no da la restricción física del candado",
+      "La tarjeta es más segura porque tiene texto",
+      "El candado solo se usa en equipos eléctricos"
+     ],
+     "correcta": 1,
+     "explicacion": "OSHA 1910.147: las tarjetas son dispositivos de advertencia y no dan la restricción física de un candado."
+    },
+    {
+     "pregunta": "Vas a pasar un producto químico a otro recipiente. ¿Qué exige la norma?",
+     "opciones": [
+      "Nada, si es para uso interno",
+      "Escribir solo la fecha",
+      "Etiquetarlo igual que el envase original",
+      "Usar un envase de alimentos limpio"
+     ],
+     "correcta": 2,
+     "explicacion": "Decreto 1496 de 2018, p. 3: el recipiente de destino se etiqueta como el original, y se prohíben envases con etiquetado de alimentos."
+    }
+   ]
+  },
+  {
+   "modulo": "M03",
+   "clave": "M03-EV",
+   "titulo": "Comprueba lo aprendido: gestión de las tareas",
+   "minutos": 5,
+   "texto": "Cuatro preguntas sobre el módulo 3. Puedes repetirla las veces que necesites.",
+   "nota_minima": 75,
+   "intentos": 0,
+   "final": false,
+   "preguntas": [
+    {
+     "pregunta": "Se encierra una máquina para aislar su peligro. ¿Qué tipo de control es?",
+     "opciones": [
+      "Sustitución",
+      "Administrativo",
+      "Elemento de protección personal",
+      "Control de ingeniería"
+     ],
+     "correcta": 3,
+     "explicacion": "Decreto 1072 de 2015, p. 96: encerrar o aislar un proceso es un control de ingeniería."
+    },
+    {
+     "pregunta": "¿Cómo se usan los elementos de protección personal según el Decreto 1072?",
+     "opciones": [
+      "Como primera medida",
+      "Como complemento de las demás medidas, nunca de forma aislada",
+      "Solo cuando los pide el trabajador",
+      "En reemplazo de los controles de ingeniería"
+     ],
+     "correcta": 1,
+     "explicacion": "Decreto 1072 de 2015, p. 96: complementan las otras medidas y no se usan de forma aislada."
+    },
+    {
+     "pregunta": "¿Quién revisa y firma en cada ocasión el permiso de trabajo en alturas?",
+     "opciones": [
+      "El coordinador de trabajo en alturas",
+      "El gerente de la empresa",
+      "La ARL",
+      "El Ministerio del Trabajo"
+     ],
+     "correcta": 0,
+     "explicacion": "Resolución 4272 de 2021, p. 6: lo diligencian los trabajadores o el empleador, y el coordinador lo revisa y firma."
+    },
+    {
+     "pregunta": "¿Cada cuánto se actualiza la formación en espacios confinados?",
+     "opciones": [
+      "Cada seis meses",
+      "Cada año",
+      "Cada tres años, o si cambian el cargo, la actividad o la tecnología",
+      "Nunca, es permanente"
+     ],
+     "correcta": 2,
+     "explicacion": "Resolución 0491 de 2020, p. 17: cada tres años, o cuando hay esos cambios."
+    }
+   ]
+  },
+  {
+   "modulo": "M03",
+   "clave": "FINAL",
+   "titulo": "Evaluación final",
+   "minutos": 20,
+   "texto": "Doce preguntas sobre todo el curso. Necesitas 80 % para aprobar. Al completar el curso, el instituto revisa y aprueba tu certificado.",
+   "nota_minima": 80,
+   "intentos": 3,
+   "final": true,
+   "preguntas": [
+    {
+     "pregunta": "Según la norma vigente, ¿desde cuándo una tarea es trabajo en alturas?",
+     "opciones": [
+      "Cuando hay riesgo de caída mayor a 1,0 m",
+      "Cuando hay riesgo de caída mayor a 1,5 m",
+      "Cuando hay riesgo de caída mayor a 2,0 m",
+      "Cuando se usa una escalera, sin importar la altura"
+     ],
+     "correcta": 2,
+     "explicacion": "Resolución 4272 de 2021, p. 3: riesgo de caída mayor a 2,0 metros."
+    },
+    {
+     "pregunta": "¿Qué norma regula hoy el trabajo en alturas en Colombia?",
+     "opciones": [
+      "Resolución 4272 de 2021",
+      "Resolución 1409 de 2012",
+      "Resolución 1903 de 2013",
+      "Resolución 2400 de 1979"
+     ],
+     "correcta": 0,
+     "explicacion": "Resolución 4272 de 2021, p. 17: derogó, entre otras, las Resoluciones 1409 de 2012 y 1903 de 2013."
+    },
+    {
+     "pregunta": "¿Cuál es la Máxima Fuerza de Detención que puede soportar el trabajador sin lesionarse?",
+     "opciones": [
+      "900 libras",
+      "1.200 libras",
+      "5.000 libras",
+      "1.800 libras"
+     ],
+     "correcta": 3,
+     "explicacion": "Resolución 4272 de 2021, p. 2: 1.800 libras (8 kN)."
+    },
+    {
+     "pregunta": "¿Cuándo se inspeccionan los equipos de protección contra caídas?",
+     "opciones": [
+      "Una vez al mes",
+      "Antes de cada uso",
+      "Una vez al año",
+      "Después de una caída"
+     ],
+     "correcta": 1,
+     "explicacion": "Resolución 4272 de 2021, p. 8: el trabajador los inspecciona antes de cada uso."
+    },
+    {
+     "pregunta": "¿Cuál de estas condiciones hace parte de la definición de espacio confinado?",
+     "opciones": [
+      "Está bajo tierra",
+      "Siempre contiene gases tóxicos",
+      "Está al aire libre",
+      "No está diseñado para ocupación continua"
+     ],
+     "correcta": 3,
+     "explicacion": "Resolución 0491 de 2020, p. 3: no está diseñado para ocupación continua, tiene entrada y salida restringidas, y el cuerpo puede entrar."
+    },
+    {
+     "pregunta": "Un tanque contiene una atmósfera explosiva. ¿Qué grado de peligro tiene?",
+     "opciones": [
+      "Grado A",
+      "Grado B",
+      "Grado C",
+      "No se clasifica"
+     ],
+     "correcta": 0,
+     "explicacion": "Resolución 0491 de 2020, p. 3: el grado A tiene peligros inminentes para la vida, como una atmósfera combustible o explosiva."
+    },
+    {
+     "pregunta": "Antes de entrar a un espacio confinado, ¿qué exige la norma sobre la atmósfera?",
+     "opciones": [
+      "Ventilar cinco minutos, sin medir",
+      "Entrar rápido y medir adentro",
+      "Analizar el oxígeno y los gases combustibles",
+      "Preguntar a quien entró la última vez"
+     ],
+     "correcta": 2,
+     "explicacion": "Resolución 0491 de 2020, p. 12: el análisis se hace antes de entrar."
+    },
+    {
+     "pregunta": "Un tambor contuvo un líquido combustible y hay que cortarlo. ¿Qué se hace primero?",
+     "opciones": [
+      "Cortarlo al aire libre",
+      "Limpiarlo, purificarlo y vaciarlo por completo",
+      "Llenarlo con oxígeno",
+      "Taparlo bien"
+     ],
+     "correcta": 1,
+     "explicacion": "Resolución 2400 de 1979, p. 116: esos recipientes se limpian, purifican y vacían antes de soldarlos o cortarlos."
+    },
+    {
+     "pregunta": "Ya apagaste, aislaste y pusiste candado a una máquina. ¿Qué sigue antes de trabajar?",
+     "opciones": [
+      "Empezar de inmediato",
+      "Retirar el candado para probar",
+      "Liberar la energía almacenada y verificar el aislamiento",
+      "Avisar al proveedor de la máquina"
+     ],
+     "correcta": 2,
+     "explicacion": "OSHA 1910.147: después de bloquear se libera la energía residual y se verifica el aislamiento."
+    },
+    {
+     "pregunta": "Un trabajador cree, con motivos razonables, que un químico presenta un riesgo grave e inminente. ¿Qué puede hacer?",
+     "opciones": [
+      "Apartarse del peligro y avisar sin demora a su supervisor",
+      "Seguir hasta terminar el turno",
+      "Apartarse sin avisar a nadie",
+      "Esperar la visita de la ARL"
+     ],
+     "correcta": 0,
+     "explicacion": "Ley 55 de 1993, p. 5: tiene derecho a apartarse y debe avisar sin demora."
+    },
+    {
+     "pregunta": "¿Cuál es el primer control que se debe considerar según el Decreto 1072?",
+     "opciones": [
+      "Elementos de protección personal",
+      "Controles administrativos",
+      "Controles de ingeniería",
+      "Eliminación del peligro"
+     ],
+     "correcta": 3,
+     "explicacion": "Decreto 1072 de 2015, p. 95: el orden empieza por eliminar el peligro."
+    },
+    {
+     "pregunta": "Cambia el turno durante un trabajo en alturas con permiso. ¿Qué corresponde?",
+     "opciones": [
+      "Seguir con el mismo permiso sin cambios",
+      "Revalidar el permiso según el procedimiento de la empresa",
+      "Trabajar sin permiso hasta el día siguiente",
+      "Pedir un permiso al Ministerio"
+     ],
+     "correcta": 1,
+     "explicacion": "Resolución 4272 de 2021, p. 6: el procedimiento debe prever cómo revalidar el permiso cuando cambia el turno, entre otros casos."
+    }
+   ]
+  }
+ ]
+}

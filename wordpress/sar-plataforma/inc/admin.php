@@ -17,6 +17,7 @@ add_action( 'admin_menu', function () {
 	add_submenu_page( 'sar-campus', 'Talleres por revisar', 'Talleres por revisar', SARP_CAP, 'sar-talleres', 'sarp_p_talleres' );
 	add_submenu_page( 'sar-campus', 'Certificados', 'Certificados', SARP_CAP, 'sar-certificados', 'sarp_p_certificados' );
 	add_submenu_page( 'sar-campus', 'Carga masiva de certificados', 'Carga masiva (Excel)', SARP_CAP, 'sar-carga', 'sarp_p_carga' );
+	add_submenu_page( 'sar-campus', 'Importar cursos', 'Importar cursos', SARP_CAP, 'sar-importar', 'sarp_p_importar' );
 	add_submenu_page( 'sar-campus', 'Resoluciones MinTrabajo', 'Resoluciones', 'manage_options', 'sar-resoluciones', 'sarp_p_resoluciones' );
 	add_submenu_page( 'sar-campus', 'Ajustes del campus', 'Ajustes', 'manage_options', 'sar-ajustes', 'sarp_p_ajustes' );
 }, 9 );

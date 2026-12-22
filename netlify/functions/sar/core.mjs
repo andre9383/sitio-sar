@@ -3,8 +3,10 @@
    sirve para revisar flujos y detectar errores antes de instalar el plugin en el hosting WordPress. */
 import crypto from "node:crypto";
 import semilla from "./semilla.mjs";
+import tareasAltoRiesgo from "./cursos/gestion-de-tareas-de-alto-riesgo.mjs";
 import { aplicarRadicado, deptoCodigo, municipioCodigo, RESOLUCIONES, normalRes, errorRes, datosRadicados, resolucionPorTexto } from "./radicados.mjs";
 
+const cursosListos = [tareasAltoRiesgo];
 const VERSION = 5;
 const AJUSTES = {
   inst: "Ingeniería & Servicios SAR", pref: "SAR", mintrabajo: "-08SE20252200000000-11365", ciudad: "Yopal Casanare",
@@ -525,8 +527,23 @@ const admin = {
   async restablecer(s, d, ctx) { ctx.reemplazo = estadoInicial(); return { ok: true }; }
 };
 
+/* ---------- cursos listos (mismo archivo que importa el plugin de WordPress) ---------- */
+// Llena una sola vez la ficha vacía del catálogo; no toca cursos que ya tengan lecciones.
+export function cargarCursosListos(s) {
+  s.cursosListos = s.cursosListos || [];
+  let cambio = false;
+  for (const d of cursosListos.filter(d => !s.cursosListos.includes(d.slug))) {
+    s.cursosListos.push(d.slug); cambio = true;
+    const x = s.cursos.find(c => c.titulo === d.titulo);
+    if (!x || lecciones(x).length) continue;
+    const c = validarCurso(JSON.parse(JSON.stringify(d).replaceAll("{{ASSETS}}", "/campus-virtual/cursos/")), s);
+    Object.assign(x, c, { publicado: x.publicado, inscripcion: x.inscripcion, horas: x.horas || c.horas, codigo_curso: x.codigo_curso || c.codigo_curso, programa: x.programa || c.programa });
+  }
+  return cambio;
+}
+
 /* ---------- punto de entrada ---------- */
-export async function manejar({ accion, datos = {}, token = "" }, store) {
+export async function manejar({ accion, datos = {}, token = "" }, store, { cargarCursos = false } = {}) {
   let s = await store.get("estado");
   if (!s || s.v !== VERSION) { s = estadoInicial(); await store.set("estado", s); }
   if (!Array.isArray(s.resoluciones)) s.resoluciones = structuredClone(RESOLUCIONES); // datos guardados antes de las resoluciones editables
@@ -534,6 +551,10 @@ export async function manejar({ accion, datos = {}, token = "" }, store) {
   if (!s.certAuto) {
     for (const m of s.matriculas.filter(m => m.estado === "activa")) if (!s.certificados.some(k => k.uid === m.uid && k.curso_id === m.curso)) certDeInscripcion(s, m.uid, m.curso, m.empresa);
     s.certAuto = 1; await store.set("estado", s);
+  }
+  if (cargarCursos) {
+    const antes = structuredClone(s);
+    if (cargarCursosListos(s)) { await store.set("respaldo-antes-de-cursos-" + Date.now(), antes); await store.set("estado", s); }
   }
   const ctx = { token, guardar: false, reemplazo: null };
   try {

@@ -293,6 +293,22 @@ function sarp_mb_leccion( $post ) {
 	echo '<p class="description">Escriba en el editor las instrucciones del taller. El estudiante responde con texto y/o un archivo, y el instructor lo califica en <b>Campus SAR › Talleres por revisar</b>.</p></div>';
 }
 
+/** Valida las preguntas de una evaluación (texto, 2 a 8 opciones y respuesta correcta dentro del rango). Máximo 100. */
+function sarp_limpiar_preguntas( $raw ) {
+	$clean = array();
+	foreach ( is_array( $raw ) ? $raw : array() as $q ) {
+		$p    = sarp_txt( $q['pregunta'] ?? '', 500 );
+		$opts = array_values( array_filter( array_map( function ( $o ) {
+			return sarp_txt( $o, 300 );
+		}, is_array( $q['opciones'] ?? null ) ? array_slice( $q['opciones'], 0, 8 ) : array() ), 'strlen' ) );
+		$ok = (int) ( $q['correcta'] ?? -1 );
+		if ( $p && count( $opts ) >= 2 && $ok >= 0 && $ok < count( $opts ) ) {
+			$clean[] = array( 'pregunta' => $p, 'opciones' => $opts, 'correcta' => $ok, 'explicacion' => sarp_txt( $q['explicacion'] ?? '', 500 ) );
+		}
+	}
+	return array_slice( $clean, 0, 100 );
+}
+
 add_action( 'save_post_sar_leccion', function ( $id ) {
 	if ( ! isset( $_POST['sarp_leccion_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['sarp_leccion_nonce'] ), 'sarp_leccion_' . $id ) ) {
 		return;
@@ -320,20 +336,9 @@ add_action( 'save_post_sar_leccion', function ( $id ) {
 	update_post_meta( $id, '_sar_intentos', min( 50, absint( $in['intentos'] ?? 0 ) ) );
 	update_post_meta( $id, '_sar_final', ! empty( $in['final'] ) ? 1 : 0 );
 	update_post_meta( $id, '_sar_archivo', ! empty( $in['archivo'] ) ? 1 : 0 );
-	// Preguntas: se valida cada una (texto, 2 a 8 opciones, respuesta correcta dentro del rango).
 	$raw   = json_decode( (string) ( $in['preguntas'] ?? '[]' ), true );
-	$clean = array();
-	foreach ( is_array( $raw ) ? $raw : array() as $q ) {
-		$p    = sarp_txt( $q['pregunta'] ?? '', 500 );
-		$opts = array_values( array_filter( array_map( function ( $o ) {
-			return sarp_txt( $o, 300 );
-		}, is_array( $q['opciones'] ?? null ) ? array_slice( $q['opciones'], 0, 8 ) : array() ), 'strlen' ) );
-		$ok = (int) ( $q['correcta'] ?? -1 );
-		if ( $p && count( $opts ) >= 2 && $ok >= 0 && $ok < count( $opts ) ) {
-			$clean[] = array( 'pregunta' => $p, 'opciones' => $opts, 'correcta' => $ok, 'explicacion' => sarp_txt( $q['explicacion'] ?? '', 500 ) );
-		}
-	}
-	update_post_meta( $id, '_sar_preguntas', wp_slash( wp_json_encode( array_slice( $clean, 0, 100 ), JSON_UNESCAPED_UNICODE ) ) );
+	$clean = sarp_limpiar_preguntas( $raw );
+	update_post_meta( $id, '_sar_preguntas', wp_slash( wp_json_encode( $clean, JSON_UNESCAPED_UNICODE ) ) );
 } );
 
 /* Columnas del listado de lecciones. */
