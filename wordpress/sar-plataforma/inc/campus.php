@@ -179,6 +179,9 @@ function sarp_campus() {
 		} else {
 			sarp_v_inicio();
 		}
+		if ( $curso || $leccion ) {
+			sarp_ia_montar( $curso, $leccion );
+		}
 	}
 	echo '</div>';
 	return ob_get_clean();

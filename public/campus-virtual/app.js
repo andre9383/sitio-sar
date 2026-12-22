@@ -33,7 +33,7 @@
     if (!r.ok || !j) throw new Error((j && j.error) || "El servidor respondió " + r.status);
     return j;
   }
-  function cerrarSesionLocal() { token = ""; YO = null; ADM = null; localStorage.removeItem("sar_token"); sessionStorage.removeItem("sar_token"); }
+  function cerrarSesionLocal() { window.SARAsistente.olvidar(); token = ""; YO = null; ADM = null; localStorage.removeItem("sar_token"); sessionStorage.removeItem("sar_token"); }
   async function cargarYo() { YO = await api("yo"); return YO; }
   const ir = h => { if (location.hash === h) render(); else location.hash = h; };
   function toast(m, t = "ok") { const e = document.getElementById("toast"); e.textContent = m; e.className = "toast is-" + t + " is-on"; clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("is-on"), 4200); }
@@ -227,6 +227,14 @@
         ${!c.modulos.length ? "<p>Este curso aún no tiene lecciones publicadas.</p>" : ""}
       </div><aside class="sarc-card sarc-lateral sarc-anim"><h2 class="sarc-h3">Acerca del curso</h2><div class="sarc-contenido">${c.descripcion || `<p>${esc(c.resumen || "")}</p>`}</div>
         <dl class="sarc-datos">${c.horas ? `<dt>Intensidad</dt><dd>${esc(c.horas)} horas</dd>` : ""}<dt>Lecciones</dt><dd>${ls.length}</dd><dt>Certificado</dt><dd>Al completar el curso y ser aprobado por el Instituto SAR</dd></dl></aside></div>`);
+    ponerAsistente(c);
+  }
+
+  // Chat de ayuda (asistente.js, el mismo del plugin). No aparece en las evaluaciones ni sin clave configurada.
+  function ponerAsistente(c, l) {
+    if (!YO.ajustes.asistente || !c.modulos.length || (l && l.tipo === "evaluacion")) return;
+    window.SARAsistente.montar($app, { titulo: c.titulo, clave: YO.usuario.id + "_" + c.id, leccion: !!l,
+      enviar: (pregunta, historial) => api("asistente", { curso: c.id, leccion: l ? l.id : "", pregunta, historial }) });
   }
 
   function videoHtml(url) {
@@ -258,6 +266,7 @@
       ${l.tipo === "evaluacion" ? evaluacionHtml(l, pl, m2, resultado) : ""}${l.tipo === "taller" ? tallerHtml(l, pl, m2) : ""}
       <nav class="sarc-pasos">${prev ? `<a class="sarc-btn sarc-btn--suave" href="#/leccion/${c.id}/${prev.id}">← Anterior</a>` : "<span></span>"}
       ${next ? `<a class="sarc-btn sarc-btn--primario" href="#/leccion/${c.id}/${next.id}">Siguiente: ${esc(next.titulo)} →</a>` : `<a class="sarc-btn sarc-btn--primario" href="#/curso/${c.id}">Volver al curso</a>`}</nav></article></div>`);
+    ponerAsistente(c, l);
     const fq = document.getElementById("f-quiz");
     if (fq) {
       fq.addEventListener("change", e => { if (e.target.type === "radio") e.target.closest("fieldset").querySelectorAll(".sarc-opcion").forEach(x => x.classList.toggle("is-elegida", x.contains(e.target))); });

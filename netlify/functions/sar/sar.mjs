@@ -22,7 +22,7 @@ export default async (req, context) => {
     try { pedido = await req.json(); } catch { return new Response(JSON.stringify({ error: "JSON inválido" }), { status: 400, headers: cab }); }
   } else return new Response(null, { status: 405, headers: cab });
   const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  const r = await manejar({ accion: String(pedido.accion || ""), datos: pedido.datos || {}, token }, almacen, { cargarCursos: vistaPrevia || entorno === "production" });
+  const r = await manejar({ accion: String(pedido.accion || ""), datos: pedido.datos || {}, token }, almacen, { cargarCursos: vistaPrevia || entorno === "production", ip: context?.ip || "" });
   return new Response(JSON.stringify(r.body), { status: r.status, headers: cab });
 };
 

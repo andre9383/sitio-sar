@@ -1,0 +1,47 @@
+/* Asistente del curso: botón flotante y ventana de chat. Usa los colores del campus (.sarc). */
+.sar-ia{position:fixed; right:22px; bottom:22px; z-index:9990; font-size:1rem; line-height:1.5}
+.sar-ia [hidden]{display:none!important}
+.sar-ia button{font:inherit; cursor:pointer}
+.sar-ia button:focus-visible,.sar-ia textarea:focus-visible,.sar-ia__log:focus-visible{outline:3px solid var(--sarc-claro); outline-offset:2px}
+.sar-ia__abrir{display:inline-flex; align-items:center; gap:.55em; padding:.9em 1.25em; border:0; border-radius:999px; background:var(--sarc-verde); color:#fff; font:700 1rem/1 "Barlow",sans-serif!important; box-shadow:0 14px 30px -10px rgba(5,79,72,.65); transition:transform .2s, background .2s}
+.sar-ia__abrir:hover{background:#007a2f; transform:translateY(-2px)}
+.sar-ia__abrir svg{width:22px; height:22px}
+.sar-ia__panel{display:flex; flex-direction:column; width:min(390px,calc(100vw - 32px)); height:min(580px,calc(100vh - 44px)); height:min(580px,calc(100dvh - 44px)); background:#fff; border:1px solid var(--sarc-linea); border-radius:var(--sarc-radio); box-shadow:0 30px 70px -24px rgba(5,79,72,.55); overflow:hidden; animation:sarc-sube .28s ease both}
+.sar-ia__cab{display:flex; align-items:center; gap:10px; padding:14px 12px 14px 18px; background:var(--sarc-profundo); color:#fff}
+.sar-ia__cab div{flex:1; min-width:0}
+.sar-ia__cab b{display:block; font:700 1.08rem/1.2 "Barlow",sans-serif}
+.sar-ia__cab small{display:block; font-size:.82rem; opacity:.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sar-ia__cab button{min-width:40px; height:40px; padding:0 10px; border:0; border-radius:10px; background:transparent; color:#fff; font-size:.88rem; font-weight:600}
+.sar-ia__cab button:hover{background:rgba(255,255,255,.16)}
+.sar-ia__cab .sar-ia__cerrar{font-size:1.5rem; line-height:1}
+.sar-ia__log{flex:1; overflow-y:auto; overscroll-behavior:contain; padding:16px; display:flex; flex-direction:column; gap:10px; background:var(--sarc-fondo)}
+.sar-ia__m{max-width:88%; padding:10px 14px; border-radius:16px; font-size:.95rem; overflow-wrap:anywhere; animation:sarc-sube .25s ease both}
+.sar-ia__m p{margin:0 0 .5em}
+.sar-ia__m ul{margin:.2em 0 .5em; padding-left:1.15em; list-style:disc}
+.sar-ia__m > :last-child{margin-bottom:0}
+.sar-ia__m--yo{align-self:flex-end; background:var(--sarc-verde); color:#fff; border-bottom-right-radius:5px; white-space:pre-wrap}
+.sar-ia__m--ia{align-self:flex-start; background:#fff; border:1px solid var(--sarc-linea); border-bottom-left-radius:5px}
+.sar-ia__m--error{background:#fdf0ef; border-color:#f2c4c0; color:var(--sarc-error)}
+.sar-ia__fuentes{margin-top:.6em; padding-top:.5em; border-top:1px solid var(--sarc-linea); font-size:.86rem}
+.sar-ia__fuentes a{display:block; padding:.25em 0; font-weight:600}
+.sar-ia__puntos{display:inline-flex; gap:5px; padding:4px 0}
+.sar-ia__puntos i{width:7px; height:7px; border-radius:50%; background:var(--sarc-verde); animation:sar-ia-punto 1s ease-in-out infinite alternate}
+.sar-ia__puntos i:nth-child(2){animation-delay:.2s}
+.sar-ia__puntos i:nth-child(3){animation-delay:.4s}
+@keyframes sar-ia-punto{from{opacity:.25}to{opacity:1}}
+.sar-ia__ideas{display:flex; flex-direction:column; align-items:flex-start; gap:8px}
+.sar-ia__ideas button{padding:.5em .95em; border:1.5px solid #b7d8c2; border-radius:999px; background:#fff; color:var(--sarc-profundo); font-size:.9rem; font-weight:600; text-align:left}
+.sar-ia__ideas button:hover{border-color:var(--sarc-verde)}
+.sar-ia__form{display:flex; gap:8px; align-items:flex-end; padding:12px 12px 6px; border-top:1px solid var(--sarc-linea)}
+.sar-ia__form textarea{flex:1; min-height:46px; max-height:120px; resize:none; padding:.65em .9em; border:1.5px solid #cfdad3; border-radius:14px; font:inherit; font-size:16px; color:var(--sarc-texto); background:#fff}
+.sar-ia__form button{height:46px; padding:0 1.1em; border:0; border-radius:14px; background:var(--sarc-verde); color:#fff; font-weight:700}
+.sar-ia__form button:disabled{opacity:.55; cursor:default}
+.sar-ia__nota{margin:0!important; padding:0 14px 10px; font-size:.78rem; line-height:1.35; color:var(--sarc-gris)}
+@media (max-width:640px){
+  .sar-ia{right:14px; bottom:14px}
+  .sar-ia.is-abierto{inset:auto 0 0 0}
+  .sar-ia__panel{width:100%; height:min(640px,88vh); height:min(640px,88dvh); border-radius:18px 18px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.sar-ia *{animation:none!important; transition:none!important}}
+@media print{.sar-ia{display:none}}
+.sar-ia .screen-reader-text{position:absolute!important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}

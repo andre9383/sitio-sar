@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import semilla from "./semilla.mjs";
 import paquetes from "./paquetes.mjs";
 import { aplicarRadicado, deptoCodigo, municipioCodigo, RESOLUCIONES, normalRes, errorRes, datosRadicados, resolucionPorTexto } from "./radicados.mjs";
+import { iaDisponible, iaResponder } from "./asistente.mjs";
 
 const VERSION = 5;
 const AJUSTES = {
@@ -337,7 +338,7 @@ const estudiante = {
     for (const [k, v] of Object.entries(s.progreso)) if (k.startsWith(u.id + ":")) prog[k.slice(u.id.length + 1)] = { ...v, archivo: v.archivo ? { nombre: v.archivo.nombre } : null };
     const certs = s.certificados.filter(k => k.uid === u.id || (u.documento && k.numero_documento === u.documento))
       .map(k => ({ id: k.id, estado: k.estado, codigo: k.estado === "aprobado" ? k.codigo : "", curso: k.curso, codigo_curso: k.codigo_curso, fecha_expedicion: k.fecha_expedicion, fecha_vencimiento: k.fecha_vencimiento, datos: k.estado === "aprobado" ? certPublico(k) : null }));
-    return { usuario: pubUsuario(u), matriculas: mats, cursos: cursos.map(c => u.rol === "admin" ? c : cursoEstudiante(c)), progreso: prog, certificados: certs, ajustes: { nota_minima: s.ajustes.nota_minima, max_archivo_mb: s.ajustes.max_archivo_mb } };
+    return { usuario: pubUsuario(u), matriculas: mats, cursos: cursos.map(c => u.rol === "admin" ? c : cursoEstudiante(c)), progreso: prog, certificados: certs, ajustes: { nota_minima: s.ajustes.nota_minima, max_archivo_mb: s.ajustes.max_archivo_mb, asistente: iaDisponible() } };
   },
   async salir(s, d, { token }) { delete s.sesiones[token]; return { ok: true, _guardar: true }; },
   async perfil(s, d, { u }) {
@@ -399,6 +400,16 @@ const estudiante = {
     s.progreso[k] = p; recalcular(s, m);
     return { ok: true, _guardar: true };
   }
+};
+// Asistente del curso (asistente.mjs). No guarda el estado: los contadores van en su propia clave del almacén.
+estudiante.asistente = async (s, d, ctx, store) => {
+  if (!iaDisponible()) throw new Err("El asistente no está disponible en este momento.", 503);
+  const c = s.cursos.find(x => x.id === d.curso), esAdmin = ctx.u.rol === "admin";
+  if (!c || (!esAdmin && !s.matriculas.some(x => x.uid === ctx.u.id && x.curso === c.id && x.estado !== "suspendida"))) throw new Err("No tiene acceso a este curso.", 403);
+  if (c.contenido_borrador && !esAdmin) throw new Err("El contenido de este curso está en preparación.", 403);
+  const r = await iaResponder({ curso: c, leccion: d.leccion, pregunta: d.pregunta, historial: d.historial, nombre: ctx.u.nombre, uid: ctx.u.id, ip: ctx.ip, store, ocultarRevision });
+  if (r.error) throw new Err(r.error, r.status);
+  return r;
 };
 function buscarLeccion(s, d, u) {
   const c = s.cursos.find(x => x.id === d.curso); if (!c) throw new Err("Curso no encontrado", 404);
@@ -578,7 +589,7 @@ const admin = {
 
 /* ---------- punto de entrada ---------- */
 // cargarCursos: solo en producción y en el almacén de vistas previas (ver sar.mjs). Antes de cargar se guarda un respaldo.
-export async function manejar({ accion, datos = {}, token = "" }, store, { cargarCursos = false } = {}) {
+export async function manejar({ accion, datos = {}, token = "" }, store, { cargarCursos = false, ip = "" } = {}) {
   let s = await store.get("estado");
   if (s && s.v !== VERSION) await store.set("respaldo-antes-de-version-" + VERSION + "-" + Date.now(), s);
   if (!s || s.v !== VERSION) { s = estadoInicial(); await store.set("estado", s); }
@@ -592,7 +603,7 @@ export async function manejar({ accion, datos = {}, token = "" }, store, { carga
     const antes = structuredClone(s);
     if (cargarPaquetes(s)) { await store.set("respaldo-antes-de-cursos-" + Date.now(), antes); await store.set("estado", s); }
   }
-  const ctx = { token, guardar: false, reemplazo: null };
+  const ctx = { token, ip, guardar: false, reemplazo: null };
   try {
     let fn = publicas[accion], res;
     if (!fn) {
