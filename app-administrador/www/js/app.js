@@ -5,6 +5,7 @@
   const $ = (s, el) => (el || document).querySelector(s);
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const EQUIPO = window.sarEscritorio ? "este computador" : "este teléfono";
   const pad = n => String(n).padStart(2, "0");
   const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
   const dmy = ymd => ymd ? ymd.slice(0, 10).split("-").reverse().join("/") : "—";
@@ -85,7 +86,7 @@
       <section class="bienvenida">
         <div class="bienvenida__marca"><img src="img/logo-sar.png" alt="Ingeniería & Servicios SAR"><span class="ceja">App del administrador</span></div>
         <h1 class="h1">${editar ? "Cambiar la plataforma" : "Conecte su plataforma"}</h1>
-        <p class="bienvenida__intro">Escriba la dirección (link) de la página web donde instaló la plataforma SAR. Se guarda en este teléfono y la puede cambiar cuando quiera en <b>Ajustes</b>.</p>
+        <p class="bienvenida__intro">Escriba la dirección (link) de la página web donde instaló la plataforma SAR. Se guarda en ${EQUIPO} y la puede cambiar cuando quiera en <b>Ajustes</b>.</p>
         <form class="tarjeta" id="f-url" novalidate>
           <label class="campo"><span>Dirección de la plataforma</span>
             <input id="url" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://www.institutosar.edu.co" value="${esc(actual)}" required></label>
@@ -127,7 +128,8 @@
           <label class="campo"><span>Contraseña</span><input name="clave" type="password" autocomplete="current-password" required></label>
           ${Api.esDemo ? '<p class="peq texto-gris">Modo demostración: use el usuario de prueba que le entregó el instituto.</p>' : ""}
           <button class="btn btn--primario btn--bloque" type="submit">Ingresar</button>
-          <p class="peq texto-gris" style="margin:12px 0 0">La contraseña no se guarda en el teléfono: la app recibe una llave de sesión segura que vence sola.</p>
+          <p class="peq texto-gris" style="margin:12px 0 0">La contraseña no se guarda en ${EQUIPO}: la app recibe una llave de sesión segura que vence sola.</p>
+          ${Api.esDemo ? "" : `<p class="peq" style="margin:10px 0 0;text-align:center"><a href="${esc(Api.url + "/wp-login.php?action=lostpassword")}">¿Olvidó su contraseña?</a> Se abre la página de la plataforma y le llega un enlace al correo registrado.</p>`}
         </form>
       </section>`, { sinBarra: true, nav: false });
     $("#f-ing").addEventListener("submit", async ev => {
@@ -149,6 +151,7 @@
     const u = Api.usuario || {};
     const v = pantalla(`
       <section class="saludo"><span class="ceja">Panel del administrador</span><h1 class="h1">Hola, ${esc((u.nombre || "").split(" ")[0] || "administrador")}</h1><p>¿Qué desea hacer hoy?</p></section>
+      <div id="aviso-correo"></div>
       <div class="metricas" id="metricas">${'<div class="esqueleto"></div>'.repeat(4)}</div>
       <div class="accesos">
         <a class="acceso acceso--principal" href="#cert/nuevo"><span class="ico">${ICO.cert}</span><span>Nuevo certificado<small>Diligenciar, generar el código y aprobar</small></span></a>
@@ -163,6 +166,7 @@
     try {
       const [r] = await Promise.all([Api.get("/resumen"), cargarConfig()]);
       resumenCache = r;
+      if (config && config.cuenta && config.cuenta.correo_ok === false) $("#aviso-correo", v).innerHTML = `<div class="alerta-correo"><b>Registre su correo para recuperar la contraseña</b><p>Su cuenta de administrador no tiene un correo real. Sin él no podrá recuperar el acceso si olvida la contraseña.</p><a class="btn btn--primario" href="#correo">Registrar mi correo</a></div>`;
       $("#metricas", v).innerHTML = `
         <a class="metrica ${r.cert_pendientes ? "metrica--alerta" : ""}" href="#certificados/pendiente"><b>${r.cert_pendientes}</b><span>Certificados por aprobar</span></a>
         <a class="metrica ${r.est_pendientes ? "metrica--alerta" : ""}" href="#estudiantes/pendiente"><b>${r.est_pendientes}</b><span>Estudiantes por aprobar</span></a>
@@ -705,7 +709,8 @@
   }
 
   /* ---------- 9. Ajustes ---------- */
-  function vAjustes() {
+  async function vAjustes() {
+    if (!Api.esDemo) { try { await cargarConfig(); } catch (e) { /* sin conexión: se muestra igual */ } }
     const u = Api.usuario || {};
     const v = pantalla(`
       <section class="tarjeta">
@@ -714,6 +719,12 @@
         <a class="btn btn--suave btn--bloque" href="#conexion/editar">Cambiar la dirección (link)</a>
         <p class="peq texto-gris" style="margin:10px 0 0">Si cambia de hosting o de dominio, escriba aquí la nueva dirección. Al cambiarla se cierra la sesión.</p>
       </section>
+      ${Api.esDemo ? "" : `<section class="tarjeta">
+        <span class="ceja">Correo de recuperación</span>
+        <p class="peq texto-gris" style="margin:8px 0 12px">Si olvida la contraseña, el enlace para crear una nueva llega a este correo.</p>
+        <div class="sitio-chip"><span class="punto" ${config && config.cuenta && config.cuenta.correo_ok === false ? 'style="background:var(--rojo)"' : ""}></span><span>${esc(config && config.cuenta ? config.cuenta.correo || "Sin correo" : "—")}</span></div>
+        <a class="btn btn--suave btn--bloque" href="#correo">Registrar o cambiar el correo</a>
+      </section>`}
       <section class="tarjeta">
         <span class="ceja">Radicados MinTrabajo</span>
         <p class="peq texto-gris" style="margin:8px 0 12px">Cree o corrija las resoluciones y asígnelas a cursos, áreas o tipos de formación.</p>
@@ -727,11 +738,40 @@
         ${Api.esDemo ? '<button class="btn btn--borde btn--bloque" id="reiniciar" style="margin-top:10px">Borrar los datos de la demostración</button>' : ""}
       </section>
       <section class="tarjeta tarjeta--plana" style="text-align:center">
-        <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.1 · Ingeniería & Servicios SAR<br>Conectada a la plataforma SAR (plugin «SAR Plataforma» 3.2 o superior)</p>
+        <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.2 · Ingeniería & Servicios SAR<br>Conectada a la plataforma SAR (plugin «SAR Plataforma» 3.2 o superior)</p>
       </section>`, { titulo: "Ajustes", menu: "ajustes" });
     $("#recargar", v).addEventListener("click", async e => ocupado(e.currentTarget, async () => { try { await cargarConfig(true); aviso("Datos actualizados."); } catch (err) { fallo(err); } }));
-    $("#salir", v).addEventListener("click", async e => { if (!confirm("¿Cerrar la sesión en este teléfono?")) return; await ocupado(e.currentTarget, () => Api.salir()); config = null; ir("ingreso"); });
+    $("#salir", v).addEventListener("click", async e => { if (!confirm("¿Cerrar la sesión en " + EQUIPO + "?")) return; await ocupado(e.currentTarget, () => Api.salir()); config = null; ir("ingreso"); });
     const re = $("#reiniciar", v); if (re) re.addEventListener("click", () => { window.SARDemo.reiniciar(); config = null; aviso("Demostración reiniciada."); ir("inicio"); });
+  }
+
+  /* ---------- Correo de recuperación del administrador ---------- */
+  async function vCorreo() {
+    try { await cargarConfig(); } catch (e) { /* se muestra igual */ }
+    const c = (config && config.cuenta) || {};
+    const v = pantalla(`
+      <form class="tarjeta" id="f-correo">
+        <span class="ceja">Correo de recuperación</span>
+        <p class="peq texto-gris" style="margin:8px 0 14px">Escriba un correo real que usted revise. Si olvida la contraseña, «¿Olvidó su contraseña?» le enviará allí un enlace para crear una nueva.</p>
+        ${c.correo ? `<p class="peq">Correo actual: <b>${esc(c.correo)}</b>${c.correo_ok === false ? ' <span style="color:var(--rojo)">(no sirve para recuperar la cuenta)</span>' : ""}</p>` : ""}
+        <label class="campo"><span>Correo electrónico</span><input name="correo" type="email" autocomplete="email" autocapitalize="off" required maxlength="100"></label>
+        <label class="campo"><span>Repita el correo</span><input name="correo2" type="email" autocomplete="off" autocapitalize="off" required maxlength="100"></label>
+        <label class="campo"><span>Su contraseña actual (para confirmar que es usted)</span><input name="clave" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn--primario btn--bloque" type="submit">${ICO.ok} Guardar correo</button>
+      </form>`, { titulo: "Correo de recuperación", atras: true, menu: "ajustes" });
+    $("#f-correo", v).addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const f = ev.target, correo = f.correo.value.trim().toLowerCase();
+      if (correo !== f.correo2.value.trim().toLowerCase()) return aviso("Los dos correos no coinciden.", "error");
+      await ocupado(ev.submitter || $("button", f), async () => {
+        try {
+          await Api.post("/cuenta/correo", { correo, clave: f.clave.value });
+          config = null;
+          aviso("Correo guardado. Le llegará un mensaje de confirmación.");
+          ir("ajustes");
+        } catch (e) { fallo(e); f.clave.value = ""; }
+      });
+    });
   }
 
   /* ---------- Enrutador ---------- */
@@ -753,6 +793,7 @@
       case "resoluciones": return vResoluciones();
       case "res": return vResolucion(arg);
       case "ajustes": return vAjustes();
+      case "correo": return vCorreo();
       default: return vInicio();
     }
   }

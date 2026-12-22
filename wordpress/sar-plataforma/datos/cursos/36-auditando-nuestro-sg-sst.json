@@ -1,0 +1,95 @@
+{
+ "slug": "36-auditando-nuestro-sg-sst",
+ "titulo": "Auditando nuestro SG-SST",
+ "area": "Gestión del SG-SST",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 36",
+ "resumen": "Conocer los principios técnicos y normativos que enmarcan el desarrollo de las Auditorias Internas del SGSST como mecanismo para garantizar el mejoramiento continuo de los procesos que componen la gestión en materia de Riesgos Laborales.",
+ "aprenderas": [
+  "Manejar los conceptos y los métodos para realizar auditorías internas (o de primera parte), al sistema de gestión de la calidad con énfasis en la promoción de acciones correctivas, preventivas y de mejora de los procesos.",
+  "Planear, conducir y realizar auditorías internas al sistema de gestión de la calidad.",
+  "Aplicar los criterios normativos de ISO para auditar los procesos y elementos que compoenen el SGSST.",
+  "Conocer algunas técnicas para el desarrollo de auditorias internas"
+ ],
+ "portada": "diapositivas/36-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Normatividad y conceptos",
+   "lecciones": [
+    {
+     "clave": "P36-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos y normatividad",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 36 (diapositivas 3 a 7), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivos general</h3>\n<p>Conocer los principios técnicos y normativos que enmarcan el desarrollo de las Auditorias Internas del SGSST como mecanismo para garantizar el mejoramiento continuo de los procesos que componen la gestión en materia de Riesgos Laborales.</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<p>Manejar los conceptos y los métodos para realizar auditorías internas (o de primera parte), al sistema de gestión de la calidad con énfasis en la promoción de acciones correctivas, preventivas y de mejora de los procesos.</p>\n<ul><li>Planear, conducir y realizar auditorías internas al sistema de gestión de la calidad.</li><li>Aplicar los criterios normativos de ISO para auditar los procesos y elementos que compoenen el SGSST.</li><li>Conocer algunas técnicas para el desarrollo de auditorias internas</li></ul>\n<div class=\"sar-revision\"><h3>Qué norma reglamenta las auditorias internas al SGSST?</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> La auditoría del SG-SST está reglamentada por el Decreto 1072 de 2015, en el artículo 2.2.4.6.29. El texto dice: “El empleador debe realizar una auditoría anual, la cual será planificada con la participación del Comité Paritario o Vigía de Seguridad y Salud en el Trabajo. Si la auditoría se realiza con personal interno de la entidad, debe ser independiente a la actividad, área o proceso objeto de verificación.”</p></div>",
+     "pendientes": [
+      "La auditoría del SG-SST está reglamentada por el Decreto 1072 de 2015, en el artículo 2.2.4.6.29. El texto dice: “El empleador debe realizar una auditoría anual, la cual será planificada con la participación del Comité Paritario o Vigía de Seguridad y Salud en el Trabajo. Si la auditoría se realiza con personal interno de la entidad, debe ser independiente a la actividad, área o proceso objeto de verificación.”"
+     ]
+    },
+    {
+     "clave": "P36-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Qué es una auditoría y por qué auditar",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 36 (diapositivas 8 a 10), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Que es una auditoría?</h3>\n<p>Proceso sistemático, independiente y documentado, para obtener evidencias de la auditoría y evaluarlas de manera objetiva con el fin de determinar la extensión en que se cumplen los criterios de auditoría</p>\n<h3>Elementos de la auditoría</h3>\n<p>Conjunto de procedimientos o pasos lógicos y organizados</p>\n<h4>Sistemático</h4>\n<p>Los auditores deben ser independientes de la actividad que es auditada</p>\n<h4>Independiente</h4>\n<p>Como resultado se tendrán evidencias de la auditoría (Informe)</p>\n<h4>Documentado</h4>\n<p>Registros, declaraciones de hechos o cualquier otra información</p>\n<p>que según los criterios de auditoríay que son verificables</p>\n<p>Evidencias</p>\n<p>Grupo de políticas, procedimientos o requisitos usados como</p>\n<p>Referencia y contra los cuales se compara la evidencia de auditoría</p>\n<p>Criterios de Auditorias</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/36-009.webp\" alt=\"Diapositiva 9: Elementos de la auditoría\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Por que debemos auditar?</h3>\n<p>Una Auditoria realizada efectivamente debe:</p>\n<p>Funciona como un escaner</p>\n<p>Permite conocer el desempeño del SIG</p>\n<p>Proporciona informacion real sobre la cual puedan basarse las decisiones</p>\n<p>Eliminar ideas preconcebidas e informacion sesgada</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/36-010.webp\" alt=\"Diapositiva 10: Por que debemos auditar?\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P36-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Auditor e implicados",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 36 (diapositivas 11 a 12), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Que es un auditor?</h3>\n<p>Una persona calificada para planear y conducir auditorias de acuerdo a un estándar y este estándar puede ser usado como referencia a una o más auditorias.</p>\n<h3>Implicados en una auditoria</h3>\n<p>La organización que requiere la auditoria, para que esta se lleve a cabo y así obtener seguridad en la calidad.</p>\n<p>La organización que es auditada; esta puede ser una organización completa o una parte de la misma.</p>\n<h4>Auditor</h4>\n<p>Una persona calificada para planear y conducir auditorias de acuerdo a un estándar y este estándar puede ser usado como referencia a una o más auditorias.</p>\n<p>Cliente</p>\n<p>Auditado</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/36-012.webp\" alt=\"Diapositiva 12: Implicados en una auditoria\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P36-M1-L4",
+     "tipo": "lectura",
+     "titulo": "Tipos, requisitos y objetivos de las auditorías",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 36 (diapositivas 13 a 16), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Tipos de auditorias</h3>\n<p>INTERNAS</p>\n<ul><li>Realizadas por personal de la organización pero que no tiene relación directa con la actividad auditada.</li><li>Las auditorias internas se programan en función de la naturaleza e importancia de la actividad sometida a auditoria. Además sirve de apoyo a una auditoria externa.</li></ul>\n<p>EXTERNAS</p>\n<ul><li>Las realiza personal contratado por la organización.</li><li>Satisface a clientes y a inversores.</li><li>Se realizan generalmente para el control o restauración</li><li>de la calidad, pero sólo cuando los estados financieros</li><li>pueden verse afectados.</li></ul>\n<p>PRIMERA PARTE</p>\n<p>SEGUNDA PARTE</p>\n<p>TERCERA PARTE</p>\n<p>ORGANIZACION</p>\n<p>CLIENTES</p>\n<p>ORGANISMO CERTIFICADOR</p>\n<p>Auditoria Interna</p>\n<p>Objetivos:</p>\n<p>Determinar si el SGSST:</p>\n<ul><li>Es conforme con los requisitos</li><li>Se ha implementado y se mantiene</li><li>de manera eficaz</li><li>FINALIDAD</li><li>Evaluar el SIG</li><li>Identificar oportunidades de</li><li>mejora</li></ul>\n<p>Auditoria Externa</p>\n<p>Objetivos:</p>\n<ul><li>Evaluar la adecuación para cumplir eficazmente los requisitos del</li><li>Solicitante.</li><li>Verificar la aplicación de disposiciones contractuales.</li><li>Evaluar y seleccionar proveedor</li><li>Mantener relaciones gana - gana</li></ul>\n<p>Auditoria Externa</p>\n<p>Objetivos:</p>\n<ul><li>Evaluar la capacidad para cumplir</li><li>los requisitos los requisitos de las</li><li>Normas de los sistemas de gestión</li><li>implementados.</li></ul>\n<p>Certificación o reconocimiento por</p>\n<p>un tercero</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/36-014.webp\" alt=\"Diapositiva 14: Tipos de auditorias\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Requisitos fundamentales para una auditoría efectiva</h3>\n<ul><li>Apoyo de la dirección</li><li>Auditores entrenados</li><li>Independencia de los auditores</li><li>Acceso a documentos</li><li>Acceso a todos los niveles gerenciales</li><li>Procedimiento de auditoria definido</li></ul>\n<h3>Objetivos de las auditorias</h3>\n<p>Objetivos de las Auditorias</p>\n<ul><li>Determinar la conformidad o no de los elementos del SC con los requisitos observados.</li><li>Determinar la eficacia del SC implantado para alcanzar los objetivos.</li><li>Proporcionar al auditado la oportunidad de mejorar su SC.</li><li>Hacer que se cumplan los requisitos reglamentarios.</li><li>Permitir la inscripción del SC del organismo auditado en un registro.</li></ul>\n<p>Razones para realizar una Auditoria</p>\n<ul><li>Hacer la evaluación inicial de un suministrador antes de establecer relaciones contractuales.</li><li>Verificar en el organismo, que su SC cumple los requisitos establecidos y que realmente esta implantado.</li><li>Verificar que, en una relación contractual, el SC del suministrador es eficiente.</li><li>Hacer la evaluación, en el marco del propio organismo, de su SC con relación a una norma de SC.</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Auditores",
+   "lecciones": [
+    {
+     "clave": "P36-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Cualificación de los auditores",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 36 (diapositivas 17 a 17), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Cualificación de los auditores</h3>\n<p>Personas abiertas, maduras, con sentido común, tenacidad, realistas y con capacidad de análisis.</p>\n<p>Aptitud para ver las situaciones complejas</p>\n<p>desde un punto de vista general y con espíritu cooperativo y comunicativo.</p>\n<p>Estudios secundarios, conocimientos de las normas aplicables, técnicas de evaluación de pruebas, apreciaciones y de informes. 4 años de experiencia practica (aseguramiento de la calidad).</p>\n<p>Estar al día en el conocimiento de las normas relativas a los SC y en los métodos y procedimientos de las auditorias.</p>\n<p>Cualidades Personales</p>\n<h4>Formación y experiencia</h4>\n<p>Participar en cursos de formación y/o perfeccionamiento; estar sometido al examen de sus actuaciones por el comité.</p>\n<p>Mantenimiento de la aptitud</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/36-017.webp\" alt=\"Diapositiva 17: Cualificación de los auditores\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P36-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Funciones y responsabilidades",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 36 (diapositivas 18 a 22), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Funciones y responsabilidades de los auditores</h3>\n<p>Responsabilidades</p>\n<p>Funciones</p>\n<ul><li>Del Auditor Jefe.</li><li>Del equipo auditor o auditores.</li><li>Del auditado.</li><li>El auditado es elemento pasivo y no realiza ninguna función.</li></ul>\n<p>Elección del Auditor jefe: Conviene confiar a un auditor la responsabilidad del equipo auditor y de la propia auditoría. Debe haber realizado al menos 3 auditorias completas y tener aptitud de comunicación y gestión del equipo.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/36-018.webp\" alt=\"Diapositiva 18: Funciones y responsabilidades de los auditores\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Responsabilidades</p>\n<ul><li>Responsable final de todas las fases de la auditoría; debe preparar el plan y presentar el informe de la auditoría .</li><li>Participar en la selección de los miembros del equipo auditor y presentarlos ante el auditado.</li><li>Definir los requisitos de cada trabajo de la auditoría. Revisar la documentación del SC. Dar instrucciones al equipo auditor.</li><li>Informar y comunicar al auditado sobre los resultados de la auditoría, las no conformidades críticas y los obstáculo importantes durante el curso de la auditoría.</li></ul>\n<p>Auditor Jefe</p>\n<p>Funciones</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/36-019.webp\" alt=\"Diapositiva 19: Funciones y responsabilidades de los auditores\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Responsabilidades</p>\n<ul><li>Elaborar un informe sobre los resultados de la auditoria y consignar las observaciones.</li><li>Cooperar con el auditor jefe.</li><li>Preparar y realizar con eficacia las responsabilidades asignadas.</li><li>Actuar con objetividad y limitarse al ámbito de la auditoria. Respetar la deontología profesional.</li><li>Recoger y analizar datos para obtener conclusiones relativas al SC auditado.</li></ul>\n<p>Funciones</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/36-020.webp\" alt=\"Diapositiva 20: Funciones y responsabilidades de los auditores\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Responsabilidades</p>\n<ul><li>Informar al personal afectado sobre el objeto y finalidad de la auditoría; designar a los mandos de su personal para que acompañen al equipo auditor.</li><li>Poner a disposición del equipo auditor los medios necesarios para asegurar el desarrollo optimo de la auditoría.</li><li>Cooperar con los auditores para alcanzar los objetivos de la auditoría.</li><li>Determinar e iniciar las acciones correctoras atendiendo al informe de la auditoría.</li></ul>\n<p>Auditado</p>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "NTC-ISO 19011",
+   "lecciones": [
+    {
+     "clave": "P36-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Directrices y programa de auditorías",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 36 (diapositivas 23 a 25), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<div class=\"sar-revision\"><h3>Que es la ntc-iso 19011?</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> La norma ISO 19011 es utilizada para realizar las Auditorías delos Sistemas de Gestión en cualquier tipo de auditoría.</p></div>\n<ul><li>INTEGRIDAD</li><li>El auditor debe ser imparcial, actuar con honestidad y responsabilidad</li><li>Evidencia</li><li>La evidencia de la auditoría debe poder ser verificable, esto permitirá que la auditoría sea</li><li>fiable.</li><li>Debido cuidado profesional</li><li>De acuerdo con la importancia de la tarea que desempeñan</li><li>PRINCIPIOS DE</li><li>LA AUDITORIA</li><li>Independencia</li><li>Imparcialidad de la auditoría y la objetividad de las conclusiones de la auditoría</li><li>Confidencialidad</li><li>Discreción en el uso y protección de la información adquirida en el curso de sus</li><li>labores.</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/36-024.webp\" alt=\"Diapositiva 24: Directrices y programa de auditorías\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Gestión de un programa de auditorías</h3>\n<p>Criterios a considerar para la programación de nuestras auditorías</p>\n<ul><li>Importancia de las actividades y procesos, relacionados con la calidad del producto, prevención de la contaminación, accidentes e incidentes.</li><li>Resultados de las auditorias previas.</li><li>Cubrir todos los requisitos de la norma.</li><li>Disponibilidad de los auditados y auditores.</li></ul>",
+     "pendientes": [
+      "La norma ISO 19011 es utilizada para realizar las Auditorías delos Sistemas de Gestión en cualquier tipo de auditoría."
+     ]
+    }
+   ]
+  }
+ ]
+}

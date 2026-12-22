@@ -1,0 +1,135 @@
+{
+ "slug": "38-almacenamiento-y-bodegaje-seguro",
+ "titulo": "Almacenamiento y bodegaje seguro",
+ "area": "Tareas de alto riesgo y operación segura",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 38",
+ "resumen": "Ofrecer a los participantes los criterios de seguridad fundamentales para un correcto almacenamiento en bodegas a fin de disminuir las probabilidades de accidentes, enfermedades, daños a la propiedad o al ambiente",
+ "aprenderas": [
+  "Reconocer las técnicas de almacenamiento",
+  "Identificar los riesgos que genera la disposición y almacenamiento inadecuado de elementos",
+  "Aplicar los procedimientos en almacenamiento seguro, su seguimiento y control con el fin de disminuir la probabilidad de accidentes, enfermedades, daños a la propiedad o al ambiente."
+ ],
+ "portada": "diapositivas/38-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P38-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 38 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivos general</h3>\n<p>Ofrecer a los participantes los criterios de seguridad fundamentales para un correcto almacenamiento en bodegas a fin de disminuir las probabilidades de accidentes, enfermedades, daños a la propiedad o al ambiente</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<ul><li>Reconocer las técnicas de almacenamiento</li><li>Identificar los riesgos que genera la disposición y almacenamiento inadecuado de elementos</li></ul>\n<p>Aplicar los procedimientos en almacenamiento seguro, su seguimiento y control con el fin de disminuir la probabilidad de accidentes, enfermedades, daños a la propiedad o al ambiente.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P38-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Almacenamiento: objetivos, conceptos y riesgos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 38 (diapositivas 6 a 9), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>En qué consiste el almacenamiento ?</h3>\n<ul><li>Se define como almacenamiento la disposición que se le da a los materiales (materias primas, insumos repuestos, y productos en general) en un lugar determinado, generalmente llamado almacén.</li><li>Es una actividad incluida en el grupo de operaciones, que tiene por objeto ocuparse de los materiales que la empresa mueve, conserva y transforma para la consecución de sus fines productivos.</li></ul>\n<h3>Cuales son los objetivos del almacenamiento ?</h3>\n<p>Ordenamiento seguro de productos</p>\n<p>Optimizar el retiro en forma rápida</p>\n<p>Identificación de productos</p>\n<p>Asegurar disponibilidad del material</p>\n<p>Protección de los materiales</p>\n<p>Evitar Robos</p>\n<p>Aprovechar espacios físicos</p>\n<h3>Conceptos importantes</h3>\n<p>APILAR: Colocar ordenadamente un objeto sobre otro</p>\n<ul><li>ALMACEN: Área donde se despachan y reciben materiales. Bodegas, patios de almacenamiento</li><li>BODEGA: Lugar donde se almacenan o se guardan ordenadamente los materiales</li></ul>\n<p>ARRUMAR: Distribuir la carga en grupos o montones organizados</p>\n<p>MANIPULAR: Mover, trasladar, transportar o empacar mercancías con las manos o con ayuda mecánica</p>\n<p>ESTIBA: Bandeja, tablero, paleta. Generalmente construido con tablones de madera que se utiliza para apilar o arrumar materiales y facilitar su transporte.</p>\n<p>EMBALAJE: Empaque o cubierta que protege una mercancía o material.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/38-008.webp\" alt=\"Diapositiva 8: Conceptos importantes\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Riesgos asociados</h3>\n<p>Lesiones a las personas por manipulación inadecuadas de las cargas</p>\n<p>Daños a los materiales por incendios, explosiones, derrames, fugas, derrumbes, etc.</p>\n<p>Daños a la propiedad por manejo incorrecto de las ayudas mecánicas, deformación de estructuras</p>\n<p>Daños al ambiente por derrames, disposición de residuos</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P38-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Almacén y técnicas de almacenamiento",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 38 (diapositivas 10 a 14), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Qué es un almacén ?</h3>\n<p>Es una instalación que:</p>\n<ul><li>Recibe productos de fuentes externas para su resguardo, custodia, control y abastecimiento de materiales y productos a los destinatarios apropiados.</li><li>Es la instalación general de oficinas, bodegas, patios de almacenamiento, zonas de cargue, descargue, de acceso y control.</li></ul>\n<h3>Tipos de almacén</h3>\n<p>Según Organización:</p>\n<ul><li>Centralizados</li><li>Descentralizados</li></ul>\n<p>Según el Movimiento de Materiales</p>\n<ul><li>La Cubierta</li><li>En patios o áreas descubiertas</li><li>Bajo techo</li><li>Según las operaciones</li><li>Recepción</li><li>Espera</li><li>Desembalaje</li><li>Almacén</li><li>Entrega</li><li>Tipo de Materiales</li><li>Materia prima</li><li>Insumos</li><li>Partes</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/38-011.webp\" alt=\"Diapositiva 11: Tipos de almacén\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Tecnicas de almacenamiento</h3>\n<ul><li>ALMACENAMIENTO EN INTERIORES</li></ul>\n<p>Es el almacenamiento que se realiza dentro de una edificación y para ello se debe tener en cuenta:</p>\n<ul><li>Resistencia del piso</li><li>Resistencia de las columnas de sustentación</li><li>Altura del apilamiento</li><li>Selección de materiales a almacenar, según su naturaleza, características físicas y químicas, etc.</li><li>Apilamiento</li><li>Humedad, Temperatura, peso</li><li>Señalización y demarcación de áreas</li><li>Iluminación y Ventilación</li><li>Sistema de detección y extinción de incendios</li></ul>\n<ul><li>ALMACENAMIENTO EN EXTERIORES</li></ul>\n<p>Es el almacenamiento que se realiza en un área encerrada, semi-cubierta o descubierta para almacenar materiales de dimensiones, peso, tamaño y características físicas y químicas varias. Los aspectos a tener en cuenta:</p>\n<ul><li>Resistencia del piso</li><li>Altura del apilamiento</li><li>Distribución de materiales a almacenar, según su naturaleza, características físicas y químicas, etc.</li><li>Uniformidad del Apilamiento</li><li>Áreas de circulación libres de obstáculos</li><li>Señalización</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Normatividad vigente",
+   "lecciones": [
+    {
+     "clave": "P38-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Resolución 2400 y Ley 9 de 1979",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 38 (diapositivas 15 a 17), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<div class=\"sar-revision\"><h3>Resolución 2400 de 1979</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> “Normas sobre vivienda, higiene y seguridad en los establecimientos de trabajo”</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Articulo 218: Los locales de trabajo, los pasillos y patios alrededor de las edificaciones, los patios de almacenamiento y lugares similares, deberán mantenerse libres de basuras, desperdicios y otros elementos susceptibles de encenderse con facilidad.</p></div>\n<div class=\"sar-revision\"><ul><li><strong class=\"sar-rev-etq\">Por verificar</strong> De los colores de seguridad -CAPÍTULO I</li><li><strong class=\"sar-rev-etq\">Por verificar</strong> 2.5.1 Código de colores</li></ul></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Artículo 203. Los colores básicos que se emplearán para señalar o indicar los diferentes materiales, elementos, máquinas, equipos, etc., son los siguientes de acuerdo a su clasificación: El color amarillo se empleará para señalar demarcación de áreas de trabajo y de almacenamiento (franjas de cinco centímetros de ancho);</p></div>\n<div class=\"sar-revision\"><h3>Ley 9ª de 1979</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> “Código Sanitario Nacional”</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> 1.4.DE LAS EDIFICACIONES DESTINADAS A LUGARES DE TRABAJO</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Artículo 91. Los establecimientos industriales deberán tener una adecuada distribución de sus dependencias, con zonas específicas para los distintos usos y actividades, claramente separadas, delimitadas o demarcadas y, cuando la actividad así lo exija tendrán espacios independientes para depósitos de materias primas, elaboración, procesos especiales, depósitos de productos terminados y demás secciones requeridas para una operación higiénica y segura.</p></div>\n<div class=\"sar-revision\"><ul><li><strong class=\"sar-rev-etq\">Por verificar</strong> 1.10.5 MANEJO, TRANSPORTE Y ALMACENAMIENTO DE MATERIALES</li></ul></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Artículo 120. Los vehículos, equipos de izar, bandas transportadoras y demás elementos para manejo y transporte de materiales, se deberán mantener y operar en forma segura.</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Artículo 121. El almacenamiento de materiales u objetos de cualquier naturaleza, deberá hacerse sin que se creen riesgos para la salud o el bienestar de los trabajadores o de la comunidad.</p></div>",
+     "pendientes": [
+      "“Normas sobre vivienda, higiene y seguridad en los establecimientos de trabajo”",
+      "Articulo 218: Los locales de trabajo, los pasillos y patios alrededor de las edificaciones, los patios de almacenamiento y lugares similares, deberán mantenerse libres de basuras, desperdicios y otros elementos susceptibles de encenderse con facilidad.",
+      "De los colores de seguridad -CAPÍTULO I",
+      "2.5.1 Código de colores",
+      "Artículo 203. Los colores básicos que se emplearán para señalar o indicar los diferentes materiales, elementos, máquinas, equipos, etc., son los siguientes de acuerdo a su clasificación: El color amarillo se empleará para señalar demarcación de áreas de trabajo y de almacenamiento (franjas de cinco centímetros de ancho);",
+      "“Código Sanitario Nacional”",
+      "1.4.DE LAS EDIFICACIONES DESTINADAS A LUGARES DE TRABAJO",
+      "Artículo 91. Los establecimientos industriales deberán tener una adecuada distribución de sus dependencias, con zonas específicas para los distintos usos y actividades, claramente separadas, delimitadas o demarcadas y, cuando la actividad así lo exija tendrán espacios independientes para depósitos de materias primas, elaboración, procesos especiales, depósitos de productos terminados y demás secciones requeridas para una operación higiénica y segura.",
+      "1.10.5 MANEJO, TRANSPORTE Y ALMACENAMIENTO DE MATERIALES",
+      "Artículo 120. Los vehículos, equipos de izar, bandas transportadoras y demás elementos para manejo y transporte de materiales, se deberán mantener y operar en forma segura.",
+      "Artículo 121. El almacenamiento de materiales u objetos de cualquier naturaleza, deberá hacerse sin que se creen riesgos para la salud o el bienestar de los trabajadores o de la comunidad."
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Normas de seguridad",
+   "lecciones": [
+    {
+     "clave": "P38-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Cómo almacenar según el material",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 38 (diapositivas 18 a 22), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Como almacenar cilindros ó barriles</h3>\n<ul><li>Contar con drenaje</li><li>Buena Ventilación</li><li>Proteger de los rayos solares</li><li>Si son materiales tóxicos, corrosivos, inflamables o explosivos se deben almacenar en sitios especiales y aislados.</li><li>El almacenamiento de tambores se hace sobre soportes individuales para su fácil manejo.</li><li>Tambores metálicos de más de 100 litros de capacidad.</li><li>Pila común: 3 tambores</li><li>Pila sobre estiba: 1 tambor por estiba.</li><li>La altura máxima será de 4 estibas.</li></ul>\n<ul><li>Cada recipiente debe tener la identificación y señalización que le corresponda de acuerdo al riesgo que presenta.</li><li>Construcción de diques para contención de derrames</li><li>Sistemas de protección contra incendios: extintores,</li></ul>\n<h3>Como almacenar cajas, bultos y generales</h3>\n<ul><li>Se realiza mediante un apila en forma de bloque de objetos o recipientes de tipo uniforme.</li><li>Se debe tener en cuenta la carga permitida por metro cuadrado</li><li>Igualmente, la ubicación y el estado de los pisos.</li><li>Para el apilamiento de objetos pequeños debe disponerse de recipientes, estantes o cajas.</li></ul>\n<h3>Como almacenar sustancias quimicas</h3>\n<p>Deben apilarse en bastidores apropiados o compartimento especial. Los envases de vidrio deben almacenarse en los niveles inferiores de la estantería.</p>\n<h3>Como almacenar barras y tubos</h3>\n<p>Debe efectuarse con separadores de madera o de metal interpuestos entre ellos y bloqueados para evitar rodamientos y deslizamientos.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P38-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Estanterías",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 38 (diapositivas 23 a 28), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Estanteria</h3>\n<ul><li>Dispositivo de almacenamiento para manipular material.</li><li>Usualmente provee almacenaje para estibas</li><li>Tienen un diseño para poder albergar variedad de tipos y formas de carga.</li></ul>\n<h3>Normas de instalación y diseño de estanterias</h3>\n<ul><li>El fabricante deberá remitir un informe técnico que comprenda todos los cálculos y características técnicas de los diferentes elementos de la estructura.</li><li>La instalación debe ser realizada por el instalador.</li><li>Está prohibido utilizar elementos recuperados de otra estantería.</li><li>Antes de sujetar las estanterías a la estructura del edificio debe verificarse que estas lo permiten.</li></ul>\n<ul><li>Las estanterías deben de estar montadas verticalmente.</li><li>Se deberá proteger todos los puntos que puedan producir riesgos de atrapamientos, cortes, laceraciones, etc.</li><li>Las estanterías estarán libres de cualquier arista viva o deberán ser protegidas.</li><li>Cualquier modificación de las formas o peso de las cargas deberán hacerse de acuerdo con el fabricante o instalador.</li></ul>\n<h3>Utilización de estanterias</h3>\n<p>Todas las estanterías tienen que tener un procedimiento claro de su utilización con el plan de cargas, operación de carga y descarga y equipos auxiliares a utilizar.</p>\n<h3>Riesgos en la utilización de estanterias</h3>\n<p>Aplastamiento entre objeto producido por el movimiento de cargas en las estanterías.</p>\n<p>Golpes y atropellos diversos por carretillas.</p>\n<p>Caída de cargas sobre zonas de paso o trabajo.</p>\n<p>Hundimiento de las plataformas de carga</p>\n<h3>Medidas preventivas en la utilización de estanterias</h3>\n<p>Establecer las condiciones de uso</p>\n<p>Indicación de cargas máximas admisibles.</p>\n<p>Constitución y disposición de las cargas.</p>\n<p>Control de las operaciones de almacenamiento</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P38-M3-L3",
+     "tipo": "lectura",
+     "titulo": "Cargas y operaciones de almacenamiento",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 38 (diapositivas 29 a 34), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Constitución y disposición de las cargas</h3>\n<ul><li>Disponer los productos sobre elementos normalizados preferentemente “estibas”</li><li>Remplazar y destruir las estibas viejas o deteriorados.</li><li>Los objetos depositados no deben sobrepasar los límites perimetrales, altura y peso máximo.</li><li>Cuando la forma y tamaño de los objetos no permita una carga de suficiente cohesión, estas serán inmovilizadas con dispositivos de retención.</li></ul>\n<ul><li>Manipular los pallets con la carretilla más apropiada.</li><li>Está prohibido subirse a las estanterías.</li></ul>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> ESTIBAS. Las medidas de la estiba o paleta según la norma NTC-4680 SON:</p></div>\n<ul><li>LARGO: 120 cm.</li><li>ANCHO: 100 cm.</li><li>ALTURA: 15.5 cm</li><li>La altura máxima por carga aceptada para instalaciones de almacenamiento y vehículos es de 1.7 metros (con estiba)</li><li>(IAC: Instituto de codificación y automatización comercial).</li></ul>\n<h3>Control de las operaciones de almacenamiento</h3>\n<p>La situación de las cargas será organizada de forma que se respete el “plan de carga” previamente establecido para la estantería y que reserva sistemáticamente las partes bajas de la misma para las cargas más pesadas.</p>\n<h3>Indicación de cargas máximas almacenamiento</h3>\n<p>En la estantería se debe colocar un indicador de carga máxima admisible por nivel, situado en lugar visible preferentemente en las cabeceras de las estanterías.</p>\n<h3>Condiciones de uso de los elementos de almacenamiento</h3>\n<ul><li>Mantener libre de todo obstáculo los pasillos y zonas de acceso a las estanterías.</li><li>Limpiar de polvo las luminarias de forma regular y proceder a su sustitución si hace falta.</li></ul>",
+     "pendientes": [
+      "ESTIBAS. Las medidas de la estiba o paleta según la norma NTC-4680 SON:"
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Equipos auxiliares e inspección",
+   "lecciones": [
+    {
+     "clave": "P38-M4-L1",
+     "tipo": "lectura",
+     "titulo": "Escaleras, plataformas y ayudas mecánicas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 38 (diapositivas 35 a 37), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Escaleras y plataformas</h3>\n<ul><li>Para acceder a cargas en niveles superiores de una estantería, hay que utilizar como equipos complementarios de elevación escaleras y plataformas.</li><li>Estos equipos deben disponer de las correspondientes revisiones y utilizarlos según los procedimientos.</li><li>Está estrictamente prohibido subirse a las estanterías.</li><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> Se debe cumplir con la normatividad de trabajo en alturas de ser necesario subirse. Reglamento de Seguridad para protección contra caídas en Trabajo en Alturas Resolución 1409 del 23 de Julio de 2012</li></ul>\n<h3>Manejo de escaleras</h3>\n<ul><li>Verificar que los peldaños o travesaños estén en buen estado.</li><li>Revisar estructura en Gral..</li><li>Revisar antideslizantes parte inferior.</li><li>Acercar a estantería.</li><li>Subir y bajar apoyándose de las barandas o costado.</li><li>Aplicar frenos antes de subir.</li><li>Solicitar ayuda para su traslado de ser necesario.</li></ul>\n<h3>Ayudas mecánicas en el almacenamiento y bodegaje</h3>\n<p>Montacargas</p>\n<p>Estibador Manual</p>\n<p>Estibador Eléctrico</p>\n<ul><li>Son una gran ayuda en el transporte de volúmenes y pesos.</li><li>Deben ser manejadas por personal capacitado.</li><li>Se deben acatar los Estándares establecidos para su operación.</li></ul>\n<p>Los montacargas, elevadores, estibadores y demás equipos utilizados para el almacenamiento de mercancías a gran altura, deben se operados por personal autorizado y en lo posible con licencia de conducción.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/38-037.webp\" alt=\"Diapositiva 37: Ayudas mecánicas en el almacenamiento y bodegaje\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": [
+      "Se debe cumplir con la normatividad de trabajo en alturas de ser necesario subirse. Reglamento de Seguridad para protección contra caídas en Trabajo en Alturas Resolución 1409 del 23 de Julio de 2012"
+     ]
+    },
+    {
+     "clave": "P38-M4-L2",
+     "tipo": "lectura",
+     "titulo": "Normas generales de seguridad",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 38 (diapositivas 38 a 41), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Normas generales de seguridad</h3>\n<ul><li>No transportar volúmenes de mercancía superiores a la altura de ojos.</li><li>Halar, NO empujar.</li><li>Transporte de arrumes compactos.</li><li>Transito por vías despejadas</li></ul>\n<p>Estibador Manual</p>\n<ul><li>No transportar pesos superiores a los limites para cada maquina.</li><li>Operar maquinas en buen estado.</li><li>Revisar las maquinas antes de operar.</li><li>Operar mercancías a altura con buen campo de visión</li></ul>\n<p>Montacargas</p>\n<p>No operar montacargas, estibadores o elevadores, con trabajadores ubicados encima de las uñas de la ayuda mecánica, estibas o mercancía.</p>\n<p>Montacargas</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P38-M4-L3",
+     "tipo": "lectura",
+     "titulo": "Inspección de estanterías",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 38 (diapositivas 42 a 43), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<p>Es importante llevar acabo un adecuado programa periódico de mantenimiento e inspección contemplándose los siguientes aspectos:</p>\n<ul><li>Inspección diaria que detecte anomalías fácilmente visibles.</li><li>Limpiezas periódicas o después de cualquier incidente que provoque un derrame.</li><li>Es aconsejable que exista un registro en el que se harán constar todas las anomalías, fechas de las mismas y trabajos para repararlas.</li><li>Tornillos flojos.</li><li>Baldas sueltas.</li><li>Material dañado o debilitado por efecto de la corrosión.</li><li>Solidez de la estructura.</li><li>Orden y limpieza de material almacenado.</li><li>Después de un golpe, reemplazar cualquier elemento deformado.</li></ul>\n<p>Para determinar la utilización adecuada de las estanterías se realizarán 2 tipos de inspecciones periódicas:</p>\n<ul><li>Pre-arranqué: Una vez finalizado el montaje y antes de comenzar el almacenaje.</li><li>Anual: Cada año como mínimo se deberá hacer una revisión completa del estado general de la estantería.</li></ul>\n<p>DESPUES DE LA INSPECCION</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/38-043.webp\" alt=\"Diapositiva 43: Inspección de estanterías\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

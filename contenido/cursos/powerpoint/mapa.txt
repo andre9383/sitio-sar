@@ -1,0 +1,551 @@
+# Organización de los PowerPoint en módulos y lecciones.
+# «= número | dirección | título en el catálogo»; «M» abre un módulo; «n título» es una lección que empieza en la diapositiva n.
+# Los títulos de módulos y lecciones los puso quien organizó el curso; el texto de las lecciones es el del PowerPoint.
+
+= 01 | administracion-efectiva-del-tiempo | Administración efectiva del tiempo en el desarrollo del SG-SST
+M Conceptos y definiciones
+3 Objetivos e introducción
+8 Productividad y planificación
+13 Organización del tiempo y efectividad
+M Tiempo libre y autocuidado
+17 Mandamientos del autocuidado
+20 Consejos para el manejo del tiempo libre
+22 Reflexiones finales
+M Talleres
+23 Dinámica grupal y primer taller
+26 Talleres de aplicación
+
+= 02 | comite-de-convivencia-laboral | Cómo hacer del comité de convivencia laboral una estrategia efectiva para el control del riesgo psicosocial
+M Acoso laboral
+3 Conocimientos previos y objetivos
+7 Qué es el acoso laboral y sus modalidades
+12 Conductas de acoso laboral y análisis de casos
+
+= 04 | control-total-de-perdidas | Control total de pérdidas en el desarrollo del SG-SST
+M Conceptos y definiciones
+3 Objetivos e introducción
+7 Responsabilidad de la gerencia y costos
+10 Metas y objetivos del control total de pérdidas
+13 Conceptos importantes
+M Estructura y elementos
+15 En qué consiste el control total de pérdidas
+19 Elementos: liderazgo, inspecciones, investigación y observación
+22 Elementos: emergencias, reglas, entrenamiento y comunicaciones
+M Administración del programa
+27 Coordinador del control total de pérdidas
+28 Identificar, evaluar, desarrollar, implementar y monitorear
+
+= 05 | elementos-criticos-de-exito | Elementos críticos de éxito del SG-SST
+M Rendición de cuentas y revisión por la dirección
+3 Objetivos
+6 Normatividad relacionada
+9 Planeación estratégica
+11 Revisión gerencial y responsabilidades
+M Desarrollo de la revisión
+14 Fuentes de información claves
+16 Elementos críticos de revisión
+20 Fases del proceso
+22 Reunión y componentes del informe
+
+= 06 | elementos-de-proteccion-individual | Elementos de protección individual
+M Conceptos y definiciones
+3 Objetivos e introducción
+7 Qué son los EPI y la jerarquía de control
+11 Normatividad para el suministro y uso de los EPI
+M Aspectos generales de los EPI
+16 Ventajas y desventajas
+19 Obligaciones del empleador y del trabajador
+23 Selección, clasificación y características
+M Protección según la parte del cuerpo
+27 Protección para la cabeza
+34 Protección para los ojos y el rostro
+42 Protección para el oído
+48 Protección para las vías respiratorias
+57 Protección para manos y pies
+64 Protección corporal
+M Uso y administración
+68 Resumen de normas que deben cumplir los EPI
+72 Aseo, mantenimiento y programa de EPI
+
+= 07 | empoderamiento-para-el-sg-sst | Empoderamiento para el mejoramiento del SG-SST
+M Los diez pasos del empoderamiento
+3 Objetivos e introducción
+6 Prevención, habilidades de gestión y comunicación
+9 Motivación, decisiones y trabajo en equipo
+12 Miembro ideal del equipo de trabajo en SST
+16 Gestión administrativa, deberes y responsabilidades
+
+= 08 | estilos-de-vida-y-trabajo-saludables | Fomento de estilos de vida y trabajo saludables
+M Conceptos y definiciones
+4 Objetivos
+7 Estilo de vida saludable
+10 Autoestima
+14 Autocuidado
+M Trabajo y salud
+16 Relación entre trabajo y autoestima
+21 Estilos de vida y de trabajo saludables
+M Hábitos
+27 Hábitos saludables
+31 Hábitos no saludables
+33 Cómo mejorar los estilos de vida del trabajador
+
+= 09 | gerenciando-la-seguridad-vial | Gerenciando la seguridad vial
+M Seguridad vial
+3 Conocimientos previos y objetivos
+8 Qué es la seguridad vial
+11 Política pública y Plan Estratégico de Seguridad Vial
+M Accidentes de tránsito
+18 Accidente y sus causas
+22 Factores, prevención y tipos de accidentes
+M Normas de tránsito
+26 Autoridades de tránsito y sanciones
+30 Prelación y límites de velocidad
+32 Señales y demarcaciones viales
+38 Documentación obligatoria para conducir
+44 Conocimientos finales
+
+= 10 | acciones-correctivas-preventivas-y-de-mejora | Gerenciando las acciones correctivas, preventivas y de mejora
+M Conceptos y definiciones
+3 Objetivos y normatividad
+8 No conformidad, responsabilidades y levantamiento de ACPM
+M No conformidades
+13 Acción correctiva y corrección
+19 Acción preventiva
+M Análisis de causas
+23 Lluvia de ideas
+26 Espina de pescado
+32 Árbol de causas, 5 porqués y 5W-2H
+37 Redacción de hallazgos
+
+= 11 | operacion-de-maquinaria-amarilla | Gestión de la seguridad en la operación de maquinaria amarilla
+M Conceptos y tipos de maquinaria
+3 Objetivos e introducción
+6 Conceptos y clasificación de la maquinaria pesada
+M Operación segura por equipo
+11 Tractor
+15 Bulldozer
+18 Pala excavadora
+22 Pala cargadora
+25 Motoniveladora
+28 Compactadora
+31 Precauciones generales, riesgos y equipo de protección
+M Izaje y montacargas
+35 Torre grúa
+37 Obligaciones del operario
+40 Recomendaciones de seguridad
+43 Señales de izaje y grúas
+47 Montacargas
+51 Recomendaciones finales
+
+= 12 | gestion-integral-de-las-contingencias | Gestión integral de las contingencias
+M Conceptos y definiciones
+3 Objetivos
+6 Qué es un desastre
+11 Origen de las amenazas
+M Administración de la continuidad del negocio
+14 Estrategias y objetivos
+17 Fases y elementos del plan de continuidad
+20 Comunicación en crisis y respuesta a emergencias
+23 Plan de continuidad y plan de recuperación
+M Gestión de la continuidad del negocio
+26 Componentes y control total de pérdidas
+
+= 13 | gestion-integral-del-orden-y-aseo | Gestión integral del orden y aseo
+M Conceptos y definiciones
+3 Objetivos e introducción
+7 Concepto general y definiciones
+9 Orden y aseo y sus beneficios
+12 Responsabilidad compartida
+M Aplicación en el trabajo
+16 Cuándo un lugar está en orden
+18 Qué se puede aplicar para ordenar y asear
+21 Importancia y beneficios para la SST
+25 Condiciones de trabajo y medidas
+M El método de las 5 «S»
+29 Las 5 «S», Seiri y Seiton
+35 Seiso, Seiketsu y Shitsuke
+
+= 14 | gestion-integral-del-riesgo-biologico | Gestión integral del riesgo biológico
+M Conceptos y definiciones
+3 Objetivos
+6 Riesgo biológico, infección y agente biológico
+9 Características
+M Contaminantes biológicos
+11 Tipos de contaminantes biológicos
+18 Clasificación de los agentes biológicos
+M Vías de ingreso y transmisión
+20 Fuentes y vías de ingreso
+22 Mecanismos de transmisión
+25 Trabajadores expuestos
+
+= 15 | gestion-integral-del-riesgo-electrico | Gestión integral del riesgo eléctrico
+M Conceptos y definiciones
+3 Introducción y objetivos
+7 La electricidad y el manejo del riesgo
+12 Corriente, circuito y choque eléctrico
+M Efectos de la corriente
+18 Factores que intervienen en los riesgos eléctricos
+20 Efectos de la corriente eléctrica
+M Prevención
+25 Peligros eléctricos y conexión a tierra
+29 Primeros auxilios en caso de electrocución
+31 EPP y las 5 reglas de oro
+
+= 16 | gestion-integral-del-riesgo-fisico | Gestión integral del riesgo físico
+M Conceptos y definiciones
+3 Objetivos e introducción
+M Temperaturas extremas
+8 Temperaturas extremas e intercambio térmico
+13 Producción de calor, fuentes y actividades expuestas
+M Ruido
+18 Ruido y contaminación acústica
+20 Anatomía del oído y efectos del ruido
+M Iluminación
+25 Iluminación
+M Vibraciones y radiaciones
+30 Vibraciones
+36 Radiaciones
+
+= 17 | gestion-integral-del-riesgo-locativo | Gestión integral del riesgo locativo
+M Conceptos y definiciones
+3 Objetivos
+6 Definiciones importantes
+8 Toma de decisiones y autorización a parar el trabajo
+10 Qué es el riesgo locativo y cómo se clasifica
+M Control de los riesgos
+14 Por qué ocurren los accidentes y cómo se controlan
+18 Controles de ingeniería: eliminación y sustitución
+22 Confinamiento, aislamiento y ventilación
+26 Controles administrativos
+29 Equipo de protección personal
+31 Otros métodos de control
+36 Cómo elegir los métodos de control
+
+= 18 | gestion-integral-del-riesgo-ergonomico | Gestión integral del riesgo ergonómico
+M Conceptos y definiciones
+3 Objetivos e introducción
+7 Biomecánica y ergonomía
+13 Estudios biomecánicos y sistema musculoesquelético
+M Factores de riesgo
+16 Factores y condiciones laborales de riesgo
+20 Carga física y contracción muscular
+25 Fuerza máxima, evaluación del trabajo y fatiga
+M Trastornos y prevención
+29 Trastornos musculoesqueléticos y columna
+37 Riesgos biomecánicos y movimientos repetitivos
+41 Manipulación manual de cargas
+45 Posturas adecuadas y prevención
+
+= 19 | gestion-integral-del-riesgo-mecanico | Gestión integral del riesgo mecánico
+M Conceptos y definiciones
+3 Objetivos
+6 Qué es el riesgo mecánico
+11 Máquinas y sus principales riesgos
+14 Dispositivos y guardas de seguridad
+21 Causas de las lesiones por riesgo mecánico
+M Anatomía del riesgo mecánico
+24 Atrapamientos
+27 Aplastamiento
+30 Proyección de partículas
+35 Corte
+38 Punzonamiento
+
+= 20 | gestion-integral-del-riesgo-publico | Gestión integral del riesgo público
+M Conceptos y definiciones
+4 Introducción y riesgo público
+8 Criminalidad y sus factores
+12 Rutina, protección y amenazas
+M Agresiones y delitos
+15 Agresión externa
+19 Atracos, secuestro y extorsión
+22 Atracos a empresas y delitos internos
+24 Violencia y acoso en el trabajo
+M Prevención
+26 Preincidentes y situaciones de violencia
+28 Recomendaciones para trabajadores y empresas
+33 Conclusiones
+
+= 21 | gestion-integral-del-riesgo-quimico | Gestión integral del riesgo químico
+M Objetivos y normatividad
+3 Objetivos
+6 Legislación vigente
+M Conceptos y definiciones
+11 Introducción y tipos de sustancias químicas
+17 Sustancias peligrosas y riesgo químico
+21 Clasificación de las sustancias peligrosas
+M Vías de ingreso y efectos
+25 Rutas de contaminación
+29 Clasificación de gases y vapores
+40 Etapas de un tóxico en el organismo
+M Manejo seguro
+41 Información para un manejo seguro
+44 Clasificación y pictogramas
+51 Identificación NFPA y hoja de datos de seguridad
+M Almacenamiento seguro
+57 Almacenamiento, etiquetas, envases y sitios
+
+= 23 | induccion-al-sistema-general-de-riesgos-laborales | Inducción al Sistema General de Riesgos Laborales
+M Seguridad social
+3 Objetivos
+6 Seguridad social y sus administradoras
+13 Sistema de Seguridad Social y Sistema General de Riesgos Laborales
+M Marco legal
+16 Antecedentes legales y normativos
+18 Sistema General de Riesgos Laborales
+M Accidente y enfermedad laboral
+26 Incidente y accidente laboral
+30 Enfermedad laboral
+
+= 24 | cuadro-de-mando-integral | Implementación de un cuadro de mando integral en el SG-SST
+M Conceptos y definiciones
+3 Objetivos e introducción
+8 Qué es un cuadro de mando integral
+11 Perspectivas del cuadro de mando integral
+M Objetivos e indicadores
+13 Objetivos
+16 Indicadores
+M El CMI y la prevención de los riesgos laborales
+21 Contextualización y situación actual
+23 Misión, visión, valores y gestión preventiva
+26 Por qué aplicarlo y beneficios
+
+= 25 | inteligencia-financiera | Inteligencia financiera como elemento diferenciador en la prevención del riesgo psicosocial
+M Inteligencia financiera
+3 Objetivos
+6 Qué es la inteligencia financiera
+8 Cambiar, tomar conciencia y repasar conceptos
+11 Registros, diferencias y propósito
+14 Plan de acción, libertad, trascendencia y compromiso
+
+= 26 | inteligencia-vial-en-la-conduccion | Inteligencia vial en la conducción vehicular
+M Seguridad vial
+3 Conocimientos previos y objetivos
+8 Seguridad vial y causas del accidente
+14 Política pública y Plan Estratégico de Seguridad Vial
+18 Accidente de tránsito: factores, prevención y tipos
+23 Autoridades, señales y marcas viales
+M Cómo actuar en un accidente de tránsito
+30 Lugar de los hechos y qué hacer
+M Responsabilidades en los accidentes de tránsito
+37 Actividad peligrosa y responsabilidad
+42 Responsabilidad civil y daños
+49 Responsabilidad penal
+M SOAT, emergencias y alcohol
+57 Seguro obligatorio de accidentes de tránsito (SOAT)
+62 Protocolo de emergencia en accidentes viales
+68 Conducción bajo los efectos del alcohol
+M Manejo defensivo
+72 Hábitos de visión y prelación
+84 Adelantamiento
+87 Distancia de seguridad
+90 Condiciones de luz, clima y calzada
+97 Vehículos grandes, animales en la vía y severidad
+103 Qué pasaría si
+M Conociendo el vehículo
+109 Operación segura e inspección preoperacional
+114 Seguridad activa y pasiva del vehículo
+123 Cómo desarrollar el preoperacional y conocimientos finales
+
+= 27 | manejo-defensivo-vehicular | Manejo defensivo vehicular: protegiendo la vida detrás del volante
+M Conceptos y definiciones
+3 Objetivos y conocimientos previos
+7 Prevención y manejo defensivo
+9 Señales de tránsito
+15 Demarcaciones viales
+M Conducción segura
+21 Hábitos de visión y prelación
+34 Adelantamiento
+37 Distancia de seguridad
+40 Condiciones de luz, clima y calzada
+47 Vehículos grandes, animales en la vía y severidad
+53 Qué pasaría si
+M Conociendo el vehículo
+59 Operación segura e inspección preoperacional
+65 Seguridad activa y pasiva del vehículo
+75 Cómo desarrollar el preoperacional
+
+= 28 | liderazgo-y-coaching-gerencial | Liderazgo y coaching gerencial en el desarrollo del SG-SST
+M Conceptos y definiciones
+3 Objetivos y cambios
+9 Importancia del liderazgo
+11 Tipos de liderazgo
+M Del jefe al líder
+19 Personas que limitan, oportunista y triunfador
+25 Liderazgo de servicio
+27 Obstáculos al rol del jefe y coaching
+
+= 29 | manejo-integral-de-energias-peligrosas | Manejo integral de energías peligrosas
+M Conceptos y definiciones
+3 Objetivos e introducción
+7 Qué son las energías peligrosas
+10 Energía eléctrica
+12 Energía hidráulica y neumática
+14 Energía mecánica y térmica
+M Control de energías peligrosas
+16 Control y definición de términos
+22 Procedimiento seguro
+24 Política, capacitación y entrenamiento
+M Pasos para el control
+27 Pasos para el control: primera parte
+32 Pasos para el control: segunda parte
+38 Otras recomendaciones
+41 Importancia y conclusiones
+
+= 30 | inspecciones-de-seguridad | Mejores prácticas para el desarrollo de las inspecciones de seguridad
+M Conceptos y definiciones
+3 Objetivos
+6 Áreas críticas, condiciones subestándar y pérdidas
+12 Normatividad vigente
+M Observación preventiva
+14 Ver, observar y técnica de observación
+M Inspecciones de seguridad
+20 Qué es una inspección y por qué se hace
+25 Objetivos y tipos de inspecciones
+30 Características, requisitos y gerentes
+M Cómo realizar la inspección
+34 Proceso: calificar y planear
+37 Inspeccionar y calificar
+40 Informe y seguimiento
+M Programa de inspecciones
+43 Objetivo, listas de chequeo e indicadores
+
+= 31 | identificacion-efectiva-de-los-riesgos | Metodología para la identificación efectiva de los riesgos
+M Conceptos y normatividad
+3 Objetivos
+6 Peligros en la vida cotidiana y en el trabajo
+12 Disposiciones normativas
+M Gestión del riesgo
+16 Gestión del riesgo, incidentes y peligros
+22 Evaluación de riesgos y definiciones
+M Identificación de peligros
+27 Identificación de peligros
+32 Método de trabajo y pasos
+M Evaluación y control
+39 Identificación y evaluación de riesgos
+43 Jerarquía de control
+
+= 32 | investigacion-de-accidentes-e-incidentes | Metodología para la investigación de accidentes e incidentes laborales
+M Conceptos y definiciones
+3 Objetivos e introducción
+7 Incidente y accidente laboral
+11 Accidente grave, daño a la propiedad y equipo investigador
+14 Secuencia y causas de los accidentes
+20 Disposiciones normativas
+M Generalidades de la investigación
+22 Por qué investigar un accidente laboral
+24 Roles, responsabilidades y herramientas
+29 Etapas y funciones del equipo investigador
+M Análisis de causalidad
+36 Secuencia de eventos, 5 porqués y 5W-2H
+40 Modelo de causalidad del ILCI
+42 Diagrama causa-efecto
+45 Árbol de causas e informe de investigación
+
+= 33 | desastres-naturales | Minimizando el impacto de los desastres naturales: cómo estar preparado para la ocurrencia de un desastre
+M Conceptos y definiciones
+4 Introducción y prevención
+6 Preparación para desastres naturales
+M Sismo
+8 Qué hacer en caso de sismo
+14 Puntos importantes a considerar
+M Aluvión e inundación
+16 Aluvión
+20 Inundación
+M Mitigación de los daños
+25 Preparación y plan de emergencias
+28 Simulacros
+
+= 34 | plan-de-atencion-de-emergencias | Plan de atención de emergencias
+M Generalidades
+4 Antecedentes e importancia
+8 Normatividad relacionada
+M Conceptos y definiciones
+11 Emergencia y estructura básica del plan
+13 Beneficios y objetivos del plan
+17 Análisis, evacuación y contingencia
+19 Brigadas de emergencia
+M Elaboración de un plan de emergencia
+27 Planificación frente a emergencias
+30 Pasos para elaborar el plan
+
+= 35 | copasst-que-genera-impacto | Cómo hacer del COPASST un equipo que genera impacto en el SG-SST
+M Conceptos y definiciones
+3 Objetivos
+6 Qué es el COPASST y cómo se conforma
+10 Resumen, pertenencia y vigencia
+M Normatividad
+14 Normas generales
+17 Responsables y regulación
+M Funciones y responsabilidades
+21 Obligaciones del empleador y de los trabajadores
+24 Funciones del COPASST
+30 Funciones de los integrantes
+M Reuniones efectivas
+36 Planeación y desarrollo de la reunión
+39 Periodicidad y actas
+43 Seguimiento a las acciones
+
+= 36 | auditando-nuestro-sg-sst | Auditando nuestro SG-SST
+M Normatividad y conceptos
+3 Objetivos y normatividad
+8 Qué es una auditoría y por qué auditar
+11 Auditor e implicados
+13 Tipos, requisitos y objetivos de las auditorías
+M Auditores
+17 Cualificación de los auditores
+18 Funciones y responsabilidades
+M NTC-ISO 19011
+23 Directrices y programa de auditorías
+
+= 37 | como-actuar-en-un-accidente-de-transito | Cómo actuar en un accidente de tránsito
+M Conceptos y definiciones
+3 Conocimientos previos y objetivos
+8 Deberes y obligaciones ante la ley
+10 Lugar de los hechos y qué hacer
+M Responsabilidades en los accidentes de tránsito
+18 Actividad peligrosa y responsabilidades legales
+24 Responsabilidad civil y daños
+31 Responsabilidad penal
+M SOAT
+40 Seguro obligatorio y coberturas
+
+= 38 | almacenamiento-y-bodegaje-seguro | Almacenamiento y bodegaje seguro
+M Conceptos y definiciones
+3 Objetivos
+6 Almacenamiento: objetivos, conceptos y riesgos
+10 Almacén y técnicas de almacenamiento
+M Normatividad vigente
+15 Resolución 2400 y Ley 9 de 1979
+M Normas de seguridad
+18 Cómo almacenar según el material
+23 Estanterías
+29 Cargas y operaciones de almacenamiento
+M Equipos auxiliares e inspección
+35 Escaleras, plataformas y ayudas mecánicas
+38 Normas generales de seguridad
+42 Inspección de estanterías
+
+= 39 | analisis-y-resolucion-de-conflictos | Análisis y resolución de conflictos en las organizaciones
+M Conceptos y definiciones
+3 Objetivos e introducción
+7 Qué es el conflicto
+10 Fases, escalada y estructura
+M Diagnóstico y negociación
+13 Diagnóstico del conflicto y sus etapas
+21 Percepciones y negociación
+M Talleres
+24 Talleres: primera parte
+28 Talleres: segunda parte
+
+= 40 | plan-de-trabajo-anual-y-formacion | Planeación estratégica para el desarrollo efectivo del SG-SST: plan de trabajo anual y plan de formación anual
+M Conceptos y definiciones
+3 Objetivos
+6 Planeación en la administración
+11 Planeación estratégica y sus ventajas
+M Planear el SG-SST
+14 Prioridades y plan de trabajo anual
+17 Contenido y modelo del plan
+20 Programa de capacitación
+23 Adquisiciones y contratación
+M Presupuesto
+27 Montaje y costos del SG-SST

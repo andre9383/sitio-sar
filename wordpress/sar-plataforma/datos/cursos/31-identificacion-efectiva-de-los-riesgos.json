@@ -1,0 +1,121 @@
+{
+ "slug": "31-identificacion-efectiva-de-los-riesgos",
+ "titulo": "Metodología para la identificación efectiva de los riesgos",
+ "area": "Gestión del SG-SST",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 31",
+ "resumen": "Suministrar a los participantes un método para identificar peligros y evaluar y controlar los riesgos físicos, químicos, mecánicos, eléctricos, biológico, físico – químicos, ergonómicos, Psicolaborales, Administrativos, humano, públicos relacionados con las diversas actividades que se desarrollan en sus empresas",
+ "aprenderas": [
+  "Comprender la importancia de la GESTIÓN DE RIESGO en un Sistema de Gestión de Seguridad,",
+  "Aprender metodologías para Gestionar los Riesgos,",
+  "Comprender y aplicar el proceso de identificación de peligros",
+  "Evaluar y aplicar medidas de control eficaces sobre los riesgos.",
+  "Al finalizar los alumnos deben tener la capacidad para identificar, evaluar y proponer medidas para controlar Riesgos."
+ ],
+ "portada": "diapositivas/31-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y normatividad",
+   "lecciones": [
+    {
+     "clave": "P31-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 31 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Suministrar a los participantes un método para identificar peligros y evaluar y controlar los riesgos físicos, químicos, mecánicos, eléctricos, biológico, físico – químicos, ergonómicos, Psicolaborales, Administrativos, humano, públicos relacionados con las diversas actividades que se desarrollan en sus empresas</p>\n<h3>Objetivos específicos</h3>\n<ul><li>Comprender la importancia de la GESTIÓN DE RIESGO en un Sistema de Gestión de Seguridad,</li><li>Aprender metodologías para Gestionar los Riesgos,</li><li>Comprender y aplicar el proceso de identificación de peligros</li><li>Evaluar y aplicar medidas de control eficaces sobre los riesgos.</li><li>Al finalizar los alumnos deben tener la capacidad para identificar, evaluar y proponer medidas para controlar Riesgos.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P31-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Peligros en la vida cotidiana y en el trabajo",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 31 (diapositivas 6 a 11), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Estoy expuesto a algun peligro en mi vida cotidiana?</h3>\n<p>Es esencial que todo el mundo conozca los riesgos a los cuales se exponen en sus día a día y que también sepa como afrontar y superar dichas situaciones</p>\n<h3>Taller 1</h3>\n<p>Peligros cotidianos</p>\n<ol><li>Los participantes se reunirán en grupos de 4 personas</li><li>Observaran cuidadosamente las fotografías siguientes las cuales son ejemplos de actividades cotidianas realizadas por las personas.</li><li>Para cada una de ellas identifique que lesiones o enfermedades pueden generar este tipo de situaciones y que estrategias aplicaría para evitarlas.</li></ol>\n<p>PELIGROS COTIDIANOS</p>\n<p>CAMINAR POR LA CALLE</p>\n<p>TOMAR UNA DUCHA</p>\n<p>HACER DEPORTE</p>\n<p>VER LA TV</p>\n<p>SUBIR ESCALERAS</p>\n<p>PELIGROS COTIDIANOS</p>\n<table><tbody><tr><td>Situación</td><td>Que lesiones o enfermedades puedo tener?</td><td>Como las evito?</td></tr><tr><td>Tomar un baño</td><td></td><td></td></tr><tr><td>Ver tv</td><td></td><td></td></tr><tr><td>Caminar por la calle</td><td></td><td></td></tr><tr><td>Hacer deporte</td><td></td><td></td></tr><tr><td>Subir o bajar escaleras eléctricas</td><td></td><td></td></tr></tbody></table>\n<h3>Los peligros y el trabajo</h3>\n<p>Los peligros hacen parte integral de las actividades del ser humano</p>\n<p>Y el trabajo no es la excepción. Miremos los peligros en el trabajo</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P31-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Disposiciones normativas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 31 (diapositivas 12 a 15), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Disposiciones normativas</h3>\n<p>REQUISITOS LEGALES PARA LA IDENTIFICACION DE PELIGROS</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> El Decreto 1072 de 2015, exige que todos los empleadores o contratantes ubicados en el territorio colombiano, implementen un Sistema de Gestión en Seguridad y Salud en el Trabajo SGSST.</p></div>\n<p>REQUISITOS LEGALES PARA LA IDENTIFICACION DE PELIGROS</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Establece de manera específica en su Artículo 2.2.4.6.15</p></div>\n<p>El empleador o contratante debe aplicar una metodología que sea sistemática, que tenga alcance sobre todos los procesos y actividades rutinarias y no rutinarias internas o externas, máquinas y equipos, todos los centros de trabajo y todos los trabajadores independientemente de su forma de contratación y vinculación, que le permita identificar los peligros y evaluar los riesgos en seguridad y salud en el trabajo</p>\n<p>REQUISITOS LEGALES PARA LA IDENTIFICACION DE PELIGROS</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Articulo 2.2.4.6.15</p></div>\n<p>Parágrafo 1</p>\n<p>La identificación de peligros y evaluación de los riesgos debe ser desarrollada por el empleador o contratante con la participación y compromiso de todos los niveles de la empresa. Debe ser documentada y actualizada como mínimo de manera anual.</p>\n<p>Parágrafo 2</p>\n<p>De acuerdo con la naturaleza de los peligros, la priorización realizada y la actividad económica de la empresa, el empleador o contratante utilizará metodologías adicionales para complementar la evaluación de los riesgos en seguridad y salud en el trabajo ante peligros de origen físicos, ergonómicos o biomecánicos, etc.</p>\n<p>Parágrafo 3</p>\n<p>El empleador debe informar al Comité Paritario o Vigía de Seguridad y Salud en el Trabajo sobre los resultados de las evaluaciones de los ambientes de trabajo para que emita las recomendaciones a que haya lugar.</p>\n<p>Parágrafo 4</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Se debe identificar y relacionar en el Sistema de Gestión de la Seguridad y Salud en el Trabajo los trabajadores que se dediquen en forma permanente a las actividades de alto riesgo a las que hace referencia 2003. el Decreto</p></div>\n<p>REQUISITOS LEGALES PARA LA IDENTIFICACION DE PELIGROS</p>\n<p>En los cuerpos de Bomberos, la actividad relacionada con la función específica de actuar en operaciones de extinción de incendios.</p>\n<p>Trabajos que impliquen la exposición a altas temperaturas, por encima de los valores límites permisibles</p>\n<p>Trabajos con exposición a radiaciones ionizantes.</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Las actividades de alto riesgo a las que hace referencia el artículo 2 del Decreto 2090 de 2003 son:</p></div>\n<p>Trabajos en minería que impliquen prestar el servicio en socavones o en subterráneos.</p>\n<p>Trabajos con exposición a sustancias comprobadamente cancerígenas.</p>\n<p>En el Instituto Nacional Penitenciario y Carcelario, (INPEC).</p>",
+     "pendientes": [
+      "El Decreto 1072 de 2015, exige que todos los empleadores o contratantes ubicados en el territorio colombiano, implementen un Sistema de Gestión en Seguridad y Salud en el Trabajo SGSST.",
+      "Establece de manera específica en su Artículo 2.2.4.6.15",
+      "Articulo 2.2.4.6.15",
+      "Se debe identificar y relacionar en el Sistema de Gestión de la Seguridad y Salud en el Trabajo los trabajadores que se dediquen en forma permanente a las actividades de alto riesgo a las que hace referencia 2003. el Decreto",
+      "Las actividades de alto riesgo a las que hace referencia el artículo 2 del Decreto 2090 de 2003 son:"
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Gestión del riesgo",
+   "lecciones": [
+    {
+     "clave": "P31-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Gestión del riesgo, incidentes y peligros",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 31 (diapositivas 16 a 21), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>¿Qué es la gestión del riesgo?</h3>\n<p>Es un proceso de aplicación sistemática de métodos capaces de identificar, estimar, valorar con el fin de priorizar y tomar las acciones para el control de los mismos,</p>\n<p>“La identificación, evaluación y control de los riesgos son la base para el Sistema de Gestión de la Seguridad y Salud Ocupacional”</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> OHSAS 18001.</p></div>\n<h3>Incidentes</h3>\n<ul><li>Evento que causa daño o que podría haber causado daños. Los daños pueden ser los relativos a lesiones o enfermedades en el trabajo.</li><li>Accidente</li><li>Cuasi – Accidente</li><li>Una situación de emergencia</li></ul>\n<p>peligro:</p>\n<p>Fuente, situación (condición del ambiente de trabajo) o acto (acciones) de las personas, que tienen la capacidad de causar daño, en términos de lesiones por accidentes o enfermedades profesionales. La importancia de un peligro se caracteriza por su riesgo. La primera actividad a realizar en el ámbito preventivo es la identificación de los peligros en los lugares de trabajo.</p>\n<h3>¿Qué es un peligro?</h3>\n<ul><li>Fuente, situación o acto con potencial de producir un daño, en términos de lesiones a seres humanos, enfermedad, o combinación de éstos.</li><li>Fuente</li><li>Situación</li><li>Acto</li></ul>\n<p>PELIGRO</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-018.webp\" alt=\"Diapositiva 18: ¿Qué es un peligro?\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Ejemplos de peligro</h3>\n<p>Bajar las escaleras corriendo</p>\n<p>Piso Mojado</p>\n<p>Caldera Industrial</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-019.webp\" alt=\"Diapositiva 19: Ejemplos de peligro\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Fumar en ambientes combustibles</p>\n<p>Transporte de cargas pesadas</p>\n<p>Ruido</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-020.webp\" alt=\"Diapositiva 20: Ejemplos de peligro\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Ejemplo de peligros</h3>\n<ul><li>VEHÍCULOS EN EL SENTIDO CONTRARIO, BAJA VISIBILIDAD</li><li>FUENTE</li><li>ADELANTAR EN LÍNEA CONTINUA</li><li>ADELANTAMIENTO</li><li>ACTO</li><li>SITUACIÓN</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-021.webp\" alt=\"Diapositiva 21: Ejemplo de peligros\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": [
+      "OHSAS 18001."
+     ]
+    },
+    {
+     "clave": "P31-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Evaluación de riesgos y definiciones",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 31 (diapositivas 22 a 26), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Evaluacion de riesgos</h3>\n<p>Riesgo: Este constituye un indicador de la gravedad de un peligro. “Más riesgoso indica un peligro de mayor importancia”</p>\n<p>Para el caso de los peligros que derivan en incidentes, el nivel de riesgo corresponde a la probabilidad de ocurrencia del peligro y la severidad (nivel de gravedad) que pueden tener las lesiones derivadas de la ocurrencia del peligro.</p>\n<ul><li>Riesgo = P x S</li></ul>\n<p>Para el caso de la higiene ocupacional, el riesgo estará dado, generalmente, por la concentración del contaminante y el tiempo de exposición a ese contaminante. Para determinar el nivel de riesgo se comparan las mediciones del contaminante (u otro factor ambiental) respecto de los niveles establecidos por la legislación, para cada uno de ellos.</p>\n<h3>Conceptos y definiciones</h3>\n<h4>Riesgo Puro</h4>\n<p>Riesgo evaluado sin considerar la aplicación de medidas de control sobre éste.</p>\n<h4>Riesgo Residual</h4>\n<p>Riesgo resultante de la evaluación, considerando la aplicación de la totalidad de las medidas establecidas para el control de éste.</p>\n<h4>Riesgo Aceptable</h4>\n<p>Riesgo que ha sido reducido a un nivel que puede ser tolerado por la organización, teniendo en cuenta sus obligaciones legales y su propia política de seguridad y salud en el trabajo.</p>\n<h4>Evaluación del Riesgo</h4>\n<p>Proceso de evaluación de riesgo(s) derivados de un peligro(s) teniendo en cuenta la adecuación de los controles existentes y la toma de decisión si el riesgo es aceptable o no.</p>\n<p>Higiene Ocupacional: Disciplina cuya gestión se centra en identificar, evaluar y establecer controles sobre los contaminantes u otros factores (Peligros) presentes en los ambientes laborales, que afectan la salud.</p>\n<p>Medidas de Control:</p>\n<p>Técnicas utilizadas para disminuir la probabilidad de ocurrencia de los peligros y/o disminuir la severidad de las consecuencias. Las medidas utilizadas para el control de los riesgos, son variadas, enfocándose en las condiciones del trabajo y en las conductas de las personas.</p>\n<p>Matriz de peligros: Planilla que incluye los procesos, actividades, tareas, cargos, peligros identificados, la evaluación del riesgo y las medidas para el control de los riesgos. Su formato puede ser diseñado de muchas formas, según la necesidad de la empresa.</p>\n<h3>Gestion del riesgo</h3>\n<p>Proceso que tiene como propósito identificar, controlar y eliminar las fuentes de riesgo (Peligros), que puedan dañar a las personas, los procesos y la producción.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-025.webp\" alt=\"Diapositiva 25: Gestion del riesgo\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Identificación de peligros",
+   "lecciones": [
+    {
+     "clave": "P31-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Identificación de peligros",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 31 (diapositivas 27 a 31), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Identificacion de peligros</h3>\n<p>AMBIENTE:</p>\n<p>Involucra todo el entorno, agentes existentes (ruido, iluminación, muebles, instalaciones, etc.)</p>\n<p>EQUIPOS:</p>\n<p>Se refiere a las herramientas y la maquinaria</p>\n<p>GENTE:</p>\n<p>Los errores humanos o las fallas de las personas.</p>\n<p>MATERIALES:</p>\n<ul><li>La carga, sustancias o elementos</li><li>(sacos, cajas, sustancias peligrosas, etc.)</li></ul>\n<h3>Cuáles son esos aspectos?</h3>\n<p>EN QUE DEBEMOS FIJARNOS</p>\n<p>PARA DESCUBRIR LOS PELIGROS???</p>\n<p>01</p>\n<p>02</p>\n<p>03</p>\n<p>04</p>\n<p>Identificar todos los procesos y en particular aquellos más críticos por los malos, resultados en accidentes y enfermedades del trabajo.</p>\n<p>Identificar cada actividad que compone un proceso, o sea, las actividades rutinarias y las no rutinarias.</p>\n<p>Identificar las actividades de todo el personal que tiene acceso al lugar de trabajo (incluyendo contratistas y visitantes).</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-028.webp\" alt=\"Diapositiva 28: Cuáles son esos aspectos?\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>En que debemos fijarnos para descubrir los peligros?</h3>\n<ol><li>Fijarnos en la infraestructura, equipos y materiales que se encuentran en el lugar de trabajo, ya sea provistos por la empresa, sus contratistas u otros.</li><li>Identificar los peligros originados fuera del lugar de trabajo, capaz de afectar adversamente la salud o seguridad de las persona (por ejemplo de los conductores de camiones repartidores, estafetas, etc.).</li><li>Identificar y revisar los cambios o propuestas de cambios que se harán en la empresa, en sus procesos, actividades o materiales.</li></ol>\n<ul><li>En el diseño del lugar de trabajo, procesos, instalaciones, maquinaria, procedimientos operacionales y organización del trabajo.</li><li>En la gestión de cambios, la identificación de los peligros para la salud y seguridad de las personas, asociados a cambios en la empresa, los procesos o sus actividades, previo a la introducción de dichos cambios.</li><li>La ocurrencia de incidentes, resultados de auditorías, inspecciones, observaciones, gestión de las conductas en seguridad, o cualquiera otra fuente de cambios.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P31-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Método de trabajo y pasos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 31 (diapositivas 32 a 38), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Método de trabajo</h3>\n<p>VARIABLES DEL PROCESO Y ACTIVIDAD</p>\n<p>Ambiente</p>\n<p>Equipos</p>\n<p>Maquinaria</p>\n<p>Materiales</p>\n<p>Personas</p>\n<p>FUENTE O SITUACIÓN</p>\n<ul><li>APLICACION DE LA</li><li>IDENTIFICACION DE</li><li>PELIGROS</li><li>ACTOS</li><li>Factores</li><li>Humanos</li></ul>\n<p>SEGURIDAD – HIGIENE OCUPACIONAL - PSICOSOCIAL</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-032.webp\" alt=\"Diapositiva 32: Método de trabajo\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Acto uso incorrecto de línea de vida</h3>\n<p>SITUACION Trabajo en Altura</p>\n<p>FUENTE Superficie de Trabajo</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-033.webp\" alt=\"Diapositiva 33: Acto uso incorrecto de línea de vida\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Pasos para la identificación de peligros</h3>\n<ol><li>Identificar los procesos, atención con los más críticos.</li><li>Dividir los procesos en sus correspondientes actividades (rutinarias y no rutinarias).</li><li>Si fuera necesario, para una más fácil identificación de los peligros, dividir las actividades en sus correspondientes tareas.</li><li>Especificar el puesto de trabajo que realiza, ya sea la actividad y/o la tarea,</li><li>¿Es posible que pueda ocurrir un incidente en la actividad/tarea que puede afectar a la persona del cargo indicado (personal propio, contratista o visita)?.</li><li>A partir del análisis anterior, identificar el peligro, analizando y determinando que error daría origen al incidente: Fuente, Acto o Situación (condición).</li></ol>\n<h3>Relacion entre peligro e incidente</h3>\n<p>Actividad / Circunstancias</p>\n<p>NO IDENTIFICADO</p>\n<p>Acto</p>\n<p>SIN CONTROL</p>\n<p>PELIGRO</p>\n<p>Fuente</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-036.webp\" alt=\"Diapositiva 36: Relacion entre peligro e incidente\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-037.webp\" alt=\"Diapositiva 37: Método de trabajo y pasos\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Evaluación y control",
+   "lecciones": [
+    {
+     "clave": "P31-M4-L1",
+     "tipo": "lectura",
+     "titulo": "Identificación y evaluación de riesgos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 31 (diapositivas 39 a 42), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Identificación de riesgos</h3>\n<p>«Toda Actividad Realizada por el Hombre tiene Peligros y Riesgos Inherentes a Ella»</p>\n<p>Morder una piedra (peligro) presente en la comida, podría quebrar un diente. El riesgo podría ser considerado medio, ya que si bien produce un daño importante, no lo hace al extremo de matar. Por otra parte la probabilidad de que esto ocurra no es tan frecuente.</p>\n<p>Tragar una espina de pescado (peligro), con la cual se podría ahogar o que se podría incrustar en la garganta. El riesgo podría ser considerado alto, ya que produce un daño importante al extremo de matar. Por otra parte la probabilidad de que esto ocurra no es tan lejana.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-040.webp\" alt=\"Diapositiva 40: Identificación de riesgos\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<ul><li>Evaluando Riesgos de Accidentes</li><li>Riesgo = P x S</li></ul>\n<p>Ejemplo:</p>\n<p>Probabilidad: Se refiere a cuán probable es que el peligro se manifieste, ¿cuán probable es que alguien baje corriendo las escaleras del metro? (es casi seguro, es muy raro que ocurra, a veces ocurre).</p>\n<p>Severidad: ¿Cuál es la gravedad de las lesiones que pueden manifestarse si la persona cae por las escaleras? (¿morir, sufrir fracturas, no pasarle nada?).</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P31-M4-L2",
+     "tipo": "lectura",
+     "titulo": "Jerarquía de control",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 31 (diapositivas 43 a 43), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Jerarquia de control de los riesgos</h3>\n<p>Eliminación completa del peligro</p>\n<p>ELIMINACION</p>\n<p>Reemplazar el material, equipo o</p>\n<p>proceso por uno de Riesgo inferior</p>\n<p>SUSTITUCION</p>\n<p>Rediseñar los equipos</p>\n<p>o procesos de trabajo</p>\n<p>CONTROL DE INGENIERIA</p>\n<p>Implementar controles del</p>\n<p>Tipo entrenamiento, procedimiento</p>\n<p>CONTROLES ADMINISTRATIVOS</p>\n<p>Entrega y uso de elementos de</p>\n<p>protección individual</p>\n<h4>EPI`S</h4>\n<p>Para establecer las medidas de control, siempre se debe aplicar la siguiente jerarquía:</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/31-043.webp\" alt=\"Diapositiva 43: Jerarquia de control de los riesgos\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

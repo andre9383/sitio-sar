@@ -1,0 +1,158 @@
+# Texto que el PowerPoint 17 trae dentro de imágenes, copiado a mano. Las diapositivas que no están aquí sí tienen texto.
+## 6 Definiciones importantes
+- Peligro: Situación, condición o energía que al liberarse de forma no controlada tiene el potencial de causar daño
+- Riesgo: Es la probabilidad que un peligro resulte en un daño
+- Condición Insegura: Cualquier objeto, sustancia o energía que se encuentra sin alguna medida de control y con alto potencial de causar daño.
+## 7 Definiciones importantes
+- Línea de Peligro: Dirección que puede tener la energía que tiene el potencial de causar daño.
+- Comportamiento Riesgoso: Es cualquier acción observada o falta de acción que aumenta la probabilidad de que se produzca un daño.
+## 8 Toma de decisiones
+- Las respuestas cualitativas a estas preguntas son a menudo suficientes para tomar buenas decisiones.
+- Sin embargo, si se busca información más detallada sobre la cual basar las decisiones, pueden y a veces deben utilizar métodos cuantitativos de evaluación de riesgos.
+- Pero el proceso debe proponer ideas de cómo reforzar la comunicación, lograr la participación, entrenamiento, y, quizás lo más importante, cuándo PARAR EL TRABAJO.
+## 9 Autorización a parar el trabajo
+- Es esencial que todas las personas involucradas en una actividad estén completamente consientes que tienen la responsabilidad y la autoridad de parar el trabajo si tienen alguna duda sobre la seguridad de la operación.
+- Los supervisores desempeñan un papel crucial en esta decisión.
+- Deben aclarar a todos los trabajadores que los apoyarán completamente al tomar la acción de parar el trabajo.
+- No hay que esperar a que otro PARE EL TRABAJO y no excusa para no parar.
+## 12 Clasificación del riesgo locativo
+La clasificación se establece según la fuente generadora:
+- Estructura de la locación
+- Distribución de espacios
+- Techos o cubiertas
+- Pisos
+- Distribución de maquinas y equipos
+## 13 Clasificación del riesgo locativo
+- Escaleras y barandas
+- Puertas
+- Áreas de Circulación Interna
+- Paredes
+- Servicios (baños, cuartos de cambio y suministros de agua)
+## 14 ¿Por qué ocurren los accidentes?
+Para que exista un comportamiento o condición peligrosa o riesgosa, accidente o pérdida, ¿qué debe estar presente?:
+- ¡UN PELIGRO!
+- UN RIESGO
+- ¡UNA ACTITUD!
+Todas las lesiones, enfermedades y pérdidas son el resultado de la exposición a peligros y de asumir riesgos.
+¡No hay excepciones!
+## 15 Control de los riesgos
+- Una vez que se haya reconocido los peligros y se hayan evaluado los riesgos, deben ser controlados.
+Se controla los riesgos de las maneras:
+- Creando un ambiente de trabajo seguro,
+- Utilizando prácticas de trabajo seguras, y
+- Usando el EPP necesario
+Controlando los peligros reduce el riesgo de lesión o muerte.
+## 16 Métodos de control de riesgos
+- Para combatir los riesgos de accidente, resulta prioritaria la aplicación de medidas técnicas y organizativas.
+- Estas están destinadas a eliminar los peligros en su origen o a proteger a los trabajadores mediante disposiciones de protección colectivas.
+- Cuando estas medidas se revelan insuficientes, se impone la utilización del EPP a fin de prevenir los riesgos residuales ineludibles.
+### Orden que muestra la diapositiva
+1. Eliminación del peligro
+1. Aislamiento del peligro
+1. Alejamiento del trabajador (protección colectiva)
+1. Protección del trabajador (protección personal)
+## 17 Control de los riesgos identificados
+Por lo general, hay tres categorías generales de medidas de control:
+- controles de ingeniería,
+- controles administrativos, y
+- equipo de protección personal (EPP).
+## 18 Controles de ingeniería
+Estos controles se centran en la fuente del peligro, a diferencia de otros tipos de controles que se centran generalmente en el trabajador expuesto.
+El concepto básico detrás de los controles de ingeniería es que, hasta donde sea factible:
+- el ambiente de trabajo, y
+- el trabajo mismo
+- deben ser diseñados para eliminar los peligros o para reducir la exposición.
+## 19 Controles de ingeniería
+Existen distintas medidas de control de ingeniería.
+También se les denominan “controles mecánicos” y consisten en:
+- Eliminación
+- Sustitución
+- Confinamiento,
+- Aislamiento, y
+- Ventilación.
+## 20 Eliminación
+- La eliminación de un peligro concreto o de un procedimiento de trabajo peligroso, o evitar que se dé, es el método de control más eficaz.
+- Es importante considerar la salud y la seguridad cuando los procedimientos de trabajo se encuentran todavía en su fase de planificación.
+- Las tareas y actividades deben cumplir con las normas de seguridad, es decir, deben ser concebidas con la protección adecuada para eliminar el peligro.
+## 21 Sustitución
+Si no se puede eliminar completamente un peligro o un procedimiento de trabajo peligroso, hay que tratar de reemplazarlo por un sustituto más seguro.
+Algunos ejemplos de modificación de un procedimiento de trabajo y/o del equipo utilizado consisten en utilizar:
+- Motores eléctricos en lugar de motores de diésel o gasolina para eliminar los humos peligrosos y/o ruido;
+- Equipo de corte o pulido “que no produzca polvo”;
+- Recipientes cubiertos para transportar materiales que emiten vapores.
+## 22 Confinamiento
+- Si no se pude eliminar o sustituir un peligro o un proceso de trabajo peligroso, el siguiente método óptimo de control o lucha es confinarlo - encerramiento - para que los trabajadores no estén expuestos.
+- Se pueden "confinar" áreas enteras de una fábrica haciendo que los trabajadores las hagan funcionar desde una sala de control.
+- La protección de las máquinas es otra forma de confinamiento que impide que los trabajadores entren en contacto con partes peligrosas de las máquinas.
+## 23 Aislamiento
+- El aislamiento puede ser un método eficaz de control si se puede trasladar un trabajo peligroso a una zona del lugar del trabajo en el que estará expuesto un número menor de personas, o
+- Bien si se puede trasladar un trabajo a un turno en el que habrá menos personas expuestas.
+## 24 Aislamiento
+- En cualquier caso, el acceso a la zona de trabajo peligrosa debe estar limitado al menor número de personas que sea posible a fin de disminuir las exposiciones.
+- Es también importante limitar el tiempo y concentración a las que están expuestos los trabajadores que deben estar en la zona peligrosa.
+## 25 Ventilación
+Se puede utilizar la ventilación en el lugar de trabajo por dos motivos:
+- Para evitar que el ambiente sea demasiado caliente, frío, seco o húmedo;
+- Para evitar que los contaminantes en la atmósfera lleguen a la zona de respiración de los trabajadores.
+Por lo general, existen dos sistemas de ventilación:
+- Ventilación por extracción local, y
+- Ventilación general.
+Sea cual fuere, se debe utilizar la ventilación junto con otros métodos de control.
+## 26 Controles administrativos
+- Los controles administrativos procuran cambiar las causas de los comportamientos superficiales y raíz.
+- Los controles administrativos tienden a limitar el tiempo de exposición a los peligros.
+- Los controles administrativos se deben utilizar junto con otros métodos de control para disminuir la exposición a los peligros.
+## 27 Controles administrativos
+- Siguiendo las prácticas seguras de trabajo establecidas para realizar una tarea, los trabajadores pueden reducir aun más su exposición al peligro.
+- Los controles administrativos disminuyen el tiempo de exposición a un peligro.
+- No eliminan las exposiciones.
+## 28 Controles administrativos
+Algunos ejemplos de controles administrativos son:
+- El sistema de permisos de trabajo
+- Los procedimientos escritos
+- Las inspecciones y auditorias
+- Seguridad Basada en el comportamiento.
+- Sistema Operaciones Seguras
+- Operaciones libres de incidentes
+## 29 Equipo de protección personal
+- El equipo de protección personal (EPP) es el método menos eficaz de combatir los peligros y minimizar la exposición a los riesgos.
+- El EPP sólo se debe utilizar si no puede combatir los peligros mediante controles de ingeniería y/o administrativo.
+- Se deben utilizar únicamente como complemento de los otros métodos de control.
+## 30 Equipo de protección personal
+- Ahora bien, si es imposible disminuir los peligros hasta el punto que los trabajadores no estén expuestos, es OBLIGATORIO usar el EPP.
+- El EPP puede ser muy incómodo, disminuir el rendimiento laboral y dar lugar a nuevos riesgos para la salud y la seguridad.
+- El EPP alza una barrera entre el trabajador y el peligro.
+- El EPP no elimina ni el peligro, ni la exposición.
+## 31 Otros métodos de control
+Limpieza general:
+- Mantener limpio y organizado el lugar de trabajo es un método importante de control de los peligros.
+- Si el lugar de trabajo está limpio, disminuye el peligro de incendio.
+- Además es barato, pues las máquinas y las herramientas que se limpian periódicamente necesitan menos atención.
+- Al mismo tiempo, si el lugar de trabajo es agradable aumenta la productividad.
+## 32 Otros métodos de control
+Las buenas prácticas de trabajo comprenden:
+- Adecuada limpieza a intervalos periódicos
+- Adecuada eliminación de los desechos y basuras
+- Limpieza adecuada e inmediata de todos los derrames
+- Almacenamiento y etiquetado correcto de los materiales.
+## 33 Otros métodos de control
+¿Son las señales de advertencia un método de lucha contra los riesgos?
+¡No!
+Muchas veces, se cree que demuestra interés o compromiso por la seguridad colocando señales de advertencia por todo el lugar de trabajo:
+- “No remueva los protectores de las máquinas”
+- “La seguridad es primero”
+- “Utilice el EPP”
+## 34 Otros métodos de control
+- Ahora bien, las señales de advertencia no le protegen y no eliminan los peligros.
+- Una advertencia puede ser, como mucho, recordatorio de posibles peligros.
+- Si se utilizan como recordatorios, hay que cambiar las señales de vez en cuando y estar colocadas donde se puedan ver fácilmente.
+- Porque, si no, los trabajadores se pueden acostumbrar a ellas y dejan de verlas.
+## 35 Otros métodos de control
+Higiene personal
+- Por último, la higiene personal también es muy importante como método de control de los peligros.
+- Se debe facilitar locales en los que los trabajadores puedan lavarse y/o ducharse todos los días al acabar el turno, sea cual fuere el trabajo que realizan.
+- Lavarse de vez en cuando las manos, comer y fumar alejado de la zona de trabajo ayuda a no ingerir productos contaminantes.
+## 36 ¿Cómo elegir los métodos de control?
+- Ningún método de control puede proteger completamente de todos los peligros.
+- Cuando se eligen los métodos de control, es importante considerar en que forma se expondrán probablemente los trabajadores al peligro.
+- Con esta información, podrá decidir cual sea la mejor protección.

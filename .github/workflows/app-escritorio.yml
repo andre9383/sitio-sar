@@ -1,0 +1,65 @@
+# Compila la app de ESCRITORIO del administrador (Windows) y la publica en «Releases».
+# Se ejecuta sola al cambiar la app y también a mano: pestaña Actions › «App de escritorio» › Run workflow.
+# Genera dos archivos: el instalador (SAR-Administrador-Escritorio-Instalador.exe) y una versión
+# portable que no se instala (SAR-Administrador-Escritorio-Portable.exe).
+# No se marca como «latest» para no cambiar el enlace fijo del APK Android.
+name: App de escritorio (SAR Administrador para PC)
+
+on:
+  push:
+    paths:
+      - "app-escritorio/**"
+      - "app-administrador/www/**"
+      - ".github/workflows/app-escritorio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-escritorio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: app-escritorio
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Número de versión
+        run: npm version "1.1.${{ github.run_number }}" --no-git-tag-version
+
+      - name: Compilar instalador y versión portable
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npm run dist
+
+      - name: Revisar archivos
+        run: ls -la dist/*.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SAR-Administrador-Escritorio
+          path: app-escritorio/dist/*.exe
+
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="app-escritorio-v1.1.${{ github.run_number }}"
+          gh release create "$TAG" dist/SAR-Administrador-Escritorio-Instalador.exe dist/SAR-Administrador-Escritorio-Portable.exe \
+            --target "${{ github.sha }}" --latest=false \
+            --title "SAR Administrador para PC 1.1.${{ github.run_number }} (Windows)" \
+            --notes "App de escritorio del administrador del Instituto SAR para Windows 10/11 (64 bits). Instalador: SAR-Administrador-Escritorio-Instalador.exe. Sin instalar: SAR-Administrador-Escritorio-Portable.exe. Rama: ${{ github.ref_name }}."

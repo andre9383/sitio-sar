@@ -1,0 +1,32 @@
+/* SAR Administrador para PC: misma app que la de Android, acomodada a pantallas de computador.
+   Solo se aplica dentro de la app de escritorio (clase "escritorio" en <html>). */
+html.escritorio body { background: var(--fondo-2); }
+html.escritorio .vista { padding: 24px 28px 40px; }
+html.escritorio .bienvenida { max-width: 520px; margin: 0 auto; }
+html.escritorio ::-webkit-scrollbar { width: 12px; height: 12px; }
+html.escritorio ::-webkit-scrollbar-thumb { background: #c9d6cf; border-radius: 8px; border: 3px solid var(--fondo-2); }
+
+@media (min-width: 900px) {
+  html.escritorio .app { max-width: none; margin: 0; padding-left: 232px; }
+  html.escritorio .barra { padding: 14px 28px; }
+  html.escritorio .vista { max-width: 1120px; margin: 0 auto; }
+  html.escritorio .barra[hidden] ~ .vista { max-width: none; }
+  /* Menú lateral fijo en lugar de la barra inferior del celular */
+  html.escritorio .nav { left: 0; top: 0; bottom: 0; transform: none; width: 232px; border-radius: 0; border: 0; border-right: 1px solid var(--linea); box-shadow: none; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 84px 14px 20px; z-index: 25; background: #fff; }
+  html.escritorio .nav::before { content: "SAR Administrador"; position: absolute; top: 26px; left: 22px; font: 800 13px Barlow; letter-spacing: .1em; text-transform: uppercase; color: var(--verde-osc); }
+  html.escritorio .nav a { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 11px 14px; font-size: 15px; border-radius: 12px; }
+  html.escritorio .nav a:hover { background: var(--fondo-2); color: var(--verde-osc); }
+  html.escritorio .nav a.activo { background: var(--verde-suave); color: var(--verde); }
+  html.escritorio .nav .nav__mas { order: -1; width: auto; height: auto; margin: 0 0 12px; justify-self: auto; justify-content: center; border-radius: 12px; padding: 12px 14px; box-shadow: 0 6px 14px rgba(0,141,54,.25); }
+  html.escritorio .nav .nav__mas svg { width: 22px; height: 22px; }
+  html.escritorio .nav .nav__mas::after { content: "Nuevo certificado"; font-weight: 700; font-size: 15px; }
+  html.escritorio .nav[hidden] ~ .aviso, html.escritorio .aviso { bottom: 28px; }
+  html.escritorio .app:has(.nav[hidden]) { padding-left: 0; }
+  html.escritorio .metricas { grid-template-columns: repeat(4, 1fr); }
+  html.escritorio .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; }
+  html.escritorio .tipos { grid-template-columns: repeat(4, 1fr); }
+  html.escritorio .ubicacion { grid-template-columns: 1fr 1fr; }
+  html.escritorio .item { transition: border-color .15s, transform .15s; }
+  html.escritorio a.item:hover { border-color: var(--verde-claro); transform: translateY(-1px); }
+}
+html.escritorio body { overflow-x: hidden; }

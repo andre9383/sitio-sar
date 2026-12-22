@@ -1,0 +1,102 @@
+{
+ "slug": "12-gestion-integral-de-las-contingencias",
+ "titulo": "Gestión integral de las contingencias",
+ "area": "Emergencias y primeros auxilios",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 12",
+ "resumen": "Conocer y aplicar las principales técnicas de administración para el control de las contingencias que puedan afectar el desarrollo normal de las operaciones de la organización y que afectan a la población trabajadora.",
+ "aprenderas": [
+  "Explicar la finalidad de un sistema de gestión de la continuidad del negocio",
+  "Entender los procesos implicados en el establecimiento, implementación, funcionamiento y supervisión, evaluación y mejora de un Sistema de Continuidad del Negocio",
+  "Utilizar las técnicas de buenas prácticas incluidas para garantizar la continuidad del negocio"
+ ],
+ "portada": "diapositivas/12-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P12-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 12 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Conocer y aplicar las principales técnicas de administración para el control de las contingencias que puedan afectar el desarrollo normal de las operaciones de la organización y que afectan a la población trabajadora.</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<ul><li>Explicar la finalidad de un sistema de gestión de la continuidad del negocio</li><li>Entender los procesos implicados en el establecimiento, implementación, funcionamiento y supervisión, evaluación y mejora de un Sistema de Continuidad del Negocio</li><li>Utilizar las técnicas de buenas prácticas incluidas para garantizar la continuidad del negocio</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P12-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Qué es un desastre",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 12 (diapositivas 6 a 10), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Que es un desastre?</h3>\n<p>Se entiende por desastre el daño o la alteración grave a las condiciones normales de vida en un área geográfica determinada, causada por fenómenos naturales y por efectos catastróficos de la intervención del hombre en forma accidental, que requiera por ello la especial atención de los órganos del estado o la cooperación de organismos humanitarios y/o la cooperación internacional.</p>\n<h3>Desastres para recordar</h3>\n<ul><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> 27 de febrero de 2010</li><li>Magnitud de 8,8</li><li>Duración de 2 minutos 45 segundos</li><li>521 fallecidos</li><li>500 mil viviendas destruidas</li><li>2 millones de damnificados</li><li>Un Tsunami impactó las costas</li></ul>\n<p>Terremoto en Chile</p>\n<ul><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> Enero de 2010</li><li>Sismo de magnitud de 7,0</li><li>Epicentro a 15 km de Puerto Príncipe</li><li>225.750 cadáveres</li><li>250.000 heridos</li></ul>\n<p>Terremoto en Haití</p>\n<ul><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> 5 de agosto de 2010</li><li>Derrumbe de la mina San José Atrapados por 70 días a 33 mineros 700 metros de profundidad</li><li>El mayor y más exitoso rescate de la historia de la minería a nivel mundial</li></ul>\n<p>Mineros de Chile Los 33´s</p>\n<ul><li>La materialización de un riesgo no calculado fue posible.</li><li>Derretimiento de la estructura y por ende su colapso.</li><li>Este desastre provoco millonarias perdidas a las Organizaciones cuyas oficinas principales se encontraban en las torres.</li></ul>\n<p>Merrill Lynch contaba con un plan de continuidad de negocios y logró reubicar exitosamente a casi 9000 empleados y restableció sus operaciones en forma casi normal.</p>\n<p>Ataque a las Torres Gemelas</p>",
+     "pendientes": [
+      "27 de febrero de 2010",
+      "Enero de 2010",
+      "5 de agosto de 2010"
+     ]
+    },
+    {
+     "clave": "P12-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Origen de las amenazas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 12 (diapositivas 11 a 13), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Origen de las amenazas</h3>\n<p>Tecnológicas</p>\n<ul><li>Fallas Central Telefónica</li><li>Fallas en Comunicaciones</li><li>Fallas de Suministro Eléctrico</li><li>Denegaciones de Accesos</li></ul>\n<p>AMENAZAS</p>\n<p>Naturales</p>\n<ul><li>Terremotos</li><li>Inundaciones</li><li>Lluvias torrenciales</li><li>Epidemias</li><li>Incendios Forestales</li><li>Fraudes / Infidelidad</li><li>Legitimación de Capitales</li><li>Conmoción Social</li><li>Huelgas</li><li>Vandalismo</li><li>Sabotaje</li><li>Terrorismo</li><li>Fallas del Sistema Eléctrico</li><li>Incendios</li><li>Explosiones</li><li>Fallas de Equipamiento</li><li>Colapso de Estructura</li></ul>\n<p>Causadas por el hombre</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/12-011.webp\" alt=\"Diapositiva 11: Origen de las amenazas\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Una situación que pone a juicio los valores de su empresa en la corte de la opinión pública</h3>\n<p>Qué es una crisis?</p>\n<p>William N. Curry,</p>\n<p>Sociedad de Relaciones Públicas de América</p>\n<ul><li>Reputación,</li><li>años para construirla</li><li>segundos para destruirla</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Administración de la continuidad del negocio",
+   "lecciones": [
+    {
+     "clave": "P12-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Estrategias y objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 12 (diapositivas 14 a 16), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Estrategias de CN</h3>\n<p>Estrategia de</p>\n<p>Continuidad del Negocio</p>\n<p>DESASTRE</p>\n<p>Perdida de</p>\n<p>Productividad</p>\n<p>TIEMPO</p>\n<p>Estrategia Reactiva</p>\n<h3>Qué es la administración de la continuidad del negocio?</h3>\n<p>Proceso diseñado para reducir el riesgo que puede tener una organización ante una interrupción severa de sus funciones críticas, provocada por un evento inesperado.</p>\n<h3>Objetivos de la administración de la continuidad del negocio?</h3>\n<ol><li>Asegurar la continuidad y sobrevivencia de la empresa.</li><li>Proporcionar protección a los activos.</li><li>Mitigar los riesgos y exposiciones.</li><li>Proporcionar medidas preventivas.</li><li>Tomar el control de cualquier interrupción.</li></ol>",
+     "pendientes": []
+    },
+    {
+     "clave": "P12-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Fases y elementos del plan de continuidad",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 12 (diapositivas 17 a 19), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Fases de la continuidad del negocio</h3>\n<p>ANTES</p>\n<p>DURANTE</p>\n<p>DESPUES</p>\n<p>Prevención</p>\n<p>Mitigar y planificar</p>\n<p>del desastre</p>\n<p>Respuesta</p>\n<p>De operaciones y procesos críticos DESPUÉS</p>\n<p>del desastre</p>\n<p>Reanudación</p>\n<p>Recuperación</p>\n<p>Decisión</p>\n<p>Desastre</p>\n<p>Implementar procedimientos de respuesta DURANTE</p>\n<p>el desastre</p>\n<p>Restauración</p>\n<p>A las operaciones normales en la localidad primaria</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/12-017.webp\" alt=\"Diapositiva 17: Fases de la continuidad del negocio\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Elementos del plan de continuidad del negocio</h3>\n<p>Procesos Crítico:</p>\n<p>Servicios al Cliente, Operaciones, Servicios Tecnológicos, Finanzas, Contabilidad, Recursos Humanos, etc.</p>\n<p>Personas:</p>\n<p>Personal de la empresa, grupos de recuperación, visitas, proveedores externos, clientes, contratistas.</p>\n<p>PCN</p>\n<p>PROCESOS</p>\n<p>CENTROS DE</p>\n<p>TRABAJO</p>\n<p>Centros de Trabajo:</p>\n<p>Alterna(s) que acomoda(n) parte o toda la empresa y en donde algunos o todos los procesos serán conducidos.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/12-018.webp\" alt=\"Diapositiva 18: Elementos del plan de continuidad del negocio\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<ul><li>Administración de continuidad del negocio</li><li>Continuidad del negocio</li><li>Plan de continuidad del negocio</li><li>Plan de recuperación ante desastres</li><li>Respuesta a emergencia</li><li>Plan de Emergencia</li><li>Comunicación en Crisis</li></ul>\n<p>Componentes de la Administración de la Gestión de Continuidad del Negocio</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/12-019.webp\" alt=\"Diapositiva 19: Fases y elementos del plan de continuidad\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P12-M2-L3",
+     "tipo": "lectura",
+     "titulo": "Comunicación en crisis y respuesta a emergencias",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 12 (diapositivas 20 a 22), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Comunicación en crisis</h3>\n<p>Durante una crisis, una empresa debe comunicarse en forma efectiva</p>\n<ul><li>Necesita un plan de comunicación.</li><li>Identificar los voceros oficiales.</li><li>Identificar a la audiencia afectada por la crisis.</li><li>Desarrollar mensajes claves.</li><li>Obtener y evaluar información.</li><li>Comunicar información a la audiencia objetivo.</li><li>Administración de continuidad del negocio</li><li>Continuidad del negocio</li><li>Plan de continuidad del negocio</li><li>Plan de recuperación ante desastres</li><li>Respuesta a emergencia</li><li>Plan de Emergencia</li><li>Comunicación en Crisis</li></ul>\n<p>Reduce el impacto total de una crisis y acelera la recuperación a la normalidad.</p>\n<h3>Respuesta a emergencia</h3>\n<p>El objetivo del plan de “Respuesta a Emergencias” es salvaguardar las vidas humanas y proteger las instalaciones.</p>\n<ul><li>Contención del incidente.</li><li>Evaluación del evento.</li><li>Determinación e implementación de las acciones adecuadas.</li><li>Administración de continuidad del negocio</li><li>Continuidad del negocio</li><li>Plan de continuidad del negocio</li><li>Plan de recuperación ante desastres</li><li>Respuesta a emergencia</li><li>Plan de Emergencia</li><li>Comunicación en Crisis</li></ul>\n<p>Todos los empleados deben saber:</p>\n<p>Cuáles son sus funciones y a dónde ir.</p>\n<h3>Grupos de respuesta a emergencia</h3>\n<ul><li>Primeros Auxilios</li><li>Adm. de Riesgos y Seguros</li><li>Relaciones publicas y Medios</li><li>Protección y Seguridad</li><li>Registros Vitales</li><li>Evacuación y Rescate</li></ul>\n<p>Servicio Médico</p>\n<ul><li>Bomberos</li><li>Materiales Peligrosos</li><li>Inspección de Localidades</li><li>Notificación del Incidente</li><li>Activar Centros de trabajo Externos</li><li>Necesidades de Apoyo</li><li>Manejo de Información del Incidente</li><li>Conservación de propiedad</li><li>Seguridad</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/12-022.webp\" alt=\"Diapositiva 22: Grupos de respuesta a emergencia\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P12-M2-L4",
+     "tipo": "lectura",
+     "titulo": "Plan de continuidad y plan de recuperación",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 12 (diapositivas 23 a 25), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Plan de continuidad</h3>\n<p>Documentar los procedimientos requeridos para continuar, recuperar y reanudar la capacidad funcional de la Organización.</p>\n<ul><li>Administración de continuidad del negocio</li><li>Continuidad del negocio</li><li>Plan de continuidad del negocio</li><li>Plan de recuperación ante desastres</li><li>Respuesta a emergencia</li><li>Plan de Emergencia</li><li>Comunicación en Crisis</li><li>Identificar los procesos críticos del negocio.</li><li>Mantener un nivel aceptable de operación.</li><li>Reducir las consecuencias de un desastre a niveles aceptables.</li></ul>\n<h3>Plan de recuperación ante desastres</h3>\n<p>Prepararse a responder adecuadamente a un incidente que afecte la infraestructura tecnológica.</p>\n<ul><li>Administración de continuidad del negocio</li><li>Continuidad del negocio</li><li>Plan de continuidad del negocio</li><li>Plan de recuperación ante desastres</li><li>Respuesta a emergencia</li><li>Plan de Emergencia</li><li>Comunicación en Crisis</li><li>Garantizar la continuidad de las operaciones de los elementos críticos de TI.</li><li>Implementar estrategias de recuperación de los elementos críticos de TI.</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Gestión de la continuidad del negocio",
+   "lecciones": [
+    {
+     "clave": "P12-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Componentes y control total de pérdidas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 12 (diapositivas 26 a 27), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Componentes de la administración de la gestión de continuidad del negocio</h3>\n<p>Planificación</p>\n<p>del Proyecto</p>\n<ul><li>Grupo de Planificación</li><li>Propuesta BCM</li><li>Metas del Proyecto</li><li>Plan de Trabajo</li></ul>\n<p>Evaluación y Análisis de Riesgos (AR)</p>\n<ul><li>Identificar Amenazas</li><li>Analizar Probabilidades</li><li>Proponer Controles</li></ul>\n<p>Manejo de Cambios</p>\n<p>Revisiones Periódicas</p>\n<p>Mantenimiento y Actualización</p>\n<p>Análisis de Impactos al Negocio (BIA)</p>\n<ul><li>Procesos Críticos</li><li>Prioridades de Recuperación</li><li>RTO’s y RPO’s</li><li>Recursos Necesarios</li></ul>\n<p>Capacitación a Responsables</p>\n<p>Concientización al Personal</p>\n<p>Desarrollo de Estrategias</p>\n<ul><li>Procedimientos Manuales</li><li>Operación Provisional</li><li>Procesos Alternos</li><li>Sitio Alterno</li></ul>\n<p>Concientización y Capacitación</p>\n<p>Desarrollo del Plan</p>\n<p>Pruebas y Ejercicios</p>\n<ul><li>Grupos y Tareas</li><li>Proc. Continuar, Recuperar, Reanudar</li><li>Documentación del Plan</li></ul>\n<p>Revisiones al Plan</p>\n<p>Mediciones de Efectividad del Plan</p>\n<p>El plan</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/12-026.webp\" alt=\"Diapositiva 26: Componentes de la administración de la gestión de continuidad del negocio\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Control total de perdidas</h3>\n<p>El control total de pérdidas es una práctica empresarial, que mediante el análisis de los riesgos y la reducción y control de lesiones, daños y pérdidas, involucra a la alta dirección y a toda la organización empresarial, en un sistema que protege a personas, medio ambiente, equipos, sistemas y actividades de la organización.</p>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

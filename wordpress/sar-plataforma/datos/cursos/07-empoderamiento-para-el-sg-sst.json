@@ -1,0 +1,65 @@
+{
+ "slug": "07-empoderamiento-para-el-sg-sst",
+ "titulo": "Empoderamiento para el mejoramiento del SG-SST",
+ "area": "Gestión del SG-SST",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 7",
+ "resumen": "",
+ "aprenderas": [],
+ "portada": "diapositivas/07-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Los diez pasos del empoderamiento",
+   "lecciones": [
+    {
+     "clave": "P07-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos e introducción",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 7 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<div class=\"sar-revision\"><h3>Objetivos generales</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Capacitar y asesorar a las empresas afiliadas a en el diseño, implementación, seguimiento y evaluación de indicadores de gestión para el Sistema de Gestión de la Seguridad y Salud en el Trabajo, de acuerdo con lo establecido en el decreto 1072 de 2015 hacia la identificación de oportunidades de mejora.</p></div>\n<h3>Introduccion</h3>\n<p>El Sistema de Gestión de la Seguridad y Salud en el Trabajo (SG-SST) permite que los empleadores desarrollen un proceso lógico, basado en la mejora continua, con el objetivo de gestionar los peligros y riesgos que puedan afectar la seguridad y la salud de sus trabajadores.</p>\n<p>Teniendo en cuenta la importancia de prevenir las lesiones y enfermedades causadas por las condiciones de trabajo a los cuales están expuestos los trabajadores, el SG-SST es una herramienta simple que permite desarrollar de manera organizada, las fases de PLANEAR, HACER, VERIFICAR y ACTUAR (ciclo PHVA), de la seguridad y salud en el trabajo para toda empresa dentro del territorio colombiano.</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> El SG-SST se establece dentro del marco del cumplimiento de la normatividad(enlace normatividad) legal vigente, que básicamente se articula alrededor del Decreto 1072 del 2015.</p></div>",
+     "pendientes": [
+      "Capacitar y asesorar a las empresas afiliadas a en el diseño, implementación, seguimiento y evaluación de indicadores de gestión para el Sistema de Gestión de la Seguridad y Salud en el Trabajo, de acuerdo con lo establecido en el decreto 1072 de 2015 hacia la identificación de oportunidades de mejora.",
+      "El SG-SST se establece dentro del marco del cumplimiento de la normatividad(enlace normatividad) legal vigente, que básicamente se articula alrededor del Decreto 1072 del 2015."
+     ]
+    },
+    {
+     "clave": "P07-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Prevención, habilidades de gestión y comunicación",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 7 (diapositivas 6 a 8), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Lo primero…. la prevención quiere la seguridad integral</h3>\n<ul><li>PERSONA</li><li>ENTORNO</li><li>CONDUCTA</li></ul>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/07-006.webp\" alt=\"Diapositiva 6: Lo primero…. la prevención quiere la seguridad integral\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Lo segundo… habilidades de la gestion</h3>\n<ul><li>LIDERAZGO: Señalan la estrella…</li></ul>\n<p>En prevención el Líder:</p>\n<ul><li>Promueve las conductas seguras</li><li>Marca las directrices</li><li>Anima a la participación en Seguridad</li></ul>\n<h3>Lo tercero, comunicación: saber comunicar…</h3>\n<ul><li>Dar instrucciones relacionadas con la prevención y la seguridad</li><li>Alerta sobre los riesgos a los que están expuestos</li><li>Sensibilizarlos sobre el uso correcto de las medidas preventivas</li><li>Advertir cando estén actuando de forma insegura.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P07-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Motivación, decisiones y trabajo en equipo",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 7 (diapositivas 9 a 11), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<p>LO CUARTO ES MOTIVACION:</p>\n<p>Los lideres deben promover una cultura en la que la seguridad y la salud son un valor compartido por todos.</p>\n<ul><li>Despertando en los trabajadores el interés por cuidar su salud integral.</li><li>Concientizándolos sobre su propia vulnerabilidad a sufrir un accidente.</li><li>Convenciéndolos sobre la importancia de protegerse.</li></ul>\n<h3>Lo quinto es la toma de decisiones: autoridad técnica. autoridad moral. compromiso. todos</h3>\n<ul><li>Analizar objetivamente los problemas</li><li>Definir bien los objetivos que se persiguen</li><li>Plantear y elegir acertadamente las medidas</li><li>Implantar las medidas con decisión</li></ul>\n<h3>Lo sexto es el trabajo en equipo</h3>\n<p>Sepa transmitir los aspectos relacionados con la prevención, la seguridad y la cultura de autocuidado.</p>\n<p>Mostrar cualidades tales como Espíritu de Equipo, Colaboración, Respeto, Buen carácter, Lealtad, Trabajador, Inconformista.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P07-M1-L4",
+     "tipo": "lectura",
+     "titulo": "Miembro ideal del equipo de trabajo en SST",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 7 (diapositivas 12 a 15), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Lo septimo ser miembro ideal del equipo de trabajo en SST</h3>\n<ul><li>Espíritu de equipo: debe dejar atrás su individualismo</li><li>Colaborador: debe ser una persona dispuesta a ayudar a sus compañeros.</li></ul>\n<p>Respetuoso: Debe saber defender sus puntos de vista con firmeza pero sin menospreciar otras opiniones, manteniendo un trato exquisito, especialmente en los momentos de tensión y ante los fallos ajenos.</p>\n<p>Buen carácter: una persona con la que resulte fácil trabajar, que contribuya a crear un buen ambiente de trabajo, que no genere conflictos y que si estos surgen dentro del equipo se involucre para tratar de solucionarlos.</p>\n<p>Leal: con la verdad por delante, sin segundas intenciones, cumpliendo su palabra, sin tratar de anteponer su beneficio personal al de los demás.</p>\n<p>Asume responsabilidades: acepta sus obligaciones y responde de las mismas, sin tratar de esquivarlas.</p>\n<p>Trabajador: ejemplo de dedicación, siempre dispuesto a asumir nuevas tareas; una persona que no intenta quitarse de en medio para que el trabajo recargue en otro compañero.</p>\n<p>Inconformista: busca permanentemente mejorar, tanto en su desempeño individual como en el del equipo.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P07-M1-L5",
+     "tipo": "lectura",
+     "titulo": "Gestión administrativa, deberes y responsabilidades",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 7 (diapositivas 16 a 20), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<p>LO OCTAVO…GESTION ADMINISTRATIVA</p>\n<h3>Lo noveno… tener claro los deberes</h3>\n<ul><li>Procurar el cuidado integral de su salud</li><li>Participar en la prevención de riesgos profesionales</li><li>Cumplir las normas, reglamentos e instrucciones del Sistema de Gestión de la Seguridad y Salud en el Trabajo</li></ul>\n<h3>Lo decimo… tener en cuenta las responsabilidades</h3>\n<ul><li>ADMINISTRATIVA</li><li class=\"sar-revision\"><strong class=\"sar-rev-etq\">Por verificar</strong> La vigilancia y control en SST y el Sistema General de Riesgos Laborales es ejercida por entidades como el Ministerio del Trabajo y la Superintendencia Nacional de Salud.</li><li>El Empleador responde con multas o cierre de la empresa por el incumplimiento de las normas ante las autoridades administrativas.</li></ul>\n<h4>CIVIL</h4>\n<p>Es el pago de una indemnización por los daños o perjuicios causados al trabajador y/o familiares, a causa de un accidente de trabajo o enfermedad Laboral, que se presenta por culpa del empleador.</p>\n<h4>PENAL</h4>\n<p>Al presentarse un accidente de trabajo por culpa o dolo del empleador, surge de parte del causante del delito, una responsabilidad penal por las lesiones o el homicidio del trabajador.</p>",
+     "pendientes": [
+      "La vigilancia y control en SST y el Sistema General de Riesgos Laborales es ejercida por entidades como el Ministerio del Trabajo y la Superintendencia Nacional de Salud."
+     ]
+    }
+   ]
+  }
+ ]
+}

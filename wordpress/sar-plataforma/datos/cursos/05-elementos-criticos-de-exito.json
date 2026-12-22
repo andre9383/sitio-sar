@@ -1,0 +1,96 @@
+{
+ "slug": "05-elementos-criticos-de-exito",
+ "titulo": "Elementos críticos de éxito del SG-SST",
+ "area": "Gestión del SG-SST",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 5",
+ "resumen": "Establecer la metodología para la Revisión por la Dirección o Rendición de Cuentas del Sistema Integrado, con el fin de asegurar: Conveniencia, Adecuación, Eficacia y Mejora y alineación continua con la dirección estratégica de la Compañía",
+ "aprenderas": [
+  "Entender los principios básicos de la planeación estratégica en el desarrollo de los SGSST.",
+  "Conceptualizar la importancia y los alcances del compromiso gerencial en el proceso de REVISION DE LOS RESULTADOS y la RENDICION DE CUENTAS como elemento de éxito.",
+  "Identificar los principales elementos del SGSST que advierten el uso adecuado de la planeación estratégica para obtener los resultados esperados."
+ ],
+ "portada": "diapositivas/05-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Rendición de cuentas y revisión por la dirección",
+   "lecciones": [
+    {
+     "clave": "P05-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 5 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Establecer la metodología para la Revisión por la Dirección o Rendición de Cuentas del Sistema Integrado, con el fin de asegurar: Conveniencia, Adecuación, Eficacia y Mejora y alineación continua con la dirección estratégica de la Compañía</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<ul><li>Entender los principios básicos de la planeación estratégica en el desarrollo de los SGSST.</li><li>Conceptualizar la importancia y los alcances del compromiso gerencial en el proceso de REVISION DE LOS RESULTADOS y la RENDICION DE CUENTAS como elemento de éxito.</li><li>Identificar los principales elementos del SGSST que advierten el uso adecuado de la planeación estratégica para obtener los resultados esperados.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P05-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Normatividad relacionada",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 5 (diapositivas 6 a 8), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<div class=\"sar-revision\"><h3>Qué norma reglamenta la revisión gerencial y rendición de cuentas?</h3></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> La rendición de cuentas se define en el Decreto 1072 de 2015 como: “Mecanismo por medio del cual las personas e instituciones informan sobre su desempeño”.</p></div>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> El Decreto 1072 de 2015 establece la obligación de hacer una rendición de cuentas del SG-SST en las empresas. Este deber está consagrado en el numeral 3 del Artículo 2.2.4.6.8. En general, la rendición de cuentas se define como el mecanismo a través del cual las personas y las organizaciones informan sobre su desempeño a todos los interesados.</p></div>",
+     "pendientes": [
+      "La rendición de cuentas se define en el Decreto 1072 de 2015 como: “Mecanismo por medio del cual las personas e instituciones informan sobre su desempeño”.",
+      "El Decreto 1072 de 2015 establece la obligación de hacer una rendición de cuentas del SG-SST en las empresas. Este deber está consagrado en el numeral 3 del Artículo 2.2.4.6.8. En general, la rendición de cuentas se define como el mecanismo a través del cual las personas y las organizaciones informan sobre su desempeño a todos los interesados."
+     ]
+    },
+    {
+     "clave": "P05-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Planeación estratégica",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 5 (diapositivas 9 a 10), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Características de la planeación</h3>\n<ul><li>La planeación constituye el puente entre la situación actual y el futuro que deseamos</li><li>Permite enfrentar con éxito los cambios del ámbito empresarial</li><li>Debe provocar que la organización sea capaz de adaptarse a las circunstancias cambiantes de su entorno</li><li>Su importancia radica en que afecta de manera fundamental a las otras etapas del proceso administrativo</li></ul>\n<h3>Qué es la planeación estratégica?</h3>\n<p>Es el proceso que se utiliza para definir y alcanzar metas organizacionales. Consiste en relacionar las metas de una organización, determinar las políticas y programas necesarios para lograr objetivos específicos en camino hacia esas metas y establecer los métodos necesarios para asegurar que las políticas y los programas sean ejecutados</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P05-M1-L4",
+     "tipo": "lectura",
+     "titulo": "Revisión gerencial y responsabilidades",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 5 (diapositivas 11 a 13), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Qué es la revisión gerencial y rendición de cuentas?</h3>\n<p>Es la evaluación formal por parte de la alta dirección acerca de la situación actual y de la adecuación del sistema de Gestión Integral. La revisión debe incluir la evaluación de las oportunidades de mejora y la necesidad de efectuar cambios incluyendo la política y los objetivos.</p>\n<h3>Responsabilidades de la Gerencia</h3>\n<ul><li>El Gerente se encarga de informar los resultados al COPASST, con el fin de que se definan las acciones identificadas.</li><li>El Gerente, es el responsable de establecer la fecha para la realización de la Revisión por la Dirección o Rendición de Cuentas</li><li>El Líder del SGSST es el responsable de realizar el proceso de rendición de cuentas a la Alta Dirección.</li><li>El COPASST es el encargado de realizar el análisis de la rendición de cuentas, y establecer el marco de referencia para la mejora continua</li></ul>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Desarrollo de la revisión",
+   "lecciones": [
+    {
+     "clave": "P05-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Fuentes de información claves",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 5 (diapositivas 14 a 15), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Fuentes de información claves: revisión de la gerencia</h3>\n<ul><li>Peligros y Riesgos Críticos de la Empresa</li><li>La política SST</li><li>Auditorias que se realicen</li><li>Normatividad vigente en riesgos laborales</li><li>Plan anual de trabajo</li></ul>\n<h4>Estado actual del SGSST en la empresa, según la evaluación inicial</h4>\n<p>Que queremos lograr con la implementación del SGSST?</p>\n<p>Se debe determinar el grado de cumplimiento de los objetivos del SG-SST definiendo mecanismos que permitan el seguimiento a su implementación. Los objetivos deben ser alcanzables y deben propender por el mejoramiento continuo.</p>\n<h3>Objetivos del SGSST</h3>\n<ul><li>Característica 1: Medibles, cuantificables y tener metas</li><li>Característica 2: Ser adecuados para las características de la empresa.</li><li>Característica 3: Coherentes con la política SST y con el de plan de trabajo anual</li><li>Característica 4: Estar documentados y ser comunicados</li><li>Característica 5: Ser revisados y evaluados, mínimo una (1) vez al año</li><li>Característica 6: Compatibles con el cumplimiento de la normatividad vigente</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P05-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Elementos críticos de revisión",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 5 (diapositivas 16 a 19), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Elementos críticos de revisión</h3>\n<ul><li>Elemento 1: Estado de las acciones de las de la Revisión por la Dirección o Rendición de Cuentas previas</li><li>Elemento 2: Resultado de la medición de la Política y Objetivos de Gestión Integral</li><li>Elemento 3: Los cambios en las cuestiones externas e internas que sean pertinentes al sistema gestión Integral</li></ul>\n<ul><li>El desempeño de los procesos y conformidad de los productos y servicios.</li><li>Cumplimiento del Plan de Gestión Integral. planes y programas específicos.</li><li>El grado en que se han logrado los objetivos de la calidad.</li><li>La satisfacción del cliente y la retroalimentación de las partes interesadas pertinentes.</li><li>Las no conformidades y acciones correctivas.</li><li>Los resultados de las auditorias.</li></ul>\n<ul><li>La adecuación de los recursos y presupuesto definidos para el Sistema de Gestión Integral</li><li>Capacidad del SGI para satisfacer necesidades globales de la compañía.</li><li>La eficacia de las acciones tomadas para abordar los riesgos y las oportunidades y la actualización de la identificación de peligros, la evaluación y valoración de los riesgos;</li></ul>\n<ul><li>Cumplimiento de la normatividad vigente aplicable y adoptada por la compañía</li><li>Estado de investigación de incidentes, accidentes, acciones correctivas y preventivas</li><li>Informe de ausentismo laboral</li><li>Las oportunidades de mejora</li><li>Informe de pérdidas o daños a la propiedad, máquinas y equipos entre otros relacionados con SGI</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P05-M2-L3",
+     "tipo": "lectura",
+     "titulo": "Fases del proceso",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 5 (diapositivas 20 a 21), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Fases para la realización del proceso de revisión y rendición de cuentas</h3>\n<ol><li>Programar la revisión por la alta dirección</li><li>Consolidara la información (la diapositiva indica verificar si la información es completa y es adecuada; si no, se repite este paso)</li><li>Analizar la información y Generar informe</li><li>Informar de los resultados a todos los trabajadores</li><li>Realizar seguimiento a los compromisos.</li></ol>",
+     "pendientes": []
+    },
+    {
+     "clave": "P05-M2-L4",
+     "tipo": "lectura",
+     "titulo": "Reunión y componentes del informe",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 5 (diapositivas 22 a 24), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Citación y desarrollo de la reunión</h3>\n<p>Los Sistemas de Gestión de la Compañía serán revisados mínimo una vez al año.</p>\n<p>Se debe citar con por lo menos 15 días calendario a los Líderes de los procesos y/o cualquier empleado que sea el responsable de la información de entrada. Esta citación se debe realizar por medio electrónico y en lo posible fijar en cartelera.</p>\n<p>Para la revisión de los sistemas de Gestión se debe tener en cuenta los requisitos que exigen las normas según sea el caso.</p>\n<ul><li>La información debe ser analizada y consolidada en una presentación que luego será enseñada a los participantes de la Revisión por la Dirección o Rendición de Cuentas.</li><li>La reunión debe hacerse con toda la disposición por parte de los Líderes de procesos y equipo de la Alta Dirección, en lo posible en un lugar diferente al sitio común de trabajo</li></ul>\n<h3>Componentes del informe</h3>\n<ul><li>La gestión y el cumplimiento de los requisitos legales aplicables y adoptados por la compañía.</li><li>La mejora de la gestión de los riesgos y en general la mejora de la gestión de los sistemas.</li><li>Las necesidades de realizar cambios a los sistemas de gestión, incluida la revisión, actualización y/o cambios de la política y objetivos SGI.</li><li>Establecer medidas que permitan la mejora continua de los sistemas de gestión.</li><li>La mejora de la eficacia de los Sistemas de Gestión y sus Procesos</li><li>La mejora de los productos o servicios en relación con los requisitos de las partes interesadas.</li><li>Cualquier necesidad de cambio en el sistema de gestión de la calidad</li><li>Las necesidades de recursos.</li></ul>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

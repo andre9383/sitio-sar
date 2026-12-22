@@ -1,0 +1,112 @@
+{
+ "slug": "08-estilos-de-vida-y-trabajo-saludables",
+ "titulo": "Fomento de estilos de vida y trabajo saludables",
+ "area": "Bienestar, psicosocial y ética",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 8",
+ "resumen": "Entender los principios fundamentales de la práctica de Estilos de Vida que aporten al individuo en el desarrollo de procesos que alimenten su salud física y mental y por ende fortalezcan su autoestima, como principio fundamental del desarrollo personal y laboral adecuado.",
+ "aprenderas": [
+  "Identificar los factores de riesgo que impactan negativamente la calidad de vida saludable de los trabajadores.",
+  "Socializar actividades para controlar e intervenir los factores identificados que afectan el rendimiento y el desempeño laboral."
+ ],
+ "portada": "diapositivas/08-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P08-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 8 (diapositivas 4 a 6), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Entender los principios fundamentales de la práctica de Estilos de Vida que aporten al individuo en el desarrollo de procesos que alimenten su salud física y mental y por ende fortalezcan su autoestima, como principio fundamental del desarrollo personal y laboral adecuado.</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<ul><li>Identificar los factores de riesgo que impactan negativamente la calidad de vida saludable de los trabajadores.</li><li>Socializar actividades para controlar e intervenir los factores identificados que afectan el rendimiento y el desempeño laboral.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P08-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Estilo de vida saludable",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 8 (diapositivas 7 a 9), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>¿Qué es un estilo de vida saludable ?</h3>\n<ul><li>Autocuidado</li><li>Alimentación</li><li>Trabajo y familia</li><li>Prevención de adicciones</li><li>Sexualidad y familia</li><li>Trabajo y salud</li></ul>\n<p>Introyectar comportamientos de autocuidado tanto a nivel laboral como personal, que contribuyan con el bienestar integral de la población trabajadora.</p>\n<h3>Qué es el fomento de los estilo de vida saludable ?</h3>\n<p>Conjunto de acciones, que buscan desarrollar y/o fortalecer los conocimientos, actitudes y hábitos en pro de la salud y bienestar del individuo y la comunidad.</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> El marco legal promueve el desarrollo de estas actividades (Decreto 1295 / 94 Art. 35)</p></div>\n<p>Se busca promover en los ambientes laborales condiciones y procedimientos de trabajo óptimos y generar en la población trabajadora la adopción de comportamientos seguros en sus lugares de trabajo y en el ámbito extralaboral.</p>",
+     "pendientes": [
+      "El marco legal promueve el desarrollo de estas actividades (Decreto 1295 / 94 Art. 35)"
+     ]
+    },
+    {
+     "clave": "P08-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Autoestima",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 8 (diapositivas 10 a 13), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Qué es el autoestima?</h3>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Según la organización Internacional del trabajo (OIT):</p></div>\n<p>“Es la capacidad que una persona tiene de gustar de si misma, de sentirse confiada y realizada”</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Fuente: OIT/IPEC – Glosario de Términos- 2000</p></div>\n<h3>Cómo se forma la autoestima ?</h3>\n<ul><li>AUTOESTIMA</li><li>AUTOCONCEPTO</li><li>Elemento importante de la</li><li>personalidad, influye en el desarrollo emocional, motivacional y personal.</li><li>AUTOIMAGEN</li><li>La autoimagen es la representación mental que hacemos de nosotros mismos.</li></ul>\n<h3>El autoestima esta conformado por 3 componentes</h3>\n<ul><li>COMPONENTE COGNITIVO</li><li>Pensamientos, ideas, creencias valores.</li><li>COMPONENTE CONDUCTUAL</li><li>Lo que decimos y hacemos</li><li>COMPONENTE AFECTIVO</li><li>Lo que sentimos. El valor que damos a las situaciones, cosas y</li><li>Personas que nos rodean y a nosotros mismos,</li></ul>\n<h3>Cómo se refleja la autoestima ?</h3>\n<p>Conservación de la salud</p>\n<p>Apariencia personal</p>\n<p>Trabajo</p>\n<p>Relaciones interpersonales</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/08-013.webp\" alt=\"Diapositiva 13: Cómo se refleja la autoestima ?\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": [
+      "Según la organización Internacional del trabajo (OIT):",
+      "Fuente: OIT/IPEC – Glosario de Términos- 2000"
+     ]
+    },
+    {
+     "clave": "P08-M1-L4",
+     "tipo": "lectura",
+     "titulo": "Autocuidado",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 8 (diapositivas 14 a 15), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Qué es el autocuidado?</h3>\n<p>Según la Organización Mundial de la Salud – OMS se define como: “Todas las actividades de atención sanitaria realizadas por las personas en favor de su propia salud y la de sus familias, incluyendo el mantenimiento de la salud, la prevención de enfermedades, el auto-diagnóstico y el auto-tratamiento”.</p>\n<p>Fuente: OMS/Terminology for the European Health Policy Conference.</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Copenhagen, WHO Regional Office for Europe, 1994.</p></div>\n<h3>Entonces, qué es el autocuidado ?</h3>\n<p>Conjunto de acciones bien intencionadas que realiza una persona para controlar los factores internos o externos de riesgo, que comprometen su vida, su salud e integridad física o sicológica; previniendo controladamente el impacto que puedan ocasionar.</p>\n<p>El auto-cuidado es la práctica de actividades que los individuos realizan en favor de sí mismos para mantener la vida, la salud y el bienestar.</p>",
+     "pendientes": [
+      "Copenhagen, WHO Regional Office for Europe, 1994."
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Trabajo y salud",
+   "lecciones": [
+    {
+     "clave": "P08-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Relación entre trabajo y autoestima",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 8 (diapositivas 16 a 20), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Relacion: trabajo - autoestima</h3>\n<p>Satisface necesidades personales Autorrealización</p>\n<p>Mejora la autoestima</p>\n<p>Manejo del tiempo</p>\n<p>Crea valores</p>\n<p>Mejora el nivel de Vida</p>\n<p>Facilita la creatividad</p>\n<p>Incrementa la productividad</p>\n<h3>Condiciones que afecta al trabajo</h3>\n<p>Entorno Laboral</p>\n<p>La Familia</p>\n<p>Medio Social</p>\n<p>Hábitos, costumbres, creencias</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/08-017.webp\" alt=\"Diapositiva 17: Condiciones que afecta al trabajo\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h4>HÁBITO</h4>\n<p>Indica el modo constante, o al menos frecuente, de obrar de una determinada manera.</p>\n<ul><li>COSTUMBRE</li><li>Es un hábito obtenido a partir de</li><li>experiencias múltiples pasadas.</li></ul>\n<h4>CREENCIA</h4>\n<p>Es una idea viva relacionada o asociada con una impresión presente.</p>\n<h3>Población trabajadora</h3>\n<p>Las actividades de promoción de la salud están orientadas fundamentalmente a los hábitos de vida actuales, a la conservación de la salud y la prevención de las enfermedades.</p>\n<p>Las decisiones tienen efectos a largo plazo que pueden ser favorables o desfavorables.</p>\n<h3>Actividad física y mental</h3>\n<p>Es importante prestar atención a los procesos personales más profundos como: Estados emocionales cambiantes causados por la excesiva carga laboral o relaciones afectivas conflictivas, entre otras situaciones.</p>\n<p>Estas afectan la actividad física haciendo presente el cansancio y la salud mental convirtiendo al trabajador en alguien agresivo en algunos casos o depresivo en otros.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P08-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Estilos de vida y de trabajo saludables",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 8 (diapositivas 21 a 26), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Cómo nos autocuidamos?</h3>\n<p>Estilos de Trabajo Saludable</p>\n<p>Estilos de Vida Saludable</p>\n<h3>Estilos de vida saludable</h3>\n<p>Son aquellas actividades de nuestra vida diaria que realizamos de manera habitual y ayudan a mantener un estado de salud óptimo.</p>\n<h3>Estilos de vida saludables</h3>\n<p>Descanso</p>\n<p>Sueño</p>\n<p>Nutrición</p>\n<p>Alcohol y Drogas</p>\n<p>Ejercicio</p>\n<p>Tabaco</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/08-023.webp\" alt=\"Diapositiva 23: Estilos de vida saludables\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Estilos de trabajo saludable</h3>\n<p>Son aquellos hábitos que colocamos en práctica en nuestro trabajo y nos ayudan a desarrollarlo en condiciones óptimas para nuestra salud.</p>\n<h3>Estilos de trabajo saludables</h3>\n<p>Orden y Limpieza</p>\n<p>Practicas de Trabajo Seguro</p>\n<p>Buena comunicación</p>\n<p>Capacitación permanente</p>\n<p>Trabajar con Entusiasmo</p>\n<p>Control del estrés</p>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Hábitos",
+   "lecciones": [
+    {
+     "clave": "P08-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Hábitos saludables",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 8 (diapositivas 27 a 30), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<p>Alimentación Saludable</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/08-027.webp\" alt=\"Diapositiva 27: Hábitos saludables\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Recreación saludable</h3>\n<p>En los últimos años el tema de la Recreación Sana ha cobrado un auge inusitado, lo cual se justifica por la creciente toma de conciencia del papel que tiene el bienestar de los seres humanos y por los aportes de diversas investigaciones que han demostrado el importante efecto de los factores recreativos para la conservación y / o deterioro de la salud.</p>\n<h3>Control médico</h3>\n<p>Reconocimiento médico o clínico es el examen que se realiza para averiguar el estado de salud de una persona. Es parte del método clínico, considerándolo como el proceso o secuencia ordenada de acciones que los médicos han desarrollado para generar su conocimiento desde el comienzo de la era científica.</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P08-M3-L2",
+     "tipo": "lectura",
+     "titulo": "Hábitos no saludables",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 8 (diapositivas 31 a 32), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Consumo de alcohol y drogas</h3>\n<ul><li>Marihuana</li><li>Cocaína</li><li>Bazuco</li><li>Esteroides</li><li>Antidepresivos</li><li>Calmantes</li></ul>\n<h3>Enfermedades de transmisión sexual</h3>\n<p>Son enfermedades infecciosas que afectan el aparato genitourinario masculino y femenino y, en algunas oportunidades, comprometen otros órganos del cuerpo, adquiridas mediante el contacto sexual y originadas por diferentes microorganismos (bacterias, virus y parásitos).</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P08-M3-L3",
+     "tipo": "lectura",
+     "titulo": "Cómo mejorar los estilos de vida del trabajador",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 8 (diapositivas 33 a 39), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<p>CÓMO mejorar los ESTILOS de VIDA DEL TRABAJADOR???</p>\n<h3>Estilos de vida saludables</h3>\n<ul><li>Alimentación balanceada y con aportes calóricos acordes al estilo de vida.</li><li>Mantener una alimentación moderada, en horarios regulares y con un contenido equilibrado de proteínas, lípidos, carbohidratos, vitaminas y agua.</li><li>En el casino de las empresas deben manejarse dietas balanceadas.</li></ul>\n<ul><li>Organizar el trabajo de manera óptima para que las personas no requiera quedarse tiempo adicional a la jornada laboral (administración del tiempo)</li><li>Mantener un equilibrio entre las actividades físicas, laborales y recreativas, de manera que sea posible el desarrollo personal, familiar y laboral.</li><li>Realizar un programa sistemático de actividad física, vigilado médicamente.</li></ul>\n<ul><li>Fomentar la lectura, las actividades culturales y al aire libre (asistencia a obras de teatro, cine, etc.)</li><li>Evitar hacer ejercicio en horas previas a dormir (2 horas antes).</li><li>Organizar con la familia actividades que fomenten la integración y el disfrute en conjunto</li></ul>\n<ul><li>Fomentar un estilo de vida saludable, evitando el consumo de alcohol y drogas ilícitas.</li><li>Definir un programa empresarial de prevención del abuso.</li><li>Evitar el consumo de alcohol en las fiestas de la empresa.</li><li>Fomentar la aceptación social sin consumo de alcohol y tabaco.</li></ul>\n<ul><li>Una conducta sexual responsable</li><li>Favorecer el desarrollo del amor, entendido como un proceso de entrega desinteresada al otro, en aceptación mutua e incondicional.</li><li>Mantener en la relación sexual respeto mutuo y consideración por el otro.</li><li>Favorecer la intimidad en la relación sexual.</li><li>Mantener un buen estado de salud para la maternidad.</li><li>Cuidar la salud reproductiva</li><li>Consultar a personas expertas ante problemas o duda sobre la sexualidad.</li></ul>\n<h3>Recuerda que…</h3>\n<p>Existen instancias como las Cajas de Compensación, EPS y ARL, que se encargan, al igual que usted, de mantener el mayor nivel de bienestar integral del trabajador.</p>\n<p>Participe en estas actividades y en las realizadas por el Programa de Salud Ocupacional de su empresa.</p>",
+     "pendientes": []
+    }
+   ]
+  }
+ ]
+}

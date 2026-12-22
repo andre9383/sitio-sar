@@ -40,6 +40,7 @@ add_action( 'rest_api_init', function () {
 		array( 'methods' => 'POST', 'callback' => 'sarp_api_estudiante_crear', 'permission_callback' => $auth ),
 	) );
 	register_rest_route( SARP_API, '/estudiantes/(?P<id>\d+)/estado', array( 'methods' => 'POST', 'callback' => 'sarp_api_estudiante_estado', 'permission_callback' => $auth, 'args' => $id ) );
+	register_rest_route( SARP_API, '/cuenta/correo', array( 'methods' => 'POST', 'callback' => 'sarp_api_cuenta_correo', 'permission_callback' => $auth ) );
 	register_rest_route( SARP_API, '/empresas', array( 'methods' => 'POST', 'callback' => 'sarp_api_empresa_crear', 'permission_callback' => $auth ) );
 	// Resoluciones MinTrabajo: listar, crear, editar y borrar (solo administradores con manage_options).
 	register_rest_route( SARP_API, '/resoluciones', array(
@@ -221,7 +222,7 @@ function sarp_api_ingresar( WP_REST_Request $req ) {
 	return array(
 		'token'   => $tok,
 		'expira'  => $expira,
-		'usuario' => array( 'id' => $u->ID, 'nombre' => $u->display_name, 'usuario' => $u->user_login, 'correo' => $u->user_email ),
+		'usuario' => array( 'id' => $u->ID, 'nombre' => $u->display_name, 'usuario' => $u->user_login, 'correo' => $u->user_email, 'correo_ok' => sarp_correo_recuperacion_ok( $u->user_email ) ),
 	);
 }
 
@@ -256,6 +257,12 @@ function sarp_api_config() {
 	$u = wp_get_current_user();
 	return array(
 		'usuario'         => array( 'id' => $u->ID, 'nombre' => $u->display_name ),
+		'cuenta'          => array(
+			'usuario'   => $u->user_login,
+			'correo'    => $u->user_email,
+			'correo_ok' => sarp_correo_recuperacion_ok( $u->user_email ),
+			'recuperar' => wp_lostpassword_url(),
+		),
 		'ajustes'         => array_intersect_key( $s, array_flip( array( 'inst', 'pref', 'programa', 'vigencia', 'mintrabajo', 'ciudad' ) ) ),
 		'radicados'       => sarp_datos_resoluciones_js(),
 		'tipos_documento' => sarp_tipos_documento(),
@@ -266,6 +273,31 @@ function sarp_api_config() {
 		'cursos'          => $cursos,
 		'empresas'        => $emp,
 	);
+}
+
+/** Registra o cambia el correo de recuperación del administrador. Pide la contraseña actual. */
+function sarp_api_cuenta_correo( WP_REST_Request $req ) {
+	$u = wp_get_current_user();
+	if ( ! sarp_limite( 'api_correo_' . $u->ID, 5, HOUR_IN_SECONDS ) ) {
+		return sarp_api_error( 'Demasiados intentos. Espere una hora.', 429, 'sar_limite' );
+	}
+	$correo = sanitize_email( (string) $req->get_param( 'correo' ) );
+	$clave  = (string) $req->get_param( 'clave' );
+	if ( ! sarp_correo_recuperacion_ok( $correo ) ) {
+		return sarp_api_error( 'Escriba un correo real que usted revise (no de ejemplo).', 400, 'sar_correo' );
+	}
+	if ( ! $clave || strlen( $clave ) > 200 || ! wp_check_password( $clave, $u->user_pass, $u->ID ) ) {
+		return sarp_api_error( 'La contraseña actual no es correcta.', 403, 'sar_clave' );
+	}
+	$otro = email_exists( $correo );
+	if ( $otro && (int) $otro !== (int) $u->ID ) {
+		return sarp_api_error( 'Ese correo ya lo usa otra cuenta de la plataforma.', 409, 'sar_correo_usado' );
+	}
+	$r = wp_update_user( array( 'ID' => $u->ID, 'user_email' => $correo ) ); // WordPress avisa del cambio al correo anterior
+	if ( is_wp_error( $r ) ) {
+		return sarp_api_error( $r->get_error_message(), 400 );
+	}
+	return array( 'ok' => true, 'correo' => $correo, 'correo_ok' => true );
 }
 
 function sarp_api_resumen() {
@@ -302,6 +334,8 @@ function sarp_api_cert_fila( $r ) {
 	$o['departamento_nombre'] = sarp_depto_nombre( $o['departamento'] );
 	$o['municipio_nombre']    = sarp_municipio_nombre( $o['municipio'] );
 	$o['verificar']           = sarp_url_verificar( $o['codigo'] );
+	$o['faltantes']           = array_values( sarp_cert_faltantes( $r ) );
+	$o['editados']            = sarp_cert_editados( $r );
 	return $o;
 }
 
@@ -345,11 +379,11 @@ function sarp_api_cert_guardar( WP_REST_Request $req ) {
 	$in  = $req->get_json_params();
 	$in  = is_array( $in ) ? $in : $req->get_body_params();
 	$dec = sanitize_key( (string) ( $in['decision'] ?? 'guardar' ) );
-	if ( ! in_array( $dec, array( 'guardar', 'aprobar', 'anular' ), true ) ) {
+	if ( ! in_array( $dec, array( 'guardar', 'aprobar', 'anular', 'resincronizar' ), true ) ) {
 		return sarp_api_error( 'Acción no válida.' );
 	}
 	$id = isset( $req['id'] ) ? (int) $req['id'] : 0;
-	if ( $id && 'anular' !== $dec ) {
+	if ( $id && ! in_array( $dec, array( 'anular', 'resincronizar' ), true ) ) {
 		// Los campos que la app no envía conservan su valor.
 		$ant = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . sarp_t( 'diplomas' ) . ' WHERE id=%d', $id ), ARRAY_A ); // phpcs:ignore
 		if ( ! $ant ) {

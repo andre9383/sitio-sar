@@ -1,0 +1,102 @@
+{
+ "slug": "40-plan-de-trabajo-anual-y-formacion",
+ "titulo": "Planeación estratégica para el desarrollo efectivo del SG-SST: plan de trabajo anual y plan de formación anual",
+ "area": "Gestión del SG-SST",
+ "nivel": "",
+ "horas": 0,
+ "horas_nota": "El PowerPoint no dice la intensidad horaria. La define Instituto SAR.",
+ "sin_fuentes": true,
+ "origen": "PowerPoint 40",
+ "resumen": "Comprender los elementos básicos de la PLANEACIÓN ESTRATÉGICA a fin de aplicar en forma homogénea los conceptos en que se apoya el Modelo de Planeación Estratégica de la GESTION EN SEGURIDAD Y SALUD EN EL TRABAJO, así como reconocer su importancia en el contexto de la gestión por resultados.",
+ "aprenderas": [
+  "Entender los principios básicos de la planeación estratégica en el desarrollo de los SGSST.",
+  "Desarrollar los elementos estratégicos contenidos en los estándares que estructuran el SGSST",
+  "Identificar los principales elementos del SGSST que advierten el uso adecuado de la planeación estratégica para obtener los resultados esperados."
+ ],
+ "portada": "diapositivas/40-portada.webp",
+ "modulos": [
+  {
+   "titulo": "Conceptos y definiciones",
+   "lecciones": [
+    {
+     "clave": "P40-M1-L1",
+     "tipo": "lectura",
+     "titulo": "Objetivos",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 40 (diapositivas 3 a 5), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Objetivo general</h3>\n<p>Comprender los elementos básicos de la PLANEACIÓN ESTRATÉGICA a fin de aplicar en forma homogénea los conceptos en que se apoya el Modelo de Planeación Estratégica de la GESTION EN SEGURIDAD Y SALUD EN EL TRABAJO, así como reconocer su importancia en el contexto de la gestión por resultados.</p>\n<h3>Objetivos específicos</h3>\n<p>Al finalizar la capacitación los participantes estarán en capacidad de:</p>\n<ul><li>Entender los principios básicos de la planeación estratégica en el desarrollo de los SGSST.</li><li>Desarrollar los elementos estratégicos contenidos en los estándares que estructuran el SGSST</li><li>Identificar los principales elementos del SGSST que advierten el uso adecuado de la planeación estratégica para obtener los resultados esperados.</li></ul>",
+     "pendientes": []
+    },
+    {
+     "clave": "P40-M1-L2",
+     "tipo": "lectura",
+     "titulo": "Planeación en la administración",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 40 (diapositivas 6 a 10), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>''No hay ningún viento favorable, para el que no sabe a que puerto se dirige''</h3>\n<p>Arthur Schopenhauer</p>\n<p>Para reflexionar</p>\n<h3>La planeación en la administración</h3>\n<p>ORGANIZACION</p>\n<p>DIRECCION</p>\n<p>PLANEACION</p>\n<p>CONTROL</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/40-007.webp\" alt=\"Diapositiva 7: La planeación en la administración\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Que es planear?</h3>\n<p>Es definir un futuro deseado y los medios para llegar a él</p>\n<p>Es un proceso de toma de decisiones</p>\n<h3>Concepto de planeación</h3>\n<p>La planeación es una actividad intelectual que antecede a todo el proceso administrativo, su objetivo es lograr que se cumpla con la misión y propósitos básicos de la organización</p>\n<p>En la planeación se establece el marco de referencia general para toda la organización</p>\n<p>La planeación posibilita contar con</p>\n<h4>parámetros para evaluar los resultados</h4>\n<p>La planeación debe abarcar desde periodos largos (planeación estratégica) hasta periodos cortos y actividades rutinarias (planeación operativa)</p>\n<h3>La planeación constituye el puente entre la situación actual y el futuro que deseamos</h3>\n<h4>Características de la Planeación</h4>\n<p>Permite enfrentar con éxito los cambios del ámbito empresarial</p>\n<ul><li>Debe provocar que la organización sea</li><li>capaz de adaptarse a las circunstancias</li><li>cambiantes de su entorno</li></ul>\n<p>Su importancia radica en que afecta de manera fundamental a las otras etapas del</p>\n<p>proceso administrativo</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P40-M1-L3",
+     "tipo": "lectura",
+     "titulo": "Planeación estratégica y sus ventajas",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 40 (diapositivas 11 a 13), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<p>Es el proceso que se utiliza para definir y alcanzar metas organizacionales. Consiste en relacionar las metas de una organización, determinar las políticas y programas necesarios para lograr objetivos específicos en camino hacia esas metas y establecer los métodos necesarios para asegurar que las políticas y los programas sean ejecutados</p>\n<p>Qué es la Planeación Estratégica?</p>\n<h3>Ventajas de la planeación estratégica</h3>\n<p>Convertir lo que tiene ahora en lo que desea para el futuro</p>\n<ul><li>Mantener el enfoque en el futuro y en el presente</li></ul>\n<p>Asignar prioridades en el destino de los recursos</p>\n<p>Identificar oportunidades, ventajas y desventajas</p>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Planear el SG-SST",
+   "lecciones": [
+    {
+     "clave": "P40-M2-L1",
+     "tipo": "lectura",
+     "titulo": "Prioridades y plan de trabajo anual",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 40 (diapositivas 14 a 16), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<ul><li>Prioridades en SST</li><li>Diseño de Matriz de Peligro</li><li>Diseño de Matriz de Requisitos Legales</li><li>Definición de Objetivos del SG-SST</li><li>Diseño del Plan de Trabajo Anual</li><li>Diseño de Indicadores para evaluar el SG</li><li>Definición de los recursos del SG-SST</li></ul>\n<p>Política de Seguridad y Salud en el Trabajo</p>\n<ul><li>ORGANIZACIÓN</li><li>Obligaciones y responsabilidades</li><li>Capacitación</li><li>Documentación</li><li>Comunicación</li></ul>\n<h3>Plan de trabajo anual SGSST</h3>\n<p>Es un conjunto de actividades de promoción y prevención en seguridad y salud en el trabajo que establece la organización, servicio o empresa, para ejecutar a lo largo de un año. Estas actividades están orientadas a fortalecer el funcionamiento y los resultados del SGSST.</p>\n<h3>Resultado de auditorias internas</h3>\n<p>Revisiones por la Alta Dirección</p>\n<p>Matriz de</p>\n<p>Peligro</p>\n<p>Acciones preventivas y correctivas</p>\n<p>Estas son mis fuentes de entrada</p>\n<p>Evaluación Inicial</p>\n<p>Entre otras</p>\n<p>Elaboración Plan de Trabajo Anual SGSST</p>",
+     "pendientes": []
+    },
+    {
+     "clave": "P40-M2-L2",
+     "tipo": "lectura",
+     "titulo": "Contenido y modelo del plan",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 40 (diapositivas 17 a 19), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Que debe contener?</h3>\n<p>El plan de trabajo deberá contener todas las actividades previstas en cada uno de los componentes del SGSST, como por ejemplo:</p>\n<ul><li>Actividades de promoción y prevención para la intervención delos riesgos prioritarios según el análisis de los peligros.</li><li>Actividades de los Sistemas de Vigilancia epidemiológica que se estén desarrollando en la organización.</li><li>Capacitaciones y entrenamientos de la Brigada de Emergencia.</li><li>Reuniones y actividades de Copasst y el comité de convivencia.</li><li>Semana de la seguridad y salud en el trabajo.</li><li>Auditorias internas y externas.</li><li>En general, todas las actividades que se desarrollen en el marco del SGSST.</li></ul>\n<h3>A continuación se presenta un modelo del plan de trabajo</h3>\n<table><tbody><tr><td>PLAN DE TRABAJO ANUAL SGSST – 20XX</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Meta</td><td>Actividad</td><td>Responsable</td><td>Recursos</td><td></td><td></td><td>Fecha de realización</td></tr><tr><td></td><td></td><td></td><td>FINANCIERO</td><td>TECNICO</td><td>HUMANO</td><td></td></tr><tr><td>El objetivo que se quiere lograr con la actividad</td><td>Descripción detallada de las acciones o actividades que se realizara para el logro de la meta establecida</td><td>Debe señalar quien o que área de la organización se hará cargo de la ejecución y cumplimiento de la actividad</td><td>Indicar el monto presupuestal determinado por la organización para la ejecución de la actividad</td><td>Que elementos de índole logístico (electrónicos, informáticos, etc.) se requieren para la actividad</td><td>Se deberá describir los requerimientos que en términos de talento humano se requieren (perfiles, experiencia, etc.)</td><td>Debe indicar la fecha prevista para la ejecución (día, semana, mes, etc.)</td></tr></tbody></table>\n<p>Para ejemplificar:</p>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> </p><table><tbody><tr><td>PLAN DE TRABAJO ANUAL SGSST – 2017</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Meta</td><td>Actividad</td><td>Responsable</td><td>Recursos</td><td></td><td></td><td>Fecha de realización</td></tr><tr><td></td><td></td><td></td><td>FINANCIERO</td><td>TECNICO</td><td>HUMANO</td><td></td></tr><tr><td>Cumplir con lo dispuesto en la resolución 1111 del 2017</td><td>Elaboración y validación de la matriz de bases legales</td><td>Departamento de Jurídica\nLíder SST</td><td>$300.000</td><td>PC\nInternet</td><td>Abogado especializado en Derecho Laboral</td><td>Enero</td></tr></tbody></table></div>\n<h3>Debe estar firmado por el empleador y por el responsable del SGSST</h3>\n<p>Debe contener actividades de todos los componentes del SGSST</p>\n<p>Debe atender las principales necesidades del SGSST principalmente</p>\n<p>Requisitos del Plan de Trabajo Anual SGSST</p>",
+     "pendientes": [
+      "PLAN DE TRABAJO ANUAL SGSST – 2017       Meta Actividad Responsable Recursos   Fecha de realización    FINANCIERO TECNICO HUMANO  Cumplir con lo dispuesto en la resolución 1111 del 2017 Elaboración y validación de la matriz de bases legales Departamento de Jurídica\nLíder SST $300.000 PC\nInternet Abogado especializado en Derecho Laboral Enero"
+     ]
+    },
+    {
+     "clave": "P40-M2-L3",
+     "tipo": "lectura",
+     "titulo": "Programa de capacitación",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 40 (diapositivas 20 a 22), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Programa de capacitación, entrenamiento, inducción y reinducción</h3>\n<p>Para iniciar con la formulación del programa de capacitación, entrenamiento, inducción y reinducción en SST, se debe definir los temas mínimos, especialmente cuando se traten temas asociados a las actividades críticas de la organización, teniendo en cuenta los resultados obtenidos de la aplicación de la metodología de identificación de peligros, evaluación y valoración de los riesgos.</p>\n<p>En la formulación del contenido del Programa de capacitación, entrenamiento, inducción y reinducción en SST, se deben tener en cuenta los aspectos relacionados con la prevención y promoción de la seguridad y salud de los trabajadores y puede incluir:</p>\n<p>Identificación de las necesidades de capacitación y/o entrenamiento en el SG-SST, por nivel y su actualización de acuerdo con las necesidades de la empresa.</p>\n<h4>Autocuidado y Autogestión</h4>\n<p>Temas mínimos por grupos de interés (brigada, vigía o COPASST, alta dirección, trabajadores).</p>\n<p>Objetivo.</p>\n<p>Alcance</p>\n<p>Contenido</p>\n<p>Registros de las personal a capacitar</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/40-021.webp\" alt=\"Diapositiva 21: Programa de capacitación\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<p>Para determinar las necesidades del Programa de Capacitación se debe tener en cuenta las competencias requeridas por los trabajadores para el desempeño seguro de su labor:</p>\n<p>ORGANIZACION</p>\n<h4>Requisitos del SGSST</h4>\n<p>Criterios para la determinación del Programa de Formación y Entrenamiento</p>\n<p>FUNCIONES</p>\n<p>Actividades que realizan los trabajadores</p>\n<h4>PERSONAS</h4>\n<p>Fortalezas y debilidades en las actitudes de los trabajadores</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/40-022.webp\" alt=\"Diapositiva 22: Programa de capacitación\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>",
+     "pendientes": []
+    },
+    {
+     "clave": "P40-M2-L4",
+     "tipo": "lectura",
+     "titulo": "Adquisiciones y contratación",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 40 (diapositivas 23 a 26), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Para recordar…</h3>\n<p>El empleador debe proporcionar a todo trabajador que ingrese por primera vez a la empresa, independiente de su forma de contratación, vinculación y de manera previa al inicio de sus labores, una inducción en los aspectos generales y específicos de las actividades a realizar, que incluya entre otros, la identificación y el control de peligros y riesgos en su trabajo y la prevención de accidentes de trabajo y enfermedades laborales.</p>\n<h3>Adquisición de bienes o contratación de servicios</h3>\n<p>La empresa debe establecer los criterios para que los procesos de la cadena de suministro y contratación de servicios se encuentren enmarcados en los principios rectores del SGSST</p>\n<h3>El empleador debe considerar como mínimo los siguientes aspectos para sus</h3>\n<p>Proveedores, trabajadores dependientes, trabajadores cooperados, trabajadores en misión, contratistas y sus trabajadores o sub contratistas durante el desempeño de las actividades objeto del contrato:</p>\n<ul><li>Aspectos de seguridad y salud en el trabajo parala selección y evaluación.</li><li>Procurar canales de comunicación para la SST</li><li>Verificar antes del inicio del trabajo y periódicamente la afiliación al Sistema General de Riesgos Laborales.</li><li>Informar previo al inicio del contrato los peligros y riesgos generales y específicos de su zona de Trabajo</li><li>Informar sobre los presuntos accidentes de trabajo y enfermedades laborales ocurridos</li><li>Verificar periódicamente y durante el desarrollo de las actividades objeto del contrato, el cumplimiento de la normatividad en SST.</li></ul>\n<p>La empresa debe establecer y mantener un procedimiento para adquisiciones, con el fin de garantizar que se identifiquen y evalúen en las especificaciones relativas a las compras o adquisiciones de productos y servicios, las disposiciones relacionadas con el cumplimiento del Sistema de Gestión de la Seguridad y Salud en el Trabajo SG-SST por parte de la empresa.</p>",
+     "pendientes": []
+    }
+   ]
+  },
+  {
+   "titulo": "Presupuesto",
+   "lecciones": [
+    {
+     "clave": "P40-M3-L1",
+     "tipo": "lectura",
+     "titulo": "Montaje y costos del SG-SST",
+     "minutos": 3,
+     "contenido": "<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> Texto tomado del PowerPoint 40 (diapositivas 27 a 33), sin fuentes registradas. Revíselo completo antes de publicar.</p></div>\n<h3>Presupuesto SGSST</h3>\n<p>Todas las organizaciones deberán disponer de los recursos financieros para el buen desarrollo de las actividades del sgsst</p>\n<h3>Montaje del SGSST</h3>\n<p>Costos de Referencia para la definición del Presupuesto SGSST</p>\n<p>Costos del Desarrollo</p>\n<p>Del PTASST</p>\n<p>Costos Generales SST</p>\n<p>Costos TAR</p>\n<p>Costos SST</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/40-028.webp\" alt=\"Diapositiva 28: Montaje del SGSST\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Costos del montaje del SGSST</h3>\n<p>Asesorías</p>\n<h4>Consultoría</h4>\n<div class=\"sar-revision\"><p><strong class=\"sar-rev-etq\">Por verificar</strong> En este rubro se encuentran referenciados, todos aquellos costos relacionados con la implementación de los elementos propios del SGSST, es decir, el cumplimiento de los Estándares Mínimos establecidos por la Res. 0312 de 2019.</p></div>\n<p>Implementación</p>\n<h4>Outsourcing</h4>\n<p>Estos deberán ser identificables contablemente, y tener los soportes contables respectivos que faciliten el seguimiento en la ejecución del presupuesto.</p>\n<p>Capacitaciones</p>\n<p>Auditorias</p>\n<div class=\"sar-revision\"><figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/40-029.webp\" alt=\"Diapositiva 29: Costos del montaje del SGSST\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure></div>\n<h3>Costos generales SGSST</h3>\n<p>Plan de Emergencia</p>\n<p>Elementos de Protección</p>\n<p>personal</p>\n<p>EPI´S</p>\n<p>Preparación para la atención</p>\n<p>de las emergencias</p>\n<p>Exámenes de ingreso,</p>\n<p>retiro, periódicos</p>\n<p>Exámenes O.</p>\n<p>Monitoreo de los contaminantes</p>\n<p>Ambientales e higiénicos</p>\n<p>Mediciones Ambientales</p>\n<p>Adecuaciones de los</p>\n<p>puestos de trabajo</p>\n<p>Adecuaciones</p>\n<h4>Protección Ambiental</h4>\n<p>Corresponden básicamente a los requerimientos de la matriz de peligros, dichos elementos deben ser los adecuados para cada labor, bajo las características exigidas y con las respectivas certificaciones.</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/40-030.webp\" alt=\"Diapositiva 30: Costos generales SGSST\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Costos tareas de alto riesgo (TAR)</h3>\n<p>EQUIPOS PARA</p>\n<p>TRABAJO ESPACIOS CONFINADOS</p>\n<p>EQUIPOS PARA</p>\n<h4>TRABAJO EN ALTURAS</h4>\n<p>Los trabajos de alto riesgo requieren un capítulo especial debido a las consideraciones especiales del mismo, ya que el personal que lo desarrolla debe ser el idóneo para la labor y pese a que no es el que más mano de obra demanda si es donde se presentan las mayores tasas de siniestralidad, motivo por el cual las medidas de prevención para los mismos deben extremarse y representan un costo importante dentro de la tarea respectiva.</p>\n<p>TRABAJO ENERGIAS PELIGROSAS</p>\n<figure class=\"sar-diapo\"><img src=\"{{ASSETS}}diapositivas/40-031.webp\" alt=\"Diapositiva 31: Costos tareas de alto riesgo (TAR)\" width=\"1200\" height=\"675\" loading=\"lazy\"></figure>\n<h3>Costos SST</h3>\n<p>Compuesto por los costos del personal encargado del desarrollo y vigilancia de las actividades del SG-SST, así como de los elementos que se requieren para el desarrollo del mismo y las capacitaciones reglamentarias que deben darse al personal.</p>\n<h3>Costos desarrollo del PTASST</h3>\n<p>Se encuentra conformado por las actividades programadas para el desarrollo del SG-SST</p>",
+     "pendientes": [
+      "En este rubro se encuentran referenciados, todos aquellos costos relacionados con la implementación de los elementos propios del SGSST, es decir, el cumplimiento de los Estándares Mínimos establecidos por la Res. 0312 de 2019."
+     ]
+    }
+   ]
+  }
+ ]
+}
