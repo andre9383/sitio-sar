@@ -44,8 +44,9 @@
     const txt = btn ? btn.innerHTML : ""; if (btn) { btn.disabled = true; btn.innerHTML = '<span class="cargando__giro" style="width:20px;height:20px;border-width:3px"></span>'; }
     try { return await fn(); } finally { if (btn) { btn.disabled = false; btn.innerHTML = txt; } }
   }
+  let editado = false; // hay cambios sin guardar en el formulario abierto
   function pantalla(html, op) {
-    op = op || {};
+    op = op || {}; editado = false;
     const v = $("#vista");
     v.className = "vista" + (op.nav === false ? " vista--sin-nav" : "");
     v.innerHTML = html;
@@ -757,7 +758,7 @@
         ${Api.esDemo ? '<button class="btn btn--borde btn--bloque" id="reiniciar" style="margin-top:10px">Borrar los datos de la demostración</button>' : ""}
       </section>
       <section class="tarjeta tarjeta--plana" style="text-align:center">
-        <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.3 · Ingeniería & Servicios SAR<br>Conectada a la plataforma SAR (plugin «SAR Plataforma» 3.2 o superior)</p>
+        <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.4 · Ingeniería & Servicios SAR<br>Conectada a la plataforma SAR (plugin «SAR Plataforma» 3.2 o superior)</p>
       </section>`, { titulo: "Ajustes", menu: "ajustes" });
     $("#recargar", v).addEventListener("click", async e => ocupado(e.currentTarget, async () => { try { await cargarConfig(true); aviso("Datos actualizados."); } catch (err) { fallo(err); } }));
     $("#salir", v).addEventListener("click", async e => { if (!confirm("¿Cerrar la sesión en " + EQUIPO + "?")) return; await ocupado(e.currentTarget, () => Api.salir()); config = null; ir("ingreso"); });
@@ -817,5 +818,26 @@
     }
   }
   window.addEventListener("hashchange", enrutar);
+
+  /* ---------- Botón o gesto «Atrás» del teléfono ----------
+     Sin esto Android cierra la app desde cualquier pantalla. Ahora vuelve a la pantalla anterior del menú
+     y solo sale desde el inicio, tocando «Atrás» dos veces. */
+  const PADRE = { cert: "certificados", est: "estudiantes", res: "resoluciones", resoluciones: "ajustes", correo: "ajustes" };
+  let salida = 0;
+  $("#vista").addEventListener("input", e => { if (e.target.closest("#f-cert, #f-est, #f-nuevo, #f-emp, #f-res")) editado = true; });
+  function atras(App) {
+    const vista = decodeURIComponent(location.hash.replace(/^#/, "")).split("/")[0];
+    const destino = !Api.conectado ? "" : !Api.sesion ? (vista === "conexion" ? "ingreso" : "")
+      : vista === "" || vista === "inicio" ? "" : PADRE[vista] || (vista === "conexion" ? "ajustes" : "inicio");
+    if (destino) {
+      if (editado && !confirm("¿Salir sin guardar los cambios?")) return;
+      return ir(destino);
+    }
+    if (Date.now() - salida < 2500) return App.exitApp();
+    salida = Date.now(); aviso("Toque «Atrás» otra vez para salir.");
+  }
+  const nativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins.App;
+  if (nativa) nativa.addListener("backButton", () => atras(nativa));
+
   enrutar();
 })();
