@@ -44,8 +44,9 @@
     const txt = btn ? btn.innerHTML : ""; if (btn) { btn.disabled = true; btn.innerHTML = '<span class="cargando__giro" style="width:20px;height:20px;border-width:3px"></span>'; }
     try { return await fn(); } finally { if (btn) { btn.disabled = false; btn.innerHTML = txt; } }
   }
+  let editado = false; // hay cambios sin guardar en el formulario abierto
   function pantalla(html, op) {
-    op = op || {};
+    op = op || {}; editado = false;
     const v = $("#vista");
     v.className = "vista" + (op.nav === false ? " vista--sin-nav" : "");
     v.innerHTML = html;
@@ -79,8 +80,25 @@
   window.addEventListener("sar:sesion-vencida", e => { config = null; aviso(e.detail || "Su sesión venció. Ingrese de nuevo.", "error"); ir("ingreso"); });
 
   /* ---------- 1. Conexión con la plataforma ---------- */
-  function vConexion(editar) {
-    const actual = Api.esDemo ? "demo" : Api.url;
+  let enlaceProbado = false;
+  /** Primera vez: la app se enlaza sola a la plataforma del Instituto. Si no puede, muestra el formulario con el motivo. */
+  async function vEnlazar() {
+    enlaceProbado = true;
+    pantalla(`
+      <div class="decor"></div><div class="decor decor--2"></div>
+      <section class="bienvenida">
+        <div class="bienvenida__marca"><img src="img/logo-sar.png" alt="Ingeniería & Servicios SAR"><span class="ceja">App del administrador</span></div>
+        <h1 class="h1">Enlazando con su plataforma…</h1>
+        <div class="sitio-chip"><span class="punto"></span><span>${esc(Api.PLATAFORMA)}</span></div>
+      </section>`, { sinBarra: true, nav: false });
+    let motivo = "";
+    try { await Api.conectar(Api.PLATAFORMA); } catch (e) { motivo = e.message; }
+    if (location.hash.startsWith("#conexion")) return; // la persona abrió el formulario mientras tanto
+    if (Api.conectado) return enrutar();
+    vConexion(false, motivo);
+  }
+  function vConexion(editar, motivo) {
+    const actual = Api.esDemo ? "demo" : Api.url || Api.PLATAFORMA;
     pantalla(`
       <div class="decor"></div><div class="decor decor--2"></div>
       <section class="bienvenida">
@@ -90,9 +108,10 @@
         <form class="tarjeta" id="f-url" novalidate>
           <label class="campo"><span>Dirección de la plataforma</span>
             <input id="url" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://www.institutosar.edu.co" value="${esc(actual)}" required></label>
+          <p class="error-url" id="error-url" role="alert" ${motivo ? "" : "hidden"}>${esc(motivo || "")}</p>
           <button class="btn btn--primario btn--bloque" type="submit">${ICO.ok} Probar y guardar</button>
           <ul class="pasos-url">
-            <li>Debe empezar por https:// (con certificado de seguridad).</li>
+            <li>Basta con la dirección principal de su página. La app completa el https:// si falta.</li>
             <li>En su WordPress debe estar activo el plugin «SAR Plataforma» 3.2 o superior.</li>
             <li>¿Aún no tiene hosting? Escriba <b>demo</b> para conocer la app con datos de ejemplo.</li>
           </ul>
@@ -101,14 +120,15 @@
       </section>`, { sinBarra: true, nav: false });
     $("#f-url").addEventListener("submit", async ev => {
       ev.preventDefault();
-      const btn = ev.submitter || $("#f-url button");
+      const btn = ev.submitter || $("#f-url button"), err = $("#error-url");
+      err.hidden = true;
       await ocupado(btn, async () => {
         try {
           const est = await Api.conectar($("#url").value);
           config = null;
           aviso("Conectado con " + (est.sitio || "la plataforma") + ".");
           ir(Api.sesion ? "inicio" : "ingreso");
-        } catch (e) { fallo(e); }
+        } catch (e) { err.textContent = e.message || "Ocurrió un error."; err.hidden = false; }
       });
     });
     const c = $("#cancelar"); if (c) c.addEventListener("click", () => history.back());
@@ -738,7 +758,7 @@
         ${Api.esDemo ? '<button class="btn btn--borde btn--bloque" id="reiniciar" style="margin-top:10px">Borrar los datos de la demostración</button>' : ""}
       </section>
       <section class="tarjeta tarjeta--plana" style="text-align:center">
-        <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.2 · Ingeniería & Servicios SAR<br>Conectada a la plataforma SAR (plugin «SAR Plataforma» 3.2 o superior)</p>
+        <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.4 · Ingeniería & Servicios SAR<br>Conectada a la plataforma SAR (plugin «SAR Plataforma» 3.2 o superior)</p>
       </section>`, { titulo: "Ajustes", menu: "ajustes" });
     $("#recargar", v).addEventListener("click", async e => ocupado(e.currentTarget, async () => { try { await cargarConfig(true); aviso("Datos actualizados."); } catch (err) { fallo(err); } }));
     $("#salir", v).addEventListener("click", async e => { if (!confirm("¿Cerrar la sesión en " + EQUIPO + "?")) return; await ocupado(e.currentTarget, () => Api.salir()); config = null; ir("ingreso"); });
@@ -779,7 +799,7 @@
     const h = decodeURIComponent(location.hash.replace(/^#/, ""));
     const [vista, arg] = h.split("/");
     if (vista === "conexion") return vConexion(arg === "editar");
-    if (!Api.conectado) return vConexion(false);
+    if (!Api.conectado) return enlaceProbado ? vConexion(false) : vEnlazar();
     if (vista === "ingreso") return Api.sesion ? ir("inicio") : vIngreso();
     if (!Api.sesion) return vIngreso();
     switch (vista) {
@@ -798,5 +818,26 @@
     }
   }
   window.addEventListener("hashchange", enrutar);
+
+  /* ---------- Botón o gesto «Atrás» del teléfono ----------
+     Sin esto Android cierra la app desde cualquier pantalla. Ahora vuelve a la pantalla anterior del menú
+     y solo sale desde el inicio, tocando «Atrás» dos veces. */
+  const PADRE = { cert: "certificados", est: "estudiantes", res: "resoluciones", resoluciones: "ajustes", correo: "ajustes" };
+  let salida = 0;
+  $("#vista").addEventListener("input", e => { if (e.target.closest("#f-cert, #f-est, #f-nuevo, #f-emp, #f-res")) editado = true; });
+  function atras(App) {
+    const vista = decodeURIComponent(location.hash.replace(/^#/, "")).split("/")[0];
+    const destino = !Api.conectado ? "" : !Api.sesion ? (vista === "conexion" ? "ingreso" : "")
+      : vista === "" || vista === "inicio" ? "" : PADRE[vista] || (vista === "conexion" ? "ajustes" : "inicio");
+    if (destino) {
+      if (editado && !confirm("¿Salir sin guardar los cambios?")) return;
+      return ir(destino);
+    }
+    if (Date.now() - salida < 2500) return App.exitApp();
+    salida = Date.now(); aviso("Toque «Atrás» otra vez para salir.");
+  }
+  const nativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins.App;
+  if (nativa) nativa.addListener("backButton", () => atras(nativa));
+
   enrutar();
 })();
