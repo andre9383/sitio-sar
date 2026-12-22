@@ -130,6 +130,8 @@ select:disabled { background: var(--fondo-2); }
 .radicado { border-radius: 14px; padding: 12px 14px; margin: 4px 0 12px; border: 1.5px dashed var(--linea); font-size: 14px; }
 .radicado b { display: block; font: 800 17px "Barlow Condensed", Barlow; letter-spacing: .02em; color: var(--verde-osc); }
 .radicado--ok { border: 1.5px solid #bfe3cb; background: var(--verde-suave); }
+.error-url { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #f3c0c0; background: var(--rojo-suave); color: var(--rojo); font-size: 13.5px; font-weight: 600; }
+.error-url[hidden] { display: none; }
 .radicado--error { border: 1.5px solid #f3c0c0; background: var(--rojo-suave); color: var(--rojo); font-weight: 600; }
 .radicado--info { background: var(--fondo-2); color: var(--gris); }
 
