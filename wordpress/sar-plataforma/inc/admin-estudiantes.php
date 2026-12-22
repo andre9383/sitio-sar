@@ -159,7 +159,13 @@ function sarp_p_estudiante( $uid ) {
 		printf( '<option value="%d">%s</option>', (int) $c->ID, esc_html( $c->post_title ) );
 	}
 	echo '</select> <button class="button button-primary">Matricular</button></form>';
-	echo '<p><a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_reset_clave&uid=' . $uid ), 'sarp_reset_clave_' . $uid ) ) . '">Enviar enlace para nueva contraseña</a></p></div></div>';
+	echo '<p><a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_reset_clave&uid=' . $uid ), 'sarp_reset_clave_' . $uid ) ) . '">Enviar enlace para nueva contraseña</a></p>';
+	if ( current_user_can( SARP_CAP_ADMIN ) ) {
+		echo '<hr><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" onsubmit="return confirm(\'¿Eliminar a este estudiante? Se borran su cuenta, sus matrículas y su avance, y no se puede deshacer. Los certificados ya aprobados se conservan.\')">';
+		wp_nonce_field( 'sarp_eliminar_est_' . $uid );
+		echo '<input type="hidden" name="action" value="sarp_eliminar_est"><input type="hidden" name="uid" value="' . (int) $uid . '"><button class="button-link sarp-peligro">Eliminar estudiante</button></form>';
+	}
+	echo '</div></div>';
 
 	echo '<div class="sarp-card"><h2>Cursos y avance</h2>';
 	$mats = sarp_matriculas_usuario( $uid );

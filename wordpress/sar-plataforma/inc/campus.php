@@ -871,7 +871,7 @@ function sarp_v_perfil() {
 		<div class="sarc-card sarc-anim">
 			<h2 class="sarc-h3">Mis datos</h2>
 			<dl class="sarc-datos">
-				<dt>Documento</dt><dd><?php echo esc_html( trim( get_user_meta( $u->ID, 'sar_tipo_doc', true ) . ' ' . $u->user_login ) ); ?></dd>
+				<dt><?php echo current_user_can( SARP_CAP ) ? 'Usuario' : 'Documento'; ?></dt><dd><?php echo esc_html( trim( get_user_meta( $u->ID, 'sar_tipo_doc', true ) . ' ' . $u->user_login ) ); ?></dd>
 				<dt>Correo</dt><dd><?php echo esc_html( $u->user_email ); ?></dd>
 				<?php $e = sarp_empresa( (int) get_user_meta( $u->ID, 'sar_empresa_id', true ) ); ?>
 				<?php if ( $e ) : ?><dt>Empresa</dt><dd><?php echo esc_html( $e->nombre ); ?></dd><?php endif; ?>

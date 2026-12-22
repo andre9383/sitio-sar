@@ -13,12 +13,15 @@ add_action( 'admin_menu', function () {
 	add_menu_page( 'Campus SAR', 'Campus SAR' . $burbuja, SARP_CAP, 'sar-campus', 'sarp_p_resumen', 'dashicons-awards', 25 );
 	add_submenu_page( 'sar-campus', 'Resumen', 'Resumen', SARP_CAP, 'sar-campus', 'sarp_p_resumen' );
 	add_submenu_page( 'sar-campus', 'Cargar cursos', 'Cargar cursos', SARP_CAP, 'sar-cargar-cursos', 'sarp_p_cargar_cursos' );
+	// WordPress solo abre «post-new.php» a quien no edita entradas del blog si la pantalla está en el menú.
+	add_submenu_page( 'sar-campus', 'Nuevo curso', 'Nuevo curso', 'edit_sar_cursos', 'post-new.php?post_type=sar_curso' );
+	add_submenu_page( 'sar-campus', 'Nueva lección', 'Nueva lección', 'edit_sar_cursos', 'post-new.php?post_type=sar_leccion' );
 	add_submenu_page( 'sar-campus', 'Estudiantes', 'Estudiantes', SARP_CAP, 'sar-estudiantes', 'sarp_p_estudiantes' );
 	add_submenu_page( 'sar-campus', 'Empresas', 'Empresas', SARP_CAP, 'sar-empresas', 'sarp_p_empresas' );
 	add_submenu_page( 'sar-campus', 'Talleres por revisar', 'Talleres por revisar', SARP_CAP, 'sar-talleres', 'sarp_p_talleres' );
 	add_submenu_page( 'sar-campus', 'Certificados', 'Certificados', SARP_CAP, 'sar-certificados', 'sarp_p_certificados' );
 	add_submenu_page( 'sar-campus', 'Carga masiva de certificados', 'Carga masiva (Excel)', SARP_CAP, 'sar-carga', 'sarp_p_carga' );
-	add_submenu_page( 'sar-campus', 'Resoluciones MinTrabajo', 'Resoluciones', 'manage_options', 'sar-resoluciones', 'sarp_p_resoluciones' );
+	add_submenu_page( 'sar-campus', 'Resoluciones MinTrabajo', 'Resoluciones', SARP_CAP_ADMIN, 'sar-resoluciones', 'sarp_p_resoluciones' );
 	add_submenu_page( 'sar-campus', 'Ajustes del campus', 'Ajustes', 'manage_options', 'sar-ajustes', 'sarp_p_ajustes' );
 }, 9 );
 

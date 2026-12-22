@@ -42,7 +42,7 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( SARP_API, '/estudiantes/(?P<id>\d+)/estado', array( 'methods' => 'POST', 'callback' => 'sarp_api_estudiante_estado', 'permission_callback' => $auth, 'args' => $id ) );
 	register_rest_route( SARP_API, '/cuenta/correo', array( 'methods' => 'POST', 'callback' => 'sarp_api_cuenta_correo', 'permission_callback' => $auth ) );
 	register_rest_route( SARP_API, '/empresas', array( 'methods' => 'POST', 'callback' => 'sarp_api_empresa_crear', 'permission_callback' => $auth ) );
-	// Resoluciones MinTrabajo: listar, crear, editar y borrar (solo administradores con manage_options).
+	// Resoluciones MinTrabajo: listar, crear, editar y borrar (administrador general o del campus).
 	register_rest_route( SARP_API, '/resoluciones', array(
 		array( 'methods' => 'GET', 'callback' => 'sarp_api_resoluciones', 'permission_callback' => $auth ),
 		array( 'methods' => 'POST', 'callback' => 'sarp_api_resolucion_guardar', 'permission_callback' => $auth ),
@@ -55,8 +55,8 @@ function sarp_api_resoluciones() {
 	return sarp_datos_resoluciones_js();
 }
 function sarp_api_resolucion_guardar( WP_REST_Request $req ) {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		return sarp_api_error( 'Solo el administrador principal puede cambiar las resoluciones.', 403 );
+	if ( ! current_user_can( SARP_CAP_ADMIN ) ) {
+		return sarp_api_error( 'Solo un administrador puede cambiar las resoluciones.', 403 );
 	}
 	$in = $req->get_json_params();
 	$in = is_array( $in ) ? $in : $req->get_body_params();
@@ -80,8 +80,8 @@ function sarp_api_resolucion_guardar( WP_REST_Request $req ) {
 	return array( 'ok' => true, 'msg' => 'Resolución guardada.', 'resolucion' => $r, 'radicados' => sarp_datos_resoluciones_js() );
 }
 function sarp_api_resolucion_borrar( WP_REST_Request $req ) {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		return sarp_api_error( 'Solo el administrador principal puede borrar resoluciones.', 403 );
+	if ( ! current_user_can( SARP_CAP_ADMIN ) ) {
+		return sarp_api_error( 'Solo un administrador puede borrar resoluciones.', 403 );
 	}
 	$ok = sarp_resolucion_borrar( (string) $req['rid'] );
 	if ( is_wp_error( $ok ) ) {

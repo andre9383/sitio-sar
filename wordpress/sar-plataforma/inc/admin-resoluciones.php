@@ -7,7 +7,7 @@
 defined( 'ABSPATH' ) || exit;
 
 function sarp_p_resoluciones() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( SARP_CAP_ADMIN ) ) {
 		return;
 	}
 	$lista  = sarp_resoluciones();
@@ -107,7 +107,7 @@ function sarp_form_resolucion( $r ) {
 }
 
 add_action( 'admin_post_sarp_resolucion', function () {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( SARP_CAP_ADMIN ) ) {
 		wp_die( 'Sin permiso.', 403 );
 	}
 	check_admin_referer( 'sarp_resolucion' );
