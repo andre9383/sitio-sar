@@ -1,0 +1,25 @@
+name: Prueba temporal de la APK
+on:
+  push:
+    branches: [claude/project-thread-jhmgbc]
+    paths: [".github/diag/**", ".github/workflows/diag-apk.yml"]
+permissions: { contents: read }
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { api: [29, 34], version: [app-administrador-v1.0.12, app-administrador-v1.0.13] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release download ${{ matrix.version }} -p SAR-Administrador.apk
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          script: python3 .github/diag/prueba.py SAR-Administrador.apk ${{ matrix.api }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "capturas-${{ matrix.api }}-${{ matrix.version }}", path: salida }
