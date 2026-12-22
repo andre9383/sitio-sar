@@ -3,6 +3,7 @@
    sirve para revisar flujos y detectar errores antes de instalar el plugin en el hosting WordPress. */
 import crypto from "node:crypto";
 import semilla from "./semilla.mjs";
+import paquetes from "./paquetes.mjs";
 import { aplicarRadicado, deptoCodigo, municipioCodigo, RESOLUCIONES, normalRes, errorRes, datosRadicados, resolucionPorTexto } from "./radicados.mjs";
 
 const VERSION = 5;
@@ -52,6 +53,39 @@ function limpiarHtml(h) {
 }
 class Err extends Error { constructor(msg, status = 400) { super(msg); this.status = status; } }
 
+/* ---------- cursos cargados desde paquetes (herramientas/curso_a_campus.py) ---------- */
+// Quita los elementos con la clase sar-revision (textos sin fuente). Igual que sarp_ocultar_revision() del plugin.
+export function ocultarRevision(h) {
+  let x = String(h || ""), m;
+  while ((m = /<([a-z][a-z0-9]*)\b[^>]*\bclass\s*=\s*["'][^"']*\bsar-revision\b[^>]*>/i.exec(x))) {
+    const re = new RegExp("<(/?)" + m[1] + "\\b[^>]*>", "gi");
+    let fin = re.lastIndex = m.index + m[0].length, nivel = 1, t;
+    while (nivel && (t = re.exec(x))) { nivel += t[1] ? -1 : 1; fin = re.lastIndex; }
+    x = x.slice(0, m.index) + (nivel ? "" : x.slice(fin));
+  }
+  return x;
+}
+/* Llena el curso del catálogo con el mismo título. Queda con contenido_borrador: solo lo ve el administrador
+   hasta que lo publique. No toca un curso que ya tenga lecciones. Devuelve true si cambió algo. */
+function cargarPaquetes(s) {
+  let cambio = false;
+  s.paquetes = s.paquetes || [];
+  for (const p of paquetes) {
+    if (s.paquetes.includes(p.slug)) continue;
+    s.paquetes.push(p.slug); cambio = true;
+    let c = s.cursos.find(x => x.titulo === p.titulo);
+    if (c && c.modulos.length) continue;
+    if (!c) { c = { id: "c" + (s.sigCurso++), titulo: p.titulo, descripcion: "", codigo_curso: "", vigencia: "", publicado: true, inscripcion: "abierta" }; s.cursos.push(c); }
+    Object.assign(c, {
+      slug: p.slug, area: c.area || p.area, nivel: c.nivel || p.nivel, horas: c.horas || p.horas, resumen: c.resumen || p.resumen,
+      aprenderas: c.aprenderas && c.aprenderas.length ? c.aprenderas : p.aprenderas, portada: "/campus-virtual/cursos/" + p.portada,
+      programa: c.programa || "SEGURIDAD Y SALUD EN EL TRABAJO", contenido_borrador: true,
+      modulos: p.modulos.map(m => ({ titulo: m.titulo, lecciones: m.lecciones.map(({ pendientes, ...l }) => ({ ...structuredClone(l), id: "l" + (s.sigLeccion++) })) }))
+    });
+  }
+  return cambio;
+}
+
 /* ---------- estado inicial (datos de demostración) ---------- */
 export function estadoInicial() {
   const s = {
@@ -76,17 +110,18 @@ export function estadoInicial() {
     nit_empresa: "900123456-7", arl: "SURA", sector: "CONSTRUCCIÓN", correo: "maria.perez@ejemplo.com",
     tipo_formacion: "alturas", departamento: "85", municipio: "85001", resolucion: "alturas_yopal"
   });
+  cargarPaquetes(s);
   return s;
 }
 
 /* ---------- vistas de datos ---------- */
 const pubUsuario = u => ({ id: u.id, rol: u.rol, estado: u.estado, usuario: u.usuario, documento: u.documento, tipo_doc: u.tipo_doc, nombre: u.nombre, correo: u.correo, telefono: u.telefono, empresa: u.empresa, nit: u.nit, curso_solicitado: u.curso_solicitado, creado: u.creado, departamento: u.departamento || "", municipio: u.municipio || "" });
 const lecciones = c => c.modulos.flatMap(m => m.lecciones.map(l => ({ ...l, modulo: m.titulo })));
-const resumenCurso = c => ({ id: c.id, titulo: c.titulo, area: c.area, nivel: c.nivel, horas: c.horas, resumen: c.resumen, portada: c.portada, publicado: c.publicado, inscripcion: c.inscripcion, n: lecciones(c).length });
-// Para el estudiante: sin respuestas correctas ni explicaciones.
+const resumenCurso = c => ({ id: c.id, titulo: c.titulo, area: c.area, nivel: c.nivel, horas: c.horas, resumen: c.resumen, portada: c.portada, publicado: c.publicado, inscripcion: c.inscripcion, n: c.contenido_borrador ? 0 : lecciones(c).length });
+// Para el estudiante: sin respuestas correctas, explicaciones, textos por verificar ni contenido en borrador.
 function cursoEstudiante(c) {
-  return { ...c, modulos: c.modulos.map(m => ({ titulo: m.titulo, lecciones: m.lecciones.map(l => {
-    const x = { ...l };
+  return { ...c, modulos: (c.contenido_borrador ? [] : c.modulos).map(m => ({ titulo: m.titulo, lecciones: m.lecciones.map(l => {
+    const x = { ...l, contenido: ocultarRevision(l.contenido) };
     if (x.preguntas) x.preguntas = x.preguntas.map(q => ({ pregunta: q.pregunta, opciones: q.opciones }));
     return x;
   }) })) };
@@ -200,9 +235,11 @@ function validarCurso(d, s) {
     resumen: txt(d.resumen, 600), descripcion: limpiarHtml(d.descripcion), aprenderas: (Array.isArray(d.aprenderas) ? d.aprenderas : []).map(x => txt(x, 200)).filter(Boolean).slice(0, 20),
     portada: /^(\/campus-virtual\/|https:\/\/)/.test(d.portada || "") ? txt(d.portada, 500) : "/campus-virtual/cursos/portada-generica.jpg",
     codigo_curso: txt(d.codigo_curso, 30), programa: txt(d.programa, 150), vigencia: d.vigencia === "" || d.vigencia == null ? "" : Math.max(0, Math.min(120, parseInt(d.vigencia, 10) || 0)),
-    publicado: !!d.publicado, inscripcion: d.inscripcion === "cerrada" ? "cerrada" : "abierta"
+    publicado: !!d.publicado, contenido_borrador: !!d.contenido_borrador, inscripcion: d.inscripcion === "cerrada" ? "cerrada" : "abierta"
   };
   if (!c.titulo) throw new Err("El curso necesita un título");
+  const previo = d.id ? s.cursos.find(x => x.id === d.id) : null;
+  if (previo && previo.contenido_borrador && !c.contenido_borrador && !+c.horas) throw new Err("Escriba la intensidad en horas antes de publicar el contenido: ese dato sale en el certificado");
   c.modulos = (Array.isArray(d.modulos) ? d.modulos : []).slice(0, 40).map(m => ({
     titulo: txt(m.titulo, 200) || "Módulo",
     lecciones: (Array.isArray(m.lecciones) ? m.lecciones : []).slice(0, 80).map(l => {
@@ -358,6 +395,7 @@ function buscarLeccion(s, d, u) {
   const l = lecciones(c).find(x => x.id === d.leccion); if (!l) throw new Err("Lección no encontrada", 404);
   const m = s.matriculas.find(x => x.uid === u.id && x.curso === c.id && x.estado !== "suspendida");
   if (!m && u.rol !== "admin") throw new Err("No está inscrito en este curso", 403);
+  if (c.contenido_borrador && u.rol !== "admin") throw new Err("El contenido de este curso está en preparación", 403);
   return { c, l, m };
 }
 
@@ -535,6 +573,7 @@ export async function manejar({ accion, datos = {}, token = "" }, store) {
     for (const m of s.matriculas.filter(m => m.estado === "activa")) if (!s.certificados.some(k => k.uid === m.uid && k.curso_id === m.curso)) certDeInscripcion(s, m.uid, m.curso, m.empresa);
     s.certAuto = 1; await store.set("estado", s);
   }
+  if (cargarPaquetes(s)) await store.set("estado", s);
   const ctx = { token, guardar: false, reemplazo: null };
   try {
     let fn = publicas[accion], res;

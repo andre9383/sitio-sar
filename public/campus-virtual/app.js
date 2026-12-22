@@ -218,6 +218,7 @@
       </div></section>
       <div class="sarc-dos"><div>
         ${c.aprenderas && c.aprenderas.length ? `<div class="sarc-card sarc-anim"><h2 class="sarc-h3">Lo que aprenderá</h2><ul class="sarc-checks sarc-checks--2">${c.aprenderas.map(a => `<li>${ic("ok")} ${esc(a)}</li>`).join("")}</ul></div>` : ""}
+        ${c.contenido_borrador && c.modulos.length ? '<div class="sarc-aviso sarc-aviso--info">Contenido en borrador: los estudiantes no lo ven. Los textos en recuadro amarillo no tienen fuente y el estudiante nunca los recibe.</div>' : ""}
         <h2 class="sarc-h2">Contenido del curso</h2>
         ${c.modulos.map((mod, i) => { const ok = mod.lecciones.filter(l => hecha(l, p[l.id])).length; const abierto = sig ? mod.lecciones.some(l => l.id === sig.id) : i === 0;
           return `<details class="sarc-modulo sarc-anim" ${abierto ? "open" : ""}><summary><span class="sarc-modulo__n">${i + 1}</span><span class="sarc-modulo__t">${esc(mod.titulo)}<small>${ok} de ${mod.lecciones.length} completadas</small></span></summary>

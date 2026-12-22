@@ -167,7 +167,7 @@
       <div class="adm-tabla-envoltura"><table class="adm-tabla" id="tabla-c"><thead><tr><th></th><th>Curso</th><th>Área</th><th>Lecciones</th><th>Estudiantes</th><th>Estado</th><th></th></tr></thead><tbody>
       ${D.cursos.map(c => { const ls = leccionesDe(c); const t = {}; ls.forEach(l => t[l.tipo] = (t[l.tipo] || 0) + 1);
         return `<tr data-txt="${esc((c.titulo + " " + c.area).toLowerCase())}"><td><img class="adm-mini-img" src="${esc(c.portada)}" alt=""></td><td><a href="#/admin/cursos/${c.id}"><b>${esc(c.titulo)}</b></a>${c.codigo_curso ? `<br><small>Código ${esc(c.codigo_curso)}</small>` : ""}</td><td><small>${esc(c.area)}</small></td>
-        <td>${ls.length ? `${ls.length} <small>(${Object.entries(t).map(([k, n]) => n + " " + k).join(", ")})</small>` : '<small>Contenido en preparación</small>'}</td><td>${D.matriculas.filter(m => m.curso === c.id).length}</td><td>${c.publicado ? chip("Publicado", "ok") : chip("Borrador", "aviso")}</td>
+        <td>${ls.length ? `${ls.length} <small>(${Object.entries(t).map(([k, n]) => n + " " + k).join(", ")})</small>` : '<small>Contenido en preparación</small>'}</td><td>${D.matriculas.filter(m => m.curso === c.id).length}</td><td>${c.publicado && c.contenido_borrador ? chip("Lecciones en borrador", "aviso") : c.publicado ? chip("Publicado", "ok") : chip("Borrador", "aviso")}</td>
         <td class="adm-nowrap"><a class="adm-btn" href="#/admin/cursos/${c.id}">Editar</a><a class="adm-btn" href="#/curso/${c.id}">Ver</a></td></tr>`; }).join("")}</tbody></table></div>`);
     document.getElementById("buscar-c").oninput = e => { const q = e.target.value.toLowerCase().trim(); $app.querySelectorAll("#tabla-c tbody tr").forEach(tr => tr.hidden = q && !tr.dataset.txt.includes(q)); };
   }
@@ -200,6 +200,7 @@
         <div class="adm-col2"><label>Foto de portada</label><div class="adm-fotos">${FOTOS.map(f => { const u = "/campus-virtual/cursos/" + f + ".jpg"; return `<button type="button" class="adm-foto ${c.portada === u ? "is-actual" : ""}" data-foto="${u}" style="background-image:url('${u}')" title="${f}"></button>`; }).join("")}</div>
           <input data-k="portada" value="${esc(c.portada)}" placeholder="o pegue la dirección https:// de una imagen"></div>
         <div><label class="sarc-check"><input type="checkbox" data-k="publicado" ${c.publicado ? "checked" : ""}> Publicado (visible en el catálogo)</label></div>
+        <div><label class="sarc-check"><input type="checkbox" data-k="contenido_borrador" ${c.contenido_borrador ? "checked" : ""}> Lecciones en borrador (los estudiantes no las ven)</label></div>
         <div><label class="sarc-check"><input type="checkbox" data-k="inscripcion" ${c.inscripcion !== "cerrada" ? "checked" : ""}> Acepta inscripciones</label></div>
       </div>
       <h2 class="adm-h2">Módulos y lecciones</h2>

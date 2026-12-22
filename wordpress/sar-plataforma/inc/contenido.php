@@ -97,7 +97,8 @@ function sarp_lecciones( $curso_id, $estado = 'publish' ) {
 /** Lecciones agrupadas por módulo: [ ['titulo'=>..., 'lecciones'=>[...]], ... ] */
 function sarp_modulos( $curso_id ) {
 	$mods = array();
-	foreach ( sarp_lecciones( $curso_id ) as $l ) {
+	// El administrador también ve los borradores, para revisar un curso antes de publicarlo.
+	foreach ( sarp_lecciones( $curso_id, current_user_can( SARP_CAP ) ? array( 'publish', 'draft' ) : 'publish' ) as $l ) {
 		$m = get_post_meta( $l->ID, '_sar_modulo', true );
 		$m = $m ? $m : 'Contenido del curso';
 		$n = count( $mods );

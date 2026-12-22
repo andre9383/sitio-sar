@@ -298,3 +298,8 @@
 
 /* Texto solo para lectores de pantalla (por si el tema no lo define) */
 .sarc .screen-reader-text{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+/* Cursos con fuentes: cita al final de cada afirmación y textos por verificar (solo los ve el administrador) */
+.sarc-contenido .sar-cita{display:inline-block; font-style:normal; font-size:.76em; line-height:1.35; color:var(--sarc-verde); background:#eef7f1; border-radius:6px; padding:1px 7px; vertical-align:baseline}
+.sarc-contenido .sar-revision{background:#fff8e1; border:1.5px dashed #d9a400; border-radius:12px; padding:12px 16px; margin:1em 0}
+.sarc-contenido .sar-rev-etq{display:inline-block; font-size:.72em; letter-spacing:.04em; text-transform:uppercase; color:#6b4e00; background:#ffe49a; border-radius:6px; padding:1px 7px; margin-right:4px}

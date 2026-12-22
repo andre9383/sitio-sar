@@ -12,6 +12,7 @@ add_action( 'admin_menu', function () {
 	$burbuja = $pend ? ' <span class="awaiting-mod">' . $pend . '</span>' : '';
 	add_menu_page( 'Campus SAR', 'Campus SAR' . $burbuja, SARP_CAP, 'sar-campus', 'sarp_p_resumen', 'dashicons-awards', 25 );
 	add_submenu_page( 'sar-campus', 'Resumen', 'Resumen', SARP_CAP, 'sar-campus', 'sarp_p_resumen' );
+	add_submenu_page( 'sar-campus', 'Cargar cursos', 'Cargar cursos', SARP_CAP, 'sar-cargar-cursos', 'sarp_p_cargar_cursos' );
 	add_submenu_page( 'sar-campus', 'Estudiantes', 'Estudiantes', SARP_CAP, 'sar-estudiantes', 'sarp_p_estudiantes' );
 	add_submenu_page( 'sar-campus', 'Empresas', 'Empresas', SARP_CAP, 'sar-empresas', 'sarp_p_empresas' );
 	add_submenu_page( 'sar-campus', 'Talleres por revisar', 'Talleres por revisar', SARP_CAP, 'sar-talleres', 'sarp_p_talleres' );

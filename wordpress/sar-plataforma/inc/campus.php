@@ -551,7 +551,16 @@ function sarp_v_leccion( $leccion_id ) {
 			if ( 'video' === $tipo ) {
 				echo sarp_video_html( get_post_meta( $l->ID, '_sar_video', true ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 			}
-			echo '<div class="sarc-contenido">' . apply_filters( 'the_content', $l->post_content ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			$contenido = $l->post_content;
+			if ( current_user_can( SARP_CAP ) ) {
+				$rev = sarp_contar_revision( $contenido );
+				if ( 'publish' !== $l->post_status || $rev ) {
+					echo '<div class="sarc-aviso sarc-aviso--info">' . ( 'publish' !== $l->post_status ? 'Lección en borrador: los estudiantes no la ven. ' : '' ) . ( $rev ? 'Tiene ' . (int) $rev . ' textos por verificar (recuadros amarillos). El estudiante no los recibe.' : '' ) . '</div>';
+				}
+			} else {
+				$contenido = sarp_ocultar_revision( $contenido );
+			}
+			echo '<div class="sarc-contenido">' . apply_filters( 'the_content', $contenido ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			if ( 'evaluacion' === $tipo ) {
 				sarp_v_evaluacion( $l, $pl, $m );
 			} elseif ( 'taller' === $tipo ) {

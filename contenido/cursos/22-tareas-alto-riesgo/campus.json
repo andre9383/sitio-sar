@@ -1,0 +1,35 @@
+{
+  "slug": "gestion-tareas-alto-riesgo",
+  "titulo": "Gestión de tareas de alto riesgo",
+  "area": "Tareas de alto riesgo y operación segura",
+  "nivel": "Todos los niveles",
+  "horas": "",
+  "horas_nota": "Ninguna fuente del curso fija la intensidad horaria. La define el Instituto antes de publicar.",
+  "resumen": "Reconoce las principales tareas de alto riesgo, la norma que aplica a cada una y cómo se controlan con análisis de peligros, permisos de trabajo y la jerarquía de controles.",
+  "aprenderas": [
+    "Nombrar las tareas de alto riesgo y la norma que regula cada una",
+    "Reconocer cuándo una tarea es trabajo en alturas según la Resolución 4272 de 2021",
+    "Identificar y clasificar un espacio confinado según la Resolución 0491 de 2020",
+    "Seguir en orden los pasos de bloqueo y etiquetado de energías peligrosas",
+    "Leer etiquetas y Fichas de Datos de Seguridad de productos químicos",
+    "Diligenciar un permiso de trabajo con su contenido mínimo y escoger controles por jerarquía"
+  ],
+  "portada": "confinamiento.jpg",
+  "modulo_evaluacion": "Evaluación final",
+  "etiquetas": {
+    "F08": "OSHA 1910.147"
+  },
+  "pendientes_extra": [
+    "El procedimiento de esta lección viene de la versión anterior del curso"
+  ],
+  "reemplazos": [
+    {
+      "buscar": "Para el paso 5, el Decreto 1072 exige",
+      "poner": "El Decreto 1072 exige"
+    },
+    {
+      "buscar": "de tu empresa con los siete pasos y clasifica",
+      "poner": "de tu empresa y clasifica"
+    }
+  ]
+}
