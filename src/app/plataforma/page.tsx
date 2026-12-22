@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Plataforma WordPress y descargas | I
 const repo = "https://github.com/andre9383/sitio-sar";
 
 const descargas = [
-  { icono: Package, titulo: "Plugin SAR Plataforma 3.1", texto: "Campus, radicados MinTrabajo, municipios, API para la app, cursos, evaluaciones, talleres, certificados con QR, carga desde Excel y seguridad.", archivo: "/descargas/sar-plataforma.zip" },
+  { icono: Package, titulo: "Plugin SAR Plataforma 3.6", texto: "Campus, radicados MinTrabajo, municipios, API para la app, cursos, importador de cursos, evaluaciones, talleres, certificados con QR, carga desde Excel y seguridad.", archivo: "/descargas/sar-plataforma.zip" },
   { icono: Palette, titulo: "Tema SAR Moderno 2.1", texto: "Página principal blanca con las pestañas del instituto, PQRSD y Contáctanos.", archivo: "/descargas/sar-moderno.zip" },
   { icono: BookOpen, titulo: "Manual completo (PDF)", texto: "Instalación paso a paso, uso del panel y solución de errores, con capturas.", archivo: "/descargas/MANUAL-COMPLETO-PLATAFORMA-SAR.pdf" },
   { icono: FileText, titulo: "Así queda cada cosa (PDF)", texto: "22 páginas con capturas reales de cada pantalla.", archivo: "/descargas/EJEMPLOS-ASI-QUEDA-CADA-COSA.pdf" },

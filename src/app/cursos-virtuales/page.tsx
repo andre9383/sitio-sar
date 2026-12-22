@@ -8,6 +8,7 @@ export const metadata: Metadata = { title: "Cursos virtuales y diplomados | Inst
 const conContenido: Record<string, string> = {
   "gestion-integral-del-riesgo-locativo": "/campus-virtual/",
   "gestion-integral-del-orden-y-aseo": "/campus-virtual/",
+  "gestion-de-tareas-de-alto-riesgo": "/campus-virtual/",
   "mejores-practicas-para-el-desarrollo-de-las-inspecciones-de-seguridad": "/campus-virtual/",
 };
 
