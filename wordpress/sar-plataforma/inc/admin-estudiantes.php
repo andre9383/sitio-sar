@@ -141,6 +141,7 @@ function sarp_p_estudiante( $uid ) {
 	wp_nonce_field( 'sarp_guardar_est' );
 	echo '<input type="hidden" name="action" value="sarp_guardar_est"><input type="hidden" name="uid" value="' . (int) $uid . '">';
 	sarp_campos_estudiante( $u );
+	sarp_campo_clave( 'Nueva contraseña', 'Déjela vacía para no cambiarla. Si la cambia, entréguesela al estudiante.' );
 	submit_button( 'Guardar datos', 'primary', 'submit', false );
 	echo '</form></div><div class="sarp-card"><h2>Estado de la cuenta</h2><p><span class="sarp-estado sarp-estado--' . esc_attr( $e ) . '">' . esc_html( sarp_estados_usuario()[ $e ] ?? $e ) . '</span></p>';
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
@@ -192,6 +193,9 @@ function sarp_p_estudiante( $uid ) {
 				echo '<a class="button button-small" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_mat_estado&m=' . $m->id . '&e=' . $k ), 'sarp_mat_' . $m->id ) ) . '">' . esc_html( $v ) . '</a> ';
 			}
 		}
+		foreach ( array( 'reiniciar' => array( 'Reiniciar avance', '¿Borrar todo el avance y las notas de este curso?' ), 'borrar' => array( 'Quitar matrícula', '¿Quitar la matrícula? Se pierden el acceso y el avance de este curso.' ) ) as $k => $v ) {
+			echo '<a class="button button-small" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_mat_estado&m=' . $m->id . '&e=' . $k ), 'sarp_mat_' . $m->id ) ) . '" onclick="return confirm(\'' . esc_js( $v[1] ) . '\')">' . esc_html( $v[0] ) . '</a> ';
+		}
 		if ( $m->certificado_id ) {
 			echo '<a class="button button-small button-primary" href="' . esc_url( admin_url( 'admin.php?page=sar-certificados&editar=' . $m->certificado_id ) ) . '">Ver certificado</a>';
 		}
@@ -222,7 +226,7 @@ function sarp_campos_estudiante( $u = null ) {
 	}
 	echo '</select></label></p>';
 	echo '<p><label><b>Número de documento</b> (usuario para ingresar)<br><input class="widefat" name="documento" required maxlength="20" value="' . esc_attr( $v( 'documento' ) ) . '" ' . ( $u ? 'readonly' : '' ) . '></label></p>';
-	echo '<p><label><b>Correo</b><br><input type="email" class="widefat" name="correo" required maxlength="150" value="' . esc_attr( $v( 'correo' ) ) . '"></label></p>';
+	echo '<p><label><b>Correo</b><br><input type="email" class="widefat" name="correo" maxlength="150" value="' . esc_attr( $v( 'correo' ) ) . '"></label></p>';
 	echo '<p><label><b>Celular</b><br><input class="widefat" name="telefono" maxlength="20" value="' . esc_attr( $v( 'telefono' ) ) . '"></label></p>';
 	echo '<p class="sarp-ubicacion"><label><b>Departamento y municipio donde trabaja</b></label><br>' . sarp_html_ubicacion( 'departamento', 'municipio', (string) $v( 'departamento' ), (string) $v( 'municipio' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '<p><label><b>Empresa</b><br><select name="empresa"><option value="0">— Individual —</option>';
@@ -241,7 +245,14 @@ add_action( 'admin_post_sarp_guardar_est', function () {
 	}
 	$in     = wp_unslash( $_POST );
 	$correo = sanitize_email( $in['correo'] ?? '' );
-	$otro   = email_exists( $correo );
+	if ( '' === trim( (string) ( $in['correo'] ?? '' ) ) ) {
+		$correo = $u->user_login . '@sin-correo.invalid'; // trabajador sin correo
+	}
+	$otro  = email_exists( $correo );
+	$clave = (string) ( $in['clave'] ?? '' );
+	if ( '' !== $clave && ! sarp_clave_asignable( $clave ) ) {
+		sarp_admin_volver( 'sar-estudiantes', array( 'ver' => $uid, 'err' => 'La contraseña debe tener al menos 8 caracteres, con letras y números, sin comillas ni barras invertidas.' ) );
+	}
 	if ( ! is_email( $correo ) || ( $otro && (int) $otro !== $uid ) ) {
 		sarp_admin_volver( 'sar-estudiantes', array( 'ver' => $uid, 'err' => 'Correo no válido o ya usado por otra cuenta.' ) );
 	}
@@ -253,7 +264,10 @@ add_action( 'admin_post_sarp_guardar_est', function () {
 	update_user_meta( $uid, 'sar_empresa_id', absint( $in['empresa'] ?? 0 ) );
 	sarp_guardar_lugar_usuario( $uid, $in['departamento'] ?? '', $in['municipio'] ?? '' );
 	sarp_cert_sincronizar_usuario( $uid, true ); // los certificados en curso o pendientes toman los datos nuevos
-	sarp_admin_volver( 'sar-estudiantes', array( 'ver' => $uid, 'msg' => 'Datos guardados.' ) );
+	if ( '' !== $clave ) {
+		wp_set_password( $clave, $uid ); // cierra también sus sesiones abiertas
+	}
+	sarp_admin_volver( 'sar-estudiantes', array( 'ver' => $uid, 'msg' => '' !== $clave ? 'Datos guardados y contraseña cambiada.' : 'Datos guardados.' ) );
 } );
 
 add_action( 'admin_post_sarp_matricular', function () {
@@ -267,9 +281,24 @@ add_action( 'admin_post_sarp_mat_estado', function () {
 	global $wpdb;
 	$id = absint( $_GET['m'] ?? 0 );
 	sarp_exigir( 'sarp_mat_' . $id );
-	$e = 'suspendida' === ( $_GET['e'] ?? '' ) ? 'suspendida' : 'activa';
+	$pide = sanitize_key( $_GET['e'] ?? '' );
+	$e    = 'suspendida' === $pide ? 'suspendida' : 'activa';
 	$m = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . sarp_t( 'matriculas' ) . ' WHERE id=%d', $id ) ); // phpcs:ignore
-	if ( $m ) {
+	if ( $m && in_array( $pide, array( 'reiniciar', 'borrar' ), true ) ) {
+		$cond = array( 'user_id' => (int) $m->user_id, 'curso_id' => (int) $m->curso_id );
+		foreach ( $wpdb->get_col( $wpdb->prepare( 'SELECT archivo FROM ' . sarp_t( 'progreso' ) . " WHERE user_id=%d AND curso_id=%d AND archivo<>''", $m->user_id, $m->curso_id ) ) as $a ) { // phpcs:ignore
+			wp_delete_file( trailingslashit( sarp_carpeta_privada() ) . basename( $a ) );
+		}
+		$wpdb->delete( sarp_t( 'progreso' ), $cond );
+		if ( 'borrar' === $pide ) {
+			$wpdb->delete( sarp_t( 'matriculas' ), array( 'id' => $id ) );
+			// El certificado aún sin aprobar queda anulado; el aprobado se conserva.
+			$wpdb->query( $wpdb->prepare( 'UPDATE ' . sarp_t( 'diplomas' ) . " SET estado='anulado' WHERE user_id=%d AND curso_id=%d AND estado IN ('en_curso','pendiente')", $m->user_id, $m->curso_id ) ); // phpcs:ignore
+		} else {
+			$wpdb->update( sarp_t( 'matriculas' ), array( 'estado' => 'activa' ), array( 'id' => $id ) );
+			sarp_recalcular( (int) $m->user_id, (int) $m->curso_id );
+		}
+	} elseif ( $m ) {
 		$wpdb->update( sarp_t( 'matriculas' ), array( 'estado' => $e ), array( 'id' => $id ) );
 	}
 	sarp_admin_volver( 'sar-estudiantes', array( 'ver' => $m ? $m->user_id : 0, 'msg' => 'Matrícula actualizada.' ) );
@@ -302,13 +331,23 @@ function sarp_p_estudiante_form() {
 	wp_nonce_field( 'sarp_crear_est' );
 	echo '<input type="hidden" name="action" value="sarp_crear_est">';
 	sarp_campos_estudiante();
+	sarp_campo_clave( 'Contraseña inicial', 'Entréguela al estudiante; puede cambiarla en «Mi cuenta». Si la deja vacía, se envía a su correo un enlace para que la cree.' );
 	echo '<p><label><b>Curso</b><br><select name="curso"><option value="0">— Sin curso por ahora —</option>';
 	foreach ( sarp_cursos() as $c ) {
 		printf( '<option value="%d">%s</option>', (int) $c->ID, esc_html( $c->post_title ) );
 	}
-	echo '</select></label></p><p class="description">La cuenta queda aprobada. Se envía al correo del estudiante un enlace para que cree su contraseña.</p>';
+	echo '</select></label></p><p class="description">La cuenta queda aprobada.</p>';
 	submit_button( 'Crear y matricular' );
 	echo '</form></div>';
+}
+
+/** Campo para que el administrador asigne una contraseña. Es de texto para poder leerla y entregarla. */
+function sarp_campo_clave( $nombre, $ayuda ) {
+	echo '<p><label><b>' . esc_html( $nombre ) . '</b><br><input class="widefat" name="clave" minlength="8" maxlength="100" autocomplete="off" spellcheck="false"></label><br><small>' . esc_html( $ayuda ) . '</small></p>';
+}
+/** Contraseña que funciona igual en el campus, en WordPress y en la app (WordPress altera comillas y barras). */
+function sarp_clave_asignable( $clave ) {
+	return sarp_clave_valida( $clave ) && ! preg_match( '/[\'"\\\\]/', $clave );
 }
 
 /** Guarda el departamento y municipio (códigos DANE) de un estudiante. */
@@ -319,7 +358,7 @@ function sarp_guardar_lugar_usuario( $uid, $dep, $mun ) {
 }
 
 /** Crea una cuenta aprobada. Devuelve el ID o WP_Error. */
-function sarp_crear_cuenta( $nombre, $doc, $correo, $tipo = 'CC', $empresa = 0, $tel = '' ) {
+function sarp_crear_cuenta( $nombre, $doc, $correo, $tipo = 'CC', $empresa = 0, $tel = '', $clave = '' ) {
 	$doc = sarp_doc( $doc );
 	if ( strlen( $doc ) < 5 || mb_strlen( $nombre ) < 3 ) {
 		return new WP_Error( 'datos', 'Nombre o documento no válido' );
@@ -338,7 +377,7 @@ function sarp_crear_cuenta( $nombre, $doc, $correo, $tipo = 'CC', $empresa = 0, 
 	$partes = explode( ' ', $nombre, 2 );
 	$uid    = wp_insert_user( array(
 		'user_login'   => $doc,
-		'user_pass'    => wp_generate_password( 20, true, true ),
+		'user_pass'    => '' !== $clave ? $clave : wp_generate_password( 20, true, true ),
 		'user_email'   => $correo,
 		'display_name' => $nombre,
 		'first_name'   => $partes[0],
@@ -354,7 +393,7 @@ function sarp_crear_cuenta( $nombre, $doc, $correo, $tipo = 'CC', $empresa = 0, 
 	update_user_meta( $uid, 'sar_telefono', sarp_txt( $tel, 20 ) );
 	update_user_meta( $uid, 'sar_empresa_id', (int) $empresa );
 	update_user_meta( $uid, 'sar_registro', current_time( 'mysql' ) );
-	if ( false === strpos( $correo, '.invalid' ) ) {
+	if ( '' === $clave && false === strpos( $correo, '.invalid' ) ) {
 		wp_new_user_notification( $uid, null, 'user' ); // enlace para crear su contraseña
 	}
 	return $uid;
@@ -364,7 +403,14 @@ add_action( 'admin_post_sarp_crear_est', function () {
 	sarp_exigir( 'sarp_crear_est' );
 	$in  = wp_unslash( $_POST );
 	$emp = absint( $in['empresa'] ?? 0 );
-	$uid = sarp_crear_cuenta( sarp_txt( $in['nombre'] ?? '', 150 ), $in['documento'] ?? '', sanitize_email( $in['correo'] ?? '' ), $in['tipo_doc'] ?? 'CC', $emp, $in['telefono'] ?? '' );
+	$cl  = (string) ( $in['clave'] ?? '' );
+	if ( '' !== $cl && ! sarp_clave_asignable( $cl ) ) {
+		sarp_admin_volver( 'sar-estudiantes', array( 'accion' => 'nuevo', 'err' => 'La contraseña debe tener al menos 8 caracteres, con letras y números, sin comillas ni barras invertidas.' ) );
+	}
+	if ( get_user_by( 'login', sarp_doc( $in['documento'] ?? '' ) ) ) {
+		sarp_admin_volver( 'sar-estudiantes', array( 'accion' => 'nuevo', 'err' => 'Ya existe una cuenta con ese documento. Búsquela en la lista de estudiantes.' ) );
+	}
+	$uid = sarp_crear_cuenta( sarp_txt( $in['nombre'] ?? '', 150 ), $in['documento'] ?? '', sanitize_email( $in['correo'] ?? '' ), $in['tipo_doc'] ?? 'CC', $emp, $in['telefono'] ?? '', $cl );
 	if ( is_wp_error( $uid ) ) {
 		sarp_admin_volver( 'sar-estudiantes', array( 'accion' => 'nuevo', 'err' => $uid->get_error_message() ) );
 	}
@@ -405,7 +451,7 @@ function sarp_p_lote() {
 	}
 	echo '</select></label></p>';
 	echo '<p><label for="lote-t"><b>Trabajadores</b> (una persona por línea: <code>nombre completo; documento; correo</code>. El correo es opcional). Puede copiar y pegar desde Excel.</label><textarea id="lote-t" name="lista" class="widefat" rows="12" required placeholder="NOMBRE APELLIDO EJEMPLO; 1000000000; correo@ejemplo.com&#10;OTRO NOMBRE EJEMPLO; 1000000001"></textarea></p>';
-	echo '<p class="description">Las cuentas quedan aprobadas y matriculadas. Quien tenga correo recibe un enlace para crear su contraseña; a quien no, el administrador le asigna una con «Enviar enlace…» o desde Usuarios.</p>';
+	echo '<p class="description">Las cuentas quedan aprobadas y matriculadas. Quien tenga correo recibe un enlace para crear su contraseña; a quien no, usted le asigna una en su ficha (Estudiantes › Ver / editar › Nueva contraseña).</p>';
 	submit_button( 'Inscribir trabajadores' );
 	echo '</form></div>';
 }

@@ -1,24 +1,53 @@
-/* SAR Plataforma · Panel del administrador del campus: barra del campus en lugar del menú de WordPress. */
+/* SAR Plataforma · Panel del campus: barra superior y menú propios en lugar del menú de WordPress. */
 html.wp-toolbar:has(body.sarp-gestor){padding-top:0}
-.sarp-gestor{background:#f7faf8}
+.sarp-gestor{background:#f7faf8; font-family:"Open Sans",sans-serif; color:#25302a}
 .sarp-gestor #wpadminbar,.sarp-gestor #adminmenumain,.sarp-gestor #wpfooter,.sarp-gestor #screen-meta,.sarp-gestor #screen-meta-links{display:none!important}
-.sarp-gestor #wpcontent,.sarp-gestor #wpfooter{margin-left:0!important; padding:0 24px}
-.sarp-gestor #wpbody-content{padding-bottom:40px}
-.sarp-gestor .wrap{max-width:1400px; margin:20px auto 0}
+.sarp-gestor #wpcontent{margin-left:0!important; padding:0 24px; display:grid; grid-template-columns:230px minmax(0,1fr); gap:0 26px; align-items:start}
+.sarp-gestor #wpbody{grid-column:2; min-width:0}
+.sarp-gestor #wpbody-content{padding-bottom:40px; float:none}
+.sarp-gestor .wrap{max-width:1400px; margin:20px 0 0}
 .sarp-gestor .sarp-cert__prev{top:84px}
-.sarp-nav{position:sticky; top:0; z-index:90; display:flex; align-items:center; gap:8px 18px; flex-wrap:wrap; margin:0 -24px; padding:12px 24px; background:#fff; border-bottom:1px solid #e3ebe5; box-shadow:0 8px 20px -18px rgba(13,58,33,.5)}
-.sarp-nav a{text-decoration:none; border-radius:999px; padding:7px 12px; font-size:14px; font-weight:600; color:#25302a}
-.sarp-nav a:hover,.sarp-nav a[aria-current]{background:#eaf6ee; color:#054f48}
-.sarp-nav a:focus-visible{outline:3px solid #7cc68d; box-shadow:none}
-.sarp-nav .sarp-nav__marca{font-size:18px; font-weight:800; padding-left:0; color:#1d1d1b; background:none}
+/* Barra superior */
+.sarp-nav{grid-column:1/-1; position:sticky; top:0; z-index:90; display:flex; align-items:center; justify-content:space-between; gap:8px 18px; flex-wrap:wrap; margin:0 -24px; padding:12px 24px; background:#fff; border-bottom:1px solid #e3ebe5; box-shadow:0 8px 20px -18px rgba(13,58,33,.5)}
+.sarp-nav a{display:inline-flex; align-items:center; gap:6px; text-decoration:none; border-radius:999px; padding:7px 12px; font-size:14px; font-weight:600; color:#25302a}
+.sarp-nav a:hover{background:#eaf6ee; color:#054f48}
+.sarp-nav a:focus-visible,.sarp-lado a:focus-visible{outline:3px solid #7cc68d; box-shadow:none}
+.sarp-nav svg{width:18px; height:18px; flex:none}
+.sarp-nav .sarp-nav__marca{font:800 20px/1.2 "Barlow",sans-serif; padding-left:0; color:#1d1d1b; background:none}
 .sarp-nav__marca span{color:#008d36}
-.sarp-nav__links{display:flex; flex-wrap:wrap; gap:2px; flex:1}
-.sarp-nav__cuenta{display:flex; gap:2px}
-@media (max-width:782px){
-  .sarp-gestor #wpcontent{padding:0 12px}
+.sarp-nav__cuenta{display:flex; flex-wrap:wrap; gap:2px}
+.sarp-nav .sarp-nav__salir{border:1px solid #e3ebe5}
+/* Menú lateral */
+.sarp-lado{position:sticky; top:78px; margin-top:20px; background:#fff; border:1px solid #e3ebe5; border-radius:16px; padding:10px; display:flex; flex-direction:column; gap:2px}
+.sarp-lado p{font:800 12.5px "Barlow",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#008d36; margin:6px 10px 8px}
+.sarp-lado a{padding:9px 12px; border-radius:10px; color:#1d1d1b; text-decoration:none; font-weight:600; font-size:15px; display:flex; justify-content:space-between; align-items:center; gap:8px}
+.sarp-lado a:hover{background:#f7faf8}
+.sarp-lado a[aria-current]{background:#eaf6ee; color:#054f48}
+.sarp-lado__n{background:#d63638; color:#fff; border-radius:999px; font-size:12px; padding:1px 8px; font-weight:700}
+.sarp-lado .sarp-lado__otro{font-size:14px; color:#008d36}
+.sarp-lado__otro:not(.sarp-lado__otro + .sarp-lado__otro){margin-top:8px; border-top:1px solid #e3ebe5; border-radius:0}
+/* Títulos, botones y tablas */
+.sarp-gestor .wrap h1,.sarp-gestor .wrap h2{font-family:"Barlow",sans-serif; font-weight:800; color:#1d1d1b}
+.sarp-gestor .wrap h1{font-size:30px}
+.sarp-gestor .wrap a:not(.button):not(.page-title-action):not(.sarp-kpi):not(.sarp-peligro):not(.submitdelete){color:#00702b}
+.sarp-gestor .button,.sarp-gestor .page-title-action{border-radius:8px; border-color:#cfe0d3; color:#1d1d1b; background:#fff; font-weight:600}
+.sarp-gestor .button:hover,.sarp-gestor .page-title-action:hover{border-color:#008d36; color:#054f48; background:#fff}
+.sarp-gestor .button-primary,.sarp-gestor .page-title-action{background:#008d36; border-color:#008d36; color:#fff; border-radius:999px}
+.sarp-gestor .button-primary:not(.button-small){padding:3px 20px}
+.sarp-gestor .button-primary:hover,.sarp-gestor .button-primary:focus,.sarp-gestor .page-title-action:hover{background:#006b29; border-color:#006b29; color:#fff}
+.sarp-gestor .button.sarp-peligro{border-color:#f0c4c0}
+.sarp-gestor .button.sarp-peligro:hover{background:#fdecea; border-color:#b3261e}
+.sarp-gestor .widefat:where(table){border:1px solid #e3ebe5; border-radius:12px; overflow:hidden}
+.sarp-gestor .widefat thead th{font-weight:700}
+.sarp-gestor .sarp-kpi b{font-family:"Barlow",sans-serif; font-weight:800}
+.sarp-gestor input:focus,.sarp-gestor select:focus,.sarp-gestor textarea:focus{border-color:#008d36; box-shadow:0 0 0 1px #008d36}
+@media (max-width:960px){
+  .sarp-gestor #wpcontent{display:block; padding:0 12px}
   .sarp-nav{position:static; margin:0 -12px; padding:10px 12px}
-  .sarp-nav__links{order:3; flex-basis:100%; flex-wrap:nowrap; overflow-x:auto}
-  .sarp-nav__links a{white-space:nowrap}
+  .sarp-lado{position:static; margin-top:12px; flex-direction:row; flex-wrap:nowrap; overflow-x:auto}
+  .sarp-lado p{display:none}
+  .sarp-lado a{white-space:nowrap}
+  .sarp-lado__otro:not(.sarp-lado__otro + .sarp-lado__otro){margin-top:0; border-top:0}
   .sarp-gestor .sarp-tabla{display:block; overflow-x:auto}
   .sarp-gestor #wpbody{padding-top:0}
 }

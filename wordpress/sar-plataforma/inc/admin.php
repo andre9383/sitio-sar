@@ -176,8 +176,8 @@ function sarp_p_empresas() {
 	echo '</form></div><div class="sarp-card"><h2>Empresas registradas</h2><table class="widefat striped"><thead><tr><th>Empresa</th><th>NIT</th><th>ARL</th><th>Lugar</th><th>Trabajadores</th><th></th></tr></thead><tbody>';
 	foreach ( sarp_empresas() as $e ) {
 		$n = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE meta_key='sar_empresa_id' AND meta_value=%s", (string) $e->id ) );
-		printf( '<tr><td><b>%s</b><br><small>%s</small></td><td>%s</td><td>%s</td><td>%s</td><td><a href="%s">%d</a></td><td><a href="%s">Editar</a></td></tr>',
-			esc_html( $e->nombre ), esc_html( $e->sector ), esc_html( $e->nit ), esc_html( $e->arl ), esc_html( trim( sarp_municipio_nombre( $e->municipio ) . ' ' . sarp_depto_nombre( $e->departamento ) ) ), esc_url( admin_url( 'admin.php?page=sar-estudiantes&empresa=' . $e->id ) ), $n, esc_url( admin_url( 'admin.php?page=sar-empresas&editar=' . $e->id ) ) );
+		printf( '<tr><td><b>%s</b><br><small>%s</small></td><td>%s</td><td>%s</td><td>%s</td><td><a href="%s">%d</a></td><td><a class="button button-small" href="%s">Editar</a> <a class="button button-small sarp-peligro" href="%s" onclick="return confirm(\'¿Eliminar la empresa? Sus trabajadores y certificados se conservan.\')">Eliminar</a></td></tr>',
+			esc_html( $e->nombre ), esc_html( $e->sector ), esc_html( $e->nit ), esc_html( $e->arl ), esc_html( trim( sarp_municipio_nombre( $e->municipio ) . ' ' . sarp_depto_nombre( $e->departamento ) ) ), esc_url( admin_url( 'admin.php?page=sar-estudiantes&empresa=' . $e->id ) ), $n, esc_url( admin_url( 'admin.php?page=sar-empresas&editar=' . $e->id ) ), esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_empresa_borrar&id=' . $e->id ), 'sarp_empresa_borrar_' . $e->id ) ) );
 	}
 	echo '</tbody></table><p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=sar-estudiantes&accion=lote' ) ) . '">Inscribir trabajadores de una empresa</a></p></div></div></div>';
 }
@@ -188,6 +188,16 @@ add_action( 'admin_post_sarp_empresa', function () {
 		sarp_admin_volver( 'sar-empresas', array( 'err' => $res->get_error_message() ) );
 	}
 	sarp_admin_volver( 'sar-empresas', array( 'msg' => 'Empresa guardada.' ) );
+} );
+
+add_action( 'admin_post_sarp_empresa_borrar', function () {
+	global $wpdb;
+	$id = absint( $_GET['id'] ?? 0 );
+	sarp_exigir( 'sarp_empresa_borrar_' . $id );
+	$wpdb->delete( sarp_t( 'empresas' ), array( 'id' => $id ) );
+	$wpdb->update( sarp_t( 'matriculas' ), array( 'empresa_id' => 0 ), array( 'empresa_id' => $id ) );
+	delete_metadata( 'user', 0, 'sar_empresa_id', (string) $id, true );
+	sarp_admin_volver( 'sar-empresas', array( 'msg' => 'Empresa eliminada. Sus trabajadores y certificados se conservan.' ) );
 } );
 
 /** Crea o actualiza una empresa (panel y app). Devuelve el ID o WP_Error. */

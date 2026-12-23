@@ -242,16 +242,16 @@ function sarp_verificar() {
 		. '<input id="sarc-q" name="codigo" value="' . esc_attr( $q ) . '" maxlength="40" required placeholder="Código del certificado o número de documento" autocomplete="off">'
 		. '<button class="sarc-btn sarc-btn--primario" type="submit">Verificar</button></form>';
 	if ( strlen( $q ) < 4 ) {
-		return $out . '</div>' . sarp_enlaces_ministerios_html() . '</div></div>';
+		return $out . '</div>' . sarp_enlaces_ministerios_html() . '</div>' . sarp_ayuda_verificar() . '</div>';
 	}
 	// Límite por conexión para impedir que se recorra toda la base de datos.
 	if ( ! sarp_limite( 'verificar_' . sarp_ip(), 60, HOUR_IN_SECONDS ) ) {
-		return $out . '<div class="sarc-aviso sarc-aviso--error">Demasiadas consultas desde esta conexión. Intente de nuevo en una hora.</div></div>' . sarp_enlaces_ministerios_html() . '</div></div>';
+		return $out . '<div class="sarc-aviso sarc-aviso--error">Demasiadas consultas desde esta conexión. Intente de nuevo en una hora.</div></div>' . sarp_enlaces_ministerios_html() . '</div>' . sarp_ayuda_verificar() . '</div>';
 	}
 	global $wpdb;
 	$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . sarp_t( 'diplomas' ) . " WHERE estado='aprobado' AND (codigo=%s OR numero_documento=%s) ORDER BY fecha_expedicion DESC LIMIT 30", strtoupper( $q ), $q ) ); // phpcs:ignore
 	if ( ! $rows ) {
-		return $out . '<div class="sarc-resultado-v is-mal sarc-anim"><div class="sarc-resultado-v__icono">✕</div><div><h2>No se encontró un certificado válido</h2><p>No hay ningún certificado aprobado con el dato «' . esc_html( $q ) . '». Revise el código o comuníquese con el Instituto SAR.</p></div></div></div>' . sarp_enlaces_ministerios_html() . '</div></div>';
+		return $out . '<div class="sarc-resultado-v is-mal sarc-anim"><div class="sarc-resultado-v__icono">✕</div><div><h2>No se encontró un certificado válido</h2><p>No hay ningún certificado aprobado con el dato «' . esc_html( $q ) . '». Revise el código o comuníquese con el Instituto SAR.</p></div></div></div>' . sarp_enlaces_ministerios_html() . '</div>' . sarp_ayuda_verificar() . '</div>';
 	}
 	$hoy  = current_time( 'Y-m-d' );
 	$inst = sarp_ajustes()['inst'];
@@ -272,7 +272,17 @@ function sarp_verificar() {
 			. '<dt>Código</dt><dd><code>' . esc_html( $r->codigo ) . '</code></dd>'
 			. '</dl><p class="sarc-mini">Expedido por ' . esc_html( $inst ) . '.</p></div></article>';
 	}
-	return $out . '</div>' . sarp_enlaces_ministerios_html() . '</div></div>';
+	return $out . '</div>' . sarp_enlaces_ministerios_html() . '</div>' . sarp_ayuda_verificar() . '</div>';
+}
+
+/** «¿Cómo verificar?» y las tres tarjetas de ayuda, debajo de la consulta. */
+function sarp_ayuda_verificar() {
+	return '<div class="sarc-ayuda"><section class="sarc-card sarc-ayuda__pasos sarc-anim"><h2>¿Cómo verificar?</h2><ol>'
+		. '<li><span>Escanee el código QR impreso en el certificado con la cámara del celular.</span></li><li><span>O escriba el código que aparece junto a «CÓDIGO:» (por ejemplo SAR10000) o el número de documento.</span></li><li><span>Verá el nombre, el curso, las fechas y si el certificado sigue vigente.</span></li>'
+		. '</ol><p class="sarc-mini">Solo aparecen los certificados aprobados por el Instituto. El número de documento se muestra parcialmente oculto.</p></section>'
+		. '<article class="sarc-card sarc-anim"><h2>Código QR</h2><p>Cada certificado trae un QR que abre esta página con su código y muestra si es válido.</p></article>'
+		. '<article class="sarc-card sarc-anim"><h2>Estudiantes</h2><p>Ingresan al campus y descargan su PDF en «Mis certificados» cuando el Instituto lo aprueba.</p><p><a href="' . esc_url( sarp_url_campus() ) . '">Ingresar al campus →</a></p></article>'
+		. '<article class="sarc-card sarc-anim"><h2>Administradores</h2><p>Con su usuario entran por el mismo campus al panel para crear, modificar, aprobar o anular certificados y diplomas.</p><p><a href="' . esc_url( sarp_url_campus() ) . '">Ingresar al panel →</a></p></article></div>';
 }
 
 /* ---------- Consultas oficiales de los ministerios, al costado de la verificación ---------- */

@@ -281,8 +281,7 @@ function sarp_v_ingreso() {
 			<p class="sarc-mini"><a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'catalogo' ) ) ); ?>">Ver todos los cursos (<?php echo (int) count( sarp_cursos() ); ?>)</a></p>
 			<div class="sarc-admin-acceso">
 				<?php echo sarp_icono( 'candado' ); // phpcs:ignore ?>
-				<span><b>Administradores e instructores</b> Ingresen con su usuario del panel para gestionar cursos, estudiantes y la información de los certificados y diplomas.
-				<a href="<?php echo esc_url( wp_login_url( admin_url( 'admin.php?page=sar-certificados' ) ) ); ?>">Ingreso administrador →</a></span>
+				<span><b>Administradores e instructores</b> Ingresan en este mismo formulario con su usuario de administrador para gestionar cursos, estudiantes y certificados.</span>
 			</div>
 		</form>
 	</section>
@@ -472,7 +471,7 @@ function sarp_v_curso( $curso_id ) {
 		</div>
 		<aside class="sarc-card sarc-lateral sarc-anim">
 			<h2 class="sarc-h3">Acerca del curso</h2>
-			<div class="sarc-contenido"><?php echo wp_kses_post( wpautop( $c->post_content ) ); ?></div>
+			<div class="sarc-contenido" lang="es"><?php echo wp_kses_post( wpautop( $c->post_content ) ); ?></div>
 			<dl class="sarc-datos">
 				<?php if ( $meta['horas'] ) : ?><dt>Intensidad</dt><dd><?php echo esc_html( $meta['horas'] ); ?> horas</dd><?php endif; ?>
 				<dt>Lecciones</dt><dd><?php echo (int) $n; ?></dd>
@@ -563,7 +562,12 @@ function sarp_v_leccion( $leccion_id ) {
 			} else {
 				$contenido = sarp_ocultar_revision( $contenido );
 			}
-			echo '<div class="sarc-contenido">' . apply_filters( 'the_content', $contenido ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			$html = apply_filters( 'the_content', $contenido );
+			// Los cursos cargados desde PowerPoint traen los renglones de la diapositiva como párrafos sueltos.
+			if ( get_post_meta( $l->ID, '_sar_clave', true ) ) {
+				$html = sarp_ordenar_texto( $html );
+			}
+			echo '<div class="sarc-contenido" lang="es">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			if ( 'evaluacion' === $tipo ) {
 				sarp_v_evaluacion( $l, $pl, $m );
 			} elseif ( 'taller' === $tipo ) {
@@ -890,4 +894,97 @@ function sarp_v_perfil() {
 		</form>
 	</div>
 	<?php
+}
+
+/* ---------- Texto de las lecciones ---------- */
+/**
+ * Ordena, solo al mostrarlos, los párrafos sueltos que quedan al pasar una diapositiva a texto: une frases partidas,
+ * convierte los renglones cortos seguidos en lista y los rótulos en subtítulo. No cambia palabras ni su orden, no
+ * modifica la lección guardada y no toca lo que está dentro de recuadros, tablas o listas.
+ */
+function sarp_ordenar_texto( $html ) {
+	$cajas  = 'div|blockquote|table|details|section|aside|figure|ul|ol';
+	$partes = preg_split( '~(<p>[^<]*</p>|</?(?:' . $cajas . ')\b[^>]*>)~i', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! $partes ) {
+		return $html;
+	}
+	$out   = '';
+	$grupo = array();
+	$nivel = 0;
+	foreach ( $partes as $x ) {
+		if ( 0 === $nivel && preg_match( '~^<p>([^<]*)</p>$~i', $x, $m ) ) {
+			$t = trim( $m[1] );
+			if ( '' !== $t ) {
+				$grupo[] = $t;
+			}
+			continue;
+		}
+		if ( '' === trim( $x ) ) {
+			$out .= $grupo ? '' : $x;
+			continue;
+		}
+		$out  .= sarp_ordenar_grupo( $grupo ) . $x;
+		$grupo = array();
+		if ( preg_match( '~^<(/?)(?:' . $cajas . ')\b~i', $x, $m ) ) {
+			$nivel = max( 0, $nivel + ( $m[1] ? -1 : 1 ) );
+		}
+	}
+	return $out . sarp_ordenar_grupo( $grupo );
+}
+
+/** Párrafos seguidos (sin otras etiquetas dentro) => HTML ordenado. */
+function sarp_ordenar_grupo( array $ps ) {
+	$txt   = function ( $t ) {
+		return html_entity_decode( $t, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	};
+	$largo = function ( $t ) use ( $txt ) {
+		return mb_strlen( $txt( $t ) );
+	};
+	$minus = function ( $t ) use ( $txt ) {
+		return (bool) preg_match( '/^\p{Ll}/u', $txt( $t ) );
+	};
+	$cierra = function ( $t ) use ( $txt ) {
+		return (bool) preg_match( '/[.:;?!…]["»”)]*$/u', $txt( $t ) );
+	};
+	$rotulo = function ( $t ) use ( $txt, $largo ) {
+		return $largo( $t ) <= 80 && preg_match( '/\p{Lu}{4}/u', $txt( $t ) ) && ! preg_match( '/\p{Ll}/u', $txt( $t ) );
+	};
+
+	// 1. Frase partida: sigue en minúscula y la anterior no cerró (si hay varias seguidas en minúscula, es una lista).
+	$j = array();
+	foreach ( $ps as $i => $t ) {
+		$n = count( $j ) - 1;
+		if ( $n >= 0 && $minus( $t ) && ! $minus( $ps[ $i - 1 ] ) && ! ( isset( $ps[ $i + 1 ] ) && $minus( $ps[ $i + 1 ] ) ) && ! $cierra( $j[ $n ] ) && ! $rotulo( $j[ $n ] ) ) {
+			$j[ $n ] .= ' ' . $t;
+		} else {
+			$j[] = $t;
+		}
+	}
+
+	// 2. Renglones cortos seguidos => lista; rótulos => subtítulo.
+	$todo_rotulos = count( $j ) > 1 && count( array_filter( $j, $rotulo ) ) === count( $j );
+	$corto        = function ( $t ) use ( $largo, $rotulo, $txt, $todo_rotulos ) {
+		return $largo( $t ) <= 110 && ( $todo_rotulos || ! $rotulo( $t ) ) && ! preg_match( '/[:?]$/u', $txt( $t ) );
+	};
+	$out = '';
+	$n   = count( $j );
+	for ( $i = 0; $i < $n; $i++ ) {
+		$fin = $i;
+		while ( $fin < $n && $corto( $j[ $fin ] ) ) {
+			$fin++;
+		}
+		$tramo  = array_slice( $j, $i, $fin - $i );
+		$sin    = count( array_filter( $tramo, function ( $t ) use ( $cierra ) {
+			return ! $cierra( $t );
+		} ) );
+		if ( count( $tramo ) > 1 && ( $sin * 2 >= count( $tramo ) || ( count( $tramo ) > 2 && max( array_map( $largo, $tramo ) ) <= 90 ) ) ) {
+			$out .= '<ul><li>' . implode( '</li><li>', $tramo ) . "</li></ul>\n";
+			$i    = $fin - 1;
+		} elseif ( $rotulo( $j[ $i ] ) || ( $i + 1 < $n && $largo( $j[ $i ] ) <= 60 && ( ! $cierra( $j[ $i ] ) || preg_match( '/\?$/', $j[ $i ] ) ) ) ) {
+			$out .= '<h4>' . $j[ $i ] . "</h4>\n";
+		} else {
+			$out .= '<p>' . $j[ $i ] . "</p>\n";
+		}
+	}
+	return $out;
 }

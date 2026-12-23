@@ -3,9 +3,9 @@
  * Administrador del campus (rol «sar_gestor»): administrador adicional, no general.
  *
  * Gestiona certificados, carga masiva de Excel, cursos y lecciones, estudiantes, empresas y los códigos de
- * aprobación (radicados MinTrabajo). Ingresa por el campus virtual y trabaja con la barra del campus: no ve el
+ * aprobación (radicados MinTrabajo). Ingresa por el campus virtual y trabaja con el panel del campus: no ve el
  * menú de WordPress y cualquier otra pantalla (ajustes, usuarios, plugins, temas…) lo devuelve al campus.
- * El administrador general crea, suspende y reactiva estas cuentas en Campus SAR › Administradores.
+ * El administrador general ve ese mismo panel en las pantallas del campus, con un enlace a su escritorio de WordPress; crea, suspende y reactiva estas cuentas en Campus SAR › Administradores.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -20,19 +20,42 @@ function sarp_url_panel() {
 	return admin_url( 'admin.php?page=sar-campus' );
 }
 
-/** Pantallas del campus para este rol: dirección => nombre en la barra. */
+/** Pantallas del campus en el orden del menú: dirección => nombre. Las tres últimas son solo del administrador general. */
 function sarp_gestor_menu() {
-	return array(
-		'admin.php?page=sar-campus'        => 'Inicio',
-		'admin.php?page=sar-certificados'  => 'Certificados',
-		'admin.php?page=sar-carga'         => 'Carga masiva (Excel)',
+	$m = array(
+		'admin.php?page=sar-campus'        => 'Resumen',
+		'admin.php?page=sar-estudiantes'   => 'Estudiantes',
+		'admin.php?page=sar-empresas'      => 'Empresas',
 		'edit.php?post_type=sar_curso'     => 'Cursos',
 		'edit.php?post_type=sar_leccion'   => 'Lecciones',
 		'admin.php?page=sar-cargar-cursos' => 'Cargar cursos',
-		'admin.php?page=sar-estudiantes'   => 'Estudiantes',
-		'admin.php?page=sar-empresas'      => 'Empresas',
-		'admin.php?page=sar-talleres'      => 'Talleres',
+		'admin.php?page=sar-talleres'      => 'Talleres por revisar',
+		'admin.php?page=sar-certificados'  => 'Certificados',
+		'admin.php?page=sar-carga'         => 'Carga masiva (Excel)',
 		'admin.php?page=sar-resoluciones'  => 'Códigos de aprobación',
+	);
+	if ( current_user_can( 'manage_options' ) ) {
+		$m += array(
+			'admin.php?page=sar-administradores' => 'Administradores',
+			'admin.php?page=sar-asistente'       => 'Asistente (chat)',
+			'admin.php?page=sar-ajustes'         => 'Ajustes',
+		);
+	}
+	return $m;
+}
+
+/** La pantalla actual se muestra con el panel del campus (barra y menú propios) en lugar del menú de WordPress. */
+function sarp_en_panel() {
+	return sarp_es_gestor() || ( current_user_can( SARP_CAP_ADMIN ) && sarp_gestor_pantalla() );
+}
+
+/** Pendientes que se muestran como número rojo en el menú. */
+function sarp_panel_pendientes() {
+	global $wpdb;
+	return array(
+		'admin.php?page=sar-estudiantes'  => count( get_users( array( 'role' => 'sar_estudiante', 'meta_key' => 'sar_estado', 'meta_value' => 'pendiente', 'fields' => 'ID' ) ) ), // phpcs:ignore
+		'admin.php?page=sar-talleres'     => (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . sarp_t( 'progreso' ) . " WHERE estado='enviado'" ), // phpcs:ignore
+		'admin.php?page=sar-certificados' => (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . sarp_t( 'diplomas' ) . " WHERE estado='pendiente'" ), // phpcs:ignore
 	);
 }
 
@@ -96,31 +119,43 @@ add_filter( 'wp_authenticate_user', function ( $user ) {
 
 /* ---------- Aspecto: barra del campus en lugar del menú de WordPress ---------- */
 add_filter( 'admin_body_class', function ( $c ) {
-	return sarp_es_gestor() ? $c . ' sarp-gestor' : $c;
+	return sarp_en_panel() ? $c . ' sarp-gestor' : $c;
 } );
 add_action( 'admin_enqueue_scripts', function () {
-	if ( sarp_es_gestor() ) {
+	if ( sarp_en_panel() ) {
+		wp_enqueue_style( 'sarp-fuentes', 'https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
 		wp_enqueue_style( 'sarp-gestor', SARP_URL . 'assets/gestor.css', array(), SARP_VERSION );
 	}
 }, 20 );
 add_action( 'in_admin_header', function () {
-	if ( ! sarp_es_gestor() ) {
+	if ( ! sarp_en_panel() ) {
 		return;
 	}
 	// Avisos de WordPress y de otros plugins: no le corresponden (se conserva el de registrar el correo).
-	if ( ! sarp_admin_sin_correo() ) {
+	if ( sarp_es_gestor() && ! sarp_admin_sin_correo() ) {
 		remove_all_actions( 'admin_notices' );
 		remove_all_actions( 'all_admin_notices' );
 	}
 	$actual = sarp_gestor_pantalla();
-	echo '<nav class="sarp-nav" aria-label="Campus SAR"><a class="sarp-nav__marca" href="' . esc_url( sarp_url_panel() ) . '"><span>Campus</span> SAR</a><div class="sarp-nav__links">';
+	$pend   = sarp_panel_pendientes();
+	$ver    = sarp_url_campus( array( 'vista' => 'cursos' ) );
+	echo '<nav class="sarp-nav" aria-label="Cuenta"><a class="sarp-nav__marca" href="' . esc_url( sarp_url_panel() ) . '"><span>Panel</span> Campus SAR</a><div class="sarp-nav__cuenta">'
+		. '<a href="' . esc_url( $ver ) . '">Campus</a><a href="' . esc_url( sarp_url_verificar() ) . '" target="_blank" rel="noopener">Verificador público</a>'
+		. '<a href="' . esc_url( sarp_url_campus( array( 'vista' => 'perfil' ) ) ) . '">' . sarp_icono( 'usuario' ) . ' ' . esc_html( wp_get_current_user()->display_name ) . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput
+		. '<a class="sarp-nav__salir" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_salir' ), 'sarp_salir' ) ) . '">' . sarp_icono( 'salir' ) . ' Salir</a></div></nav>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo '<nav class="sarp-lado" aria-label="Panel"><p>Campus SAR</p>';
 	foreach ( sarp_gestor_menu() as $url => $txt ) {
-		echo '<a href="' . esc_url( admin_url( $url ) ) . '"' . ( $url === $actual ? ' aria-current="page"' : '' ) . '>' . esc_html( $txt ) . '</a>';
+		$n = $pend[ $url ] ?? 0;
+		echo '<a href="' . esc_url( admin_url( $url ) ) . '"' . ( $url === $actual ? ' aria-current="page"' : '' ) . '>' . esc_html( $txt ) . ( $n ? ' <span class="sarp-lado__n">' . (int) $n . '</span>' : '' ) . '</a>';
 	}
-	echo '</div><div class="sarp-nav__cuenta"><a href="' . esc_url( sarp_url_campus( array( 'vista' => 'perfil' ) ) ) . '">Mi cuenta</a><a href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_salir' ), 'sarp_salir' ) ) . '">Salir</a></div></nav>';
+	echo '<a class="sarp-lado__otro" href="' . esc_url( $ver ) . '">Ver el campus como estudiante →</a>';
+	if ( current_user_can( 'manage_options' ) ) {
+		echo '<a class="sarp-lado__otro" href="' . esc_url( admin_url() ) . '">Escritorio de WordPress →</a>';
+	}
+	echo '</nav>';
 } );
 add_filter( 'admin_title', function ( $t, $titulo ) {
-	return sarp_es_gestor() ? wp_strip_all_tags( $titulo ) . ' · Campus SAR' : $t;
+	return sarp_en_panel() ? wp_strip_all_tags( $titulo ) . ' · Campus SAR' : $t;
 }, 10, 2 );
 
 /* ---------- Eliminar estudiantes ---------- */

@@ -135,7 +135,8 @@ function sarp_ingreso() {
 		sarp_aviso( $msg, 'error' );
 		sarp_volver( sarp_url_campus() );
 	}
-	wp_safe_redirect( sarp_es_gestor( $user ) ? sarp_url_panel() : sarp_url_campus() );
+	// Administradores e instructores llegan directo a su panel; los estudiantes, a sus cursos.
+	wp_safe_redirect( user_can( $user, SARP_CAP ) ? sarp_url_panel() : sarp_url_campus() );
 	exit;
 }
 
