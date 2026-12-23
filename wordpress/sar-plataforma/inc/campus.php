@@ -133,6 +133,18 @@ add_action( 'wp_enqueue_scripts', function () {
 		}
 	}
 } );
+/** Dirección del instalador: siempre la última versión publicada de la app. */
+function sarp_url_apk() {
+	return apply_filters( 'sarp_url_apk', 'https://github.com/andre9383/sitio-sar/releases/latest/download/SAR-Administrador.apk' );
+}
+// Descarga desde la dirección del Instituto: /campus-virtual/?vista=app&descargar=1
+add_action( 'template_redirect', function () {
+	$id = (int) get_option( 'sarp_pagina_campus' );
+	if ( $id && is_page( $id ) && isset( $_GET['vista'], $_GET['descargar'] ) && 'app' === $_GET['vista'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+		wp_redirect( sarp_url_apk() ); // phpcs:ignore WordPress.Security.SafeRedirect -- dirección fija, no viene del visitante
+		exit;
+	}
+} );
 function sarp_cargar_generador_certificado() {
 	wp_enqueue_script( 'sarp-jspdf', SARP_URL . 'assets/vendor/jspdf.umd.min.js', array(), '2.5.1', true );
 	wp_enqueue_script( 'sarp-qr', SARP_URL . 'assets/vendor/qrcode.min.js', array(), '2.0.4', true );
@@ -157,6 +169,8 @@ function sarp_campus() {
 	if ( ! is_user_logged_in() ) {
 		if ( 'catalogo' === $vista ) {
 			sarp_v_catalogo();
+		} elseif ( 'app' === $vista ) {
+			sarp_v_app();
 		} elseif ( 'registro' === $vista && sarp_ajustes()['registro_abierto'] ) {
 			sarp_v_registro();
 		} elseif ( 'enviado' === $vista ) {
@@ -176,6 +190,8 @@ function sarp_campus() {
 			sarp_v_certificados();
 		} elseif ( 'catalogo' === $vista ) {
 			sarp_v_catalogo();
+		} elseif ( 'app' === $vista && current_user_can( SARP_CAP ) ) {
+			sarp_v_app();
 		} else {
 			sarp_v_inicio();
 		}
@@ -281,9 +297,42 @@ function sarp_v_ingreso() {
 			<p class="sarc-mini"><a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'catalogo' ) ) ); ?>">Ver todos los cursos (<?php echo (int) count( sarp_cursos() ); ?>)</a></p>
 			<div class="sarc-admin-acceso">
 				<?php echo sarp_icono( 'candado' ); // phpcs:ignore ?>
-				<span><b>Administradores e instructores</b> Ingresan en este mismo formulario con su usuario de administrador para gestionar cursos, estudiantes y certificados.</span>
+				<span><b>Administradores e instructores</b> Ingresan en este mismo formulario con su usuario de administrador para gestionar cursos, estudiantes y certificados. <a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'app' ) ) ); ?>" data-abrir-app>App para celular Android →</a></span>
 			</div>
 		</form>
+	</section>
+	<?php
+}
+
+/** App del administrador: abrirla si está instalada o descargarla. En el computador muestra un QR para el celular. */
+function sarp_v_app() {
+	wp_enqueue_script( 'sarp-qr', SARP_URL . 'assets/vendor/qrcode.min.js', array(), '2.0.4', true );
+	$url      = sarp_url_campus( array( 'vista' => 'app' ) );
+	$descarga = sarp_url_campus( array( 'vista' => 'app', 'descargar' => 1 ) );
+	?>
+	<section class="sarc-app">
+		<div class="sarc-head sarc-anim">
+			<span class="sarc-eyebrow">Administradores</span>
+			<h1>App SAR Administrador</h1>
+			<p>Certificados, estudiantes y códigos de aprobación desde su celular Android, conectados a esta misma plataforma.</p>
+		</div>
+		<?php if ( isset( $_GET['instalar'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+			<div class="sarc-aviso sarc-aviso--info">La app no está instalada en este celular, o es una versión anterior. Descárguela aquí.</div>
+		<?php endif; ?>
+		<div class="sarc-app__grid">
+			<div class="sarc-card sarc-anim">
+				<p class="sarc-acciones"><a class="sarc-btn sarc-btn--primario" href="<?php echo esc_url( $url ); ?>" data-abrir-app hidden>Abrir la app</a> <a class="sarc-btn sarc-btn--suave" href="<?php echo esc_url( $descarga ); ?>">Descargar la app</a></p>
+				<ol>
+					<li>Si tiene una versión anterior, desinstálela primero.</li>
+					<li>Pulse <b>Descargar la app</b> y abra el archivo <b>SAR-Administrador.apk</b>.</li>
+					<li>Si Android lo pide, permita instalar aplicaciones de esta fuente y pulse <b>Instalar</b>.</li>
+					<li>Ingrese con su usuario y contraseña de administrador.</li>
+				</ol>
+				<p class="sarc-mini">Es solo para administradores e instructores. Los estudiantes ingresan al campus desde el navegador.</p>
+			</div>
+			<div class="sarc-card sarc-app__qr sarc-anim"><b>¿Está en un computador?</b><div data-qr="<?php echo esc_attr( $url ); ?>"></div><small>Escanee este código con la cámara del celular.</small></div>
+		</div>
+		<p><a href="<?php echo esc_url( sarp_url_campus() ); ?>">← Volver al campus</a></p>
 	</section>
 	<?php
 }

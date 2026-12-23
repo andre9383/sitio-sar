@@ -5,7 +5,7 @@
   "description": "App Android del administrador del Instituto SAR: certificados, radicados MinTrabajo, estudiantes y códigos de verificación conectados a la plataforma WordPress.",
   "scripts": {
     "sincronizar": "node scripts/sincronizar.mjs",
-    "android:crear": "npm run sincronizar && npx cap add android && npx capacitor-assets generate --android",
+    "android:crear": "npm run sincronizar && npx cap add android && node scripts/enlace-web.mjs && npx capacitor-assets generate --android",
     "android:sync": "npm run sincronizar && npx cap sync android",
     "android:abrir": "npx cap open android",
     "web": "npx --yes http-server www -p 8100 -c-1"

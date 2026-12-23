@@ -54,6 +54,7 @@ jobs:
         run: |
           npm run sincronizar
           npx cap add android
+          node scripts/enlace-web.mjs
           npx capacitor-assets generate --android --iconBackgroundColor "#ffffff" --splashBackgroundColor "#ffffff" --splashBackgroundColorDark "#ffffff"
           npx cap sync android
 

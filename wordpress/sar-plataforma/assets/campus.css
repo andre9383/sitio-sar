@@ -331,3 +331,12 @@
 .sarc-contenido h3{font-size:1.45rem; margin:1.7em 0 .5em}
 .sarc-contenido h4{font-size:1.12rem; font-weight:700; color:var(--sarc-profundo); margin:1.3em 0 .35em}
 .sarc-contenido .sar-revision p:last-child{margin-bottom:0}
+/* App del administrador */
+.sarc-app__grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start;margin:20px 0}
+.sarc-app ol{list-style:decimal;padding-left:1.4em;margin:1em 0}
+.sarc-app li{margin:.5em 0}
+.sarc-app__qr{text-align:center}
+.sarc-app__qr [data-qr]{margin:14px auto;width:180px}
+.sarc-app__qr svg{display:block;width:100%;height:auto}
+.sarc-app [hidden]{display:none}
+@media (max-width:760px){.sarc-app__grid{grid-template-columns:1fr}.sarc-app__qr{display:none}}

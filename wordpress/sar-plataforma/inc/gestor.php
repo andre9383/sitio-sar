@@ -149,6 +149,7 @@ add_action( 'in_admin_header', function () {
 		echo '<a href="' . esc_url( admin_url( $url ) ) . '"' . ( $url === $actual ? ' aria-current="page"' : '' ) . '>' . esc_html( $txt ) . ( $n ? ' <span class="sarp-lado__n">' . (int) $n . '</span>' : '' ) . '</a>';
 	}
 	echo '<a class="sarp-lado__otro" href="' . esc_url( $ver ) . '">Ver el campus como estudiante →</a>';
+	echo '<a class="sarp-lado__otro" href="' . esc_url( sarp_url_campus( array( 'vista' => 'app' ) ) ) . '">App para celular →</a>';
 	if ( current_user_can( 'manage_options' ) ) {
 		echo '<a class="sarp-lado__otro" href="' . esc_url( admin_url() ) . '">Escritorio de WordPress →</a>';
 	}

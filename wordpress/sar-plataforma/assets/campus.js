@@ -32,6 +32,17 @@
     b.textContent = ver ? "Ocultar" : "Ver"; b.setAttribute("aria-label", ver ? "Ocultar contraseña" : "Mostrar contraseña");
   });
 
+  // App del administrador: en Android el botón la abre; si no está instalada, el navegador va a la página de descarga.
+  if (/Android/i.test(navigator.userAgent)) raiz.querySelectorAll("[data-abrir-app]").forEach(a => {
+    const respaldo = a.href + (a.href.includes("?") ? "&" : "?") + "instalar=1";
+    a.href = "intent://abrir#Intent;scheme=sarapp;package=co.edu.institutosar.administrador;S.browser_fallback_url=" + encodeURIComponent(respaldo) + ";end";
+    a.hidden = false;
+  });
+  window.addEventListener("load", () => raiz.querySelectorAll("[data-qr]").forEach(d => {
+    if (!window.qrcode) return;
+    const q = window.qrcode(0, "M"); q.addData(d.dataset.qr); q.make(); d.innerHTML = q.createSvgTag({ cellSize: 5, margin: 0, scalable: true });
+  }));
+
   // Evita doble envío de formularios.
   raiz.addEventListener("submit", e => {
     const b = e.target.querySelector('button[type="submit"]');
