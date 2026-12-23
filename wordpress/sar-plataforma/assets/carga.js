@@ -75,23 +75,24 @@ window.SARCarga = { iniciar: function () {
     rows.forEach(r => {
       r.err = []; r.warn = [];
       for (const c of ["nombre_completo", "programa", "curso", "codigo_curso", "ciudad", "empresa", "nit_empresa", "arl", "sector", "correo", "intensidad_horas", "mintrabajo"]) r[c] = norm(r[c]);
-      r.tipo_documento = norm(r.tipo_documento).toUpperCase().replace(/[^A-Z]/g, "") || "CC";
+      // Histórico de la plataforma antigua: se conserva como se expidió y lo que viene en blanco se queda en blanco.
+      const migr = r.migr = norm(r.origen).toLowerCase() === "migracion";
+      r.tipo_documento = norm(r.tipo_documento).toUpperCase().replace(/[^A-Z]/g, "") || (migr ? "" : "CC");
       r.numero_documento = String(r.numero_documento == null ? "" : r.numero_documento).replace(/[.\s,]/g, "").trim();
       r.codigo = norm(r.codigo).toUpperCase().replace(/[^A-Z0-9\-]/g, "");
       if (!r.nombre_completo) r.err.push("Falta el nombre");
       if (!r.curso) r.err.push("Falta el curso");
       if (!r.numero_documento) r.err.push("Falta el documento");
       else if (!/^[0-9A-Za-z]{4,15}$/.test(r.numero_documento)) r.err.push("Documento con caracteres inválidos");
-      if (!C.TIPOS[r.tipo_documento]) r.warn.push("Tipo de documento desconocido: " + r.tipo_documento);
+      if (r.tipo_documento && !C.TIPOS[r.tipo_documento]) r.warn.push("Tipo de documento desconocido: " + r.tipo_documento);
       r.fecha = parseDate(r.fecha_expedicion); if (!r.fecha) r.err.push("Fecha de expedición inválida");
       r.vence = norm(r.fecha_vencimiento) || r.fecha_vencimiento instanceof Date || typeof r.fecha_vencimiento === "number" ? parseDate(r.fecha_vencimiento) : null;
       if (norm(r.fecha_vencimiento) && !r.vence) r.err.push("Fecha de vencimiento inválida");
-      if (!r.vence && r.fecha && vig && !norm(r.fecha_vencimiento)) { r.vence = masMeses(r.fecha, vig); r.warn.push(`Vence calculado (+${vig} meses)`); }
-      const migr = norm(r.origen).toLowerCase() === "migracion"; // histórico de la plataforma antigua: se conserva como se expidió
+      if (!r.vence && r.fecha && vig && !migr && !norm(r.fecha_vencimiento)) { r.vence = masMeses(r.fecha, vig); r.warn.push(`Vence calculado (+${vig} meses)`); }
       if (r.vence && r.fecha && r.vence < r.fecha) (migr ? r.warn : r.err).push("La fecha de vencimiento es anterior a la de expedición");
       if (/Ã|Â|�/.test(r.nombre_completo + r.curso + r.empresa)) r.err.push("Tildes dañadas (guarde el archivo como .xlsx o CSV UTF-8)");
       if (r.intensidad_horas && !/^\d{1,4}$/.test(r.intensidad_horas)) r.warn.push("Horas no numéricas");
-      if (!r.programa) r.warn.push("Sin programa");
+      if (!r.programa && !migr) r.warn.push("Sin programa");
       // Lugar y radicado MinTrabajo
       const depTxt = norm(r.departamento), munTxt = norm(r.municipio);
       r.dep = L.deptoCodigo(depTxt); r.mun = r.dep ? L.municipioCodigo(r.dep, munTxt) : "";
@@ -105,9 +106,10 @@ window.SARCarga = { iniciar: function () {
         const x = (window.SARP_RES.resoluciones || []).find(z => z.id === resTxt.toLowerCase() || nn(z.nombre) === nn(resTxt) || z.radicado.replace(/\s+/g, "") === resTxt.replace(/\s+/g, ""));
         if (x) r.resElegida = x.id; else r.err.push("No existe la resolución: " + resTxt);
       }
-      const rr = L.resolucionPara(window.SARP_RES, r.tipo, r.dep, { curso: r.curso, resolucion: r.resElegida });
+      // En un histórico el radicado solo se busca si el archivo trae la resolución o el departamento; si no, no se supone ninguno.
+      const rr = migr && !r.resElegida && !r.dep ? { res: null } : L.resolucionPara(window.SARP_RES, r.tipo, r.dep, { curso: r.curso, resolucion: r.resElegida });
       r.res = rr.res || null;
-      if (rr.error) (migr ? r.warn : r.err).push(migr ? "Histórico sin departamento: radicado por defecto" : rr.error);
+      if (rr.error) (migr ? r.warn : r.err).push(migr ? "Histórico sin radicado: " + rr.error : rr.error);
       if (!r.err.length) r.codigo = r.codigo || code(r);
       const k = r.codigo || (r.numero_documento + "|" + r.curso.toLowerCase() + "|" + ymd(r.fecha));
       if (seen.has(k)) r.err.push("Duplicado con fila " + seen.get(k)); else seen.set(k, r._fila);
@@ -130,8 +132,8 @@ window.SARCarga = { iniciar: function () {
     codigo: r.codigo, tipo_documento: r.tipo_documento, numero_documento: r.numero_documento, nombre_completo: r.nombre_completo,
     programa: r.programa, curso: r.curso, codigo_curso: r.codigo_curso, intensidad_horas: r.intensidad_horas,
     fecha_expedicion: ymd(r.fecha), fecha_vencimiento: ymd(r.vence), ciudad: r.ciudad, empresa: r.empresa,
-    nit_empresa: r.nit_empresa, arl: r.arl, sector: r.sector, correo: r.correo, origen: norm(r.origen) === "migracion" ? "migracion" : "excel",
-    mintrabajo: r.res ? r.res.impreso : (r.mintrabajo || S.mintrabajo), ciudad: r.res ? r.res.sede : (r.ciudad || S.ciudad),
+    nit_empresa: r.nit_empresa, arl: r.arl, sector: r.sector, correo: r.correo, origen: r.migr ? "migracion" : "excel",
+    mintrabajo: r.res ? r.res.impreso : (r.mintrabajo || (r.migr ? "" : S.mintrabajo)), ciudad: r.res ? r.res.sede : (r.ciudad || (r.migr ? "" : S.ciudad)),
     tipo_formacion: r.tipo, departamento: r.dep, municipio: r.mun, resolucion: r.resElegida || ""
   });
 

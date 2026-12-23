@@ -370,7 +370,7 @@ function sarp_p_carga() {
 	<div class="sarp-card">
 		<h2>1. Archivo Excel</h2>
 		<input type="file" id="sar-xls" accept=".xlsx,.xls,.csv">
-		<p class="description">Obligatorias: nombre_completo, numero_documento, curso, fecha_expedicion. Opcionales: codigo, tipo_formacion (alturas, mineria_subterranea, mineria_cielo_abierto u otro; si falta se deduce del curso), departamento y municipio (nombre o código DANE: con ellos se elige solo el radicado MinTrabajo), mintrabajo (solo para cursos sin radicado especial), tipo_documento, programa, codigo_curso, intensidad_horas, fecha_vencimiento, empresa, nit_empresa, arl, sector, correo. Sirve también el archivo de la plataforma anterior.</p>
+		<p class="description">Obligatorias: nombre_completo, numero_documento, curso, fecha_expedicion. Opcionales: codigo, tipo_formacion (alturas, mineria_subterranea, mineria_cielo_abierto u otro; si falta se deduce del curso), departamento y municipio (nombre o código DANE: con ellos se elige solo el radicado MinTrabajo), mintrabajo (solo para cursos sin radicado especial), tipo_documento, programa, codigo_curso, intensidad_horas, fecha_vencimiento, empresa, nit_empresa, arl, sector, correo. Sirve también el archivo de la plataforma anterior: con <code>migracion</code> en la columna origen, las casillas en blanco se guardan en blanco (no se completa el radicado, la ciudad ni el vencimiento).</p>
 	</div>
 	<div class="sarp-card">
 		<h2>2. Revisión</h2>
@@ -404,19 +404,19 @@ function sarp_carga_filas( array $rows, $aprobar, $upd, $lote ) {
 	global $wpdb;
 	$t      = sarp_t( 'diplomas' );
 	$estado = $aprobar ? 'aprobado' : 'pendiente';
-	$s      = sarp_ajustes();
 	$res    = array( 'nuevos' => 0, 'existentes' => 0, 'actualizados' => 0, 'errores' => array() );
 	foreach ( $rows as $r ) {
 		if ( ! is_array( $r ) ) {
 			continue;
 		}
-		$d = array();
+		$d    = array();
+		$migr = 'migracion' === ( $r['origen'] ?? '' ); // histórico de la plataforma antigua: lo que viene en blanco se queda en blanco
 		foreach ( sarp_campos_cert() as $k => $c ) {
 			$d[ $k ] = sarp_txt( $r[ $k ] ?? '', $c[1] );
 		}
 		$d['codigo']            = sarp_codigo_limpio( $d['codigo'] );
 		$d['numero_documento']  = sarp_doc( $d['numero_documento'] );
-		$d['tipo_documento']    = substr( strtoupper( preg_replace( '/[^A-Za-z]/', '', $d['tipo_documento'] ) ), 0, 5 ) ?: 'CC';
+		$d['tipo_documento']    = substr( strtoupper( preg_replace( '/[^A-Za-z]/', '', $d['tipo_documento'] ) ), 0, 5 ) ?: ( $migr ? '' : 'CC' );
 		$d['fecha_expedicion']  = sarp_fecha( $d['fecha_expedicion'] );
 		$d['fecha_vencimiento'] = sarp_fecha( $d['fecha_vencimiento'] ) ? sarp_fecha( $d['fecha_vencimiento'] ) : null;
 		$d['correo']            = sanitize_email( $r['correo'] ?? '' );
@@ -430,12 +430,14 @@ function sarp_carga_filas( array $rows, $aprobar, $upd, $lote ) {
 			$res['errores'][] = ( $d['codigo'] ? $d['codigo'] : $d['numero_documento'] ) . ': no existe la resolución «' . sarp_txt( $r['resolucion'], 60 ) . '»';
 			continue;
 		}
-		$ok = sarp_aplicar_resolucion( $d );
-		if ( is_wp_error( $ok ) && 'migracion' === ( $r['origen'] ?? '' ) ) {
-			// Histórico de la plataforma antigua sin departamento: se conserva con el radicado y la ciudad por defecto.
+		$original = $d;
+		$ok       = sarp_aplicar_resolucion( $d );
+		if ( $migr && ( is_wp_error( $ok ) || '' === $d['resolucion'] || ( ! $original['resolucion_elegida'] && ! $d['departamento'] ) ) ) {
+			// Histórico sin resolución ni departamento en el archivo: no se le pone el radicado ni la ciudad por defecto.
+			unset( $d['resolucion_elegida'] );
 			$d['resolucion'] = '';
-			$d['mintrabajo'] = ! empty( $d['mintrabajo'] ) ? $d['mintrabajo'] : $s['mintrabajo'];
-			$d['ciudad']     = ! empty( $d['ciudad'] ) ? $d['ciudad'] : $s['ciudad'];
+			$d['mintrabajo'] = $original['mintrabajo'];
+			$d['ciudad']     = $original['ciudad'];
 		} elseif ( is_wp_error( $ok ) ) {
 			$res['errores'][] = $d['codigo'] . ': ' . $ok->get_error_message();
 			continue;
@@ -451,7 +453,7 @@ function sarp_carga_filas( array $rows, $aprobar, $upd, $lote ) {
 		}
 		$ok = $wpdb->insert( $t, $d + array(
 			'estado'       => $estado,
-			'origen'       => 'migracion' === ( $r['origen'] ?? '' ) ? 'migracion' : 'excel',
+			'origen'       => $migr ? 'migracion' : 'excel',
 			'lote'         => $lote,
 			'creado'       => current_time( 'mysql' ),
 			'creado_por'   => get_current_user_id(),
