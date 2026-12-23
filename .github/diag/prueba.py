@@ -19,8 +19,10 @@ for _ in range(20):
     time.sleep(4); x = dump()
     if "Bienvenido" in x: break
 print("INGRESO visible:", "Bienvenido" in x); foto("1-ingreso")
+for _ in range(3): sh("shell", "input", "swipe", "160", "450", "160", "120", "300"); time.sleep(1)
+x = dump(); foto("1b-abajo")
 b = nodo(x, "Abrir el campus virtual"); print("BOTON:", b)
-if not b: raise SystemExit("sin boton")
+if not b or b == ("0", "0"): raise SystemExit("sin boton")
 sh("logcat", "-c"); sh("shell", "input", "tap", *b); time.sleep(12); foto("2-abierto")
 log = sh("logcat", "-d").stdout
 print("INTENTOS:", [l[-220:] for l in log.splitlines() if "START u0" in l and "VIEW" in l])
