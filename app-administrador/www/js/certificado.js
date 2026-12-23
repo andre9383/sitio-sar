@@ -24,7 +24,7 @@
     let linea = norm(r.curso).toUpperCase();
     if (norm(r.codigo_curso)) linea += "  " + norm(r.codigo_curso);
     if (h) linea += " -  " + h + " HORAS";
-    const tipo = r.tipo_documento == null ? "CC" : norm(r.tipo_documento).toUpperCase();
+    const tipo = norm(r.tipo_documento).toUpperCase() || "CC";
     return {
       MINTRABAJO: norm(r.mintrabajo),
       NOMBRE: norm(r.nombre_completo).toUpperCase(),
