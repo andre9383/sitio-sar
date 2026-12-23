@@ -309,7 +309,7 @@ function sarp_p_ajustes() {
 	$f( 'max_archivo_mb', 'Tamaño máximo de archivos de talleres (MB)', '', 'number' );
 	echo '<tr><th colspan="2"><h2>Seguridad del acceso</h2></th></tr>';
 	$f( 'login_max', 'Intentos fallidos por usuario', 'Al superarlos, la cuenta se bloquea temporalmente.', 'number' );
-	$f( 'login_max_ip', 'Intentos fallidos por conexión (IP)', '', 'number' );
+	$f( 'login_max_ip', 'Intentos fallidos por conexión (IP)', 'Suma los de todas las personas que usan el mismo internet (oficina o salón). Recomendado: 100.', 'number' );
 	$f( 'login_bloqueo', 'Minutos de bloqueo', '', 'number' );
 	echo '<tr><th colspan="2"><h2>Límite de peticiones (protección contra ataques)</h2><p class="description" style="font-weight:normal">Cuenta las visitas y acciones de cada conexión (IP) por minuto, para todos los usuarios: visitantes, estudiantes, administradores y las apps. Si una conexión pasa el límite, se bloquea unos minutos.</p></th></tr>';
 	printf( '<tr><th>Límite de peticiones</th><td><label><input type="checkbox" name="limite_activo" value="1" %s> Activar el límite (recomendado)</label></td></tr>', checked( 1, (int) $s['limite_activo'], false ) );
@@ -351,7 +351,7 @@ add_action( 'admin_post_sarp_ajustes', function () {
 		'registro_abierto' => empty( $in['registro_abierto'] ) ? 0 : 1,
 		'correo_aviso'     => sanitize_email( $in['correo_aviso'] ?? '' ),
 		'login_max'        => max( 3, min( 50, absint( $in['login_max'] ?? 5 ) ) ),
-		'login_max_ip'     => max( 5, min( 500, absint( $in['login_max_ip'] ?? 20 ) ) ),
+		'login_max_ip'     => max( 5, min( 500, absint( $in['login_max_ip'] ?? 100 ) ) ),
 		'login_bloqueo'    => max( 1, min( 1440, absint( $in['login_bloqueo'] ?? 15 ) ) ),
 		'max_archivo_mb'   => max( 1, min( 50, absint( $in['max_archivo_mb'] ?? 5 ) ) ),
 		'api_activa'       => empty( $in['api_activa'] ) ? 0 : 1,

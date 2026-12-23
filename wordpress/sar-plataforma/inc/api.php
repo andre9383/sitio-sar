@@ -192,7 +192,7 @@ function sarp_api_ingresar( WP_REST_Request $req ) {
 	}
 	$u = wp_authenticate( $usuario, $clave ); // aplica el límite de intentos y bloqueo del sitio
 	if ( is_wp_error( $u ) ) {
-		$msg = 'sarp_bloqueado' === $u->get_error_code() ? $u->get_error_message() : 'Usuario o contraseña incorrectos.';
+		$msg = 'sarp_bloqueado' === $u->get_error_code() ? $u->get_error_message() : 'Usuario o contraseña incorrectos. ' . sarp_login_restantes( $usuario );
 		return sarp_api_error( $msg, 401, 'sar_credenciales' );
 	}
 	if ( ! user_can( $u, SARP_CAP ) ) {

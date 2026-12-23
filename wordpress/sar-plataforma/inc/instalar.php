@@ -7,6 +7,13 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'plugins_loaded', function () {
 	if ( get_option( 'sarp_db_version' ) !== SARP_VERSION ) {
+		// 3.9.1: 5 intentos por persona. El tope por conexión de antes (20) bloqueaba a toda una oficina o salón.
+		$s = get_option( 'sarp_ajustes' );
+		if ( is_array( $s ) && version_compare( (string) get_option( 'sarp_db_version' ), '3.9.1', '<' ) ) {
+			$s['login_max']    = 5;
+			$s['login_max_ip'] = max( 100, (int) ( $s['login_max_ip'] ?? 100 ) );
+			update_option( 'sarp_ajustes', $s );
+		}
 		sarp_tablas();
 		sarp_roles();
 		update_option( 'sarp_db_version', SARP_VERSION );

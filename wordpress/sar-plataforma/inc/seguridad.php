@@ -8,6 +8,11 @@ defined( 'ABSPATH' ) || exit;
 
 /* ---------- 1. Límite de intentos de acceso (aplica también a wp-login.php) ---------- */
 function sarp_clave_login( $usuario ) {
+	// Con el correo o con el documento es la misma cuenta: un solo contador.
+	if ( is_email( $usuario ) ) {
+		$u = get_user_by( 'email', $usuario );
+		$usuario = $u ? $u->user_login : $usuario;
+	}
 	return array(
 		'u'  => 'login_u_' . strtolower( (string) $usuario ),
 		'ip' => 'login_ip_' . sarp_ip(),
@@ -17,6 +22,17 @@ function sarp_login_bloqueado( $usuario ) {
 	$s = sarp_ajustes();
 	$k = sarp_clave_login( $usuario );
 	return ! sarp_limite( $k['ip'], (int) $s['login_max_ip'], 60, false ) || ( $usuario && ! sarp_limite( $k['u'], (int) $s['login_max'], 60, false ) );
+}
+
+/** Aviso con los intentos que quedan. Es igual exista o no el usuario, para no revelarlo. */
+function sarp_login_restantes( $usuario ) {
+	$s = sarp_ajustes();
+	$k = sarp_clave_login( $usuario );
+	$q = (int) $s['login_max'] - (int) get_transient( 'sarp_rl_' . md5( $k['u'] ) );
+	if ( $q <= 0 ) {
+		return sprintf( 'Usó los %d intentos. Por seguridad, espere %d minutos o use «¿Olvidó su contraseña?».', (int) $s['login_max'], (int) $s['login_bloqueo'] );
+	}
+	return 1 === $q ? 'Le queda 1 intento.' : sprintf( 'Le quedan %d intentos.', $q );
 }
 
 // Prioridad 99: el núcleo (prioridad 20) ignora errores anteriores y vuelve a validar la clave,
@@ -29,13 +45,26 @@ add_filter( 'authenticate', function ( $user, $username ) {
 	return $user;
 }, 99, 2 );
 
-add_action( 'wp_login_failed', function ( $username ) {
+add_action( 'wp_login_failed', function ( $username, $error = null ) {
+	// No gastan intentos: escribir durante el bloqueo (alargaría la espera) ni una cuenta pendiente o inactiva.
+	if ( is_wp_error( $error ) && in_array( $error->get_error_code(), array( 'sarp_bloqueado', 'sarp_pendiente', 'sarp_inactiva' ), true ) ) {
+		return;
+	}
 	$s   = sarp_ajustes();
 	$k   = sarp_clave_login( $username );
 	$seg = max( 1, (int) $s['login_bloqueo'] ) * MINUTE_IN_SECONDS;
 	sarp_limite( $k['u'], 1000000, $seg );
 	sarp_limite( $k['ip'], 1000000, $seg );
-} );
+}, 10, 2 );
+
+// Al cambiar la contraseña (por el correo o por el administrador) se quitan el bloqueo y los intentos usados.
+add_action( 'wp_set_password', function ( $clave, $uid ) {
+	$u = get_userdata( $uid );
+	if ( $u ) {
+		$k = sarp_clave_login( $u->user_login );
+		delete_transient( 'sarp_rl_' . md5( $k['u'] ) );
+	}
+}, 10, 2 );
 
 add_action( 'wp_login', function ( $login ) {
 	$k = sarp_clave_login( $login );
@@ -75,7 +104,8 @@ add_filter( 'login_errors', function ( $msg ) {
 	if ( isset( $_REQUEST['action'] ) && in_array( $_REQUEST['action'], array( 'lostpassword', 'retrievepassword' ), true ) ) { // phpcs:ignore
 		return 'No se pudo enviar el enlace. Revise que escribió bien su usuario o correo; si el problema sigue, el sitio no está enviando correos (vea «Correos del sistema» en el manual).';
 	}
-	return 'Usuario o contraseña incorrectos.';
+	$usuario = isset( $_POST['log'] ) ? sanitize_user( wp_unslash( $_POST['log'] ) ) : ''; // phpcs:ignore
+	return 'Usuario o contraseña incorrectos.' . ( $usuario && ! empty( $_POST['pwd'] ) ? ' ' . sarp_login_restantes( $usuario ) : '' ); // phpcs:ignore
 }, 99 );
 
 /* ---------- 3. Los estudiantes no ven el escritorio de WordPress ---------- */

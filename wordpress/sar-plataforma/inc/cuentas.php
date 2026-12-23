@@ -131,7 +131,7 @@ function sarp_ingreso() {
 	), is_ssl() );
 	if ( is_wp_error( $user ) ) {
 		$c   = $user->get_error_code();
-		$msg = in_array( $c, array( 'sarp_bloqueado', 'sarp_pendiente', 'sarp_inactiva' ), true ) ? $user->get_error_message() : 'Documento/correo o contraseña incorrectos.';
+		$msg = in_array( $c, array( 'sarp_bloqueado', 'sarp_pendiente', 'sarp_inactiva' ), true ) ? $user->get_error_message() : 'Documento/correo o contraseña incorrectos.' . ( $usuario && '' !== $clave ? ' ' . sarp_login_restantes( $usuario ) : '' );
 		sarp_aviso( $msg, 'error' );
 		sarp_volver( sarp_url_campus() );
 	}

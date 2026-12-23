@@ -23,7 +23,7 @@ function sarp_ajustes() {
 		'registro_abierto' => 1,
 		'correo_aviso'     => get_option( 'admin_email' ),
 		'login_max'        => 5,   // intentos fallidos por usuario antes de bloquear
-		'login_max_ip'     => 20,  // intentos fallidos por IP antes de bloquear
+		'login_max_ip'     => 100, // intentos fallidos por IP antes de bloquear
 		'login_bloqueo'    => 15,  // minutos de bloqueo
 		'max_archivo_mb'   => 5,
 		'api_activa'       => 1,   // app Android del administrador
