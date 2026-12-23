@@ -5,12 +5,15 @@ import crypto from "node:crypto";
 import semilla from "./semilla.mjs";
 import { aplicarRadicado, deptoCodigo, municipioCodigo, RESOLUCIONES, normalRes, errorRes, datosRadicados, resolucionPorTexto } from "./radicados.mjs";
 import { PREFIJO, hoyBogota, horaBogota } from "./almacen.mjs";
+import { correoAdmin, correoListo, enviarEnlace } from "./correo.mjs";
 
 const VERSION = 5;
+const LOGIN_MAX = 15; // intentos de contraseña antes de esperar
+const RECUPERAR_MIN = 30; // minutos que sirve el enlace enviado al correo
 const AJUSTES = {
   inst: "Ingeniería & Servicios SAR", pref: "SAR", mintrabajo: "-08SE20252200000000-11365", ciudad: "Yopal Casanare",
   programa: "TRABAJO EN ALTURAS", vigencia: 12, nota_minima: 80, registro_abierto: true, max_archivo_mb: 3,
-  login_max: 5, login_bloqueo: 15
+  login_bloqueo: 15
 };
 // Cuentas de prueba: solo se guarda la huella (scrypt) de cada contraseña; las contraseñas se entregan aparte al administrador.
 const CUENTAS = {
@@ -52,6 +55,18 @@ function limpiarHtml(h) {
 }
 // La contraseña con la que se entregó el prototipo es conocida: no sirve para ver datos de estudiantes.
 const claveInicial = u => u.rol === "admin" && u.hash === CUENTAS.admin.hash;
+const esClaveInicial = clave => hash(clave, CUENTAS.admin.sal) === CUENTAS.admin.hash;
+const sha = t => crypto.createHash("sha256").update(String(t)).digest("hex");
+/* Enlaces vigentes para cambiar la contraseña del administrador: los enviados por correo y, si existe, uno de emergencia
+   puesto en la variable SAR_RECUPERAR como «sha256:vencimiento». Solo se guarda la huella y cada uno sirve una vez. */
+function enlaceValido(s, token) {
+  const h = sha(token), rec = s.recuperar || {};
+  if ((rec.usados || []).includes(h)) return null;
+  const [eh, ev] = String(process.env.SAR_RECUPERAR || "").split(":");
+  const ok = (rec.enlaces || []).some(x => x.h === h && x.exp > Date.now()) || (eh === h && +ev > Date.now());
+  return ok ? h : null;
+}
+const adminPrincipal = s => s.usuarios.find(u => u.rol === "admin" && u.usuario === "admin") || s.usuarios.find(u => u.rol === "admin");
 class Err extends Error { constructor(msg, status = 400) { super(msg); this.status = status; } }
 
 /* ---------- estado inicial (datos de demostración) ---------- */
@@ -264,13 +279,13 @@ const publicas = {
   async ingreso(s, d, ctx) {
     const usuario = txt(d.usuario, 150).toLowerCase(), clave = String(d.clave || "");
     const llave = "u:" + usuario, b = s.bloqueos[llave];
-    if (b && b.hasta && b.hasta > Date.now()) throw new Err("Demasiados intentos fallidos. Espere " + Math.ceil((b.hasta - Date.now()) / 60000) + " minutos.", 429);
-    const u = s.usuarios.find(x => x.usuario.toLowerCase() === usuario || (x.correo && x.correo.toLowerCase() === usuario));
+    if (b && b.n >= LOGIN_MAX && b.hasta > Date.now()) throw new Err("Demasiados intentos fallidos. Espere " + Math.ceil((b.hasta - Date.now()) / 60000) + " minutos o use «¿Olvidó su contraseña?».", 429);
+    const u = usuario && usuario === correoAdmin() ? adminPrincipal(s) : s.usuarios.find(x => x.usuario.toLowerCase() === usuario || (x.correo && x.correo.toLowerCase() === usuario));
     if (!u || !claveOk(u, clave)) {
       const n = (b && !(b.hasta && b.hasta < Date.now()) ? b.n : 0) + 1;
-      s.bloqueos[llave] = { n, hasta: n >= s.ajustes.login_max ? Date.now() + s.ajustes.login_bloqueo * 60000 : 0 };
+      s.bloqueos[llave] = { n, hasta: n >= LOGIN_MAX ? Date.now() + s.ajustes.login_bloqueo * 60000 : 0 };
       ctx.guardar = true;
-      throw new Err("Usuario o contraseña incorrectos", 401);
+      throw new Err("Usuario o contraseña incorrectos. " + (n >= LOGIN_MAX ? `Espere ${s.ajustes.login_bloqueo} minutos para volver a intentar.` : `Le quedan ${LOGIN_MAX - n} intentos.`), 401);
     }
     delete s.bloqueos[llave];
     if (u.estado === "pendiente") throw new Err("Su cuenta está pendiente de aprobación por el Instituto SAR.", 403);
@@ -280,6 +295,32 @@ const publicas = {
     const token = crypto.randomBytes(24).toString("base64url");
     s.sesiones[token] = { uid: u.id, exp: Date.now() + (d.recordar ? 14 : 1) * 86400e3 };
     return { token, usuario: pubUsuario(u), _guardar: true };
+  },
+  // Pide el enlace: siempre va al correo configurado, nunca al que se escriba, y la respuesta no revela si la cuenta existe.
+  async recuperar(s, d, ctx) {
+    const q = txt(d.usuario, 150).toLowerCase(), u = adminPrincipal(s);
+    if (!q) throw new Err("Escriba su usuario o su correo");
+    if (!correoListo()) throw new Err("El envío de correos todavía no está activado. Pida al Instituto SAR que le asigne una contraseña nueva.", 503);
+    const res = { ok: true, msg: "Si los datos corresponden al administrador, en unos minutos llegará un enlace a su correo. Revise también la carpeta de spam. Si es estudiante, pida la contraseña nueva al Instituto SAR." };
+    if (!u || ![u.usuario.toLowerCase(), correoAdmin()].includes(q)) return res;
+    const rec = s.recuperar || (s.recuperar = {});
+    if (rec.enviado > Date.now() - 2 * 60000) return res; // un correo cada 2 minutos
+    const token = crypto.randomBytes(32).toString("base64url");
+    rec.enlaces = [...(rec.enlaces || []).filter(x => x.exp > Date.now()), { h: sha(token), exp: Date.now() + RECUPERAR_MIN * 60000 }];
+    rec.enviado = Date.now();
+    ctx.despues = () => enviarEnlace(ctx.base + "/campus-virtual/#/recuperar/" + token, RECUPERAR_MIN);
+    return { ...res, _guardar: true };
+  },
+  async recuperar_cambiar(s, d) {
+    const h = enlaceValido(s, d.token || ""), u = adminPrincipal(s), nueva = String(d.nueva || "");
+    if (!h || !u) throw new Err("El enlace ya se usó o venció. Pida uno nuevo.", 400);
+    if (nueva.length < 8) throw new Err("La contraseña debe tener al menos 8 caracteres");
+    if (esClaveInicial(nueva)) throw new Err("Esa es la contraseña inicial. Elija una distinta.");
+    nuevaClave(u, nueva);
+    s.recuperar = { usados: [...((s.recuperar || {}).usados || []), h].slice(-50), enlaces: [] };
+    for (const [t, x] of Object.entries(s.sesiones)) if (x.uid === u.id) delete s.sesiones[t];
+    for (const k of [u.usuario, u.correo, correoAdmin()]) if (k) delete s.bloqueos["u:" + k.toLowerCase()];
+    return { ok: true, usuario: u.usuario, _guardar: true };
   }
 };
 
@@ -550,7 +591,7 @@ export async function manejar(pedido, store, opciones = {}) {
     }
   }
 }
-async function atender({ accion, datos = {}, token = "" }, store, { vistaPrevia = false }) {
+async function atender({ accion, datos = {}, token = "" }, store, { vistaPrevia = false, base = "" }) {
   let s = await store.get("estado");
   if (!s || s.v !== VERSION) { s = estadoInicial(); await store.set("estado", s); }
   if (!Array.isArray(s.resoluciones)) s.resoluciones = structuredClone(RESOLUCIONES); // datos guardados antes de las resoluciones editables
@@ -559,7 +600,7 @@ async function atender({ accion, datos = {}, token = "" }, store, { vistaPrevia 
     for (const m of s.matriculas.filter(m => m.estado === "activa")) if (!s.certificados.some(k => k.uid === m.uid && k.curso_id === m.curso)) certDeInscripcion(s, m.uid, m.curso, m.empresa);
     s.certAuto = 1; await store.set("estado", s);
   }
-  const ctx = { token, vistaPrevia, guardar: false, reemplazo: null };
+  const ctx = { token, vistaPrevia, base, guardar: false, reemplazo: null };
   try {
     let fn = publicas[accion], res;
     if (!fn) {
@@ -574,6 +615,8 @@ async function atender({ accion, datos = {}, token = "" }, store, { vistaPrevia 
     res = await fn(s, datos, ctx, store);
     if (ctx.reemplazo) await store.set("estado", ctx.reemplazo);
     else if (res && res._guardar) await store.set("estado", s);
+    // El detalle del fallo va al registro, no a la respuesta: puede traer el correo del administrador.
+    if (ctx.despues) await ctx.despues().catch(e => { console.error(e); throw new Err("No se pudo enviar el correo. Intente de nuevo en unos minutos.", 502); }); // después de guardar: si la escritura se repite, no se envía dos veces
     if (res) delete res._guardar;
     return { status: 200, body: res };
   } catch (e) {

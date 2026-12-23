@@ -49,6 +49,7 @@
     const [vista, a, b] = h.split("/");
     window.scrollTo(0, 0);
     try {
+      if (vista === "recuperar") return a ? vClaveNueva(a) : vRecuperar();
       if (!token) {
         if (vista === "registro") return vRegistro(a);
         if (vista === "catalogo") return vCatalogo();
@@ -94,14 +95,13 @@
         <div class="sarc-pass"><input id="sarc-p" type="password" name="clave" autocomplete="current-password" required maxlength="100"><button type="button" class="sarc-ver" aria-label="Mostrar contraseña">Ver</button></div>
         <label class="sarc-check"><input type="checkbox" name="recordar" value="1"> Mantener la sesión abierta</label>
         <button class="sarc-btn sarc-btn--primario sarc-btn--bloque" type="submit">Ingresar al campus</button>
-        <p class="sarc-mini"><a href="#" id="olvido">¿Olvidó su contraseña?</a></p>
+        <p class="sarc-mini"><a href="#/recuperar">¿Olvidó su contraseña?</a></p>
         <hr><p class="sarc-mini">¿Aún no tiene cuenta? <a class="sarc-link-fuerte" href="#/registro">Solicitar acceso</a></p>
         <p class="sarc-mini"><a href="#/catalogo">Ver todos los cursos</a></p>
         <div class="sarc-admin-acceso">${ic("candado")}<span><b>Administradores e instructores</b> Ingresan en este mismo formulario con su usuario de administrador para gestionar cursos, estudiantes y certificados.</span></div>
       </form></section>`);
     const f = document.getElementById("f-ingreso");
     $app.querySelectorAll(".demo-llenar").forEach(b => b.onclick = () => { f.usuario.value = b.dataset.u; f.clave.value = b.dataset.p; f.querySelector("button[type=submit]").focus(); });
-    document.getElementById("olvido").onclick = e => { e.preventDefault(); toast("Pida al Instituto SAR que le asigne una contraseña nueva.", "info"); };
     f.onsubmit = async e => {
       e.preventDefault(); const b = f.querySelector("button[type=submit]"); cargando(b);
       try {
@@ -111,6 +111,33 @@
         ir(r.usuario.rol === "admin" ? "#/admin" : "#/");
       } catch (err) { listo(b); toast(err.message, "error"); }
     };
+  }
+
+  function vRecuperar() {
+    pintar(`<form class="sarc-card sarc-form" id="f-rec" style="max-width:480px;margin:2rem auto"><h1 class="sarc-h2">Recuperar la contraseña</h1>
+      <p>Escriba su usuario o su correo. El enlace para poner una contraseña nueva llega al correo registrado del administrador.</p>
+      <label for="rec-u">Usuario o correo</label><input id="rec-u" name="usuario" autocomplete="username" required maxlength="150">
+      <button class="sarc-btn sarc-btn--primario sarc-btn--bloque" type="submit">Enviar el enlace</button><p class="sarc-mini"><a href="#/ingresar">← Volver al ingreso</a></p></form>`);
+    const f = document.getElementById("f-rec");
+    f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button"); cargando(b);
+      try { const r = await api("recuperar", leerForm(f)); f.innerHTML = `<h1 class="sarc-h2">Revise su correo</h1><p>${esc(r.msg)}</p><p class="sarc-mini"><a href="#/ingresar">← Volver al ingreso</a></p>`; }
+      catch (err) { listo(b); toast(err.message, "error"); } };
+  }
+  function vClaveNueva(enlace) {
+    pintar(`<form class="sarc-card sarc-form" id="f-nueva" style="max-width:480px;margin:2rem auto"><h1 class="sarc-h2">Contraseña nueva del administrador</h1>
+      <label for="cn-1">Contraseña nueva (mínimo 8)</label><div class="sarc-pass"><input id="cn-1" type="password" name="nueva" minlength="8" maxlength="100" autocomplete="new-password" required><button type="button" class="sarc-ver" aria-label="Mostrar contraseña">Ver</button></div>
+      <label for="cn-2">Escríbala otra vez</label><div class="sarc-pass"><input id="cn-2" type="password" name="nueva2" maxlength="100" autocomplete="new-password" required><button type="button" class="sarc-ver" aria-label="Mostrar contraseña">Ver</button></div>
+      <button class="sarc-btn sarc-btn--primario sarc-btn--bloque" type="submit">Guardar y entrar al panel</button><p class="sarc-mini"><a href="#/recuperar">Pedir otro enlace</a></p></form>`);
+    const f = document.getElementById("f-nueva");
+    f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("[type=submit]");
+      if (f.nueva.value !== f.nueva2.value) return toast("Las dos contraseñas no son iguales.", "error");
+      cargando(b);
+      try {
+        const r = await api("recuperar_cambiar", { token: enlace, nueva: f.nueva.value });
+        cerrarSesionLocal(); const i = await api("ingreso", { usuario: r.usuario, clave: f.nueva.value });
+        token = i.token; sessionStorage.setItem("sar_token", token); await cargarYo();
+        toast("Contraseña guardada. Su usuario es: " + r.usuario); ir("#/admin");
+      } catch (err) { listo(b); toast(err.message, "error"); } };
   }
 
   let CATALOGO = null;
