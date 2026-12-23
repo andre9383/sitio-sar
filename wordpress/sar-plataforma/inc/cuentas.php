@@ -117,6 +117,8 @@ function sarp_ingreso() {
 	}
 	$usuario = sanitize_user( wp_unslash( $_POST['usuario'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$clave   = (string) wp_unslash( $_POST['clave'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$ir      = (string) wp_unslash( $_POST['ir'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- se comprueba en sarp_panel_destino()
+	$ingreso = sarp_url_campus( sarp_panel_destino( $ir ) ? array( 'ir' => rawurlencode( $ir ) ) : array() );
 	// Se puede entrar con el número de documento o con el correo.
 	if ( is_email( $usuario ) ) {
 		$u = get_user_by( 'email', $usuario );
@@ -133,10 +135,11 @@ function sarp_ingreso() {
 		$c   = $user->get_error_code();
 		$msg = in_array( $c, array( 'sarp_bloqueado', 'sarp_pendiente', 'sarp_inactiva' ), true ) ? $user->get_error_message() : 'Documento/correo o contraseña incorrectos.' . ( $usuario && '' !== $clave ? ' ' . sarp_login_restantes( $usuario ) : '' );
 		sarp_aviso( $msg, 'error' );
-		sarp_volver( sarp_url_campus() );
+		sarp_volver( $ingreso );
 	}
 	// Administradores e instructores llegan directo a su panel; los estudiantes, a sus cursos.
-	wp_safe_redirect( user_can( $user, SARP_CAP ) ? sarp_url_panel() : sarp_url_campus() );
+	$destino = user_can( $user, SARP_CAP_ADMIN ) ? sarp_panel_destino( $ir ) : '';
+	wp_safe_redirect( $destino ? $destino : ( user_can( $user, SARP_CAP ) ? sarp_url_panel( $user ) : sarp_url_campus() ) );
 	exit;
 }
 

@@ -284,6 +284,9 @@ function sarp_v_ingreso() {
 			<h2>Ingresar</h2>
 			<input type="hidden" name="action" value="sarp_ingreso">
 			<?php wp_nonce_field( 'sarp_ingreso', '_sarp' ); ?>
+			<?php if ( isset( $_GET['ir'] ) && is_string( $_GET['ir'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+				<input type="hidden" name="ir" value="<?php echo esc_attr( wp_unslash( $_GET['ir'] ) ); // phpcs:ignore WordPress.Security ?>">
+			<?php endif; ?>
 			<label for="sarc-u">Número de documento o correo</label>
 			<input id="sarc-u" name="usuario" autocomplete="username" required maxlength="100">
 			<label for="sarc-p">Contraseña</label>

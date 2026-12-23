@@ -16,11 +16,7 @@ function sarp_es_gestor( $user = null ) {
 	return $user && $user->exists() && in_array( 'sar_gestor', (array) $user->roles, true ) && ! user_can( $user, 'manage_options' );
 }
 
-function sarp_url_panel() {
-	return admin_url( 'admin.php?page=sar-campus' );
-}
-
-/** Pantallas del campus en el orden del menú: dirección => nombre. Las tres últimas son solo del administrador general. */
+/** Pantallas del campus en el orden del menú: dirección => nombre. Administradores y Asistente son solo del administrador de desarrollo. */
 function sarp_gestor_menu() {
 	$m = array(
 		'admin.php?page=sar-campus'        => 'Resumen',
@@ -38,9 +34,9 @@ function sarp_gestor_menu() {
 		$m += array(
 			'admin.php?page=sar-administradores' => 'Administradores',
 			'admin.php?page=sar-asistente'       => 'Asistente (chat)',
-			'admin.php?page=sar-ajustes'         => 'Ajustes',
 		);
 	}
+	$m['admin.php?page=sar-ajustes'] = 'Ajustes';
 	return $m;
 }
 
@@ -93,12 +89,27 @@ add_action( 'admin_init', function () {
 	exit;
 }, 1 );
 
+// Pantallas de WordPress que no le corresponden (plugins, temas, usuarios…): vuelve a su panel en lugar de ver un error de WordPress.
+add_action( 'admin_page_access_denied', function () {
+	if ( sarp_es_gestor() ) {
+		wp_safe_redirect( sarp_url_panel() );
+		exit;
+	}
+} );
+// Sin la pestaña «Código» del editor: escribe el texto como en un procesador de palabras.
+add_filter( 'wp_editor_settings', function ( $s ) {
+	return is_admin() && sarp_es_gestor() ? array_merge( $s, array( 'quicktags' => false ) ) : $s;
+} );
+add_filter( 'user_can_richedit', function ( $v ) {
+	return is_admin() && sarp_es_gestor() ? true : $v;
+} );
+
 /* ---------- Ingreso: del campus directo a su panel ---------- */
 add_filter( 'show_admin_bar', function ( $ver ) {
 	return sarp_es_gestor() ? false : $ver;
 } );
 add_filter( 'login_redirect', function ( $a, $pedida, $user ) {
-	return ( $user instanceof WP_User && sarp_es_gestor( $user ) ) ? sarp_url_panel() : $a;
+	return ( $user instanceof WP_User && sarp_es_gestor( $user ) ) ? sarp_url_panel( $user ) : $a;
 }, 10, 3 );
 add_action( 'template_redirect', function () {
 	$id = (int) get_option( 'sarp_pagina_campus' );
@@ -139,7 +150,7 @@ add_action( 'in_admin_header', function () {
 	$actual = sarp_gestor_pantalla();
 	$pend   = sarp_panel_pendientes();
 	$ver    = sarp_url_campus( array( 'vista' => 'cursos' ) );
-	echo '<nav class="sarp-nav" aria-label="Cuenta"><a class="sarp-nav__marca" href="' . esc_url( sarp_url_panel() ) . '"><span>Panel</span> Campus SAR</a><div class="sarp-nav__cuenta">'
+	echo '<nav class="sarp-nav" aria-label="Cuenta"><a class="sarp-nav__marca" href="' . esc_url( sarp_url_panel() ) . '"><img src="' . esc_url( SARP_URL . 'assets/logo-sar.png' ) . '" alt="Instituto SAR" height="40"><b><span>Panel</span> Campus SAR</b></a><div class="sarp-nav__cuenta">'
 		. '<a href="' . esc_url( $ver ) . '">Campus</a><a href="' . esc_url( sarp_url_verificar() ) . '" target="_blank" rel="noopener">Verificador público</a>'
 		. '<a href="' . esc_url( sarp_url_campus( array( 'vista' => 'perfil' ) ) ) . '">' . sarp_icono( 'usuario' ) . ' ' . esc_html( wp_get_current_user()->display_name ) . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput
 		. '<a class="sarp-nav__salir" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_salir' ), 'sarp_salir' ) ) . '">' . sarp_icono( 'salir' ) . ' Salir</a></div></nav>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -213,7 +224,7 @@ function sarp_p_gestores() {
 		wp_die( 'Sin permiso.', 403 );
 	}
 	sarp_p_titulo( 'Administradores del campus' );
-	echo '<div class="sarp-card"><p style="margin:0">Un administrador del campus gestiona certificados, carga masiva de Excel, cursos, estudiantes, empresas y códigos de aprobación. No ve el menú de WordPress ni puede tocar ajustes, usuarios, plugins o temas.</p><p style="margin-bottom:0">Entra en <a href="' . esc_url( sarp_url_campus() ) . '" target="_blank" rel="noopener">' . esc_html( sarp_url_campus() ) . '</a> con su usuario y contraseña.</p></div>';
+	echo '<div class="sarp-card"><p style="margin:0">Un administrador del campus gestiona certificados, carga masiva de Excel, cursos, estudiantes, empresas y códigos de aprobación. Trabaja siempre dentro del campus: no entra a WordPress ni puede tocar el código, los plugins, los temas u otros usuarios.</p><p style="margin-bottom:0">Entra en <a href="' . esc_url( sarp_url_campus() ) . '" target="_blank" rel="noopener">' . esc_html( sarp_url_campus() ) . '</a> con su usuario y contraseña.</p></div>';
 	echo '<div class="sarp-dos"><form class="sarp-card" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" autocomplete="off"><h2>Crear administrador del campus</h2>';
 	wp_nonce_field( 'sarp_gestor_crear' );
 	echo '<input type="hidden" name="action" value="sarp_gestor_crear">'

@@ -1,0 +1,10 @@
+/* SAR Plataforma · Recuperar o crear contraseña con el aspecto del campus. */
+body.login{background:#f7faf8; font-family:"Open Sans",system-ui,sans-serif; color:#25302a}
+.login h1 a{background-size:contain!important; width:220px!important; height:80px!important}
+.login form{border:1px solid #e3ebe5; border-radius:16px; box-shadow:0 18px 40px -30px rgba(13,58,33,.5)}
+.login form .input,.login input[type=text],.login input[type=password]{border:1px solid #cfe0d3; border-radius:10px; font-size:16px; padding:8px 12px}
+.login input:focus{border-color:#008d36; box-shadow:0 0 0 1px #008d36}
+.login .button-primary{background:#008d36!important; border-color:#008d36!important; border-radius:999px!important; padding:2px 20px!important; font-weight:700}
+.login .button-primary:hover,.login .button-primary:focus{background:#006b29!important; border-color:#006b29!important}
+.login .message,.login .notice,.login .success{border-left-color:#008d36; border-radius:10px}
+.login #nav a,.login #backtoblog a{color:#00702b}
