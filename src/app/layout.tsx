@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: "Instituto SAR | Formación técnica en minería, SST y oficios en Yopal, Ubaté y Duitama",
   description:
     "Técnicos laborales, certificación en minería subterránea y a cielo abierto autorizada por MinTrabajo, trabajo en alturas y más de 30 cursos. Horarios de mañana, tarde y noche.",
-  // Prototipo de rediseño: no debe aparecer en buscadores ni confundirse con el sitio oficial.
+  // Dirección temporal: no debe aparecer en buscadores.
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   openGraph: {
     title: "Instituto SAR — Formación técnica para trabajar seguro",
@@ -64,8 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados) }}
         />
         <div role="note" className="bg-acento px-4 py-2 text-center text-sm font-semibold text-profundo">
-          Prototipo de rediseño, no es el sitio oficial del Instituto SAR. Sitio oficial:{" "}
-          <a href="https://www.institutosar.edu.co/" className="underline underline-offset-2">institutosar.edu.co</a>
+          Página temporal del Instituto SAR mientras se restablece su sitio principal.
         </div>
         {children}
         <Revelar />

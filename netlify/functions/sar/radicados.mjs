@@ -60,7 +60,7 @@ const cursosDe = s => (s.cursos || []).map(c => ({ id: c.id, titulo: c.titulo, n
 export function datosRadicados(s) {
   const cursos = cursosDe(s);
   return { tipos: TIPOS, resoluciones: (s.resoluciones || RESOLUCIONES).map(normalRes), cursos, areas: [...new Set(cursos.map(c => c.area))],
-    defecto: { mintrabajo: s.ajustes.mintrabajo, ciudad: s.ajustes.ciudad, programa: s.ajustes.programa } };
+    defecto: { mintrabajo: "", ciudad: "", programa: "" } }; // nada por defecto: lo que falta queda en blanco
 }
 /** Igual que resolucionPara() de ubicacion.js: elegida a mano › curso › área › tipo, respetando el departamento. */
 export function resolucionPara(R, tipo, dep, x = {}) {
@@ -92,7 +92,8 @@ export function resolucionPara(R, tipo, dep, x = {}) {
 /**
  * Completa tipo_formacion, departamento, municipio, resolucion, mintrabajo y ciudad de un certificado según las
  * resoluciones del estado s. La elegida a mano llega en r.resolucion_elegida o queda guardada como «m:id».
- * Devuelve un texto de error o "".
+ * No inventa datos: sin resolución aplicable, o si falta el departamento para saber cuál es, el radicado y la
+ * ciudad quedan como venían (en blanco si no se escribieron). Devuelve un texto de error o "".
  */
 /** ID de una resolución a partir de su id, nombre o número de radicado (columna «resolucion» del Excel). */
 export function resolucionPorTexto(s, v) {
@@ -102,14 +103,16 @@ export function resolucionPorTexto(s, v) {
   return r ? r.id : null;
 }
 export function aplicarRadicado(r, s) {
-  const R = datosRadicados(s), A = s.ajustes;
+  const R = datosRadicados(s);
   r.departamento = deptoCodigo(r.departamento); r.municipio = r.departamento ? municipioCodigo(r.departamento, r.municipio) : "";
   if (!TIPOS[r.tipo_formacion]) r.tipo_formacion = tipoPorTexto((r.programa || "") + " " + (r.curso || ""));
   const eleg = r.resolucion_elegida !== undefined ? String(r.resolucion_elegida || "") : (String(r.resolucion || "").startsWith("m:") ? r.resolucion.slice(2) : "");
   delete r.resolucion_elegida;
   const { res, error, por } = resolucionPara(R, r.tipo_formacion, r.departamento, { curso: r.curso_id || r.curso, resolucion: eleg });
-  if (error) return error.replace(/\.$/, "");
-  if (!res) { r.resolucion = ""; r.mintrabajo = r.mintrabajo || A.mintrabajo; r.ciudad = r.ciudad || A.ciudad; return ""; }
+  // Un histórico sin resolución ni departamento no recibe el radicado actual: se conserva como se expidió.
+  const historico = r.origen === "migracion" && !eleg && !r.departamento;
+  if (error && r.departamento) return error.replace(/\.$/, "");
+  if (error || !res || historico) { r.resolucion = ""; return ""; }
   r.resolucion = (por === "manual" ? "m:" : "") + res.id; r.mintrabajo = res.impreso; r.ciudad = res.sede;
   return "";
 }

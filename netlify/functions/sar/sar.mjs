@@ -1,13 +1,9 @@
 /* Netlify Function: API del prototipo SAR (/api/sar). Guarda el estado en Netlify Blobs. */
-import { getStore } from "@netlify/blobs";
+import { crearAlmacen, esVistaPrevia } from "./almacen.mjs";
 import { manejar } from "./core.mjs";
 
-export default async (req) => {
-  const store = getStore({ name: "sar-prototipo", consistency: "strong" });
-  const almacen = {
-    get: k => store.get(k, { type: "json" }),
-    set: (k, v) => store.setJSON(k, v)
-  };
+export default async (req, context) => {
+  const almacen = crearAlmacen(context);
   const cab = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" };
   let pedido;
   if (req.method === "GET") {
@@ -19,7 +15,7 @@ export default async (req) => {
     try { pedido = await req.json(); } catch { return new Response(JSON.stringify({ error: "JSON inválido" }), { status: 400, headers: cab }); }
   } else return new Response(null, { status: 405, headers: cab });
   const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  const r = await manejar({ accion: String(pedido.accion || ""), datos: pedido.datos || {}, token }, almacen);
+  const r = await manejar({ accion: String(pedido.accion || ""), datos: pedido.datos || {}, token }, almacen, { vistaPrevia: esVistaPrevia(context) });
   return new Response(JSON.stringify(r.body), { status: r.status, headers: cab });
 };
 

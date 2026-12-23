@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Campus Virtual · Instituto SAR (prototipo de pruebas)</title>
+<title>Campus Virtual · Instituto SAR</title>
 <link rel="icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,16 +22,15 @@
     <a href="/campus-virtual/" class="is-actual">Campus virtual</a>
   </nav>
 </div>
-<div class="demo-aviso" role="note"><b>Prototipo de pruebas.</b> Los datos de este campus son de demostración y se pueden restablecer desde el panel del administrador.</div>
 <main id="app" class="sarc" data-sarc aria-live="polite"><p class="sarc-centro">Cargando el campus…</p></main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="vendor/qrcode.min.js"></script>
-<script>window.SARP_CERT = { fondo: "/campus-virtual/fondo-certificado.jpg", verificar: location.origin + "/certificados/" };</script>
-<script src="certificado.js?v=3"></script>
+<script>window.SARP_CERT = { fondo: "/campus-virtual/fondo-certificado.jpg", verificar: (/^(localhost|127\.|deploy-preview-)/.test(location.hostname) ? location.origin : "https://prototipo-rediseno-sar.netlify.app") + "/certificados/" }; // dirección fija: un diploma entregado no se puede corregir</script>
+<script src="certificado.js?v=4"></script>
 <script src="colombia-datos.js?v=1"></script>
 <script src="radicados.js?v=1"></script>
 <script src="ubicacion.js?v=2"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

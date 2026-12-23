@@ -1,0 +1,37 @@
+{
+  "name": "sar-administrador-escritorio",
+  "productName": "SAR Administrador",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App de escritorio (Windows) del administrador del Instituto SAR: certificados, códigos de verificación, radicados MinTrabajo y estudiantes, conectada a la plataforma WordPress.",
+  "author": "Ingeniería & Servicios SAR",
+  "main": "main.js",
+  "scripts": {
+    "preparar": "node scripts/preparar.mjs",
+    "iniciar": "npm run preparar && electron .",
+    "dist": "npm run preparar && electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "co.edu.institutosar.administrador.escritorio",
+    "productName": "SAR Administrador",
+    "copyright": "Ingeniería & Servicios SAR",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "www/**/*", "package.json"],
+    "win": { "icon": "build/icon.ico", "artifactName": "SAR-Administrador-${version}-${arch}.${ext}" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SAR Administrador",
+      "artifactName": "SAR-Administrador-Escritorio-Instalador.${ext}",
+      "language": "3082"
+    },
+    "portable": { "artifactName": "SAR-Administrador-Escritorio-Portable.${ext}" }
+  }
+}

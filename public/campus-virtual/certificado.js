@@ -24,7 +24,7 @@
     let linea = norm(r.curso).toUpperCase();
     if (norm(r.codigo_curso)) linea += "  " + norm(r.codigo_curso);
     if (h) linea += " -  " + h + " HORAS";
-    const tipo = norm(r.tipo_documento).toUpperCase() || "CC";
+    const tipo = r.tipo_documento == null ? "CC" : norm(r.tipo_documento).toUpperCase();
     return {
       MINTRABAJO: norm(r.mintrabajo),
       NOMBRE: norm(r.nombre_completo).toUpperCase(),
@@ -51,7 +51,7 @@
     for (const ch of txt) { const c = ch.charCodeAt(0); u += c >= 32 && c <= 255 ? t[c - 32] : 556; }
     return u / 1000 * size * hs + (cs || 0) * txt.length;
   }
-  const LIM = { NOMBRE: 495 - 95.2, LINEA_CURSO: 505 - 55, PROGRAMA: 548 - 315, FECHA: 505 - 208.8, MINTRABAJO: 300, CODIGO: 752 - 668 };
+  const LIM = { NOMBRE: 495 - 95.2, LINEA_CURSO: 505 - 55, PROGRAMA: 548 - 315, FECHA: 505 - 208.8, MINTRABAJO: 300, CODIGO: 743 - 688 };
   const escala = (txt, estilo, size, hs, cs, max) => {
     const w = ancho(txt, estilo, size, hs, cs);
     return w > max ? Math.max(0.35, max / w) : 1;
@@ -125,8 +125,12 @@
     // Empresa, NIT, ARL y sector
     let y = 380.35;
     const E = { estilo: "normal", size: 18, hs: 0.55, color: NEGRO };
-    const lineasEmp = partir("EMPRESA: " + c.EMPRESA, E.estilo, E.size, E.hs, 774 - 554.1);
-    lineasEmp.forEach((t, i) => { if (i) y += 20.76; seg(d, t, 554.11, y, E); });
+    // Máximo 2 renglones para que el bloque no invada el recuadro del QR: si el nombre es largo, se angosta la letra.
+    let lineasEmp = partir("EMPRESA: " + c.EMPRESA, E.estilo, E.size, E.hs, 774 - 554.1);
+    while (lineasEmp.length > 2 && E.hs > 0.3) { E.hs *= 0.93; lineasEmp = partir("EMPRESA: " + c.EMPRESA, E.estilo, E.size, E.hs, 774 - 554.1); }
+    if (lineasEmp.length > 2) lineasEmp = [lineasEmp[0], lineasEmp.slice(1).join(" ")];
+    lineasEmp = lineasEmp.map(t => { const kk = escala(t, E.estilo, E.size, E.hs, 0, 774 - 554.1); return kk < 1 ? [t, kk] : [t, 1]; });
+    lineasEmp.forEach(([t, kk], i) => { if (i) y += 20.76; seg(d, t, 554.11, y, Object.assign({}, E, { hs: E.hs * kk })); });
     y += 20.64;
     const fit = (t, o, x0) => Object.assign({}, o, { hs: o.hs * escala(t, o.estilo, o.size, o.hs, o.cs || 0, 784 - x0) });
     const N = { estilo: "normal", size: 18, hs: 0.65, color: NEGRO };
@@ -135,14 +139,18 @@
     seg(d, "ARL: " + c.ARL, 555.31, y, fit("ARL: " + c.ARL, A, 555.31)); y += 18.39;
     const S = { estilo: "normal", size: 16, hs: 0.8, cs: -0.1, color: NEGRO };
     seg(d, "SECTOR: " + c.SECTOR, 555.91, y, fit("SECTOR: " + c.SECTOR, S, 555.91));
-    // Código QR de verificación y CODIGO (esquina inferior derecha, como en el formato)
+    // Código QR único de la persona: va DENTRO del recuadro reservado debajo de empresa/NIT/ARL/sector
+    // (recuadro de x 626 a 743 pt, y 479 a 536 pt en la plantilla). QR a la izquierda y el código a la derecha.
     if (c.CODIGO) {
-      const url = urlVerificar(c.CODIGO);
-      if (root.qrcode) { qr(d, url, 677, 473, 59); d.link(677, 473, 59, 59, { url }); }
-      seg(d, "CODIGO:", 619.5, 547, { estilo: "normal", size: 8.7, hs: 1, color: NEGRO });
+      const url = urlVerificar(c.CODIGO), Q = { x: 630, y: 481.5, lado: 52 };
+      if (root.qrcode) { qr(d, url, Q.x, Q.y, Q.lado); d.link(Q.x, Q.y, Q.lado, Q.lado, { url }); }
+      const tx = Q.x + Q.lado + 6;
+      seg(d, "CODIGO:", tx, 498, { estilo: "normal", size: 8, hs: 1, color: NEGRO });
       k = escala(c.CODIGO, "bold", 10, 1, 0, LIM.CODIGO);
-      seg(d, c.CODIGO, 668.5, 547.3, { estilo: "bold", size: 10, hs: k, color: NEGRO });
-      d.link(660, 536, 92, 16, { url });
+      seg(d, c.CODIGO, tx, 511, { estilo: "bold", size: 10, hs: k, color: NEGRO });
+      seg(d, "Escanee para", tx, 523, { estilo: "normal", size: 6.5, hs: 1, color: GRIS });
+      seg(d, "verificar", tx, 530.5, { estilo: "normal", size: 6.5, hs: 1, color: GRIS });
+      d.link(tx, 490, 743 - tx, 44, { url });
     }
     return d;
   }

@@ -37,7 +37,7 @@
     let r;
     try {
       r = await Promise.race([
-        fetch(url, opciones),
+        (root.sarEscritorio ? root.sarEscritorio.fetch(url, opciones) : fetch(url, opciones)),
         new Promise((_, no) => setTimeout(() => no(new ErrorApi("La plataforma no respondió a tiempo. Revise su conexión a internet.", 0, "tiempo")), TIEMPO))
       ]);
     } catch (e) {
@@ -96,7 +96,7 @@
     olvidarPlataforma() { [K.url, K.api].forEach(k => ls.removeItem(k)); this.limpiarSesion(); },
 
     async ingresar(usuario, clave) {
-      const disp = "App Android · " + (navigator.userAgent.match(/Android [\d.]+; ([^;)]+)/) || [, "teléfono"])[1].trim();
+      const disp = root.sarEscritorio ? "App de escritorio · " + root.sarEscritorio.plataforma : "App Android · " + (navigator.userAgent.match(/Android [\d.]+; ([^;)]+)/) || [, "teléfono"])[1].trim();
       const j = await this.llamar("POST", "/ingresar", { usuario, clave, dispositivo: disp.slice(0, 100) }, null, true);
       ls.setItem(K.token, j.token); ls.setItem(K.usuario, JSON.stringify(j.usuario)); ls.setItem(K.expira, j.expira);
       return j;
