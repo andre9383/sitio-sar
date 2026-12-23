@@ -201,6 +201,9 @@ function sarp_p_cert_form( $id ) {
 	if ( $r['id'] && 'anulado' !== $r['estado'] ) {
 		echo ' <button class="button-link sarp-peligro" name="decision" value="anular" onclick="return confirm(\'¿Anular este certificado? Dejará de ser descargable y la verificación por QR dirá que no es válido.\')">Anular</button>';
 	}
+	if ( $r['id'] && 'anulado' === $r['estado'] && current_user_can( SARP_CAP_ADMIN ) ) {
+		echo ' <a class="button button-small sarp-peligro" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_cert_borrar&id=' . (int) $r['id'] ), 'sarp_cert_borrar_' . (int) $r['id'] ) ) . '" onclick="return confirm(\'¿Eliminar definitivamente este certificado anulado?\')">Eliminar</a>';
+	}
 	echo '</div><p class="description">Al aprobar, el estudiante puede descargarlo desde el campus y el código QR lo verifica en ' . esc_html( sarp_url_verificar() ) . '.</p></form>';
 	echo '<div class="sarp-card sarp-cert__prev"><h2>Vista previa</h2><div class="sarp-prev-marco"><iframe id="sarp-cert-prev" title="Vista previa del certificado"></iframe></div><p class="description">Se actualiza mientras escribe. El código QR abre la verificación de este certificado.</p></div>';
 	echo '</div></div>';
@@ -215,6 +218,15 @@ add_action( 'admin_post_sarp_cert', function () {
 		sarp_admin_volver( 'sar-certificados', ( $id ? array( 'editar' => $id ) : array( 'nuevo' => 1 ) ) + array( 'err' => $res->get_error_message() ) );
 	}
 	sarp_admin_volver( 'sar-certificados', array( 'editar' => $res['id'], 'msg' => $res['msg'] ) );
+} );
+
+/** Elimina un certificado anulado (uno aprobado primero se anula, para no borrar por error uno verificable). */
+add_action( 'admin_post_sarp_cert_borrar', function () {
+	global $wpdb;
+	$id = absint( $_GET['id'] ?? 0 );
+	sarp_exigir( 'sarp_cert_borrar_' . $id );
+	$ok = current_user_can( SARP_CAP_ADMIN ) ? $wpdb->delete( sarp_t( 'diplomas' ), array( 'id' => $id, 'estado' => 'anulado' ) ) : 0;
+	sarp_admin_volver( 'sar-certificados', $ok ? array( 'msg' => 'Certificado eliminado.' ) : array( 'err' => 'Solo se eliminan certificados anulados. Anúlelo primero.' ) );
 } );
 
 /**
@@ -376,7 +388,6 @@ function sarp_p_carga() {
 }
 
 add_action( 'wp_ajax_sarp_carga', function () {
-	global $wpdb;
 	check_ajax_referer( 'sarp_carga', 'nonce' );
 	if ( ! current_user_can( SARP_CAP ) ) {
 		wp_send_json_error( array( 'msg' => 'Sin permiso' ), 403 );
@@ -385,10 +396,14 @@ add_action( 'wp_ajax_sarp_carga', function () {
 	if ( ! is_array( $rows ) || count( $rows ) > 500 ) {
 		wp_send_json_error( array( 'msg' => 'Datos inválidos o bloque muy grande' ), 400 );
 	}
+	wp_send_json_success( sarp_carga_filas( $rows, ! empty( $_POST['aprobar'] ), ! empty( $_POST['actualizar'] ), sanitize_key( wp_unslash( $_POST['lote'] ?? '' ) ) ) );
+} );
+
+/** Guarda un bloque de filas de Excel. Lo usan el panel y la app del administrador. */
+function sarp_carga_filas( array $rows, $aprobar, $upd, $lote ) {
+	global $wpdb;
 	$t      = sarp_t( 'diplomas' );
-	$lote   = sanitize_key( wp_unslash( $_POST['lote'] ?? '' ) );
-	$upd    = ! empty( $_POST['actualizar'] );
-	$estado = ! empty( $_POST['aprobar'] ) ? 'aprobado' : 'pendiente';
+	$estado = $aprobar ? 'aprobado' : 'pendiente';
 	$s      = sarp_ajustes();
 	$res    = array( 'nuevos' => 0, 'existentes' => 0, 'actualizados' => 0, 'errores' => array() );
 	foreach ( $rows as $r ) {
@@ -448,5 +463,5 @@ add_action( 'wp_ajax_sarp_carga', function () {
 	if ( $wpdb->last_error ) {
 		$res['db_error'] = $wpdb->last_error;
 	}
-	wp_send_json_success( $res );
-} );
+	return $res;
+}

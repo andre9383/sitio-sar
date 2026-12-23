@@ -13,13 +13,16 @@ add_action( 'admin_menu', function () {
 	add_menu_page( 'Campus SAR', 'Campus SAR' . $burbuja, SARP_CAP, 'sar-campus', 'sarp_p_resumen', 'dashicons-awards', 25 );
 	add_submenu_page( 'sar-campus', 'Resumen', 'Resumen', SARP_CAP, 'sar-campus', 'sarp_p_resumen' );
 	add_submenu_page( 'sar-campus', 'Cargar cursos', 'Cargar cursos', SARP_CAP, 'sar-cargar-cursos', 'sarp_p_cargar_cursos' );
+	// WordPress solo abre «post-new.php» a quien no edita entradas del blog si la pantalla está en el menú.
+	add_submenu_page( 'sar-campus', 'Nuevo curso', 'Nuevo curso', 'edit_sar_cursos', 'post-new.php?post_type=sar_curso' );
+	add_submenu_page( 'sar-campus', 'Nueva lección', 'Nueva lección', 'edit_sar_cursos', 'post-new.php?post_type=sar_leccion' );
 	add_submenu_page( 'sar-campus', 'Estudiantes', 'Estudiantes', SARP_CAP, 'sar-estudiantes', 'sarp_p_estudiantes' );
 	add_submenu_page( 'sar-campus', 'Empresas', 'Empresas', SARP_CAP, 'sar-empresas', 'sarp_p_empresas' );
 	add_submenu_page( 'sar-campus', 'Talleres por revisar', 'Talleres por revisar', SARP_CAP, 'sar-talleres', 'sarp_p_talleres' );
 	add_submenu_page( 'sar-campus', 'Certificados', 'Certificados', SARP_CAP, 'sar-certificados', 'sarp_p_certificados' );
 	add_submenu_page( 'sar-campus', 'Carga masiva de certificados', 'Carga masiva (Excel)', SARP_CAP, 'sar-carga', 'sarp_p_carga' );
-	add_submenu_page( 'sar-campus', 'Resoluciones MinTrabajo', 'Resoluciones', 'manage_options', 'sar-resoluciones', 'sarp_p_resoluciones' );
-	add_submenu_page( 'sar-campus', 'Ajustes del campus', 'Ajustes', 'manage_options', 'sar-ajustes', 'sarp_p_ajustes' );
+	add_submenu_page( 'sar-campus', 'Resoluciones MinTrabajo', 'Resoluciones', SARP_CAP_ADMIN, 'sar-resoluciones', 'sarp_p_resoluciones' );
+	add_submenu_page( 'sar-campus', 'Ajustes del campus', 'Ajustes', SARP_CAP_ADMIN, 'sar-ajustes', 'sarp_p_ajustes' );
 }, 9 );
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
@@ -67,7 +70,7 @@ function sarp_p_titulo( $titulo, $extra = '' ) {
 	}
 }
 function sarp_admin_volver( $pagina, $args = array() ) {
-	wp_safe_redirect( add_query_arg( array_merge( array( 'page' => $pagina ), $args ), admin_url( 'admin.php' ) ) );
+	wp_safe_redirect( add_query_arg( $args, admin_url( 'admin.php?page=' . $pagina ) ) );
 	exit;
 }
 function sarp_exigir( $accion ) {
@@ -173,8 +176,8 @@ function sarp_p_empresas() {
 	echo '</form></div><div class="sarp-card"><h2>Empresas registradas</h2><table class="widefat striped"><thead><tr><th>Empresa</th><th>NIT</th><th>ARL</th><th>Lugar</th><th>Trabajadores</th><th></th></tr></thead><tbody>';
 	foreach ( sarp_empresas() as $e ) {
 		$n = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE meta_key='sar_empresa_id' AND meta_value=%s", (string) $e->id ) );
-		printf( '<tr><td><b>%s</b><br><small>%s</small></td><td>%s</td><td>%s</td><td>%s</td><td><a href="%s">%d</a></td><td><a href="%s">Editar</a></td></tr>',
-			esc_html( $e->nombre ), esc_html( $e->sector ), esc_html( $e->nit ), esc_html( $e->arl ), esc_html( trim( sarp_municipio_nombre( $e->municipio ) . ' ' . sarp_depto_nombre( $e->departamento ) ) ), esc_url( admin_url( 'admin.php?page=sar-estudiantes&empresa=' . $e->id ) ), $n, esc_url( admin_url( 'admin.php?page=sar-empresas&editar=' . $e->id ) ) );
+		printf( '<tr><td><b>%s</b><br><small>%s</small></td><td>%s</td><td>%s</td><td>%s</td><td><a href="%s">%d</a></td><td><a class="button button-small" href="%s">Editar</a> <a class="button button-small sarp-peligro" href="%s" onclick="return confirm(\'¿Eliminar la empresa? Sus trabajadores y certificados se conservan.\')">Eliminar</a></td></tr>',
+			esc_html( $e->nombre ), esc_html( $e->sector ), esc_html( $e->nit ), esc_html( $e->arl ), esc_html( trim( sarp_municipio_nombre( $e->municipio ) . ' ' . sarp_depto_nombre( $e->departamento ) ) ), esc_url( admin_url( 'admin.php?page=sar-estudiantes&empresa=' . $e->id ) ), $n, esc_url( admin_url( 'admin.php?page=sar-empresas&editar=' . $e->id ) ), esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_empresa_borrar&id=' . $e->id ), 'sarp_empresa_borrar_' . $e->id ) ) );
 	}
 	echo '</tbody></table><p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=sar-estudiantes&accion=lote' ) ) . '">Inscribir trabajadores de una empresa</a></p></div></div></div>';
 }
@@ -185,6 +188,16 @@ add_action( 'admin_post_sarp_empresa', function () {
 		sarp_admin_volver( 'sar-empresas', array( 'err' => $res->get_error_message() ) );
 	}
 	sarp_admin_volver( 'sar-empresas', array( 'msg' => 'Empresa guardada.' ) );
+} );
+
+add_action( 'admin_post_sarp_empresa_borrar', function () {
+	global $wpdb;
+	$id = absint( $_GET['id'] ?? 0 );
+	sarp_exigir( 'sarp_empresa_borrar_' . $id );
+	$wpdb->delete( sarp_t( 'empresas' ), array( 'id' => $id ) );
+	$wpdb->update( sarp_t( 'matriculas' ), array( 'empresa_id' => 0 ), array( 'empresa_id' => $id ) );
+	delete_metadata( 'user', 0, 'sar_empresa_id', (string) $id, true );
+	sarp_admin_volver( 'sar-empresas', array( 'msg' => 'Empresa eliminada. Sus trabajadores y certificados se conservan.' ) );
 } );
 
 /** Crea o actualiza una empresa (panel y app). Devuelve el ID o WP_Error. */
@@ -267,9 +280,10 @@ add_action( 'admin_post_sarp_calificar', function () {
 
 /* ---------- Ajustes ---------- */
 function sarp_p_ajustes() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( SARP_CAP_ADMIN ) ) {
 		wp_die( 'Sin permiso.' );
 	}
+	$tecnico = current_user_can( 'manage_options' ); // conexión de la app, seguridad y límites: solo el administrador de desarrollo
 	$s = sarp_ajustes();
 	sarp_p_titulo( 'Ajustes del campus' );
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="sarp-card">';
@@ -286,26 +300,32 @@ function sarp_p_ajustes() {
 	$f( 'programa', 'Programa por defecto', 'Lo que va después del texto fijo «PROGRAMA DE FORMACION :». Ejemplo: TRABAJO EN ALTURAS' );
 	$f( 'inst', 'Nombre de la institución', 'Aparece en la consulta pública.' );
 	echo '<tr><th colspan="2"><h2>Radicados MinTrabajo</h2><p class="description" style="font-weight:normal">Las resoluciones (radicados) se crean, corrigen y asignan a cursos o áreas en <a href="' . esc_url( admin_url( 'admin.php?page=sar-resoluciones' ) ) . '">Campus SAR › Resoluciones</a>.</p></th></tr>';
-	echo '<tr><th colspan="2"><h2>App Android del administrador</h2></th></tr>';
-	printf( '<tr><th>Conexión de la app</th><td><label><input type="checkbox" name="api_activa" value="1" %s> Permitir que la app del administrador se conecte a esta plataforma</label><p class="description">Dirección que se escribe en la app: <code>%s</code></p></td></tr>', checked( 1, (int) $s['api_activa'], false ), esc_html( home_url( '/' ) ) );
-	$f( 'api_dias', 'Días que dura la sesión en la app', 'Pasado ese tiempo la app pide de nuevo usuario y contraseña.', 'number' );
 	echo '<tr><th colspan="2"><h2>Campus</h2></th></tr>';
 	$f( 'nota_minima', 'Nota mínima por defecto (%)', 'Para evaluaciones nuevas.', 'number' );
 	printf( '<tr><th>Registro de estudiantes</th><td><label><input type="checkbox" name="registro_abierto" value="1" %s> Permitir que las personas soliciten acceso desde el campus</label></td></tr>', checked( 1, (int) $s['registro_abierto'], false ) );
 	$f( 'correo_aviso', 'Correo para avisos', 'Recibe las solicitudes de acceso, los talleres y los certificados por aprobar.', 'email' );
 	$f( 'max_archivo_mb', 'Tamaño máximo de archivos de talleres (MB)', '', 'number' );
-	echo '<tr><th colspan="2"><h2>Seguridad del acceso</h2></th></tr>';
-	$f( 'login_max', 'Intentos fallidos por usuario', 'Al superarlos, la cuenta se bloquea temporalmente.', 'number' );
-	$f( 'login_max_ip', 'Intentos fallidos por conexión (IP)', '', 'number' );
-	$f( 'login_bloqueo', 'Minutos de bloqueo', '', 'number' );
-	echo '<tr><th colspan="2"><h2>Límite de peticiones (protección contra ataques)</h2><p class="description" style="font-weight:normal">Cuenta las visitas y acciones de cada conexión (IP) por minuto, para todos los usuarios: visitantes, estudiantes, administradores y las apps. Si una conexión pasa el límite, se bloquea unos minutos.</p></th></tr>';
-	printf( '<tr><th>Límite de peticiones</th><td><label><input type="checkbox" name="limite_activo" value="1" %s> Activar el límite (recomendado)</label></td></tr>', checked( 1, (int) $s['limite_activo'], false ) );
-	$f( 'limite_min', 'Peticiones por minuto (visitantes, estudiantes y apps)', 'Una persona normal no pasa de 30. Recomendado: 120.', 'number' );
-	$f( 'limite_min_admin', 'Peticiones por minuto (administradores)', 'El panel de WordPress hace más peticiones. Recomendado: 600.', 'number' );
-	$f( 'limite_bloqueo', 'Minutos de bloqueo al pasar el límite', '', 'number' );
+	if ( $tecnico ) {
+		echo '<tr><th colspan="2"><h2>App Android del administrador</h2></th></tr>';
+		printf( '<tr><th>Conexión de la app</th><td><label><input type="checkbox" name="api_activa" value="1" %s> Permitir que la app del administrador se conecte a esta plataforma</label><p class="description">Dirección que se escribe en la app: <code>%s</code></p></td></tr>', checked( 1, (int) $s['api_activa'], false ), esc_html( home_url( '/' ) ) );
+		$f( 'api_dias', 'Días que dura la sesión en la app', 'Pasado ese tiempo la app pide de nuevo usuario y contraseña.', 'number' );
+		echo '<tr><th colspan="2"><h2>Seguridad del acceso</h2></th></tr>';
+		$f( 'login_max', 'Intentos fallidos por usuario', 'Al superarlos, la cuenta se bloquea temporalmente.', 'number' );
+		$f( 'login_max_ip', 'Intentos fallidos por conexión (IP)', 'Suma los de todas las personas que usan el mismo internet (oficina o salón). Recomendado: 100.', 'number' );
+		$f( 'login_bloqueo', 'Minutos de bloqueo', '', 'number' );
+		echo '<tr><th colspan="2"><h2>Límite de peticiones (protección contra ataques)</h2><p class="description" style="font-weight:normal">Cuenta las visitas y acciones de cada conexión (IP) por minuto, para todos los usuarios: visitantes, estudiantes, administradores y las apps. Si una conexión pasa el límite, se bloquea unos minutos.</p></th></tr>';
+		printf( '<tr><th>Límite de peticiones</th><td><label><input type="checkbox" name="limite_activo" value="1" %s> Activar el límite (recomendado)</label></td></tr>', checked( 1, (int) $s['limite_activo'], false ) );
+		$f( 'limite_min', 'Peticiones por minuto (visitantes, estudiantes y apps)', 'Una persona normal no pasa de 30. Recomendado: 120.', 'number' );
+		$f( 'limite_min_admin', 'Peticiones por minuto (administradores)', 'El panel de WordPress hace más peticiones. Recomendado: 600.', 'number' );
+		$f( 'limite_bloqueo', 'Minutos de bloqueo al pasar el límite', '', 'number' );
+	}
 	echo '</table>';
 	submit_button( 'Guardar ajustes' );
 	echo '</form>';
+	if ( ! $tecnico ) {
+		echo '</div>';
+		return;
+	}
 	echo sarp_html_sesiones_app(); // phpcs:ignore WordPress.Security.EscapeOutput
 	$bl = get_option( 'sarp_bloqueos', array() );
 	echo '<div class="sarp-card"><h2>Conexiones bloqueadas por exceso de peticiones</h2>';
@@ -322,12 +342,12 @@ function sarp_p_ajustes() {
 	echo '<div class="sarp-card"><h2>Páginas</h2><p>Campus: <a href="' . esc_url( sarp_url_campus() ) . '" target="_blank">' . esc_html( sarp_url_campus() ) . '</a> (código corto <code>[sar_campus]</code>)<br>Verificación pública de certificados (destino del código QR): <a href="' . esc_url( sarp_url_verificar() ) . '" target="_blank">' . esc_html( sarp_url_verificar() ) . '</a> (código corto <code>[sar_verificar_certificado]</code>)</p></div></div>';
 }
 add_action( 'admin_post_sarp_ajustes', function () {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( SARP_CAP_ADMIN ) ) {
 		wp_die( 'Sin permiso.', 403 );
 	}
 	check_admin_referer( 'sarp_ajustes' );
 	$in = wp_unslash( $_POST );
-	update_option( 'sarp_ajustes', array(
+	$nuevos = array(
 		'inst'             => sarp_txt( $in['inst'] ?? '', 150 ),
 		'pref'             => strtoupper( preg_replace( '/[^A-Za-z]/', '', (string) ( $in['pref'] ?? 'SAR' ) ) ) ?: 'SAR',
 		'mintrabajo'       => sarp_txt( $in['mintrabajo'] ?? '', 60 ),
@@ -338,7 +358,7 @@ add_action( 'admin_post_sarp_ajustes', function () {
 		'registro_abierto' => empty( $in['registro_abierto'] ) ? 0 : 1,
 		'correo_aviso'     => sanitize_email( $in['correo_aviso'] ?? '' ),
 		'login_max'        => max( 3, min( 50, absint( $in['login_max'] ?? 5 ) ) ),
-		'login_max_ip'     => max( 5, min( 500, absint( $in['login_max_ip'] ?? 20 ) ) ),
+		'login_max_ip'     => max( 5, min( 500, absint( $in['login_max_ip'] ?? 100 ) ) ),
 		'login_bloqueo'    => max( 1, min( 1440, absint( $in['login_bloqueo'] ?? 15 ) ) ),
 		'max_archivo_mb'   => max( 1, min( 50, absint( $in['max_archivo_mb'] ?? 5 ) ) ),
 		'api_activa'       => empty( $in['api_activa'] ) ? 0 : 1,
@@ -347,6 +367,10 @@ add_action( 'admin_post_sarp_ajustes', function () {
 		'limite_min'       => max( 30, min( 5000, absint( $in['limite_min'] ?? 120 ) ) ),
 		'limite_min_admin' => max( 120, min( 10000, absint( $in['limite_min_admin'] ?? 600 ) ) ),
 		'limite_bloqueo'   => max( 1, min( 1440, absint( $in['limite_bloqueo'] ?? 10 ) ) ),
-	) );
+	);
+	if ( ! current_user_can( 'manage_options' ) ) {
+		$nuevos = array_intersect_key( $nuevos, array_flip( array( 'inst', 'pref', 'mintrabajo', 'ciudad', 'programa', 'vigencia', 'nota_minima', 'registro_abierto', 'correo_aviso', 'max_archivo_mb' ) ) );
+	}
+	update_option( 'sarp_ajustes', array_merge( sarp_ajustes(), $nuevos ) );
 	sarp_admin_volver( 'sar-ajustes', array( 'msg' => 'Ajustes guardados.' ) );
 } );

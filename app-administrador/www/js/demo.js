@@ -119,6 +119,14 @@ async function huella(t) { const b = await crypto.subtle.digest("SHA-256", new T
           .sort((a, b) => (b.estado === "pendiente") - (a.estado === "pendiente") || b.id - a.id);
         return { total: items.length, pagina: 1, paginas: 1, items: items.map(conNombres) };
       }
+      if (ruta === "/certificados/carga") {
+        const t = { nuevos: 0, existentes: 0, actualizados: 0, errores: [] };
+        for (const f of c.rows) {
+          if (db.certificados.some(x => x.codigo === f.codigo)) { t.existentes++; continue; }
+          db.certificados.push(Object.assign({}, f, { id: db.idc = db.idc + 1, estado: c.aprobar ? "aprobado" : "pendiente", creado: hoy() })); t.nuevos++;
+        }
+        guardar(db); return t;
+      }
       if ((m = ruta.match(/^\/certificados(?:\/(\d+))?$/))) {
         const id = m[1] ? +m[1] : 0, ant = id ? db.certificados.find(x => x.id === id) : null;
         if (id && !ant) err("El certificado no existe.", 404);

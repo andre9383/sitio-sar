@@ -3,7 +3,7 @@
  * API REST para la app Android del administrador (espacio de nombres sar/v1).
  *
  * Seguridad:
- *  - Solo pueden entrar usuarios con permiso de administrar el campus (administrador o instructor SAR).
+ *  - Solo pueden entrar usuarios con permiso de administrar el campus todo el campus (administrador general o administrador del campus); ni instructores ni estudiantes.
  *  - El ingreso pasa por el mismo límite de intentos y bloqueo del sitio (wp-login).
  *  - La app recibe un token aleatorio de 256 bits; en la base de datos solo se guarda su huella SHA-256.
  *    El token vence (Ajustes › días de sesión) y se puede revocar desde Campus SAR › Ajustes.
@@ -31,6 +31,7 @@ add_action( 'rest_api_init', function () {
 		array( 'methods' => 'GET', 'callback' => 'sarp_api_certificados', 'permission_callback' => $auth ),
 		array( 'methods' => 'POST', 'callback' => 'sarp_api_cert_guardar', 'permission_callback' => $auth ),
 	) );
+	register_rest_route( SARP_API, '/certificados/carga', array( 'methods' => 'POST', 'callback' => 'sarp_api_cert_carga', 'permission_callback' => $auth ) );
 	register_rest_route( SARP_API, '/certificados/(?P<id>\d+)', array(
 		array( 'methods' => 'GET', 'callback' => 'sarp_api_certificado', 'permission_callback' => $auth, 'args' => $id ),
 		array( 'methods' => 'POST', 'callback' => 'sarp_api_cert_guardar', 'permission_callback' => $auth, 'args' => $id ),
@@ -42,7 +43,7 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( SARP_API, '/estudiantes/(?P<id>\d+)/estado', array( 'methods' => 'POST', 'callback' => 'sarp_api_estudiante_estado', 'permission_callback' => $auth, 'args' => $id ) );
 	register_rest_route( SARP_API, '/cuenta/correo', array( 'methods' => 'POST', 'callback' => 'sarp_api_cuenta_correo', 'permission_callback' => $auth ) );
 	register_rest_route( SARP_API, '/empresas', array( 'methods' => 'POST', 'callback' => 'sarp_api_empresa_crear', 'permission_callback' => $auth ) );
-	// Resoluciones MinTrabajo: listar, crear, editar y borrar (solo administradores con manage_options).
+	// Resoluciones MinTrabajo: listar, crear, editar y borrar (administrador general o del campus).
 	register_rest_route( SARP_API, '/resoluciones', array(
 		array( 'methods' => 'GET', 'callback' => 'sarp_api_resoluciones', 'permission_callback' => $auth ),
 		array( 'methods' => 'POST', 'callback' => 'sarp_api_resolucion_guardar', 'permission_callback' => $auth ),
@@ -55,8 +56,8 @@ function sarp_api_resoluciones() {
 	return sarp_datos_resoluciones_js();
 }
 function sarp_api_resolucion_guardar( WP_REST_Request $req ) {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		return sarp_api_error( 'Solo el administrador principal puede cambiar las resoluciones.', 403 );
+	if ( ! current_user_can( SARP_CAP_ADMIN ) ) {
+		return sarp_api_error( 'Solo un administrador puede cambiar las resoluciones.', 403 );
 	}
 	$in = $req->get_json_params();
 	$in = is_array( $in ) ? $in : $req->get_body_params();
@@ -80,8 +81,8 @@ function sarp_api_resolucion_guardar( WP_REST_Request $req ) {
 	return array( 'ok' => true, 'msg' => 'Resolución guardada.', 'resolucion' => $r, 'radicados' => sarp_datos_resoluciones_js() );
 }
 function sarp_api_resolucion_borrar( WP_REST_Request $req ) {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		return sarp_api_error( 'Solo el administrador principal puede borrar resoluciones.', 403 );
+	if ( ! current_user_can( SARP_CAP_ADMIN ) ) {
+		return sarp_api_error( 'Solo un administrador puede borrar resoluciones.', 403 );
 	}
 	$ok = sarp_resolucion_borrar( (string) $req['rid'] );
 	if ( is_wp_error( $ok ) ) {
@@ -149,7 +150,7 @@ function sarp_api_permiso( WP_REST_Request $req ) {
 		return sarp_api_error( 'Su sesión venció. Ingrese de nuevo.', 401, 'sar_sesion_vencida' );
 	}
 	$u = get_userdata( (int) $row->user_id );
-	if ( ! $u || ! user_can( $u, SARP_CAP ) ) {
+	if ( ! $u || ! user_can( $u, SARP_CAP_ADMIN ) ) {
 		$wpdb->delete( $t, array( 'id' => $row->id ) );
 		return sarp_api_error( 'Este usuario ya no tiene permiso de administrar el campus.', 403, 'sar_sin_permiso' );
 	}
@@ -192,11 +193,11 @@ function sarp_api_ingresar( WP_REST_Request $req ) {
 	}
 	$u = wp_authenticate( $usuario, $clave ); // aplica el límite de intentos y bloqueo del sitio
 	if ( is_wp_error( $u ) ) {
-		$msg = 'sarp_bloqueado' === $u->get_error_code() ? $u->get_error_message() : 'Usuario o contraseña incorrectos.';
+		$msg = 'sarp_bloqueado' === $u->get_error_code() ? $u->get_error_message() : 'Usuario o contraseña incorrectos. ' . sarp_login_restantes( $usuario );
 		return sarp_api_error( $msg, 401, 'sar_credenciales' );
 	}
-	if ( ! user_can( $u, SARP_CAP ) ) {
-		return sarp_api_error( 'Esta app es solo para el administrador del campus. Los estudiantes ingresan desde la página web.', 403, 'sar_no_admin' );
+	if ( ! user_can( $u, SARP_CAP_ADMIN ) ) {
+		return sarp_api_error( 'Esta app es solo para administradores. Los demás usuarios ingresan desde la página web.', 403, 'sar_no_admin' );
 	}
 	$k = sarp_clave_login( $usuario );
 	delete_transient( 'sarp_rl_' . md5( $k['u'] ) ); // limpia el contador de intentos fallidos del usuario
@@ -398,6 +399,16 @@ function sarp_api_cert_guardar( WP_REST_Request $req ) {
 	}
 	$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . sarp_t( 'diplomas' ) . ' WHERE id=%d', $res['id'] ) ); // phpcs:ignore
 	return array( 'ok' => true, 'msg' => $res['msg'], 'certificado' => sarp_api_cert_fila( $r ) );
+}
+
+/** Carga masiva desde Excel: la app lee el archivo en el teléfono y envía las filas por bloques. */
+function sarp_api_cert_carga( WP_REST_Request $req ) {
+	$in   = $req->get_json_params();
+	$rows = is_array( $in ) ? ( $in['rows'] ?? null ) : null;
+	if ( ! is_array( $rows ) || ! $rows || count( $rows ) > 500 ) {
+		return sarp_api_error( 'Datos inválidos o bloque muy grande.' );
+	}
+	return sarp_carga_filas( $rows, ! empty( $in['aprobar'] ), ! empty( $in['actualizar'] ), sanitize_key( (string) ( $in['lote'] ?? '' ) ) );
 }
 
 function sarp_api_estudiante_fila( $u ) {

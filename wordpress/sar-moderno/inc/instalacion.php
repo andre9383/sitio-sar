@@ -7,8 +7,15 @@
 defined('ABSPATH') || exit;
 
 function sar_instalar_contenido(): array {
-	$datos  = sar_datos();
 	$creado = ['areas' => 0, 'programas' => 0, 'paginas' => 0];
+	// Una sola carga a la vez: dos activaciones simultáneas crearon programas repetidos. add_option falla si ya existe.
+	if ((int) get_option('sar_instalando') < time() - 300) {
+		delete_option('sar_instalando');
+	}
+	if (!add_option('sar_instalando', time(), '', false)) {
+		return $creado;
+	}
+	$datos = sar_datos();
 	$ids    = [];
 
 	foreach ($datos['areas'] as $area) {
@@ -65,6 +72,7 @@ function sar_instalar_contenido(): array {
 	}
 
 	flush_rewrite_rules();
+	delete_option('sar_instalando');
 	return $creado;
 }
 
@@ -99,6 +107,20 @@ add_action('admin_notices', function () {
 	);
 });
 
+/** Programas publicados con el mismo nombre que otro más antiguo: ID => nombre. */
+function sar_programas_repetidos(): array {
+	$vistos    = [];
+	$repetidos = [];
+	foreach (get_posts(['post_type' => 'programa', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'ASC']) as $p) {
+		$clave = sanitize_title($p->post_title);
+		if (isset($vistos[$clave])) {
+			$repetidos[$p->ID] = $p->post_title;
+		}
+		$vistos[$clave] = true;
+	}
+	return $repetidos;
+}
+
 /* Herramientas › Contenido SAR: vuelve a crear lo que falte (por ejemplo, si se borró un programa por error). */
 add_action('admin_menu', function () {
 	add_management_page(
@@ -111,6 +133,11 @@ add_action('admin_menu', function () {
 			if (isset($_POST['sar_instalar']) && check_admin_referer('sar_instalar')) {
 				$resultado = sar_instalar_contenido();
 			}
+			$quitados = null;
+			if (isset($_POST['sar_quitar']) && check_admin_referer('sar_quitar')) {
+				$quitados = count(array_filter(array_map('wp_trash_post', array_keys(sar_programas_repetidos()))));
+			}
+			$repetidos = sar_programas_repetidos();
 			?>
 			<div class="wrap">
 				<h1><?php esc_html_e('Contenido SAR', 'sar-moderno'); ?></h1>
@@ -122,6 +149,24 @@ add_action('admin_menu', function () {
 					<?php wp_nonce_field('sar_instalar'); ?>
 					<p><button class="button button-primary" name="sar_instalar" value="1"><?php esc_html_e('Crear el contenido que falte', 'sar-moderno'); ?></button></p>
 				</form>
+				<h2><?php esc_html_e('Programas repetidos', 'sar-moderno'); ?></h2>
+				<?php if (null !== $quitados) : ?>
+					<div class="notice notice-success"><p><?php echo esc_html(sprintf(__('Listo: %d programas repetidos pasaron a la papelera.', 'sar-moderno'), $quitados)); ?></p></div>
+				<?php endif; ?>
+				<?php if ($repetidos) : ?>
+					<p><?php echo esc_html(sprintf(__('Hay %d programas con el mismo nombre que otro. Se conserva el más antiguo de cada uno; los demás van a la papelera, de donde se pueden recuperar durante 30 días.', 'sar-moderno'), count($repetidos))); ?></p>
+					<ul style="list-style:disc;padding-left:1.5em">
+						<?php foreach ($repetidos as $id => $nombre) : ?>
+							<li><a href="<?php echo esc_url(get_edit_post_link($id)); ?>"><?php echo esc_html($nombre); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+					<form method="post">
+						<?php wp_nonce_field('sar_quitar'); ?>
+						<p><button class="button button-primary" name="sar_quitar" value="1"><?php esc_html_e('Enviar los repetidos a la papelera', 'sar-moderno'); ?></button></p>
+					</form>
+				<?php else : ?>
+					<p><?php esc_html_e('No hay programas repetidos.', 'sar-moderno'); ?></p>
+				<?php endif; ?>
 			</div>
 			<?php
 		}

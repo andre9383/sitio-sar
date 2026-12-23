@@ -130,6 +130,8 @@ select:disabled { background: var(--fondo-2); }
 .radicado { border-radius: 14px; padding: 12px 14px; margin: 4px 0 12px; border: 1.5px dashed var(--linea); font-size: 14px; }
 .radicado b { display: block; font: 800 17px "Barlow Condensed", Barlow; letter-spacing: .02em; color: var(--verde-osc); }
 .radicado--ok { border: 1.5px solid #bfe3cb; background: var(--verde-suave); }
+.error-url { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #f3c0c0; background: var(--rojo-suave); color: var(--rojo); font-size: 13.5px; font-weight: 600; }
+.error-url[hidden] { display: none; }
 .radicado--error { border: 1.5px solid #f3c0c0; background: var(--rojo-suave); color: var(--rojo); font-weight: 600; }
 .radicado--info { background: var(--fondo-2); color: var(--gris); }
 
@@ -213,3 +215,15 @@ select:disabled { background: var(--fondo-2); }
 .alerta-correo { border: 1px solid #f3c7c7; background: var(--rojo-suave); border-radius: var(--radio); padding: 14px 16px; margin: 0 0 16px; }
 .alerta-correo b { color: var(--rojo); display: block; font-size: 16px; }
 .alerta-correo p { margin: 6px 0 12px; color: var(--tinta); font-size: 14.5px; }
+
+/* Carga masiva desde Excel */
+.tarjeta .btn + .oculto + .btn { margin-top: 10px; }
+.oculto { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.carga-res .ok { color: var(--verde); font-weight: 700; }
+.carga-res .warn { color: #9a6700; font-weight: 700; }
+.carga-res .bad, .carga-tbl .bad { color: var(--rojo); font-weight: 700; }
+.carga-tbl { overflow: auto; max-height: 340px; }
+.carga-tbl table { border-collapse: collapse; font-size: 13px; }
+.carga-tbl th, .carga-tbl td { padding: 7px 10px; border-bottom: 1px solid var(--linea); text-align: left; white-space: nowrap; }
+.carga-tbl .ok { color: var(--verde); }
+.carga-tbl .warn { color: #9a6700; }

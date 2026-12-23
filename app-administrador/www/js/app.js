@@ -10,7 +10,7 @@
   const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
   const dmy = ymd => ymd ? ymd.slice(0, 10).split("-").reverse().join("/") : "—";
   const masMeses = (ymd, n) => { if (!ymd || !n) return ""; const [y, m, d] = ymd.split("-").map(Number); const x = new Date(y, m - 1 + n, d); if (x.getDate() !== d) x.setDate(0); return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; };
-  const ESTADOS_C = { pendiente: "Pendiente", aprobado: "Aprobado", anulado: "Anulado" };
+  const ESTADOS_C = { en_curso: "En curso", pendiente: "Pendiente", aprobado: "Aprobado", anulado: "Anulado" };
   const ESTADOS_U = { pendiente: "Pendiente", aprobado: "Aprobado", rechazado: "Rechazado", suspendido: "Suspendido" };
   const ICO = {
     alturas: '<svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/><path d="M12 3v3"/></svg>',
@@ -28,6 +28,8 @@
     ok: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
     mas: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
     sello: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/><path d="M9.5 9l1.8 1.8L15 7.5"/></svg>',
+    web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+    curso: '<svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>',
     vacio: '<svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M4 7l3-4h10l3 4M9 12h6"/></svg>'
   };
 
@@ -44,8 +46,21 @@
     const txt = btn ? btn.innerHTML : ""; if (btn) { btn.disabled = true; btn.innerHTML = '<span class="cargando__giro" style="width:20px;height:20px;border-width:3px"></span>'; }
     try { return await fn(); } finally { if (btn) { btn.disabled = false; btn.innerHTML = txt; } }
   }
+  let editado = false; // hay cambios sin guardar en el formulario abierto
+  /* Cada pantalla toma un turno al abrirse. Si una respuesta llega cuando la persona ya está en otra pantalla, se descarta. */
+  let turno = 0;
+  const entrar = () => { const n = ++turno; return () => n === turno; };
+  const puedeSalir = () => !editado || confirm("¿Salir sin guardar los cambios?");
+  /** La pantalla no se pudo abrir: se dice por qué y se ofrece reintentar. */
+  function vError(e, titulo, menu) {
+    if (e && e.status === 401) return; // ya se envió al ingreso
+    const v = pantalla(`<div class="vacio">${ICO.vacio}<p>${esc(e && e.message ? e.message : "Ocurrió un error.")}</p><button class="btn btn--suave" id="reintentar">Reintentar</button></div>`, { titulo, atras: true, menu });
+    $("#reintentar", v).addEventListener("click", enrutar);
+  }
+  /* Certificado a medio llenar: se guarda al ir a registrar una empresa o a ver los códigos de aprobación, y se recupera al volver. */
+  let borrador = null;
   function pantalla(html, op) {
-    op = op || {};
+    op = op || {}; editado = false;
     const v = $("#vista");
     v.className = "vista" + (op.nav === false ? " vista--sin-nav" : "");
     v.innerHTML = html;
@@ -60,7 +75,13 @@
     L.enlazar(v);
     return v;
   }
-  $("#btn-atras").addEventListener("click", () => history.length > 1 ? history.back() : ir("inicio"));
+  $("#btn-atras").addEventListener("click", () => { if (!puedeSalir()) return; editado = false; history.length > 1 ? history.back() : ir("inicio"); });
+  $("#nav").addEventListener("click", e => { if (e.target.closest("a") && !puedeSalir()) e.preventDefault(); });
+  // «Enter» o «Ir» del teclado del teléfono no envía los formularios largos: evita aprobar un certificado sin querer.
+  $("#vista").addEventListener("keydown", e => {
+    if (e.key !== "Enter" || !e.target.matches("#f-cert input, #f-est input, #f-nuevo input, #f-emp input, #f-res input")) return;
+    e.preventDefault(); e.target.blur();
+  });
   const ir = ruta => { if (location.hash === "#" + ruta) enrutar(); else location.hash = ruta; };
   const opciones = (obj, sel) => Object.entries(obj).map(([k, v]) => `<option value="${esc(k)}"${k === sel ? " selected" : ""}>${esc(v)}</option>`).join("");
   const estadoHtml = (e, mapa) => `<span class="estado estado--${esc(e)}">${esc((mapa || ESTADOS_C)[e] || e)}</span>`;
@@ -79,8 +100,37 @@
   window.addEventListener("sar:sesion-vencida", e => { config = null; aviso(e.detail || "Su sesión venció. Ingrese de nuevo.", "error"); ir("ingreso"); });
 
   /* ---------- 1. Conexión con la plataforma ---------- */
-  function vConexion(editar) {
-    const actual = Api.esDemo ? "demo" : Api.url;
+  /* La dirección viene puesta en la app: la persona solo escribe usuario y contraseña. El formulario para cambiarla
+     existe únicamente al probar la app en un equipo local (http://localhost). */
+  const FIJA = location.protocol !== "http:";
+  if (FIJA && Api.url && Api.url !== Api.PLATAFORMA) Api.olvidarPlataforma(); // versiones anteriores permitían otra dirección
+  /** Primera vez: la app se enlaza sola a la plataforma del Instituto. Si no puede, dice el motivo y deja reintentar. */
+  async function vEnlazar() {
+    const vivo = entrar();
+    pantalla(`
+      <div class="decor"></div><div class="decor decor--2"></div>
+      <section class="bienvenida">
+        <div class="bienvenida__marca"><img src="img/logo-sar.png" alt="Ingeniería & Servicios SAR"><span class="ceja">App del administrador</span></div>
+        <h1 class="h1">Enlazando con su plataforma…</h1>
+        <div class="sitio-chip"><span class="punto"></span><span>${esc(Api.PLATAFORMA + CAMPUS)}</span></div>
+      </section>`, { sinBarra: true, nav: false });
+    let motivo = "";
+    try { await Api.conectar(Api.PLATAFORMA); } catch (e) { motivo = e.message; }
+    if (!vivo()) return;
+    if (Api.conectado) return enrutar();
+    if (!FIJA) return vConexion(false, motivo);
+    const v = pantalla(`
+      <div class="decor"></div><div class="decor decor--2"></div>
+      <section class="bienvenida">
+        <div class="bienvenida__marca"><img src="img/logo-sar.png" alt="Ingeniería & Servicios SAR"><span class="ceja">App del administrador</span></div>
+        <h1 class="h1">Sin conexión con el campus</h1>
+        <p class="bienvenida__intro">${esc(motivo)}</p>
+        <button class="btn btn--primario btn--bloque" type="button" id="reintentar">Reintentar</button>
+      </section>`, { sinBarra: true, nav: false });
+    $("#reintentar", v).addEventListener("click", enrutar);
+  }
+  function vConexion(editar, motivo) {
+    const actual = Api.esDemo ? "demo" : (Api.url || Api.PLATAFORMA) + CAMPUS;
     pantalla(`
       <div class="decor"></div><div class="decor decor--2"></div>
       <section class="bienvenida">
@@ -89,10 +139,11 @@
         <p class="bienvenida__intro">Escriba la dirección (link) de la página web donde instaló la plataforma SAR. Se guarda en ${EQUIPO} y la puede cambiar cuando quiera en <b>Ajustes</b>.</p>
         <form class="tarjeta" id="f-url" novalidate>
           <label class="campo"><span>Dirección de la plataforma</span>
-            <input id="url" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://www.institutosar.edu.co" value="${esc(actual)}" required></label>
+            <input id="url" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://www.institutosar.edu.co/campus-virtual/" value="${esc(actual)}" required></label>
+          <p class="error-url" id="error-url" role="alert" ${motivo ? "" : "hidden"}>${esc(motivo || "")}</p>
           <button class="btn btn--primario btn--bloque" type="submit">${ICO.ok} Probar y guardar</button>
           <ul class="pasos-url">
-            <li>Debe empezar por https:// (con certificado de seguridad).</li>
+            <li>Es la dirección de su campus virtual. La app completa el https:// si falta.</li>
             <li>En su WordPress debe estar activo el plugin «SAR Plataforma» 3.2 o superior.</li>
             <li>¿Aún no tiene hosting? Escriba <b>demo</b> para conocer la app con datos de ejemplo.</li>
           </ul>
@@ -101,14 +152,15 @@
       </section>`, { sinBarra: true, nav: false });
     $("#f-url").addEventListener("submit", async ev => {
       ev.preventDefault();
-      const btn = ev.submitter || $("#f-url button");
+      const btn = ev.submitter || $("#f-url button"), err = $("#error-url");
+      err.hidden = true;
       await ocupado(btn, async () => {
         try {
           const est = await Api.conectar($("#url").value);
           config = null;
           aviso("Conectado con " + (est.sitio || "la plataforma") + ".");
           ir(Api.sesion ? "inicio" : "ingreso");
-        } catch (e) { fallo(e); }
+        } catch (e) { err.textContent = e.message || "Ocurrió un error."; err.hidden = false; }
       });
     });
     const c = $("#cancelar"); if (c) c.addEventListener("click", () => history.back());
@@ -122,16 +174,19 @@
         <div class="bienvenida__marca"><img src="img/logo-sar.png" alt="Ingeniería & Servicios SAR"><span class="ceja">App del administrador</span></div>
         <h1 class="h1">Bienvenido</h1>
         <p class="bienvenida__intro">Ingrese con su usuario de administrador de la plataforma.</p>
-        <div class="sitio-chip"><span class="punto"></span><span>${esc(Api.esDemo ? "Modo demostración (sin internet)" : Api.url)}</span><a href="#conexion/editar">Cambiar</a></div>
+        ${FIJA ? "" : `<div class="sitio-chip"><span class="punto"></span><span>${esc(Api.esDemo ? "Modo demostración (sin internet)" : Api.url + CAMPUS)}</span><a href="#conexion/editar">Cambiar</a></div>`}
         <form class="tarjeta" id="f-ing">
           <label class="campo"><span>Usuario o correo</span><input name="usuario" autocomplete="username" autocapitalize="off" required value="${Api.esDemo ? "admin" : ""}"></label>
           <label class="campo"><span>Contraseña</span><input name="clave" type="password" autocomplete="current-password" required></label>
+          <label class="interruptor" style="margin:-4px 0 14px"><input type="checkbox" id="ver-clave"> <span>Mostrar la contraseña</span></label>
           ${Api.esDemo ? '<p class="peq texto-gris">Modo demostración: use el usuario de prueba que le entregó el instituto.</p>' : ""}
           <button class="btn btn--primario btn--bloque" type="submit">Ingresar</button>
           <p class="peq texto-gris" style="margin:12px 0 0">La contraseña no se guarda en ${EQUIPO}: la app recibe una llave de sesión segura que vence sola.</p>
           ${Api.esDemo ? "" : `<p class="peq" style="margin:10px 0 0;text-align:center"><a href="${esc(Api.url + "/wp-login.php?action=lostpassword")}">¿Olvidó su contraseña?</a> Se abre la página de la plataforma y le llega un enlace al correo registrado.</p>`}
         </form>
+        ${Api.esDemo ? "" : enWeb(CAMPUS, "btn btn--borde btn--bloque", ICO.web + " Abrir el campus virtual")}
       </section>`, { sinBarra: true, nav: false });
+    $("#ver-clave").addEventListener("change", e => { $("#f-ing").clave.type = e.target.checked ? "text" : "password"; });
     $("#f-ing").addEventListener("submit", async ev => {
       ev.preventDefault();
       const f = ev.target;
@@ -148,6 +203,7 @@
 
   /* ---------- 3. Inicio ---------- */
   async function vInicio() {
+    const vivo = entrar();
     const u = Api.usuario || {};
     const v = pantalla(`
       <section class="saludo"><span class="ceja">Panel del administrador</span><h1 class="h1">Hola, ${esc((u.nombre || "").split(" ")[0] || "administrador")}</h1><p>¿Qué desea hacer hoy?</p></section>
@@ -155,16 +211,19 @@
       <div class="metricas" id="metricas">${'<div class="esqueleto"></div>'.repeat(4)}</div>
       <div class="accesos">
         <a class="acceso acceso--principal" href="#cert/nuevo"><span class="ico">${ICO.cert}</span><span>Nuevo certificado<small>Diligenciar, generar el código y aprobar</small></span></a>
+        <a class="acceso" href="#carga"><span class="ico">${ICO.pdf}</span>Cargar Excel<small>Muchos certificados a la vez</small></a>
         <a class="acceso" href="#certificados/pendiente"><span class="ico">${ICO.ok}</span>Aprobar certificados<small>Revisar los pendientes</small></a>
         <a class="acceso" href="#estudiantes/pendiente"><span class="ico">${ICO.est}</span>Aprobar estudiantes<small>Solicitudes de acceso</small></a>
         <a class="acceso" href="#codigo"><span class="ico">${ICO.llave}</span>Generar código<small>Código de verificación</small></a>
         <a class="acceso" href="#verificar"><span class="ico">${ICO.qr}</span>Verificar<small>Consultar un código</small></a>
-        <a class="acceso" href="#resoluciones"><span class="ico">${ICO.sello}</span>Resoluciones<small>Radicados por curso o área</small></a>
+        <a class="acceso" href="#resoluciones"><span class="ico">${ICO.sello}</span>Códigos de aprobación<small>Resoluciones y radicados</small></a>
       </div>
+      ${bloqueWeb()}
       <h2 class="h2" style="margin:6px 0 10px">Últimos certificados</h2>
       <div class="lista" id="ultimos"><div class="esqueleto"></div></div>`, { titulo: "Inicio", menu: "inicio" });
     try {
       const [r] = await Promise.all([Api.get("/resumen"), cargarConfig()]);
+      if (!vivo()) return;
       resumenCache = r;
       if (config && config.cuenta && config.cuenta.correo_ok === false) $("#aviso-correo", v).innerHTML = `<div class="alerta-correo"><b>Registre su correo para recuperar la contraseña</b><p>Su cuenta de administrador no tiene un correo real. Sin él no podrá recuperar el acceso si olvida la contraseña.</p><a class="btn btn--primario" href="#correo">Registrar mi correo</a></div>`;
       $("#metricas", v).innerHTML = `
@@ -174,13 +233,32 @@
         <a class="metrica" href="#estudiantes/aprobado"><b>${r.est_aprobados}</b><span>Estudiantes activos</span></a>`;
       $$(".metrica", v).forEach(a => { a.style.textDecoration = "none"; a.style.color = "inherit"; });
       $("#ultimos", v).innerHTML = r.ultimos.length ? r.ultimos.map(itemCert).join("") : `<div class="vacio">${ICO.vacio}<p>Aún no hay certificados.</p></div>`;
-    } catch (e) { if (e.status !== 401) { $("#metricas", v).innerHTML = ""; $("#ultimos", v).innerHTML = `<div class="vacio">${esc(e.message)}<br><br><button class="btn btn--suave" id="reintentar">Reintentar</button></div>`; $("#reintentar", v).addEventListener("click", enrutar); } }
+    } catch (e) { if (vivo() && e.status !== 401) { $("#metricas", v).innerHTML = ""; $("#ultimos", v).innerHTML = `<div class="vacio">${esc(e.message)}<br><br><button class="btn btn--suave" id="reintentar">Reintentar</button></div>`; $("#reintentar", v).addEventListener("click", enrutar); } }
+  }
+
+  /* ---------- Enlace directo a la plataforma ----------
+     Lo que se hace mejor en la web (contenido de los cursos, eliminar) se abre en el navegador, en la misma
+     plataforma conectada. target=_blank: Android lo abre en el navegador del teléfono, fuera de la app. */
+  const enWeb = (ruta, clase, html) => `<a class="${clase}" href="${esc(Api.url + ruta)}" target="_blank" rel="noopener">${html}</a>`;
+  const CAMPUS = "/campus-virtual/";
+  function bloqueWeb() {
+    if (Api.esDemo) return "";
+    const it = (ruta, ico, t, d) => enWeb(ruta, "acceso", `<span class="ico">${ico}</span>${t}<small>${d}</small>`);
+    return `<h2 class="h2" style="margin:6px 0 4px">En la plataforma</h2>
+      <p class="peq texto-gris" style="margin:0 0 10px">Se abre en el navegador. La primera vez pide el mismo usuario y contraseña.</p>
+      <div class="accesos">
+        ${enWeb(CAMPUS, "acceso acceso--principal", `<span class="ico">${ICO.web}</span><span>Abrir el campus virtual<small>Enlace directo a la plataforma</small></span>`)}
+        ${it("/wp-admin/edit.php?post_type=sar_curso", ICO.curso, "Cursos", "Crear, editar y publicar")}
+        ${it("/wp-admin/edit.php?post_type=sar_leccion", ICO.otro, "Lecciones", "Contenido y evaluaciones")}
+        ${it("/wp-admin/admin.php?page=sar-talleres", ICO.ok, "Talleres", "Calificar entregas")}
+      </div>`;
   }
 
   const itemCert = c => `<a class="item" href="#cert/${c.id}"><span class="item__ico">${iniciales(c.nombre_completo)}</span><span class="item__txt"><b>${esc(c.nombre_completo)}</b><small>${esc(c.codigo)} · ${esc(c.curso)}</small></span>${estadoHtml(c.estado)}</a>`;
 
   /* ---------- 4. Certificados ---------- */
   async function vCertificados(estado) {
+    const vivo = entrar(); let pedido = 0;
     estado = estado || "";
     const v = pantalla(`
       <div class="pestanas" id="tabs">${[["pendiente", "Por aprobar"], ["aprobado", "Aprobados"], ["anulado", "Anulados"], ["", "Todos"]].map(([k, t]) => `<button data-e="${k}" class="${k === estado ? "activo" : ""}">${t}</button>`).join("")}</div>
@@ -189,13 +267,15 @@
       <button class="btn btn--borde btn--bloque mas" id="mas" hidden>Ver más</button>`, { titulo: "Certificados", menu: "certificados" });
     let pagina = 1, t = null;
     const cargar = async (reset) => {
+      const n = ++pedido, vigente = () => vivo() && n === pedido;
       if (reset) { pagina = 1; $("#lista", v).innerHTML = '<div class="esqueleto"></div><div class="esqueleto"></div>'; }
       try {
         const r = await Api.get("/certificados", { estado, q: $("#q", v).value.trim(), pagina });
+        if (!vigente()) return;
         const html = r.items.map(itemCert).join("");
         if (reset) $("#lista", v).innerHTML = html || `<div class="vacio">${ICO.vacio}<p>No hay certificados con ese filtro.</p></div>`; else $("#lista", v).insertAdjacentHTML("beforeend", html);
         $("#mas", v).hidden = r.pagina >= r.paginas;
-      } catch (e) { if (e.status !== 401) $("#lista", v).innerHTML = `<div class="vacio">${esc(e.message)}</div>`; }
+      } catch (e) { if (!vigente() || e.status === 401) return; if (!reset) { pagina--; return fallo(e); } $("#lista", v).innerHTML = `<div class="vacio">${esc(e.message)}</div>`; }
     };
     $("#tabs", v).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; history.replaceState(null, "", "#certificados" + (b.dataset.e ? "/" + b.dataset.e : "")); estado = b.dataset.e; $$("#tabs button", v).forEach(x => x.classList.toggle("activo", x === b)); cargar(true); });
     $("#q", v).addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => cargar(true), 350); });
@@ -205,20 +285,24 @@
 
   /* ---------- 5. Formulario del certificado ---------- */
   async function vCertificado(id) {
+    const vivo = entrar(), ruta = location.hash;
     cargando(true);
     let c, cfg;
     try {
       cfg = await cargarConfig();
       if (id) c = await Api.get("/certificados/" + id);
-    } catch (e) { cargando(false); fallo(e); return; }
+    } catch (e) { cargando(false); if (vivo()) vError(e, "Certificado", "certificados"); return; }
     cargando(false);
+    if (!vivo()) return;
     const s = cfg.ajustes;
     const pre = JSON.parse(sessionStorage.getItem("sar_prellenar") || "null"); sessionStorage.removeItem("sar_prellenar");
     if (!c) {
       const prog = s.programa || "";
       c = Object.assign({ id: 0, estado: "nuevo", codigo: "", tipo_formacion: L.tipoPorTexto(prog), departamento: "", municipio: "", mintrabajo: s.mintrabajo, ciudad: s.ciudad, tipo_documento: "CC", numero_documento: "", nombre_completo: "", programa: prog, curso: "", codigo_curso: "", intensidad_horas: "", fecha_expedicion: hoy(), fecha_vencimiento: masMeses(hoy(), +s.vigencia || 0), empresa: "", nit_empresa: "", arl: "", sector: "", correo: "" }, pre || {});
     }
-    const nuevo = !c.id;
+    const nuevo = !c.id, recuperado = borrador && borrador.ruta === ruta ? borrador.datos : null;
+    borrador = null;
+    if (recuperado) { Object.assign(c, recuperado); c.resolucion = recuperado.resolucion_elegida ? "m:" + recuperado.resolucion_elegida : ""; }
     const tipos = cfg.radicados.tipos;
     const v = pantalla(`
       <form id="f-cert" novalidate>
@@ -291,7 +375,7 @@
     const datos = () => {
       const d = {}; ["codigo", "departamento", "municipio", "mintrabajo", "ciudad", "tipo_documento", "numero_documento", "nombre_completo", "programa", "curso", "codigo_curso", "intensidad_horas", "fecha_expedicion", "fecha_vencimiento", "empresa", "nit_empresa", "arl", "sector"].forEach(k => { d[k] = val(k).trim(); });
       ["nombre_completo", "programa", "curso", "empresa", "arl", "sector"].forEach(k => { d[k] = d[k].toUpperCase(); });
-      d.tipo_formacion = tipoSel(); d.resolucion_elegida = val("resolucion_elegida"); return d;
+      d.tipo_formacion = tipoSel(); d.resolucion_elegida = val("resolucion_elegida"); if (c.correo) d.correo = c.correo; return d;
     };
 
     // Radicado automático
@@ -320,11 +404,14 @@
     f.elements.curso.addEventListener("change", () => { radicado(); pintar(); });
 
     // Curso y empresa del catálogo
+    const delCurso = cfg.cursos.find(x => x.nombre_cert === c.curso);
+    let vigencia = delCurso ? +delCurso.vigencia || 0 : +s.vigencia || 0; // meses; 0 = no vence
     $("#curso-cat", v).addEventListener("change", e => {
       const k = cfg.cursos.find(x => String(x.id) === e.target.value); if (!k) return;
       f.elements.curso.value = k.nombre_cert; f.elements.codigo_curso.value = k.codigo || ""; f.elements.intensidad_horas.value = k.horas || "";
       f.elements.programa.value = k.programa || ""; const t = k.tipo_formacion || L.tipoPorTexto((k.programa || "") + " " + k.titulo); const r = t !== "otro" ? $("#t-" + t, f) : null; if (r) r.checked = true;
-      if (k.vigencia && f.elements.fecha_expedicion.value) f.elements.fecha_vencimiento.value = masMeses(f.elements.fecha_expedicion.value, +k.vigencia);
+      vigencia = +k.vigencia || 0;
+      if (f.elements.fecha_expedicion.value) f.elements.fecha_vencimiento.value = masMeses(f.elements.fecha_expedicion.value, vigencia);
       radicado(); pintar();
     });
     $("#emp-cat", v).addEventListener("change", e => {
@@ -333,7 +420,7 @@
       if (!f.elements.departamento.value && k.departamento) { f.elements.departamento.value = k.departamento; L.llenarMunicipios(f.elements.departamento, f.elements.municipio, k.municipio); radicado(); }
       pintar();
     });
-    f.elements.fecha_expedicion.addEventListener("change", e => { const vig = +cfg.ajustes.vigencia; if (vig && e.target.value) f.elements.fecha_vencimiento.value = masMeses(e.target.value, vig); });
+    f.elements.fecha_expedicion.addEventListener("change", e => { if (vigencia && e.target.value) f.elements.fecha_vencimiento.value = masMeses(e.target.value, vigencia); });
 
     // Elegir estudiante del campus
     $("#elegir-est", v).addEventListener("click", () => { const b = $("#buscador-est", v); b.hidden = !b.hidden; if (!b.hidden) $("#q-est", v).focus(); });
@@ -343,13 +430,15 @@
       tq = setTimeout(async () => {
         try {
           const r = await Api.get("/estudiantes", { q });
+          if (!vivo() || $("#q-est", v).value.trim() !== q) return;
           $("#res-est", v).innerHTML = r.items.slice(0, 6).map(u => `<button type="button" class="item" data-u='${esc(JSON.stringify(u))}' style="text-align:left;width:100%"><span class="item__ico">${iniciales(u.nombre)}</span><span class="item__txt"><b>${esc(u.nombre)}</b><small>${esc(u.tipo_doc + " " + u.documento)} · ${esc(u.lugar || "sin lugar")}</small></span></button>`).join("") || '<p class="peq texto-gris">Sin resultados.</p>';
         } catch (err) { fallo(err); }
       }, 300);
     });
     $("#res-est", v).addEventListener("click", e => {
       const b = e.target.closest("[data-u]"); if (!b) return;
-      llenarConEstudiante(f, JSON.parse(b.dataset.u), cfg); $("#buscador-est", v).hidden = true; radicado(); pintar();
+      const u = JSON.parse(b.dataset.u); c.correo = u.correo || ""; editado = true;
+      llenarConEstudiante(f, u, cfg); $("#buscador-est", v).hidden = true; radicado(); pintar();
     });
 
     // Código
@@ -392,8 +481,9 @@
       if (!confirm("¿Anular este certificado? Dejará de ser descargable y la verificación por QR dirá que no es válido.")) return;
       await ocupado(e.currentTarget, async () => { try { const r = await Api.post("/certificados/" + c.id, { decision: "anular" }); aviso(r.msg); vCertificado(c.id); } catch (err) { fallo(err); } });
     });
-    if (pre && pre._msg) aviso(pre._msg);
+    v.querySelectorAll('a[href="#empresa/nueva"], a[href="#resoluciones"]').forEach(a => a.addEventListener("click", () => { borrador = { ruta, datos: datos() }; }));
     radicado(); pintar();
+    if (recuperado) editado = true;
   }
 
   function llenarConEstudiante(f, u, cfg) {
@@ -434,6 +524,48 @@
     try { Cert.dibujar(d, r, "x"); } catch (e) { console.error(e); }
   }
 
+  /* ---------- Carga masiva desde Excel ----------
+     El archivo se lee en el teléfono, se revisa y se envía por bloques. Usa el mismo código que el panel (carga.js). */
+  let xlsx = null;
+  const cargarXlsx = () => xlsx || (xlsx = new Promise((si, no) => {
+    const s = document.createElement("script"); s.src = "vendor/xlsx.full.min.js"; s.onload = si;
+    s.onerror = () => { xlsx = null; no(new Error("No se pudo abrir el lector de Excel.")); };
+    document.head.appendChild(s);
+  }));
+  async function vCarga() {
+    const vivo = entrar();
+    cargando(true);
+    let cfg; try { [cfg] = await Promise.all([cargarConfig(), cargarXlsx()]); } catch (e) { cargando(false); if (vivo()) vError(e, "Carga masiva", "certificados"); return; }
+    cargando(false);
+    if (!vivo()) return;
+    pantalla(`
+      <section class="tarjeta">
+        <div class="grupo-titulo"><span class="num">1</span><h2 class="h2">Archivo de Excel</h2></div>
+        <p class="peq texto-gris" style="margin-top:0">Elija el archivo guardado en ${EQUIPO}. Columnas obligatorias: nombre_completo, numero_documento, curso y fecha_expedicion.</p>
+        <label class="btn btn--primario btn--bloque" for="sar-xls">${ICO.pdf} Elegir archivo</label>
+        <input class="oculto" type="file" id="sar-xls" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/comma-separated-values">
+        ${Api.esDemo ? "" : enWeb("/wp-content/plugins/sar-plataforma/datos/plantilla-carga-certificados.xlsx", "btn btn--borde btn--bloque", "Descargar la plantilla")}
+      </section>
+      <section class="tarjeta">
+        <div class="grupo-titulo"><span class="num">2</span><h2 class="h2">Revisión</h2></div>
+        <p id="sar-summary" class="carga-res">Aún no se ha cargado ningún archivo.</p>
+        <div class="carga-tbl"><table id="sar-tbl"></table></div>
+      </section>
+      <section class="tarjeta">
+        <div class="grupo-titulo"><span class="num">3</span><h2 class="h2">Guardar en la plataforma</h2></div>
+        <label class="interruptor"><input type="checkbox" id="sar-aprobar" checked> <span>Guardar como aprobados</span></label>
+        <label class="interruptor"><input type="checkbox" id="sar-upd"> <span>Actualizar los que ya existen (mismo código)</span></label>
+        <button class="btn btn--primario btn--bloque" type="button" id="sar-gen" style="margin-top:14px" disabled>${ICO.ok} Guardar certificados</button>
+        <p id="sar-status" class="peq" role="status"></p>
+      </section>`, { titulo: "Carga masiva", atras: true, menu: "certificados" });
+    window.SARP_CARGA = { ajustes: cfg.ajustes, lote: "A" + new Date().toISOString().replace(/\D/g, "").slice(0, 14), enviar: async d => {
+      if (vivo()) editado = true; // pregunta antes de salir mientras se guarda
+      try { return await Api.post("/certificados/carga", d, 90000); }
+      catch (e) { if (e.status === 404) throw new Error("Falta actualizar el plugin SAR Plataforma a la versión 3.9.2 en la página."); throw e; }
+    }, fin: txt => { if (vivo()) editado = false; else aviso("Carga de Excel. " + txt); } };
+    window.SARCarga.iniciar();
+  }
+
   /* PDF: en el teléfono se abre el menú de compartir (WhatsApp, correo, Drive, Archivos…); en un navegador se descarga. */
   async function compartirPdf(r) {
     const doc = Cert.pdf(r, await Cert.cargarFondo());
@@ -460,16 +592,17 @@
 
   /* ---------- 6. Generar código rápido ---------- */
   async function vCodigo() {
+    const vivo = entrar(); let codigo = "";
     const v = pantalla(`
       <section class="tarjeta" style="text-align:center">
         <span class="ceja">Código de verificación</span>
         <div id="cod" style="font:800 46px/1.1 'Barlow Condensed',Barlow;color:var(--verde-osc);margin:14px 0 6px;letter-spacing:.04em">…</div>
         <p class="texto-gris peq">Es el siguiente número libre de la plataforma. Queda reservado cuando guarde un certificado con él.</p>
-        <div class="acciones"><button class="btn btn--primario btn--bloque" id="usar">${ICO.cert} Crear certificado con este código</button><button class="btn btn--borde btn--bloque" id="otro">${ICO.llave} Generar de nuevo</button></div>
+        <div class="acciones"><button class="btn btn--primario btn--bloque" id="usar" disabled>${ICO.cert} Crear certificado con este código</button><button class="btn btn--borde btn--bloque" id="otro">${ICO.llave} Generar de nuevo</button></div>
       </section>`, { titulo: "Generar código", atras: true, menu: "inicio" });
-    const gen = async () => { try { $("#cod", v).textContent = (await Api.get("/codigo-nuevo")).codigo; } catch (e) { fallo(e); } };
-    $("#otro", v).addEventListener("click", gen);
-    $("#usar", v).addEventListener("click", () => { sessionStorage.setItem("sar_prellenar", JSON.stringify({ codigo: $("#cod", v).textContent })); ir("cert/nuevo"); });
+    const gen = async () => { try { const r = await Api.get("/codigo-nuevo"); if (!vivo()) return; codigo = r.codigo; $("#cod", v).textContent = codigo; $("#usar", v).disabled = false; } catch (e) { if (vivo()) fallo(e); } };
+    $("#otro", v).addEventListener("click", e => ocupado(e.currentTarget, gen));
+    $("#usar", v).addEventListener("click", () => { sessionStorage.setItem("sar_prellenar", JSON.stringify({ codigo })); ir("cert/nuevo"); });
     gen();
   }
 
@@ -477,6 +610,7 @@
   const itemEst = u => `<a class="item" href="#est/${u.id}"><span class="item__ico">${iniciales(u.nombre)}</span><span class="item__txt"><b>${esc(u.nombre)}</b><small>${esc(u.tipo_doc + " " + u.documento)}${u.lugar ? " · " + esc(u.lugar) : ""}</small></span>${estadoHtml(u.estado, ESTADOS_U)}</a>`;
   let cacheEst = {};
   async function vEstudiantes(estado) {
+    const vivo = entrar(); let pedido = 0;
     estado = estado || "";
     const v = pantalla(`
       <div class="pestanas" id="tabs">${[["pendiente", "Por aprobar"], ["aprobado", "Aprobados"], ["", "Todos"]].map(([k, t]) => `<button data-e="${k}" class="${k === estado ? "activo" : ""}">${t}</button>`).join("")}</div>
@@ -486,14 +620,16 @@
       <button class="btn btn--borde btn--bloque mas" id="mas" hidden>Ver más</button>`, { titulo: "Estudiantes", menu: "estudiantes" });
     let pagina = 1, t = null;
     const cargar = async reset => {
+      const n = ++pedido, vigente = () => vivo() && n === pedido;
       if (reset) { pagina = 1; $("#lista", v).innerHTML = '<div class="esqueleto"></div><div class="esqueleto"></div>'; }
       try {
         const r = await Api.get("/estudiantes", { estado, q: $("#q", v).value.trim(), pagina });
+        if (!vigente()) return;
         r.items.forEach(u => { cacheEst[u.id] = u; });
         const html = r.items.map(itemEst).join("");
         if (reset) $("#lista", v).innerHTML = html || `<div class="vacio">${ICO.vacio}<p>No hay estudiantes con ese filtro.</p></div>`; else $("#lista", v).insertAdjacentHTML("beforeend", html);
         $("#mas", v).hidden = r.pagina >= r.paginas;
-      } catch (e) { if (e.status !== 401) $("#lista", v).innerHTML = `<div class="vacio">${esc(e.message)}</div>`; }
+      } catch (e) { if (!vigente() || e.status === 401) return; if (!reset) { pagina--; return fallo(e); } $("#lista", v).innerHTML = `<div class="vacio">${esc(e.message)}</div>`; }
     };
     $("#tabs", v).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; history.replaceState(null, "", "#estudiantes" + (b.dataset.e ? "/" + b.dataset.e : "")); estado = b.dataset.e; $$("#tabs button", v).forEach(x => x.classList.toggle("activo", x === b)); cargar(true); });
     $("#q", v).addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => cargar(true), 350); });
@@ -502,9 +638,11 @@
   }
 
   async function vEstudiante(id) {
+    const vivo = entrar();
     let u = cacheEst[id], cfg;
-    try { cfg = await cargarConfig(); if (!u) { const r = await Api.get("/estudiantes", { q: "" }); r.items.forEach(x => { cacheEst[x.id] = x; }); u = cacheEst[id]; } } catch (e) { return fallo(e); }
-    if (!u) return aviso("No se encontró el estudiante.", "error");
+    try { cfg = await cargarConfig(); if (!u) { const r = await Api.get("/estudiantes", { q: "" }); r.items.forEach(x => { cacheEst[x.id] = x; }); u = cacheEst[id]; } } catch (e) { if (vivo()) vError(e, "Estudiante", "estudiantes"); return; }
+    if (!vivo()) return;
+    if (!u) return vError(new Error("No se encontró el estudiante. Búsquelo en la lista."), "Estudiante", "estudiantes");
     const sug = cfg.empresas.find(e => u.empresa && !u.empresa_id && (e.nombre.toLowerCase().includes(String(u.empresa).toLowerCase()) || (u.nit && e.nit === u.nit)));
     const v = pantalla(`
       <section class="tarjeta" style="text-align:center">
@@ -527,11 +665,13 @@
           ${u.estado === "pendiente" ? '<button class="btn btn--peligro btn--bloque" value="rechazado">Rechazar solicitud</button>' : ""}
           ${u.estado === "aprobado" ? '<button class="btn btn--peligro btn--bloque" value="suspendido">Suspender cuenta</button>' : ""}
           ${["rechazado", "suspendido"].includes(u.estado) ? '<button class="btn btn--borde btn--bloque" value="aprobado">Reactivar cuenta</button>' : ""}
+          ${Api.esDemo ? "" : enWeb("/wp-admin/admin.php?page=sar-estudiantes&ver=" + u.id, "btn btn--borde btn--bloque", ICO.web + " Eliminar o ver su avance en la plataforma")}
         </div>
       </form>`, { titulo: "Estudiante", atras: true, menu: "estudiantes" });
     $("#f-est", v).addEventListener("submit", async ev => {
       ev.preventDefault();
       const estado = ev.submitter.value, f = ev.target;
+      if (u.estado === "aprobado" && estado === "aprobado" && !+f.curso.value && +f.empresa.value === (u.empresa_id || 0)) return aviso("Elija el curso en el que lo va a matricular.", "error");
       if (estado !== "aprobado" && !confirm(estado === "rechazado" ? "¿Rechazar esta solicitud?" : "¿Suspender la cuenta? El estudiante no podrá ingresar.")) return;
       await ocupado(ev.submitter, async () => {
         try { const r = await Api.post(`/estudiantes/${u.id}/estado`, { estado, curso: +f.curso.value, empresa: +f.empresa.value }); cacheEst[u.id] = r.estudiante; aviso(r.msg); vEstudiante(u.id); } catch (e) { fallo(e); }
@@ -542,14 +682,17 @@
       const emp = cfg.empresas.find(x => x.id === u.empresa_id);
       const k = cfg.cursos.find(x => x.id === ((u.matriculas[0] || {}).curso_id || u.curso_solicitado));
       const pre = { nombre_completo: u.nombre.toUpperCase(), tipo_documento: u.tipo_doc, numero_documento: u.documento, departamento: u.departamento, municipio: u.municipio, correo: u.correo };
+      if (!emp && u.empresa) Object.assign(pre, { empresa: String(u.empresa).toUpperCase(), nit_empresa: u.nit || "" });
       if (emp) Object.assign(pre, { empresa: emp.nombre, nit_empresa: emp.nit, arl: emp.arl, sector: emp.sector });
-      if (k) Object.assign(pre, { curso: k.nombre_cert, codigo_curso: k.codigo, intensidad_horas: k.horas, programa: k.programa, tipo_formacion: k.tipo_formacion, fecha_vencimiento: masMeses(hoy(), k.vigencia) });
+      if (k) Object.assign(pre, { curso: k.nombre_cert, codigo_curso: k.codigo, intensidad_horas: k.horas, programa: k.programa, tipo_formacion: k.tipo_formacion || L.tipoPorTexto((k.programa || "") + " " + k.titulo), fecha_vencimiento: masMeses(hoy(), k.vigencia) });
       sessionStorage.setItem("sar_prellenar", JSON.stringify(pre)); ir("cert/nuevo");
     });
   }
 
   async function vEstudianteNuevo() {
-    let cfg; try { cfg = await cargarConfig(); } catch (e) { return fallo(e); }
+    const vivo = entrar();
+    let cfg; try { cfg = await cargarConfig(); } catch (e) { if (vivo()) vError(e, "Nuevo estudiante", "estudiantes"); return; }
+    if (!vivo()) return;
     const v = pantalla(`
       <form class="tarjeta" id="f-nuevo">
         <h2 class="h2" style="margin-bottom:12px">Crear estudiante</h2>
@@ -585,12 +728,13 @@
       ev.preventDefault();
       const d = Object.fromEntries(new FormData(ev.target).entries());
       ["nombre", "arl", "sector"].forEach(k => { d[k] = d[k].toUpperCase(); });
-      await ocupado(ev.submitter, async () => { try { const r = await Api.post("/empresas", d); await cargarConfig(true); aviso(r.msg); history.back(); } catch (e) { fallo(e); } });
+      await ocupado(ev.submitter, async () => { try { const r = await Api.post("/empresas", d); await cargarConfig(true); const e = r.empresa; if (borrador && e) Object.assign(borrador.datos, { empresa: e.nombre, nit_empresa: e.nit || "", arl: e.arl || "", sector: e.sector || "" }); aviso(r.msg); editado = false; history.back(); } catch (e) { fallo(e); } });
     });
   }
 
   /* ---------- 8. Verificar ---------- */
   function vVerificar() {
+    const vivo = entrar();
     const v = pantalla(`
       <form class="tarjeta" id="f-ver">
         <h2 class="h2" style="margin-bottom:10px">Verificar un certificado</h2>
@@ -604,11 +748,12 @@
       await ocupado(ev.submitter, async () => {
         try {
           const r = await Api.get("/certificados", { q });
+          if (!vivo()) return;
           const hoyS = hoy();
           $("#res", v).innerHTML = r.items.length ? r.items.map(c => {
             const vigente = c.estado === "aprobado" && (!c.fecha_vencimiento || c.fecha_vencimiento >= hoyS);
             return `<a class="tarjeta" href="#cert/${c.id}" style="display:block;text-decoration:none;color:inherit;border-left:5px solid ${vigente ? "var(--verde)" : c.estado === "aprobado" ? "var(--ambar)" : "var(--rojo)"}">
-              <span class="ceja" style="color:${vigente ? "var(--verde)" : c.estado === "aprobado" ? "var(--ambar)" : "var(--rojo)"}">${vigente ? "Válido y vigente" : c.estado === "aprobado" ? "Auténtico · vencido" : c.estado === "pendiente" ? "Pendiente de aprobación" : "Anulado"}</span>
+              <span class="ceja" style="color:${vigente ? "var(--verde)" : c.estado === "aprobado" ? "var(--ambar)" : "var(--rojo)"}">${vigente ? "Válido y vigente" : c.estado === "aprobado" ? "Auténtico · vencido" : c.estado === "pendiente" ? "Pendiente de aprobación" : c.estado === "en_curso" ? "En curso: aún no aprobado" : "Anulado"}</span>
               <h3 class="h2" style="margin:4px 0 8px">${esc(c.nombre_completo)}</h3>
               <dl class="datos"><dt>Código</dt><dd>${esc(c.codigo)}</dd><dt>Curso</dt><dd>${esc(c.curso)}</dd><dt>Activación</dt><dd>${dmy(c.fecha_expedicion)}</dd><dt>Vence</dt><dd>${dmy(c.fecha_vencimiento)}</dd><dt>Radicado</dt><dd>${esc(c.mintrabajo)} · ${esc(c.ciudad)}</dd></dl></a>`;
           }).join("") : `<div class="vacio">${ICO.vacio}<p>No se encontró ningún certificado con «${esc(q)}».</p></div>`;
@@ -627,18 +772,18 @@
   }
   async function vResoluciones() {
     const h = location.hash; cargando(true); let cfg;
-    try { cfg = await cargarConfig(true); } catch (e) { cargando(false); fallo(e); return; }
+    try { cfg = await cargarConfig(true); } catch (e) { cargando(false); if (location.hash === h) vError(e, "Códigos de aprobación", "ajustes"); return; }
     cargando(false);
     if (location.hash !== h) return; // la persona ya cambió de pantalla
     const R = cfg.radicados;
     pantalla(`
       <section class="tarjeta tarjeta--plana"><p class="peq" style="margin:0">El certificado toma el radicado en este orden: <b>1)</b> el elegido a mano, <b>2)</b> el del <b>curso</b>, <b>3)</b> el del <b>área</b>, <b>4)</b> el del <b>tipo de formación</b>. Siempre respeta el departamento.</p></section>
       <a class="btn btn--primario btn--bloque" href="#res/nueva" style="margin-bottom:14px">${ICO.mas} Agregar resolución</a>
-      <div class="lista">${R.resoluciones.map(r => `<a class="item item--res" href="#res/${esc(r.id)}"><span class="item__ico">${ICO.sello}</span><span class="item__txt"><b>${esc(r.nombre)}</b><small>${esc(r.radicado)} · ${esc(r.sede)}</small><small>${esc(alcanceRes(r, R))} · ${esc(r.deptos.length ? r.deptos.map(L.nombreDepto).join(", ") : "Todo el país")}</small></span>${r.activa === false ? '<span class="estado estado--anulado">Inactiva</span>' : '<span class="estado estado--aprobado">Activa</span>'}</a>`).join("") || `<div class="vacio">${ICO.vacio}<p>No hay resoluciones.</p></div>`}</div>`, { titulo: "Resoluciones", atras: true, menu: "ajustes" });
+      <div class="lista">${R.resoluciones.map(r => `<a class="item item--res" href="#res/${esc(r.id)}"><span class="item__ico">${ICO.sello}</span><span class="item__txt"><b>${esc(r.nombre)}</b><small>${esc(r.radicado)} · ${esc(r.sede)}</small><small>${esc(alcanceRes(r, R))} · ${esc(r.deptos.length ? r.deptos.map(L.nombreDepto).join(", ") : "Todo el país")}</small></span>${r.activa === false ? '<span class="estado estado--anulado">Inactiva</span>' : '<span class="estado estado--aprobado">Activa</span>'}</a>`).join("") || `<div class="vacio">${ICO.vacio}<p>No hay resoluciones.</p></div>`}</div>`, { titulo: "Códigos de aprobación", atras: true, menu: "ajustes" });
   }
   async function vResolucion(id) {
     const h = location.hash; cargando(true); let cfg;
-    try { cfg = await cargarConfig(); } catch (e) { cargando(false); fallo(e); return; }
+    try { cfg = await cargarConfig(); } catch (e) { cargando(false); if (location.hash === h) vError(e, "Códigos de aprobación", "ajustes"); return; }
     cargando(false);
     if (location.hash !== h) return;
     const R = cfg.radicados, nueva = !id || id === "nueva";
@@ -710,14 +855,16 @@
 
   /* ---------- 9. Ajustes ---------- */
   async function vAjustes() {
+    const vivo = entrar();
     if (!Api.esDemo) { try { await cargarConfig(); } catch (e) { /* sin conexión: se muestra igual */ } }
+    if (!vivo()) return;
     const u = Api.usuario || {};
     const v = pantalla(`
       <section class="tarjeta">
         <span class="ceja">Plataforma conectada</span>
-        <div class="sitio-chip" style="margin:10px 0 12px"><span class="punto"></span><span>${esc(Api.esDemo ? "Modo demostración" : Api.url)}</span></div>
-        <a class="btn btn--suave btn--bloque" href="#conexion/editar">Cambiar la dirección (link)</a>
-        <p class="peq texto-gris" style="margin:10px 0 0">Si cambia de hosting o de dominio, escriba aquí la nueva dirección. Al cambiarla se cierra la sesión.</p>
+        <div class="sitio-chip" style="margin:10px 0 12px"><span class="punto"></span><span>${esc(Api.esDemo ? "Modo demostración" : Api.url + CAMPUS)}</span></div>
+        ${Api.esDemo ? "" : enWeb(CAMPUS, "btn btn--primario btn--bloque", ICO.web + " Abrir el campus virtual") + `<button class="btn btn--borde btn--bloque" type="button" id="enviar-link" style="margin:10px 0">${ICO.compartir} Compartir el enlace</button>`}
+        ${FIJA ? "" : '<a class="btn btn--suave btn--bloque" href="#conexion/editar">Cambiar la dirección (link)</a>'}
       </section>
       ${Api.esDemo ? "" : `<section class="tarjeta">
         <span class="ceja">Correo de recuperación</span>
@@ -728,7 +875,7 @@
       <section class="tarjeta">
         <span class="ceja">Radicados MinTrabajo</span>
         <p class="peq texto-gris" style="margin:8px 0 12px">Cree o corrija las resoluciones y asígnelas a cursos, áreas o tipos de formación.</p>
-        <a class="btn btn--suave btn--bloque" href="#resoluciones">Resoluciones</a>
+        <a class="btn btn--suave btn--bloque" href="#resoluciones">Códigos de aprobación</a>
       </section>
       <section class="tarjeta">
         <span class="ceja">Sesión</span>
@@ -738,8 +885,9 @@
         ${Api.esDemo ? '<button class="btn btn--borde btn--bloque" id="reiniciar" style="margin-top:10px">Borrar los datos de la demostración</button>' : ""}
       </section>
       <section class="tarjeta tarjeta--plana" style="text-align:center">
-        <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.2 · Ingeniería & Servicios SAR<br>Conectada a la plataforma SAR (plugin «SAR Plataforma» 3.2 o superior)</p>
+        <img src="img/logo-sar.png" alt="" style="width:140px"><p class="peq texto-gris">SAR Administrador 1.6 · Ingeniería & Servicios SAR<br>Conectada al campus virtual del Instituto SAR</p>
       </section>`, { titulo: "Ajustes", menu: "ajustes" });
+    const en = $("#enviar-link", v); if (en) en.addEventListener("click", () => compartirTexto("Campus virtual del Instituto SAR", Api.url + CAMPUS));
     $("#recargar", v).addEventListener("click", async e => ocupado(e.currentTarget, async () => { try { await cargarConfig(true); aviso("Datos actualizados."); } catch (err) { fallo(err); } }));
     $("#salir", v).addEventListener("click", async e => { if (!confirm("¿Cerrar la sesión en " + EQUIPO + "?")) return; await ocupado(e.currentTarget, () => Api.salir()); config = null; ir("ingreso"); });
     const re = $("#reiniciar", v); if (re) re.addEventListener("click", () => { window.SARDemo.reiniciar(); config = null; aviso("Demostración reiniciada."); ir("inicio"); });
@@ -747,7 +895,9 @@
 
   /* ---------- Correo de recuperación del administrador ---------- */
   async function vCorreo() {
+    const vivo = entrar();
     try { await cargarConfig(); } catch (e) { /* se muestra igual */ }
+    if (!vivo()) return;
     const c = (config && config.cuenta) || {};
     const v = pantalla(`
       <form class="tarjeta" id="f-correo">
@@ -778,13 +928,16 @@
   function enrutar() {
     const h = decodeURIComponent(location.hash.replace(/^#/, ""));
     const [vista, arg] = h.split("/");
-    if (vista === "conexion") return vConexion(arg === "editar");
-    if (!Api.conectado) return vConexion(false);
+    entrar(); cargando(false);
+    if (!["cert", "empresa", "resoluciones", "res"].includes(vista)) borrador = null;
+    if (vista === "conexion" && !FIJA) return vConexion(arg === "editar");
+    if (!Api.conectado) return vEnlazar();
     if (vista === "ingreso") return Api.sesion ? ir("inicio") : vIngreso();
     if (!Api.sesion) return vIngreso();
     switch (vista) {
       case "certificados": return vCertificados(arg);
       case "cert": return vCertificado(arg === "nuevo" ? 0 : +arg);
+      case "carga": return vCarga();
       case "codigo": return vCodigo();
       case "estudiantes": return vEstudiantes(arg);
       case "est": return arg === "nuevo" ? vEstudianteNuevo() : vEstudiante(+arg);
@@ -798,5 +951,26 @@
     }
   }
   window.addEventListener("hashchange", enrutar);
+
+  /* ---------- Botón o gesto «Atrás» del teléfono ----------
+     Sin esto Android cierra la app desde cualquier pantalla. Ahora vuelve a la pantalla anterior del menú
+     y solo sale desde el inicio, tocando «Atrás» dos veces. */
+  const PADRE = { empresa: "certificados", carga: "certificados", cert: "certificados", est: "estudiantes", res: "resoluciones", resoluciones: "ajustes", correo: "ajustes" };
+  let salida = 0;
+  $("#vista").addEventListener("input", e => { if (e.target.closest("#f-cert, #f-est, #f-nuevo, #f-emp, #f-res")) editado = true; });
+  function atras(App) {
+    const vista = decodeURIComponent(location.hash.replace(/^#/, "")).split("/")[0];
+    const destino = !Api.conectado ? "" : !Api.sesion ? (vista === "conexion" ? "ingreso" : "")
+      : vista === "" || vista === "inicio" ? "" : (borrador && vista !== "res" ? borrador.ruta.slice(1) : "") || PADRE[vista] || (vista === "conexion" ? "ajustes" : "inicio");
+    if (destino) {
+      if (!puedeSalir()) return;
+      return ir(destino);
+    }
+    if (Date.now() - salida < 2500) return App.exitApp();
+    salida = Date.now(); aviso("Toque «Atrás» otra vez para salir.");
+  }
+  const nativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins.App;
+  if (nativa) nativa.addListener("backButton", () => atras(nativa));
+
   enrutar();
 })();

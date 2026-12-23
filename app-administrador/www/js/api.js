@@ -7,13 +7,18 @@
   const K = { url: "sar_url", api: "sar_api", token: "sar_token", usuario: "sar_usuario", expira: "sar_expira" };
   const ls = root.localStorage;
   const TIEMPO = 25000;
+  /** Plataforma del Instituto: la app se enlaza sola a esta dirección la primera vez que se abre. */
+  const PLATAFORMA = "https://www.institutosar.edu.co";
 
-  /** Limpia lo que escribe la persona: agrega https://, quita /wp-admin, espacios y la barra final. */
+  /** Limpia lo que escribe la persona: quita espacios (el teclado del teléfono los agrega solo), pone siempre
+      https://, y quita /wp-admin y la barra final. */
   function normalizarUrl(txt) {
-    let u = String(txt || "").trim();
+    let u = String(txt || "").replace(/[\s\u200b-\u200f\u2060\ufeff]+/g, "");
     if (!u) return "";
     if (/^demo$/i.test(u)) return "demo";
-    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+    u = u.replace(/^(?:https?[:;]?\/+)+/i, "").replace(/^\/+/, "");
+    if (!u) return "";
+    u = (/^(localhost|127\.0\.0\.1|10\.0\.2\.2)(?=[:/]|$)/i.test(u) ? "http://" : "https://") + u;
     try {
       const x = new URL(u);
       let path = x.pathname.replace(/\/(wp-admin|wp-login\.php|wp-json|campus-virtual|certificados)(\/.*)?$/i, "").replace(/\/+$/, "");
@@ -33,16 +38,16 @@
     constructor(msg, status, code) { super(msg); this.status = status || 0; this.code = code || ""; }
   }
 
-  async function pedir(url, opciones) {
+  async function pedir(url, opciones, espera) {
     let r;
     try {
       r = await Promise.race([
         (root.sarEscritorio ? root.sarEscritorio.fetch(url, opciones) : fetch(url, opciones)),
-        new Promise((_, no) => setTimeout(() => no(new ErrorApi("La plataforma no respondió a tiempo. Revise su conexión a internet.", 0, "tiempo")), TIEMPO))
+        new Promise((_, no) => setTimeout(() => no(new ErrorApi("La plataforma no respondió a tiempo. Revise su conexión a internet.", 0, "tiempo")), espera || TIEMPO))
       ]);
     } catch (e) {
       if (e instanceof ErrorApi) throw e;
-      throw new ErrorApi("No hay conexión con la plataforma. Revise internet y la dirección guardada.", 0, "red");
+      throw new ErrorApi("No hay conexión con la plataforma. Revise su conexión a internet e intente de nuevo.", 0, "red");
     }
     const txt = await r.text();
     let j = null;
@@ -56,7 +61,7 @@
   }
 
   const Api = {
-    ErrorApi, normalizarUrl,
+    ErrorApi, normalizarUrl, PLATAFORMA,
     get url() { return ls.getItem(K.url) || ""; },
     get esDemo() { return ls.getItem(K.url) === "demo"; },
     get token() { return ls.getItem(K.token) || ""; },
@@ -73,21 +78,26 @@
         ls.setItem(K.url, "demo"); ls.setItem(K.api, "demo");
         return root.SARDemo.estado();
       }
-      if (base.startsWith("http://") && !/^http:\/\/(localhost|127\.0\.0\.1|10\.0\.2\.2)/.test(base)) {
-        throw new ErrorApi("Por seguridad la dirección debe empezar por https:// (su hosting debe tener certificado SSL, normalmente es gratis).");
-      }
-      const intentos = [base + "/wp-json/sar/v1", base + "/?rest_route=/sar/v1", base + "/index.php?rest_route=/sar/v1"];
-      let red = null, encontrado = null;
-      for (const api of intentos) {
+      // Si se pegó el enlace de una página interna, también se prueba la dirección principal del sitio.
+      const bases = [base, new URL(base).origin].filter((b, i, a) => a.indexOf(b) === i);
+      let error = null, encontrado = null;
+      const intentos = ["/wp-json/sar/v1", "/?rest_route=/sar/v1", "/index.php?rest_route=/sar/v1"].flatMap(r => bases.map(b => ({ base: b, api: b + r })));
+      for (const { base: b, api } of intentos) {
         try {
           const j = await pedir(construir(api, "/estado"), { method: "GET", headers: { Accept: "application/json" } });
-          if (j && j.plataforma === "SAR Plataforma") { encontrado = { api, j }; break; }
-        } catch (e) { if (e.code === "red" || e.code === "tiempo") { red = e; break; } }
+          if (j && j.plataforma === "SAR Plataforma") { encontrado = { base: b, api, j }; break; }
+        } catch (e) {
+          error = e;
+          if (e.code === "red" || e.code === "tiempo") break;
+        }
       }
-      if (!encontrado) throw red || new ErrorApi("No se encontró la plataforma SAR en esa dirección. Revise que esté bien escrita y que el plugin SAR Plataforma 3.2 esté activo.");
+      if (!encontrado) {
+        if (error && (error.code === "red" || error.code === "tiempo")) throw error;
+        throw new ErrorApi("No se encontró la plataforma SAR en " + base + (error && error.status ? " (respuesta " + error.status + ")" : "") + ". Revise que la dirección esté bien escrita y que el plugin SAR Plataforma esté activo.", error && error.status);
+      }
       if (!encontrado.j.api_activa) throw new ErrorApi("La plataforma tiene desactivada la conexión de la app (Campus SAR › Ajustes).");
-      const cambia = ls.getItem(K.url) !== base;
-      ls.setItem(K.url, base); ls.setItem(K.api, encontrado.api);
+      const cambia = ls.getItem(K.url) !== encontrado.base;
+      ls.setItem(K.url, encontrado.base); ls.setItem(K.api, encontrado.api);
       if (cambia) this.limpiarSesion();
       return encontrado.j;
     },
@@ -107,7 +117,7 @@
     },
 
     /** Llamada genérica a la API. */
-    async llamar(metodo, ruta, cuerpo, params, sinToken) {
+    async llamar(metodo, ruta, cuerpo, params, sinToken, espera) {
       if (this.esDemo) return root.SARDemo.llamar(metodo, ruta, cuerpo, params);
       const api = ls.getItem(K.api);
       if (!api) throw new ErrorApi("Primero guarde la dirección de la plataforma.", 0, "sin_url");
@@ -115,14 +125,14 @@
       if (cuerpo !== undefined && cuerpo !== null) h["Content-Type"] = "application/json";
       if (!sinToken && this.token) h["X-SAR-Token"] = this.token;
       try {
-        return await pedir(construir(api, ruta, params), { method: metodo, headers: h, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+        return await pedir(construir(api, ruta, params), { method: metodo, headers: h, body: cuerpo ? JSON.stringify(cuerpo) : undefined }, espera);
       } catch (e) {
-        if (!sinToken && e.status === 401) { this.limpiarSesion(); root.dispatchEvent(new CustomEvent("sar:sesion-vencida", { detail: e.message })); }
+        if (!sinToken && (e.status === 401 || e.code === "sar_sin_permiso")) { this.limpiarSesion(); root.dispatchEvent(new CustomEvent("sar:sesion-vencida", { detail: e.message })); }
         throw e;
       }
     },
     get: (r, p) => Api.llamar("GET", r, null, p),
-    post: (r, c) => Api.llamar("POST", r, c || {})
+    post: (r, c, espera) => Api.llamar("POST", r, c || {}, null, false, espera)
   };
   root.SARApi = Api;
 })(window);

@@ -1,5 +1,7 @@
-/* SAR Plataforma: carga masiva de certificados desde Excel (también el archivo de la plataforma anterior). */
-(function () {
+/* SAR Plataforma: carga masiva de certificados desde Excel (también el archivo de la plataforma anterior).
+   La usan el panel de la plataforma y la app del administrador; cada una dibuja los mismos campos (sar-xls, sar-tbl, sar-gen…).
+   La app llama a SARCarga.iniciar() al abrir la pantalla y envía las filas con SARP_CARGA.enviar. */
+window.SARCarga = { iniciar: function () {
   "use strict";
   const S = SARP_CARGA.ajustes, C = window.SARCert;
   const $ = id => document.getElementById(id);
@@ -144,13 +146,21 @@
 
   async function guardar(good) {
     const t = { nuevos: 0, existentes: 0, actualizados: 0, errores: [] };
+    const aprobar = $("sar-aprobar").checked, actualizar = $("sar-upd").checked;
     for (let i = 0; i < good.length; i += 100) {
       status(`Guardando ${Math.min(i + 100, good.length)} de ${good.length}…`);
+      const filas = good.slice(i, i + 100).map(registro);
+      if (SARP_CARGA.enviar) {
+        const d = await SARP_CARGA.enviar({ rows: filas, aprobar, actualizar, lote: SARP_CARGA.lote });
+        if (d.db_error) throw new Error("Error de base de datos: " + d.db_error);
+        t.nuevos += d.nuevos; t.existentes += d.existentes; t.actualizados += d.actualizados; t.errores = t.errores.concat(d.errores);
+        continue;
+      }
       const fd = new FormData();
       fd.append("action", "sarp_carga"); fd.append("nonce", SARP_CARGA.nonce); fd.append("lote", SARP_CARGA.lote);
-      if ($("sar-aprobar").checked) fd.append("aprobar", "1");
-      if ($("sar-upd").checked) fd.append("actualizar", "1");
-      fd.append("rows", JSON.stringify(good.slice(i, i + 100).map(registro)));
+      if (aprobar) fd.append("aprobar", "1");
+      if (actualizar) fd.append("actualizar", "1");
+      fd.append("rows", JSON.stringify(filas));
       const res = await fetch(SARP_CARGA.ajax, { method: "POST", body: fd, credentials: "same-origin" });
       let j = null; try { j = await res.json(); } catch (e) { /* respuesta no JSON */ }
       if (!res.ok || !j || !j.success) throw new Error((j && j.data && j.data.msg) || ("El servidor respondió " + res.status + ". Revise que la sesión siga activa."));
@@ -164,10 +174,12 @@
     return "﻿" + cols.join(";") + "\n" + g.map(r => { const x = registro(r); return cols.map(c => `"${String(x[c] == null ? "" : x[c]).replace(/"/g, '""')}"`).join(";"); }).join("\n");
   }
 
+  const terminar = t => { status(t); if (SARP_CARGA.fin) SARP_CARGA.fin(t); };
   async function generar() {
-    const good = rows.filter(r => !r.err.length), pdf = $("sar-pdf").checked;
+    const boton = $("sar-gen");
+    const good = rows.filter(r => !r.err.length), pdf = !!$("sar-pdf") && $("sar-pdf").checked;
     if (pdf && good.length > 300 && !confirm(`Va a generar ${good.length} PDF en este navegador; puede tardar varios minutos. ¿Continuar?`)) return;
-    $("sar-gen").disabled = true;
+    boton.disabled = true;
     try {
       const g = await guardar(good);
       let msg = `Guardados: ${g.nuevos} nuevos, ${g.existentes} ya existían${g.actualizados ? `, ${g.actualizados} actualizados` : ""}${g.errores.length ? `, ${g.errores.length} rechazados (${g.errores.slice(0, 5).join(", ")})` : ""}. `;
@@ -183,9 +195,10 @@
         guardarArchivo(await zip.generateAsync({ type: "blob" }), `certificados_${ymd(new Date())}.zip`);
         msg += `${good.length} PDF generados.`;
       }
-      status(msg);
-    } catch (e) { status("No se completó: " + e.message); }
-    finally { $("sar-gen").disabled = false; }
+      terminar(msg);
+    } catch (e) { terminar("No se completó: " + e.message); }
+    finally { if (boton) boton.disabled = false; }
   }
   $("sar-gen").addEventListener("click", generar);
-})();
+} };
+if (window.SARP_CARGA) window.SARCarga.iniciar();

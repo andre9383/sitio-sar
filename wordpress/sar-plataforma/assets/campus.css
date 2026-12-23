@@ -274,7 +274,7 @@
 .sarc-admin-acceso{display:flex;gap:.7rem;align-items:flex-start;margin-top:1rem;padding:.8rem .9rem;border-radius:12px;background:#f5faf6;border:1px dashed #b7d8c2;font-size:.85rem;color:var(--sarc-gris)}
 .sarc-admin-acceso .sarc-i{flex:0 0 20px;color:var(--sarc-verde);margin-top:2px}
 .sarc-admin-acceso b{display:block;color:var(--sarc-negro)}
-.sarc-admin-acceso a{display:inline-block;margin-top:.3rem;font-weight:700;color:var(--sarc-verde)}
+.sarc-admin-acceso a{display:flex;width:max-content;max-width:100%;margin-top:.6rem;font-weight:700;color:var(--sarc-verde)}
 
 /* Contenido de las lecciones iniciales: tarjetas de repaso, pirámide de controles y figuras (antes sin estilo). */
 .sarc-contenido .sar-tarjetas{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin:1.2em 0}
@@ -292,9 +292,17 @@
 .sarc-contenido .figure figcaption{font-size:.9rem; color:var(--sarc-gris); margin-top:.5em}
 @media (max-width:560px){.sarc-contenido .pyramid > div{width:100%!important}}
 /* Departamento y municipio (v3.1) */
-.sarc-ubicacion select{width:calc(50% - 6px);display:inline-block}
-.sarc-ubicacion select + select{margin-left:8px}
-@media (max-width:600px){.sarc-ubicacion select{width:100%}.sarc-ubicacion select + select{margin:8px 0 0}}
+.sarc-ubicacion{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.sarc-ubicacion>:not(select){grid-column:1/-1}
+@media (max-width:600px){.sarc-ubicacion{grid-template-columns:1fr;gap:8px}}
+.sarc-ayuda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.sarc-ayuda .sarc-card{margin:0}
+.sarc-ayuda h2{font-size:1.25rem;margin:0 0 8px}
+.sarc-ayuda__pasos{grid-column:1/-1}
+.sarc-ayuda ol{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:p}
+.sarc-ayuda li{counter-increment:p;display:flex;gap:12px;margin:0}
+.sarc-ayuda li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:var(--sarc-verde);color:#fff;font-weight:700;display:grid;place-items:center}
+@media (max-width:760px){.sarc-ayuda,.sarc-ayuda ol{grid-template-columns:1fr}}
 
 /* Texto solo para lectores de pantalla (por si el tema no lo define) */
 .sarc .screen-reader-text{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
@@ -306,3 +314,29 @@
 .sarc-contenido .sar-diapo img{display:block; width:100%; height:auto; border:1px solid var(--sarc-linea)}
 .sarc-contenido h4{margin:1.3em 0 .3em}
 .sarc-contenido table{display:block; overflow-x:auto}
+/* Texto de los cursos: justificado, con separación de sílabas para que no queden huecos entre palabras */
+.sarc-contenido{line-height:1.7}
+.sarc-contenido p,.sarc-contenido li{text-align:justify; text-wrap:wrap; -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word}
+.sarc-contenido p{margin:0 0 1em}
+.sarc-contenido li{margin:.45em 0; padding-left:.2em}
+.sarc-contenido ul,.sarc-contenido ol{margin:.6em 0 1.2em}
+.sarc-contenido td p,.sarc-contenido td li,.sarc-contenido th p,.sarc-contenido .defs p,.sarc-contenido .sar-tarjetas p,.sarc-contenido .pyramid p{text-align:left; hyphens:manual}
+/* El tema quita las viñetas y el tamaño de los subtítulos: aquí se devuelven, como en el prototipo */
+.sarc-contenido ul{list-style:disc}
+.sarc-contenido ol{list-style:decimal}
+.sarc-contenido ul,.sarc-contenido ol{padding-left:1.5em}
+.sarc-contenido li::marker{color:var(--sarc-verde); font-weight:700}
+.sarc-contenido h2,.sarc-contenido h3,.sarc-contenido h4{font-family:"Barlow",sans-serif; font-weight:800; line-height:1.25; color:var(--sarc-negro); text-align:left}
+.sarc-contenido h2{font-size:1.7rem}
+.sarc-contenido h3{font-size:1.45rem; margin:1.7em 0 .5em}
+.sarc-contenido h4{font-size:1.12rem; font-weight:700; color:var(--sarc-profundo); margin:1.3em 0 .35em}
+.sarc-contenido .sar-revision p:last-child{margin-bottom:0}
+/* App del administrador */
+.sarc-app__grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start;margin:20px 0}
+.sarc-app ol{list-style:decimal;padding-left:1.4em;margin:1em 0}
+.sarc-app li{margin:.5em 0}
+.sarc-app__qr{text-align:center}
+.sarc-app__qr [data-qr]{margin:14px auto;width:180px}
+.sarc-app__qr svg{display:block;width:100%;height:auto}
+.sarc-app [hidden]{display:none}
+@media (max-width:760px){.sarc-app__grid{grid-template-columns:1fr}.sarc-app__qr{display:none}}

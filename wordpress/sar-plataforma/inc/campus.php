@@ -133,6 +133,18 @@ add_action( 'wp_enqueue_scripts', function () {
 		}
 	}
 } );
+/** Dirección del instalador: siempre la última versión publicada de la app. */
+function sarp_url_apk() {
+	return apply_filters( 'sarp_url_apk', 'https://github.com/andre9383/sitio-sar/releases/latest/download/SAR-Administrador.apk' );
+}
+// Descarga desde la dirección del Instituto: /campus-virtual/?vista=app&descargar=1
+add_action( 'template_redirect', function () {
+	$id = (int) get_option( 'sarp_pagina_campus' );
+	if ( $id && is_page( $id ) && isset( $_GET['vista'], $_GET['descargar'] ) && 'app' === $_GET['vista'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+		wp_redirect( sarp_url_apk() ); // phpcs:ignore WordPress.Security.SafeRedirect -- dirección fija, no viene del visitante
+		exit;
+	}
+} );
 function sarp_cargar_generador_certificado() {
 	wp_enqueue_script( 'sarp-jspdf', SARP_URL . 'assets/vendor/jspdf.umd.min.js', array(), '2.5.1', true );
 	wp_enqueue_script( 'sarp-qr', SARP_URL . 'assets/vendor/qrcode.min.js', array(), '2.0.4', true );
@@ -157,6 +169,8 @@ function sarp_campus() {
 	if ( ! is_user_logged_in() ) {
 		if ( 'catalogo' === $vista ) {
 			sarp_v_catalogo();
+		} elseif ( 'app' === $vista ) {
+			sarp_v_app();
 		} elseif ( 'registro' === $vista && sarp_ajustes()['registro_abierto'] ) {
 			sarp_v_registro();
 		} elseif ( 'enviado' === $vista ) {
@@ -176,6 +190,8 @@ function sarp_campus() {
 			sarp_v_certificados();
 		} elseif ( 'catalogo' === $vista ) {
 			sarp_v_catalogo();
+		} elseif ( 'app' === $vista && current_user_can( SARP_CAP_ADMIN ) ) {
+			sarp_v_app();
 		} else {
 			sarp_v_inicio();
 		}
@@ -268,6 +284,9 @@ function sarp_v_ingreso() {
 			<h2>Ingresar</h2>
 			<input type="hidden" name="action" value="sarp_ingreso">
 			<?php wp_nonce_field( 'sarp_ingreso', '_sarp' ); ?>
+			<?php if ( isset( $_GET['ir'] ) && is_string( $_GET['ir'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+				<input type="hidden" name="ir" value="<?php echo esc_attr( wp_unslash( $_GET['ir'] ) ); // phpcs:ignore WordPress.Security ?>">
+			<?php endif; ?>
 			<label for="sarc-u">Número de documento o correo</label>
 			<input id="sarc-u" name="usuario" autocomplete="username" required maxlength="100">
 			<label for="sarc-p">Contraseña</label>
@@ -281,10 +300,42 @@ function sarp_v_ingreso() {
 			<p class="sarc-mini"><a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'catalogo' ) ) ); ?>">Ver todos los cursos (<?php echo (int) count( sarp_cursos() ); ?>)</a></p>
 			<div class="sarc-admin-acceso">
 				<?php echo sarp_icono( 'candado' ); // phpcs:ignore ?>
-				<span><b>Administradores e instructores</b> Ingresen con su usuario del panel para gestionar cursos, estudiantes y la información de los certificados y diplomas.
-				<a href="<?php echo esc_url( wp_login_url( admin_url( 'admin.php?page=sar-certificados' ) ) ); ?>">Ingreso administrador →</a></span>
+				<span><b>Administradores e instructores</b> Ingresan en este mismo formulario con su usuario de administrador para gestionar cursos, estudiantes y certificados. <a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'app' ) ) ); ?>" class="sarc-btn sarc-btn--suave sarc-btn--peq" data-abrir-app>App para administradores</a></span>
 			</div>
 		</form>
+	</section>
+	<?php
+}
+
+/** App del administrador: abrirla si está instalada o descargarla. En el computador muestra un QR para el celular. */
+function sarp_v_app() {
+	wp_enqueue_script( 'sarp-qr', SARP_URL . 'assets/vendor/qrcode.min.js', array(), '2.0.4', true );
+	$url      = sarp_url_campus( array( 'vista' => 'app' ) );
+	$descarga = sarp_url_campus( array( 'vista' => 'app', 'descargar' => 1 ) );
+	?>
+	<section class="sarc-app">
+		<div class="sarc-head sarc-anim">
+			<span class="sarc-eyebrow">Administradores</span>
+			<h1>App SAR Administrador</h1>
+			<p>Cree y apruebe certificados, cargue su archivo de Excel y administre estudiantes desde su celular Android. Todo queda guardado en esta misma plataforma.</p>
+		</div>
+		<?php if ( isset( $_GET['instalar'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+			<div class="sarc-aviso sarc-aviso--info">La app no está instalada en este celular, o es una versión anterior. Descárguela aquí.</div>
+		<?php endif; ?>
+		<div class="sarc-app__grid">
+			<div class="sarc-card sarc-anim">
+				<p class="sarc-acciones"><a class="sarc-btn sarc-btn--primario" href="<?php echo esc_url( $url ); ?>" data-abrir-app hidden>Abrir la app</a> <a class="sarc-btn sarc-btn--suave" href="<?php echo esc_url( $descarga ); ?>">Descargar la app</a></p>
+				<ol>
+					<li>Si tiene una versión anterior, desinstálela primero.</li>
+					<li>Pulse <b>Descargar la app</b> y abra el archivo <b>SAR-Administrador.apk</b>.</li>
+					<li>Si Android lo pide, permita instalar aplicaciones de esta fuente y pulse <b>Instalar</b>.</li>
+					<li>Ingrese con su usuario y contraseña de administrador.</li>
+				</ol>
+				<p class="sarc-mini">Es solo para administradores. Los estudiantes y los instructores ingresan al campus desde el navegador.</p>
+			</div>
+			<div class="sarc-card sarc-app__qr sarc-anim"><b>¿Está en un computador?</b><div data-qr="<?php echo esc_attr( $url ); ?>"></div><small>Escanee este código con la cámara del celular.</small></div>
+		</div>
+		<p><a href="<?php echo esc_url( sarp_url_campus() ); ?>">← Volver al campus</a></p>
 	</section>
 	<?php
 }
@@ -472,7 +523,7 @@ function sarp_v_curso( $curso_id ) {
 		</div>
 		<aside class="sarc-card sarc-lateral sarc-anim">
 			<h2 class="sarc-h3">Acerca del curso</h2>
-			<div class="sarc-contenido"><?php echo wp_kses_post( wpautop( $c->post_content ) ); ?></div>
+			<div class="sarc-contenido" lang="es"><?php echo wp_kses_post( wpautop( $c->post_content ) ); ?></div>
 			<dl class="sarc-datos">
 				<?php if ( $meta['horas'] ) : ?><dt>Intensidad</dt><dd><?php echo esc_html( $meta['horas'] ); ?> horas</dd><?php endif; ?>
 				<dt>Lecciones</dt><dd><?php echo (int) $n; ?></dd>
@@ -563,7 +614,12 @@ function sarp_v_leccion( $leccion_id ) {
 			} else {
 				$contenido = sarp_ocultar_revision( $contenido );
 			}
-			echo '<div class="sarc-contenido">' . apply_filters( 'the_content', $contenido ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			$html = apply_filters( 'the_content', $contenido );
+			// Los cursos cargados desde PowerPoint traen los renglones de la diapositiva como párrafos sueltos.
+			if ( get_post_meta( $l->ID, '_sar_clave', true ) ) {
+				$html = sarp_ordenar_texto( $html );
+			}
+			echo '<div class="sarc-contenido" lang="es">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			if ( 'evaluacion' === $tipo ) {
 				sarp_v_evaluacion( $l, $pl, $m );
 			} elseif ( 'taller' === $tipo ) {
@@ -871,7 +927,7 @@ function sarp_v_perfil() {
 		<div class="sarc-card sarc-anim">
 			<h2 class="sarc-h3">Mis datos</h2>
 			<dl class="sarc-datos">
-				<dt>Documento</dt><dd><?php echo esc_html( trim( get_user_meta( $u->ID, 'sar_tipo_doc', true ) . ' ' . $u->user_login ) ); ?></dd>
+				<dt><?php echo current_user_can( SARP_CAP ) ? 'Usuario' : 'Documento'; ?></dt><dd><?php echo esc_html( trim( get_user_meta( $u->ID, 'sar_tipo_doc', true ) . ' ' . $u->user_login ) ); ?></dd>
 				<dt>Correo</dt><dd><?php echo esc_html( $u->user_email ); ?></dd>
 				<?php $e = sarp_empresa( (int) get_user_meta( $u->ID, 'sar_empresa_id', true ) ); ?>
 				<?php if ( $e ) : ?><dt>Empresa</dt><dd><?php echo esc_html( $e->nombre ); ?></dd><?php endif; ?>
@@ -890,4 +946,97 @@ function sarp_v_perfil() {
 		</form>
 	</div>
 	<?php
+}
+
+/* ---------- Texto de las lecciones ---------- */
+/**
+ * Ordena, solo al mostrarlos, los párrafos sueltos que quedan al pasar una diapositiva a texto: une frases partidas,
+ * convierte los renglones cortos seguidos en lista y los rótulos en subtítulo. No cambia palabras ni su orden, no
+ * modifica la lección guardada y no toca lo que está dentro de recuadros, tablas o listas.
+ */
+function sarp_ordenar_texto( $html ) {
+	$cajas  = 'div|blockquote|table|details|section|aside|figure|ul|ol';
+	$partes = preg_split( '~(<p>[^<]*</p>|</?(?:' . $cajas . ')\b[^>]*>)~i', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! $partes ) {
+		return $html;
+	}
+	$out   = '';
+	$grupo = array();
+	$nivel = 0;
+	foreach ( $partes as $x ) {
+		if ( 0 === $nivel && preg_match( '~^<p>([^<]*)</p>$~i', $x, $m ) ) {
+			$t = trim( $m[1] );
+			if ( '' !== $t ) {
+				$grupo[] = $t;
+			}
+			continue;
+		}
+		if ( '' === trim( $x ) ) {
+			$out .= $grupo ? '' : $x;
+			continue;
+		}
+		$out  .= sarp_ordenar_grupo( $grupo ) . $x;
+		$grupo = array();
+		if ( preg_match( '~^<(/?)(?:' . $cajas . ')\b~i', $x, $m ) ) {
+			$nivel = max( 0, $nivel + ( $m[1] ? -1 : 1 ) );
+		}
+	}
+	return $out . sarp_ordenar_grupo( $grupo );
+}
+
+/** Párrafos seguidos (sin otras etiquetas dentro) => HTML ordenado. */
+function sarp_ordenar_grupo( array $ps ) {
+	$txt   = function ( $t ) {
+		return html_entity_decode( $t, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	};
+	$largo = function ( $t ) use ( $txt ) {
+		return mb_strlen( $txt( $t ) );
+	};
+	$minus = function ( $t ) use ( $txt ) {
+		return (bool) preg_match( '/^\p{Ll}/u', $txt( $t ) );
+	};
+	$cierra = function ( $t ) use ( $txt ) {
+		return (bool) preg_match( '/[.:;?!…]["»”)]*$/u', $txt( $t ) );
+	};
+	$rotulo = function ( $t ) use ( $txt, $largo ) {
+		return $largo( $t ) <= 80 && preg_match( '/\p{Lu}{4}/u', $txt( $t ) ) && ! preg_match( '/\p{Ll}/u', $txt( $t ) );
+	};
+
+	// 1. Frase partida: sigue en minúscula y la anterior no cerró (si hay varias seguidas en minúscula, es una lista).
+	$j = array();
+	foreach ( $ps as $i => $t ) {
+		$n = count( $j ) - 1;
+		if ( $n >= 0 && $minus( $t ) && ! $minus( $ps[ $i - 1 ] ) && ! ( isset( $ps[ $i + 1 ] ) && $minus( $ps[ $i + 1 ] ) ) && ! $cierra( $j[ $n ] ) && ! $rotulo( $j[ $n ] ) ) {
+			$j[ $n ] .= ' ' . $t;
+		} else {
+			$j[] = $t;
+		}
+	}
+
+	// 2. Renglones cortos seguidos => lista; rótulos => subtítulo.
+	$todo_rotulos = count( $j ) > 1 && count( array_filter( $j, $rotulo ) ) === count( $j );
+	$corto        = function ( $t ) use ( $largo, $rotulo, $txt, $todo_rotulos ) {
+		return $largo( $t ) <= 110 && ( $todo_rotulos || ! $rotulo( $t ) ) && ! preg_match( '/[:?]$/u', $txt( $t ) );
+	};
+	$out = '';
+	$n   = count( $j );
+	for ( $i = 0; $i < $n; $i++ ) {
+		$fin = $i;
+		while ( $fin < $n && $corto( $j[ $fin ] ) ) {
+			$fin++;
+		}
+		$tramo  = array_slice( $j, $i, $fin - $i );
+		$sin    = count( array_filter( $tramo, function ( $t ) use ( $cierra ) {
+			return ! $cierra( $t );
+		} ) );
+		if ( count( $tramo ) > 1 && ( $sin * 2 >= count( $tramo ) || ( count( $tramo ) > 2 && max( array_map( $largo, $tramo ) ) <= 90 ) ) ) {
+			$out .= '<ul><li>' . implode( '</li><li>', $tramo ) . "</li></ul>\n";
+			$i    = $fin - 1;
+		} elseif ( $rotulo( $j[ $i ] ) || ( $i + 1 < $n && $largo( $j[ $i ] ) <= 60 && ( ! $cierra( $j[ $i ] ) || preg_match( '/\?$/', $j[ $i ] ) ) ) ) {
+			$out .= '<h4>' . $j[ $i ] . "</h4>\n";
+		} else {
+			$out .= '<p>' . $j[ $i ] . "</p>\n";
+		}
+	}
+	return $out;
 }
