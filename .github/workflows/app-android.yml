@@ -12,6 +12,7 @@ on:
     paths:
       - "app-administrador/**"
       - "wordpress/sar-plataforma/assets/certificado.js"
+      - "wordpress/sar-plataforma/assets/carga.js"
       - "wordpress/sar-plataforma/assets/ubicacion.js"
       - "wordpress/sar-plataforma/assets/colombia-datos.js"
       - ".github/workflows/app-android.yml"

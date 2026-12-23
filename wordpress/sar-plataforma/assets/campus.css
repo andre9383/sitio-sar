@@ -274,7 +274,7 @@
 .sarc-admin-acceso{display:flex;gap:.7rem;align-items:flex-start;margin-top:1rem;padding:.8rem .9rem;border-radius:12px;background:#f5faf6;border:1px dashed #b7d8c2;font-size:.85rem;color:var(--sarc-gris)}
 .sarc-admin-acceso .sarc-i{flex:0 0 20px;color:var(--sarc-verde);margin-top:2px}
 .sarc-admin-acceso b{display:block;color:var(--sarc-negro)}
-.sarc-admin-acceso a{display:inline-block;margin-top:.3rem;font-weight:700;color:var(--sarc-verde)}
+.sarc-admin-acceso a{display:flex;width:max-content;max-width:100%;margin-top:.6rem;font-weight:700;color:var(--sarc-verde)}
 
 /* Contenido de las lecciones iniciales: tarjetas de repaso, pirámide de controles y figuras (antes sin estilo). */
 .sarc-contenido .sar-tarjetas{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin:1.2em 0}

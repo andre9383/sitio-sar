@@ -388,7 +388,6 @@ function sarp_p_carga() {
 }
 
 add_action( 'wp_ajax_sarp_carga', function () {
-	global $wpdb;
 	check_ajax_referer( 'sarp_carga', 'nonce' );
 	if ( ! current_user_can( SARP_CAP ) ) {
 		wp_send_json_error( array( 'msg' => 'Sin permiso' ), 403 );
@@ -397,10 +396,14 @@ add_action( 'wp_ajax_sarp_carga', function () {
 	if ( ! is_array( $rows ) || count( $rows ) > 500 ) {
 		wp_send_json_error( array( 'msg' => 'Datos inválidos o bloque muy grande' ), 400 );
 	}
+	wp_send_json_success( sarp_carga_filas( $rows, ! empty( $_POST['aprobar'] ), ! empty( $_POST['actualizar'] ), sanitize_key( wp_unslash( $_POST['lote'] ?? '' ) ) ) );
+} );
+
+/** Guarda un bloque de filas de Excel. Lo usan el panel y la app del administrador. */
+function sarp_carga_filas( array $rows, $aprobar, $upd, $lote ) {
+	global $wpdb;
 	$t      = sarp_t( 'diplomas' );
-	$lote   = sanitize_key( wp_unslash( $_POST['lote'] ?? '' ) );
-	$upd    = ! empty( $_POST['actualizar'] );
-	$estado = ! empty( $_POST['aprobar'] ) ? 'aprobado' : 'pendiente';
+	$estado = $aprobar ? 'aprobado' : 'pendiente';
 	$s      = sarp_ajustes();
 	$res    = array( 'nuevos' => 0, 'existentes' => 0, 'actualizados' => 0, 'errores' => array() );
 	foreach ( $rows as $r ) {
@@ -460,5 +463,5 @@ add_action( 'wp_ajax_sarp_carga', function () {
 	if ( $wpdb->last_error ) {
 		$res['db_error'] = $wpdb->last_error;
 	}
-	wp_send_json_success( $res );
-} );
+	return $res;
+}

@@ -178,6 +178,7 @@
       <div class="metricas" id="metricas">${'<div class="esqueleto"></div>'.repeat(4)}</div>
       <div class="accesos">
         <a class="acceso acceso--principal" href="#cert/nuevo"><span class="ico">${ICO.cert}</span><span>Nuevo certificado<small>Diligenciar, generar el código y aprobar</small></span></a>
+        <a class="acceso" href="#carga"><span class="ico">${ICO.pdf}</span>Cargar Excel<small>Muchos certificados a la vez</small></a>
         <a class="acceso" href="#certificados/pendiente"><span class="ico">${ICO.ok}</span>Aprobar certificados<small>Revisar los pendientes</small></a>
         <a class="acceso" href="#estudiantes/pendiente"><span class="ico">${ICO.est}</span>Aprobar estudiantes<small>Solicitudes de acceso</small></a>
         <a class="acceso" href="#codigo"><span class="ico">${ICO.llave}</span>Generar código<small>Código de verificación</small></a>
@@ -202,7 +203,7 @@
   }
 
   /* ---------- Enlace directo a la plataforma ----------
-     Lo que se hace mejor en la web (Excel, contenido de los cursos, eliminar) se abre en el navegador, en la misma
+     Lo que se hace mejor en la web (contenido de los cursos, eliminar) se abre en el navegador, en la misma
      plataforma conectada. target=_blank: Android lo abre en el navegador del teléfono, fuera de la app. */
   const enWeb = (ruta, clase, html) => `<a class="${clase}" href="${esc(Api.url + ruta)}" target="_blank" rel="noopener">${html}</a>`;
   const CAMPUS = "/campus-virtual/";
@@ -213,7 +214,6 @@
       <p class="peq texto-gris" style="margin:0 0 10px">Se abre en el navegador. La primera vez pide el mismo usuario y contraseña.</p>
       <div class="accesos">
         ${enWeb(CAMPUS, "acceso acceso--principal", `<span class="ico">${ICO.web}</span><span>Abrir el campus virtual<small>Enlace directo a la plataforma</small></span>`)}
-        ${it("/wp-admin/admin.php?page=sar-carga", ICO.pdf, "Carga masiva", "Certificados desde Excel")}
         ${it("/wp-admin/edit.php?post_type=sar_curso", ICO.curso, "Cursos", "Crear, editar y publicar")}
         ${it("/wp-admin/edit.php?post_type=sar_leccion", ICO.otro, "Lecciones", "Contenido y evaluaciones")}
         ${it("/wp-admin/admin.php?page=sar-talleres", ICO.ok, "Talleres", "Calificar entregas")}
@@ -475,6 +475,46 @@
       link: () => {}
     };
     try { Cert.dibujar(d, r, "x"); } catch (e) { console.error(e); }
+  }
+
+  /* ---------- Carga masiva desde Excel ----------
+     El archivo se lee en el teléfono, se revisa y se envía por bloques. Usa el mismo código que el panel (carga.js). */
+  let xlsx = null;
+  const cargarXlsx = () => xlsx || (xlsx = new Promise((si, no) => {
+    const s = document.createElement("script"); s.src = "vendor/xlsx.full.min.js"; s.onload = si;
+    s.onerror = () => { xlsx = null; no(new Error("No se pudo abrir el lector de Excel.")); };
+    document.head.appendChild(s);
+  }));
+  async function vCarga() {
+    cargando(true);
+    let cfg; try { [cfg] = await Promise.all([cargarConfig(), cargarXlsx()]); } catch (e) { cargando(false); return fallo(e); }
+    cargando(false);
+    if (location.hash !== "#carga") return;
+    pantalla(`
+      <section class="tarjeta">
+        <div class="grupo-titulo"><span class="num">1</span><h2 class="h2">Archivo de Excel</h2></div>
+        <p class="peq texto-gris" style="margin-top:0">Elija el archivo guardado en ${EQUIPO}. Columnas obligatorias: nombre_completo, numero_documento, curso y fecha_expedicion.</p>
+        <label class="btn btn--primario btn--bloque" for="sar-xls">${ICO.pdf} Elegir archivo</label>
+        <input class="oculto" type="file" id="sar-xls" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/comma-separated-values">
+        ${Api.esDemo ? "" : enWeb("/wp-content/plugins/sar-plataforma/datos/plantilla-carga-certificados.xlsx", "btn btn--borde btn--bloque", "Descargar la plantilla")}
+      </section>
+      <section class="tarjeta">
+        <div class="grupo-titulo"><span class="num">2</span><h2 class="h2">Revisión</h2></div>
+        <p id="sar-summary" class="carga-res">Aún no se ha cargado ningún archivo.</p>
+        <div class="carga-tbl"><table id="sar-tbl"></table></div>
+      </section>
+      <section class="tarjeta">
+        <div class="grupo-titulo"><span class="num">3</span><h2 class="h2">Guardar en la plataforma</h2></div>
+        <label class="interruptor"><input type="checkbox" id="sar-aprobar" checked> <span>Guardar como aprobados</span></label>
+        <label class="interruptor"><input type="checkbox" id="sar-upd"> <span>Actualizar los que ya existen (mismo código)</span></label>
+        <button class="btn btn--primario btn--bloque" type="button" id="sar-gen" style="margin-top:14px" disabled>${ICO.ok} Guardar certificados</button>
+        <p id="sar-status" class="peq" role="status"></p>
+      </section>`, { titulo: "Carga masiva", atras: true, menu: "certificados" });
+    window.SARP_CARGA = { ajustes: cfg.ajustes, lote: "A" + new Date().toISOString().replace(/\D/g, "").slice(0, 14), enviar: async d => {
+      try { const r = await Api.post("/certificados/carga", d); resumenCache = null; return r; }
+      catch (e) { if (e.status === 404) throw new Error("Falta actualizar el plugin SAR Plataforma a la versión 3.9.2 en la página."); throw e; }
+    } };
+    window.SARCarga.iniciar();
   }
 
   /* PDF: en el teléfono se abre el menú de compartir (WhatsApp, correo, Drive, Archivos…); en un navegador se descarga. */
@@ -831,6 +871,7 @@
     switch (vista) {
       case "certificados": return vCertificados(arg);
       case "cert": return vCertificado(arg === "nuevo" ? 0 : +arg);
+      case "carga": return vCarga();
       case "codigo": return vCodigo();
       case "estudiantes": return vEstudiantes(arg);
       case "est": return arg === "nuevo" ? vEstudianteNuevo() : vEstudiante(+arg);
@@ -848,7 +889,7 @@
   /* ---------- Botón o gesto «Atrás» del teléfono ----------
      Sin esto Android cierra la app desde cualquier pantalla. Ahora vuelve a la pantalla anterior del menú
      y solo sale desde el inicio, tocando «Atrás» dos veces. */
-  const PADRE = { cert: "certificados", est: "estudiantes", res: "resoluciones", resoluciones: "ajustes", correo: "ajustes" };
+  const PADRE = { carga: "certificados", cert: "certificados", est: "estudiantes", res: "resoluciones", resoluciones: "ajustes", correo: "ajustes" };
   let salida = 0;
   $("#vista").addEventListener("input", e => { if (e.target.closest("#f-cert, #f-est, #f-nuevo, #f-emp, #f-res")) editado = true; });
   function atras(App) {

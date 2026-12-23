@@ -38,3 +38,4 @@ try:
     f = frente(); print("CON APP se abre:", P in f, f); ok &= P in f
 finally: srv.kill()
 raise SystemExit(0 if ok else 1)
+# 1.0.16

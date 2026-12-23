@@ -190,7 +190,7 @@ function sarp_campus() {
 			sarp_v_certificados();
 		} elseif ( 'catalogo' === $vista ) {
 			sarp_v_catalogo();
-		} elseif ( 'app' === $vista && current_user_can( SARP_CAP ) ) {
+		} elseif ( 'app' === $vista && current_user_can( SARP_CAP_ADMIN ) ) {
 			sarp_v_app();
 		} else {
 			sarp_v_inicio();
@@ -297,7 +297,7 @@ function sarp_v_ingreso() {
 			<p class="sarc-mini"><a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'catalogo' ) ) ); ?>">Ver todos los cursos (<?php echo (int) count( sarp_cursos() ); ?>)</a></p>
 			<div class="sarc-admin-acceso">
 				<?php echo sarp_icono( 'candado' ); // phpcs:ignore ?>
-				<span><b>Administradores e instructores</b> Ingresan en este mismo formulario con su usuario de administrador para gestionar cursos, estudiantes y certificados. <a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'app' ) ) ); ?>" data-abrir-app>App para celular Android →</a></span>
+				<span><b>Administradores e instructores</b> Ingresan en este mismo formulario con su usuario de administrador para gestionar cursos, estudiantes y certificados. <a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'app' ) ) ); ?>" class="sarc-btn sarc-btn--suave sarc-btn--peq" data-abrir-app>App para administradores</a></span>
 			</div>
 		</form>
 	</section>
@@ -314,7 +314,7 @@ function sarp_v_app() {
 		<div class="sarc-head sarc-anim">
 			<span class="sarc-eyebrow">Administradores</span>
 			<h1>App SAR Administrador</h1>
-			<p>Certificados, estudiantes y códigos de aprobación desde su celular Android, conectados a esta misma plataforma.</p>
+			<p>Cree y apruebe certificados, cargue su archivo de Excel y administre estudiantes desde su celular Android. Todo queda guardado en esta misma plataforma.</p>
 		</div>
 		<?php if ( isset( $_GET['instalar'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="sarc-aviso sarc-aviso--info">La app no está instalada en este celular, o es una versión anterior. Descárguela aquí.</div>
@@ -328,7 +328,7 @@ function sarp_v_app() {
 					<li>Si Android lo pide, permita instalar aplicaciones de esta fuente y pulse <b>Instalar</b>.</li>
 					<li>Ingrese con su usuario y contraseña de administrador.</li>
 				</ol>
-				<p class="sarc-mini">Es solo para administradores e instructores. Los estudiantes ingresan al campus desde el navegador.</p>
+				<p class="sarc-mini">Es solo para administradores. Los estudiantes y los instructores ingresan al campus desde el navegador.</p>
 			</div>
 			<div class="sarc-card sarc-app__qr sarc-anim"><b>¿Está en un computador?</b><div data-qr="<?php echo esc_attr( $url ); ?>"></div><small>Escanee este código con la cámara del celular.</small></div>
 		</div>
