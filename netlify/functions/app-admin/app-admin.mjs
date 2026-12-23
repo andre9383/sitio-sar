@@ -2,7 +2,7 @@
    Sirve para probar la app Android del administrador escribiendo la dirección del prototipo de Netlify.
    Usa las mismas reglas del campus (core.mjs): validación, radicados, códigos y sesiones. */
 import crypto from "node:crypto";
-import { getStore } from "@netlify/blobs";
+import { crearAlmacen, esVistaPrevia } from "../sar/almacen.mjs";
 import { manejar } from "../sar/core.mjs";
 import { tipoPorTexto, nombreDepto, deptoCodigo, municipioCodigo } from "../sar/radicados.mjs";
 import COLOMBIA from "../sar/colombia.mjs";
@@ -57,7 +57,13 @@ function estudianteApp(D, u) {
 const paginar = (items, p) => { const por = 20, pagina = Math.max(1, parseInt(p.pagina, 10) || 1); return { total: items.length, pagina, paginas: Math.max(1, Math.ceil(items.length / por)), items: items.slice((pagina - 1) * por, pagina * por) }; };
 
 // Ajusta directamente datos que el campus no guarda por sí mismo (lugar de estudiantes y empresas).
-async function parchear(almacen, fn) { const s = await almacen.get("estado"); if (s) { fn(s); await almacen.set("estado", s); } }
+async function parchear(almacen, fn) {
+  for (let i = 0; ; i++) {
+    const s = await almacen.get("estado"); if (!s) return;
+    fn(s);
+    try { return await almacen.set("estado", s); } catch (e) { if (!e.conflicto || i >= 5) throw e; }
+  }
+}
 
 export async function atender(metodo, ruta, c, p, token, almacen, base) {
   if (ruta === "/estado") return { ok: true, plataforma: "SAR Plataforma", version: "prototipo", sitio: "Instituto SAR (prototipo en Netlify)", institucion: "Ingeniería & Servicios SAR", api_activa: true, https: true };
@@ -75,7 +81,7 @@ export async function atender(metodo, ruta, c, p, token, almacen, base) {
   if (ruta === "/config") {
     const yo = (await core(almacen, "yo", {}, token)).usuario;
     return {
-      usuario: { id: num(yo.id), nombre: yo.nombre }, ajustes: { inst: A.inst, pref: A.pref, programa: A.programa, vigencia: A.vigencia, mintrabajo: A.mintrabajo, ciudad: A.ciudad },
+      usuario: { id: num(yo.id), nombre: yo.nombre }, ajustes: { inst: A.inst, pref: A.pref, programa: "", vigencia: A.vigencia, mintrabajo: "", ciudad: "" },
       radicados: radApp(D.radicados),
       tipos_documento: { CC: "cédula de ciudadanía", CE: "cédula de extranjería", TI: "tarjeta de identidad", PPT: "permiso por protección temporal", PEP: "permiso especial de permanencia", PA: "pasaporte" },
       verificar: base + "/certificados/", cursos: D.cursos.map(cursoApp), empresas: D.empresas.map(empresaApp)
@@ -148,12 +154,13 @@ export async function atender(metodo, ruta, c, p, token, almacen, base) {
   throw new ErrApi("Ruta no disponible.", 404, "rest_no_route");
 }
 
-export default async (req) => {
+export default async (req, context) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CAB });
   const u = new URL(req.url);
   const ruta = u.pathname.replace(/^\/wp-json\/sar\/v1/, "").replace(/\/+$/, "") || "/";
-  const store = getStore({ name: "sar-prototipo", consistency: "strong" });
-  const almacen = { get: k => store.get(k, { type: "json" }), set: (k, v) => store.setJSON(k, v) };
+  const almacen = crearAlmacen(context);
+  // El QR y los enlaces de verificación llevan siempre la dirección fija del sitio, no la de una versión.
+  const base = esVistaPrevia(context) ? u.origin : process.env.URL || u.origin;
   let cuerpo = {};
   if (req.method === "POST") {
     if (Number(req.headers.get("content-length") || 0) > 200_000) return resp({ code: "sar_grande", message: "Solicitud demasiado grande" }, 413);
@@ -161,7 +168,7 @@ export default async (req) => {
   }
   const token = req.headers.get("x-sar-token") || (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   try {
-    return resp(await atender(req.method, ruta, cuerpo || {}, Object.fromEntries(u.searchParams), token, almacen, u.origin));
+    return resp(await atender(req.method, ruta, cuerpo || {}, Object.fromEntries(u.searchParams), token, almacen, base));
   } catch (e) {
     if (e instanceof ErrApi) return resp({ code: e.code, message: e.message, data: { status: e.status } }, e.status);
     console.error(e);

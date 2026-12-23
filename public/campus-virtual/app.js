@@ -56,6 +56,7 @@
         return vIngreso();
       }
       if (!YO) await cargarYo();
+      if (YO.usuario.clave_inicial) return vPerfil();
       if (vista === "admin") { if (YO.usuario.rol !== "admin") return ir("#/"); return window.SARAdmin(a, b); }
       if (vista === "curso") return vCurso(a);
       if (vista === "leccion") return vLeccion(a, b);
@@ -68,7 +69,7 @@
   function pintar(html) {
     $app.innerHTML = html;
     $app.querySelectorAll(".sarc-anim").forEach(el => el.classList.add("is-visible"));
-    const t = $app.querySelector("h1"); document.title = (t ? t.textContent + " · " : "") + "Campus Virtual SAR (prototipo)";
+    const t = $app.querySelector("h1"); document.title = (t ? t.textContent + " · " : "") + "Campus Virtual SAR";
   }
   // Mostrar contraseña
   $app.addEventListener("click", e => {
@@ -100,7 +101,7 @@
       </form></section>`);
     const f = document.getElementById("f-ingreso");
     $app.querySelectorAll(".demo-llenar").forEach(b => b.onclick = () => { f.usuario.value = b.dataset.u; f.clave.value = b.dataset.p; f.querySelector("button[type=submit]").focus(); });
-    document.getElementById("olvido").onclick = e => { e.preventDefault(); toast("En WordPress se usa la recuperación de contraseña por correo. En el prototipo, el administrador asigna una nueva desde Estudiantes.", "info"); };
+    document.getElementById("olvido").onclick = e => { e.preventDefault(); toast("Pida al Instituto SAR que le asigne una contraseña nueva.", "info"); };
     f.onsubmit = async e => {
       e.preventDefault(); const b = f.querySelector("button[type=submit]"); cargando(b);
       try {
@@ -328,7 +329,7 @@
 
   function vPerfil() {
     const u = YO.usuario;
-    pintar(`${barra()}<header class="sarc-head sarc-anim"><span class="sarc-eyebrow">Mi cuenta</span><h1>${esc(u.nombre)}</h1></header>
+    pintar(`${barra()}<header class="sarc-head sarc-anim"><span class="sarc-eyebrow">Mi cuenta</span><h1>${esc(u.nombre)}</h1></header>${u.clave_inicial ? '<div class="sarc-aviso sarc-aviso--error"><b>Cambie la contraseña para entrar al panel.</b> La actual es la que se entregó con el prototipo y otras personas pueden conocerla. Ahora hay datos reales de estudiantes: elija una propia y guárdela en un lugar seguro.</div>' : ""}
       <div class="sarc-dos"><form class="sarc-card sarc-form" id="f-perfil"><h2 class="sarc-h3">Mis datos</h2>
         <dl class="sarc-datos"><dt>Documento</dt><dd>${esc(u.tipo_doc)} ${esc(u.documento || u.usuario)}</dd><dt>Empresa</dt><dd>${esc(u.empresa || "—")}</dd></dl>
         <label for="p-c">Correo</label><input id="p-c" type="email" name="correo" value="${esc(u.correo)}" required>
@@ -339,11 +340,11 @@
         <button class="sarc-btn sarc-btn--primario" type="submit">Guardar cambios</button></form>
         <aside class="sarc-card sarc-lateral"><h2 class="sarc-h3">¿Datos incorrectos?</h2><p>Su nombre y documento aparecen en el certificado. Si hay un error, pida al Instituto SAR que lo corrija antes de aprobar su certificado.</p></aside></div>`);
     const f = document.getElementById("f-perfil");
-    f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button"); cargando(b); try { await api("perfil", leerForm(f)); await cargarYo(); toast("Datos guardados."); vPerfil(); } catch (err) { listo(b); toast(err.message, "error"); } };
+    f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button"); cargando(b); try { await api("perfil", leerForm(f)); const antes = u.clave_inicial; await cargarYo(); toast("Datos guardados."); if (antes && !YO.usuario.clave_inicial) return ir("#/admin"); vPerfil(); } catch (err) { listo(b); toast(err.message, "error"); } };
   }
 
   /* ---------- Exponer utilidades para el panel ---------- */
   let ADM = null;
   window.SAR = { api, esc, dmy, hoy, ic, pintar, toast, cargando, listo, leerForm, ir, TIPOS, TIPOS_DOC, cargarYo, get YO() { return YO; }, get ADM() { return ADM; }, set ADM(v) { ADM = v; }, videoHtml };
-  const s = document.createElement("script"); s.src = "admin.js?v=5"; s.onload = render; document.body.appendChild(s);
+  const s = document.createElement("script"); s.src = "admin.js?v=6"; s.onload = render; document.body.appendChild(s);
 })();

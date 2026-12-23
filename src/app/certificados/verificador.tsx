@@ -95,7 +95,6 @@ export function Verificador() {
                         <div key={k} className="contents"><dt className="font-bold">{k}</dt><dd className="text-gris">{v || "—"}</dd></div>
                       ))}
                     </dl>
-                    <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Prototipo de pruebas: la consulta se hace contra los certificados creados en este prototipo.</p>
                   </div>
                 </div>
               );
