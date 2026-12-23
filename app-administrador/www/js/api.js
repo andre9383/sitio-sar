@@ -38,16 +38,16 @@
     constructor(msg, status, code) { super(msg); this.status = status || 0; this.code = code || ""; }
   }
 
-  async function pedir(url, opciones) {
+  async function pedir(url, opciones, espera) {
     let r;
     try {
       r = await Promise.race([
         (root.sarEscritorio ? root.sarEscritorio.fetch(url, opciones) : fetch(url, opciones)),
-        new Promise((_, no) => setTimeout(() => no(new ErrorApi("La plataforma no respondió a tiempo. Revise su conexión a internet.", 0, "tiempo")), TIEMPO))
+        new Promise((_, no) => setTimeout(() => no(new ErrorApi("La plataforma no respondió a tiempo. Revise su conexión a internet.", 0, "tiempo")), espera || TIEMPO))
       ]);
     } catch (e) {
       if (e instanceof ErrorApi) throw e;
-      throw new ErrorApi("No hay conexión con la plataforma. Revise internet y la dirección guardada.", 0, "red");
+      throw new ErrorApi("No hay conexión con la plataforma. Revise su conexión a internet e intente de nuevo.", 0, "red");
     }
     const txt = await r.text();
     let j = null;
@@ -117,7 +117,7 @@
     },
 
     /** Llamada genérica a la API. */
-    async llamar(metodo, ruta, cuerpo, params, sinToken) {
+    async llamar(metodo, ruta, cuerpo, params, sinToken, espera) {
       if (this.esDemo) return root.SARDemo.llamar(metodo, ruta, cuerpo, params);
       const api = ls.getItem(K.api);
       if (!api) throw new ErrorApi("Primero guarde la dirección de la plataforma.", 0, "sin_url");
@@ -125,14 +125,14 @@
       if (cuerpo !== undefined && cuerpo !== null) h["Content-Type"] = "application/json";
       if (!sinToken && this.token) h["X-SAR-Token"] = this.token;
       try {
-        return await pedir(construir(api, ruta, params), { method: metodo, headers: h, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+        return await pedir(construir(api, ruta, params), { method: metodo, headers: h, body: cuerpo ? JSON.stringify(cuerpo) : undefined }, espera);
       } catch (e) {
-        if (!sinToken && e.status === 401) { this.limpiarSesion(); root.dispatchEvent(new CustomEvent("sar:sesion-vencida", { detail: e.message })); }
+        if (!sinToken && (e.status === 401 || e.code === "sar_sin_permiso")) { this.limpiarSesion(); root.dispatchEvent(new CustomEvent("sar:sesion-vencida", { detail: e.message })); }
         throw e;
       }
     },
     get: (r, p) => Api.llamar("GET", r, null, p),
-    post: (r, c) => Api.llamar("POST", r, c || {})
+    post: (r, c, espera) => Api.llamar("POST", r, c || {}, null, false, espera)
   };
   root.SARApi = Api;
 })(window);

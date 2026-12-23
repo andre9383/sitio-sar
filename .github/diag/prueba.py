@@ -36,6 +36,8 @@ try:
     print(sh("install", "-r", "SAR-Administrador.apk").stdout)
     pagina(); x = espera("PAGINA INICIAL"); b = nodo(x, "Abrir la app"); sh("shell", "input", "tap", *b); time.sleep(12); foto("3-con-app")
     f = frente(); print("CON APP se abre:", P in f, f); ok &= P in f
+    x = espera("Bienvenido", 20); foto("4-ingreso"); campos = len(re.findall(r'class="android.widget.EditText"', x))
+    print("INGRESO enlazado al sitio real:", "Bienvenido" in x, "campos:", campos, "Cambiar:", 'text="Cambiar"' in x); ok &= "Bienvenido" in x and campos == 2 and 'text="Cambiar"' not in x
 finally: srv.kill()
 raise SystemExit(0 if ok else 1)
-# 1.0.16
+# 1.0.17

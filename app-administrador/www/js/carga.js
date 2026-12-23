@@ -146,9 +146,10 @@ window.SARCarga = { iniciar: function () {
 
   async function guardar(good) {
     const t = { nuevos: 0, existentes: 0, actualizados: 0, errores: [] };
+    const aprobar = $("sar-aprobar").checked, actualizar = $("sar-upd").checked;
     for (let i = 0; i < good.length; i += 100) {
       status(`Guardando ${Math.min(i + 100, good.length)} de ${good.length}…`);
-      const filas = good.slice(i, i + 100).map(registro), aprobar = $("sar-aprobar").checked, actualizar = $("sar-upd").checked;
+      const filas = good.slice(i, i + 100).map(registro);
       if (SARP_CARGA.enviar) {
         const d = await SARP_CARGA.enviar({ rows: filas, aprobar, actualizar, lote: SARP_CARGA.lote });
         if (d.db_error) throw new Error("Error de base de datos: " + d.db_error);
@@ -173,10 +174,12 @@ window.SARCarga = { iniciar: function () {
     return "﻿" + cols.join(";") + "\n" + g.map(r => { const x = registro(r); return cols.map(c => `"${String(x[c] == null ? "" : x[c]).replace(/"/g, '""')}"`).join(";"); }).join("\n");
   }
 
+  const terminar = t => { status(t); if (SARP_CARGA.fin) SARP_CARGA.fin(t); };
   async function generar() {
+    const boton = $("sar-gen");
     const good = rows.filter(r => !r.err.length), pdf = !!$("sar-pdf") && $("sar-pdf").checked;
     if (pdf && good.length > 300 && !confirm(`Va a generar ${good.length} PDF en este navegador; puede tardar varios minutos. ¿Continuar?`)) return;
-    $("sar-gen").disabled = true;
+    boton.disabled = true;
     try {
       const g = await guardar(good);
       let msg = `Guardados: ${g.nuevos} nuevos, ${g.existentes} ya existían${g.actualizados ? `, ${g.actualizados} actualizados` : ""}${g.errores.length ? `, ${g.errores.length} rechazados (${g.errores.slice(0, 5).join(", ")})` : ""}. `;
@@ -192,9 +195,9 @@ window.SARCarga = { iniciar: function () {
         guardarArchivo(await zip.generateAsync({ type: "blob" }), `certificados_${ymd(new Date())}.zip`);
         msg += `${good.length} PDF generados.`;
       }
-      status(msg);
-    } catch (e) { status("No se completó: " + e.message); }
-    finally { $("sar-gen").disabled = false; }
+      terminar(msg);
+    } catch (e) { terminar("No se completó: " + e.message); }
+    finally { if (boton) boton.disabled = false; }
   }
   $("sar-gen").addEventListener("click", generar);
 } };
