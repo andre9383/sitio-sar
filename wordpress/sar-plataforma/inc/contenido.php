@@ -138,7 +138,7 @@ function sarp_curso_meta( $id ) {
 		'tipo_formacion' => $g( 'tipo_formacion', sarp_tipo_por_texto( $g( 'programa', '' ) . ' ' . get_the_title( $id ) ) ),
 		'inscripcion' => $g( 'inscripcion', 'abierta' ),
 		'aprenderas'  => array_filter( array_map( 'trim', explode( "\n", $g( 'aprenderas', '' ) ) ) ),
-		'portada'     => $portada ? $portada : $g( 'portada', SARP_URL . 'assets/cursos/portada-generica.jpg' ),
+		'portada'     => $portada ? $portada : ( sarp_foto_curso( $id ) ?: $g( 'portada', SARP_URL . 'assets/cursos/portada-generica.jpg' ) ),
 	);
 }
 
@@ -172,7 +172,7 @@ function sarp_mb_curso( $post ) {
 	echo '</div></div>';
 	printf( '<p><label for="sarp_aprenderas"><b>Lo que aprenderá</b> (una idea por línea)</label><textarea class="widefat" rows="4" id="sarp_aprenderas" name="sarp[aprenderas]">%s</textarea></p>', esc_textarea( implode( "\n", $m['aprenderas'] ) ) );
 	printf( '<p><label><input type="checkbox" name="sarp[inscripcion]" value="abierta" %s> Aparece en el formulario de registro (los estudiantes pueden solicitar este curso)</label></p>', checked( 'abierta', $m['inscripcion'], false ) );
-	echo '<p class="description">La imagen del curso se elige en «Imagen destacada». La descripción larga se escribe en el editor de arriba.</p>';
+	echo '<p class="description">La imagen del curso ya viene con una foto profesional; para cambiarla, elija otra en «Imagen destacada». La descripción larga se escribe en el editor de arriba.</p>';
 }
 
 function sarp_mb_curso_lecciones( $post ) {

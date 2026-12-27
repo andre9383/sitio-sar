@@ -1,0 +1,57 @@
+/* SAR Plataforma · Podcast: tarjetas y reproductor. Lo usan la portada, /podcast/ y el campus. */
+.sarp-pod-pagina,.sarp-pod,.sarp-pod-uno,.sarp-pod-vacio{--p-verde:#007a30; --p-negro:#06281a; --p-sol:#ffc629; --p-gris:#3c4a42; --p-linea:#d5e2da; --p-suave:#eff6f1; font-family:"Figtree",system-ui,sans-serif}
+.sarp-pod{list-style:none; margin:2.5rem 0 0; padding:0; display:grid; gap:1.4rem; grid-template-columns:repeat(auto-fill,minmax(min(100%,19.5rem),1fr))}
+.sarp-pod__ep{display:flex; flex-direction:column; margin:0; background:#fff; color:var(--p-negro); border:1px solid var(--p-linea); border-radius:14px; overflow:hidden; transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.sarp-pod__ep:hover{box-shadow:0 30px 56px -26px rgba(6,40,26,.5)}
+.sarp-pod__foto{display:grid; place-items:center; aspect-ratio:16/9; overflow:hidden; background:var(--p-negro); color:var(--p-sol)!important}
+.sarp-pod__foto img{width:100%; height:100%; object-fit:cover; border-radius:0; transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.sarp-pod__ep:hover .sarp-pod__foto img{transform:scale(1.06)}
+.sarp-pod__foto svg{width:3rem; height:3rem}
+.sarp-pod__txt{flex:1; display:flex; flex-direction:column; gap:.5rem; padding:1.25rem 1.35rem 1.4rem}
+.sarp-pod__txt p,.sarp-pod-uno p.sarp-pod__sub{margin:0; font-size:1rem; line-height:1.5; color:var(--p-gris)}
+.sarp-pod__txt h3{margin:0; font:750 1.3rem/1.2 "Archivo",system-ui,sans-serif; letter-spacing:-.012em}
+.sarp-pod__txt h3 a{color:var(--p-negro)!important; text-decoration:none}
+.sarp-pod__txt h3 a:hover{color:var(--p-verde)!important}
+.sarp-pod__txt .sarp-pod__sub,.sarp-pod-uno p.sarp-pod__sub{font-weight:600; color:var(--p-verde)}
+.sarp-pod__txt .sarp-pod__inv{font-weight:600; color:var(--p-negro)}
+.sarp-pod__audio,.sarp-pod__ext,.sarp-pod__txt>.sarp-pod__boton{margin-top:auto; padding-top:.5rem}
+.sarp-pod__txt>.sarp-pod__boton{padding-top:.75rem; align-self:flex-start}
+.sarp-pod__audio audio{width:100%}
+.sarp-pod__boton{display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.2rem; border-radius:10px; background:var(--p-verde); color:#fff!important; font:700 1rem/1.1 "Figtree",system-ui,sans-serif; text-decoration:none!important; transition:background-color .2s}
+.sarp-pod__boton:hover{background:#005c24}
+.sarp-pod__boton svg{width:1.15em; height:1.15em}
+.sarp-pod__ext iframe{display:block; width:100%; border:0; border-radius:12px; background:var(--p-negro)}
+.sarp-pod__ext[data-tipo=youtube] iframe{aspect-ratio:16/9}
+.sarp-pod__ext[data-tipo=spotify] iframe{height:152px}
+/* Reproductor propio (lo arma podcast.js) */
+.sarp-rep{display:grid; grid-template-columns:auto 1fr auto; gap:.2rem .9rem; align-items:center; padding:.7rem .8rem; border-radius:12px; background:var(--p-negro); color:#fff}
+.sarp-rep__play{grid-row:1/3; width:3rem; height:3rem; display:grid; place-items:center; border:0; border-radius:50%; background:var(--p-sol); color:var(--p-negro); cursor:pointer; transition:transform .2s}
+.sarp-rep__play:hover{transform:scale(1.07)}
+.sarp-rep__play svg{width:1.3rem; height:1.3rem; fill:currentColor}
+.sarp-rep input[type=range]{grid-column:2/4; width:100%; height:1.4rem; margin:0; padding:0; border:0; background:none; appearance:none; -webkit-appearance:none; cursor:pointer}
+.sarp-rep input[type=range]::-webkit-slider-runnable-track{height:5px; border-radius:5px; background:linear-gradient(90deg,var(--p-sol) var(--v,0%),rgba(255,255,255,.35) var(--v,0%))}
+.sarp-rep input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:15px; height:15px; margin-top:-5px; border-radius:50%; background:#fff}
+.sarp-rep input[type=range]::-moz-range-track{height:5px; border-radius:5px; background:rgba(255,255,255,.35)}
+.sarp-rep input[type=range]::-moz-range-progress{height:5px; border-radius:5px; background:var(--p-sol)}
+.sarp-rep input[type=range]::-moz-range-thumb{width:15px; height:15px; border:0; border-radius:50%; background:#fff}
+.sarp-rep__t{font-size:.95rem; font-variant-numeric:tabular-nums}
+.sarp-rep__vel{border:1.5px solid rgba(255,255,255,.6); border-radius:7px; background:none; color:#fff; font:700 .9rem/1 "Figtree",sans-serif; padding:.3rem .5rem; min-width:3.1rem; cursor:pointer}
+.sarp-rep :focus-visible,.sarp-pod a:focus-visible,.sarp-pod__boton:focus-visible{outline:3px solid var(--p-sol); outline-offset:2px}
+.sarp-rep__error{grid-column:2/4; font-size:.95rem}
+/* Un episodio */
+.sarp-pod-uno__volver{font-weight:700; color:var(--p-verde)}
+.sarp-pod-uno__cab{display:grid; gap:1.75rem; align-items:center; margin-top:1rem; padding:clamp(1.2rem,3vw,2rem); border-radius:18px; background:var(--p-suave)}
+.sarp-pod-uno__cab img{width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px}
+.sarp-pod-uno__cab h2{margin:.5rem 0 1.2rem!important; font:800 clamp(1.7rem,3.4vw,2.7rem)/1.06 "Archivo",sans-serif!important; letter-spacing:-.025em; color:var(--p-negro)}
+.sarp-pod-uno__txt{max-width:68ch; margin-top:2rem; font-size:1.12rem; line-height:1.7; color:#24302a}
+.sarp-pod-uno__txt p{margin:0 0 1rem}
+.sarp-pod__mas{margin:3rem 0 0!important; font:800 1.9rem/1.1 "Archivo",sans-serif!important; color:var(--p-negro)}
+@media (min-width:56rem){.sarp-pod-uno__cab{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:2.5rem}}
+.sarp-pod-vacio{display:flex; gap:1.5rem; align-items:center; padding:clamp(1.5rem,4vw,2.75rem); border-radius:18px; background:var(--p-suave)}
+.sarp-pod-vacio>svg{flex:none; width:4.5rem; height:4.5rem; padding:1.1rem; border-radius:50%; background:var(--p-negro); color:var(--p-sol)}
+.sarp-pod-vacio h2{margin:0 0 .4rem; font:800 1.6rem/1.15 "Archivo",sans-serif; color:var(--p-negro)}
+.sarp-pod-vacio p{margin:0; font-size:1.1rem; color:var(--p-gris)}
+.sarp-pod-vacio .sarp-pod__boton{margin-top:1.1rem}
+.sarp-pod-admin{margin:0}
+@media (max-width:36rem){.sarp-pod-vacio{flex-direction:column; align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.sarp-pod *,.sarp-rep *{transition:none!important}}

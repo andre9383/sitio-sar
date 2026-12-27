@@ -114,7 +114,7 @@
 	/* ---------- Catálogo filtrable ---------- */
 	const catalogo = $("[data-catalogo]");
 	if (catalogo) {
-		const LIMITE = 8;
+		const LIMITE = 9;
 		const lista = $("[data-lista]", catalogo);
 		const filas = $$("li", lista);
 		const buscar = $("[data-buscar]", catalogo);

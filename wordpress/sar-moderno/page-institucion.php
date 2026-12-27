@@ -10,7 +10,7 @@ defined('ABSPATH') || exit;
 get_header();
 while (have_posts()) :
 	the_post();
-	get_template_part('template-parts/cabeza-pagina', null, ['sobre' => __('Institución', 'sar-moderno'), 'entrada' => __('Educación para el Trabajo y el Desarrollo Humano desde Yopal, Casanare.', 'sar-moderno')]);
+	get_template_part('template-parts/cabeza-pagina', null, ['foto' => 'institucion', 'entrada' => __('Educación para el Trabajo y el Desarrollo Humano desde Yopal, Casanare.', 'sar-moderno')]);
 	$iconos = [
 		'mision'    => '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
 		'vision'    => '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',

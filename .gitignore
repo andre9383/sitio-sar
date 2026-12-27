@@ -41,3 +41,7 @@ yarn-error.log*
 next-env.d.ts
 .netlify/
 __pycache__/
+
+# Fotos con licencia de Adobe Stock: van en los zip de entrega, no en el repositorio publico
+/wordpress/sar-moderno/assets/img/fotos/pro/
+/wordpress/sar-plataforma/assets/portadas/

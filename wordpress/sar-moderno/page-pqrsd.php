@@ -9,7 +9,7 @@ defined('ABSPATH') || exit;
 get_header();
 while (have_posts()) :
 	the_post();
-	get_template_part('template-parts/cabeza-pagina', null, ['sobre' => __('Atención al ciudadano', 'sar-moderno'), 'entrada' => __('Peticiones, quejas, reclamos, sugerencias y denuncias.', 'sar-moderno')]);
+	get_template_part('template-parts/cabeza-pagina', null, ['entrada' => __('Peticiones, quejas, reclamos, sugerencias y denuncias.', 'sar-moderno')]);
 	?>
 	<div class="b-contenedor b-pagina">
 		<aside class="b-pagina__lado">

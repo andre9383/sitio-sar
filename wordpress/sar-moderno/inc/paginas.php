@@ -51,7 +51,12 @@ HTML,
 		'contactanos' => [
 			'titulo'    => 'Contáctanos',
 			'plantilla' => 'page-contactanos.php',
-			'contenido' => '<p>Escríbenos y te respondemos en horario de atención. Para inscripciones rápidas usa WhatsApp.</p>',
+			'contenido' => '<p>Escríbenos y te respondemos en el horario de atención. Para inscripciones rápidas usa WhatsApp.</p>',
+		],
+		'publicaciones' => [
+			'titulo'    => 'Publicaciones',
+			'plantilla' => '',
+			'contenido' => '',
 		],
 		'pqrs' => [
 			'titulo'    => 'PQRSD',
@@ -88,9 +93,9 @@ function sar_crear_paginas(): int {
 add_action('after_switch_theme', 'sar_crear_paginas');
 // Sitios donde el tema ya estaba activo: crea las páginas una sola vez al entrar al panel.
 add_action('admin_init', function () {
-	if (get_option('sar_paginas_v2') !== '1' && current_user_can('edit_pages')) {
+	if (get_option('sar_paginas_v3') !== '1' && current_user_can('edit_pages')) {
 		sar_crear_paginas();
-		update_option('sar_paginas_v2', '1', false);
+		update_option('sar_paginas_v3', '1', false);
 	}
 });
 

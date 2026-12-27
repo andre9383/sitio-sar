@@ -6,15 +6,10 @@
 defined('ABSPATH') || exit;
 
 add_action('wp_enqueue_scripts', function () {
-	// Tipografías institucionales: Barlow (títulos) y Open Sans (texto).
-	wp_enqueue_style(
-		'sar-fuentes',
-		'https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap',
-		[],
-		null
-	);
-	wp_enqueue_style('sar', SAR_URI . '/assets/css/sar.css', ['sar-fuentes'], filemtime(SAR_DIR . '/assets/css/sar.css'));
+	wp_enqueue_style('sar', SAR_URI . '/assets/css/sar.css', [], filemtime(SAR_DIR . '/assets/css/sar.css'));
 	wp_enqueue_style('sar-blanco', SAR_URI . '/assets/css/blanco.css', ['sar'], filemtime(SAR_DIR . '/assets/css/blanco.css'));
+	// Rediseño 3.0: tipografías Archivo y Figtree (licencia OFL, dentro del tema), colores, fotos y animaciones.
+	wp_enqueue_style('sar-renovado', SAR_URI . '/assets/css/renovado.css', ['sar-blanco'], filemtime(SAR_DIR . '/assets/css/renovado.css'));
 
 	// GSAP (licencia estándar de GSAP, gratuita) y Lenis (MIT), incluidos en el tema.
 	wp_enqueue_script('gsap', SAR_URI . '/assets/vendor/gsap.min.js', [], '3.15.1', ['in_footer' => true, 'strategy' => 'defer']);
@@ -22,13 +17,11 @@ add_action('wp_enqueue_scripts', function () {
 	wp_enqueue_script('sar', SAR_URI . '/assets/js/sar.js', ['gsap', 'lenis'], filemtime(SAR_DIR . '/assets/js/sar.js'), ['in_footer' => true, 'strategy' => 'defer']);
 });
 
-add_filter('wp_resource_hints', function (array $urls, string $tipo) {
-	if ($tipo === 'preconnect') {
-		$urls[] = 'https://fonts.googleapis.com';
-		$urls[] = ['href' => 'https://fonts.gstatic.com', 'crossorigin'];
+add_action('wp_head', function () {
+	foreach (['archivo', 'figtree'] as $fuente) {
+		printf("<link rel=\"preload\" href=\"%s\" as=\"font\" type=\"font/woff2\" crossorigin>\n", esc_url(SAR_URI . "/assets/fonts/{$fuente}.woff2"));
 	}
-	return $urls;
-}, 10, 2);
+}, 2);
 
 /* El tema no usa el editor de bloques en la parte pública: se retiran sus estilos para cargar menos. */
 add_action('wp_enqueue_scripts', function () {

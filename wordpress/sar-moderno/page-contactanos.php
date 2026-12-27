@@ -9,7 +9,7 @@ defined('ABSPATH') || exit;
 get_header();
 while (have_posts()) :
 	the_post();
-	get_template_part('template-parts/cabeza-pagina', null, ['sobre' => __('Atención', 'sar-moderno')]);
+	get_template_part('template-parts/cabeza-pagina', null, ['foto' => 'contacto', 'entrada' => __('Elige el canal que prefieras. Para inscripciones rápidas usa WhatsApp.', 'sar-moderno')]);
 	?>
 	<div class="b-contenedor b-pagina">
 		<aside class="b-pagina__lado">

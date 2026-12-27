@@ -35,7 +35,7 @@ add_action('wp_head', function () {
 		printf("<meta property=\"og:title\" content=\"%s\">\n", esc_attr(wp_get_document_title()));
 		printf("<meta property=\"og:description\" content=\"%s\">\n", esc_attr(sar_descripcion()));
 		echo "<meta property=\"og:locale\" content=\"es_CO\">\n<meta property=\"og:type\" content=\"website\">\n";
-		$foto = is_singular('programa') ? sar_foto_area(sar_area_de(get_queried_object_id())) : sar_foto_portada();
+		$foto = is_singular('programa') ? sar_foto_programa(get_queried_object_id()) : sar_foto_portada();
 		if ($foto) {
 			printf("<meta property=\"og:image\" content=\"%s\">\n", esc_url($foto['url']));
 		}

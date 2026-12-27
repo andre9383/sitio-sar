@@ -27,9 +27,9 @@ add_action( 'init', function () {
 	}
 }, 99 );
 
-/** Direcciones cortas de los listados: /panel/cursos y /panel/lecciones. */
+/** Direcciones cortas de los listados: /panel/cursos, /panel/lecciones y /panel/podcast. */
 function sarp_panel_listas() {
-	return array( 'cursos' => 'sar_curso', 'lecciones' => 'sar_leccion' );
+	return array( 'cursos' => 'sar_curso', 'lecciones' => 'sar_leccion', 'podcast' => 'sar_podcast' );
 }
 
 /** De la dirección interna («admin.php?page=sar-estudiantes&ver=3») a la del panel («estudiantes?ver=3»), o '' si no es del campus. */
@@ -185,6 +185,7 @@ add_action( 'template_redirect', function () {
 
 /* ---------- «¿Olvidó su contraseña?»: la pantalla de WordPress con la imagen del instituto ---------- */
 add_action( 'login_enqueue_scripts', function () {
+	wp_enqueue_style( 'sarp-fuentes', SARP_URL . 'assets/fuentes.css', array(), SARP_VERSION );
 	wp_enqueue_style( 'sarp-ingreso', SARP_URL . 'assets/ingreso.css', array( 'login' ), SARP_VERSION );
 	wp_add_inline_style( 'sarp-ingreso', '.login h1 a{background-image:url(' . esc_url( SARP_URL . 'assets/logo-sar.png' ) . ')!important}' );
 } );

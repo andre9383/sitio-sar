@@ -16,6 +16,7 @@ add_action( 'admin_menu', function () {
 	// WordPress solo abre «post-new.php» a quien no edita entradas del blog si la pantalla está en el menú.
 	add_submenu_page( 'sar-campus', 'Nuevo curso', 'Nuevo curso', 'edit_sar_cursos', 'post-new.php?post_type=sar_curso' );
 	add_submenu_page( 'sar-campus', 'Nueva lección', 'Nueva lección', 'edit_sar_cursos', 'post-new.php?post_type=sar_leccion' );
+	add_submenu_page( 'sar-campus', 'Nuevo episodio', 'Nuevo episodio', 'edit_sar_cursos', 'post-new.php?post_type=sar_podcast' );
 	add_submenu_page( 'sar-campus', 'Estudiantes', 'Estudiantes', SARP_CAP, 'sar-estudiantes', 'sarp_p_estudiantes' );
 	add_submenu_page( 'sar-campus', 'Empresas', 'Empresas', SARP_CAP, 'sar-empresas', 'sarp_p_empresas' );
 	add_submenu_page( 'sar-campus', 'Talleres por revisar', 'Talleres por revisar', SARP_CAP, 'sar-talleres', 'sarp_p_talleres' );
@@ -27,7 +28,7 @@ add_action( 'admin_menu', function () {
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	$pantalla = get_current_screen();
-	$es_sar   = false !== strpos( $hook, 'sar-' ) || ( $pantalla && in_array( $pantalla->post_type, array( 'sar_curso', 'sar_leccion' ), true ) );
+	$es_sar   = false !== strpos( $hook, 'sar-' ) || ( $pantalla && in_array( $pantalla->post_type, array( 'sar_curso', 'sar_leccion', 'sar_podcast' ), true ) );
 	if ( ! $es_sar ) {
 		return;
 	}

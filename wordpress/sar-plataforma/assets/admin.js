@@ -91,3 +91,28 @@
     imp.textContent = g.length ? "-" + g.join("").replace(/^-+/, "") + (u ? "-" + u : "") : "—";
   });
 })();
+
+/* Podcast: subir o elegir el audio en la biblioteca, escucharlo y llenar la duración. */
+(function ($) {
+  const boton = document.querySelector("[data-sarp-audio]"), campo = document.getElementById("sarp_medio");
+  if (!boton || !campo) return;
+  const prueba = document.querySelector("[data-sarp-prueba]"), dur = document.getElementById("sarp_duracion");
+  let marco = null;
+  const oir = () => {
+    prueba.replaceChildren();
+    if (!/\.(mp3|m4a|aac|ogg|oga|opus|wav)(\?.*)?$/i.test(campo.value)) return;
+    const a = document.createElement("audio");
+    a.controls = true; a.preload = "metadata"; a.src = campo.value; a.style.width = "100%";
+    a.addEventListener("loadedmetadata", () => { if (isFinite(a.duration) && a.duration) dur.value = Math.max(1, Math.round(a.duration / 60)) + " min"; });
+    prueba.append(a);
+  };
+  campo.addEventListener("change", oir);
+  boton.addEventListener("click", () => {
+    if (!window.wp || !wp.media) return;
+    if (!marco) {
+      marco = wp.media({ title: "Audio del episodio", library: { type: "audio" }, button: { text: "Usar este audio" }, multiple: false });
+      marco.on("select", () => { campo.value = marco.state().get("selection").first().toJSON().url; oir(); });
+    }
+    marco.open();
+  });
+})(jQuery);

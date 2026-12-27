@@ -9,10 +9,12 @@ $sar_enlaces = [
 	sar_url_pagina('institucion', '#inicio')         => __('Institución', 'sar-moderno'),
 	home_url('/#programas')                          => __('Carreras técnicas', 'sar-moderno'),
 	home_url('/#virtual')                            => __('Cursos y diplomados', 'sar-moderno'),
+	sar_url_podcast()                                => __('Podcast', 'sar-moderno'),
 	sar_opcion('url_certificados')                   => __('Certificados', 'sar-moderno'),
 	sar_opcion('url_pqrsd')                          => __('PQRSD', 'sar-moderno'),
 	sar_url_pagina('contactanos', '#sedes')          => __('Contáctanos', 'sar-moderno'),
 ];
+unset($sar_enlaces['']); // sin el plugin no hay podcast
 
 ?>
 <!doctype html>
@@ -20,7 +22,7 @@ $sar_enlaces = [
 <head>
 	<meta charset="<?php bloginfo('charset'); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#008d36">
+	<meta name="theme-color" content="#06281a">
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class('min-h-dvh'); ?>>
@@ -28,7 +30,7 @@ $sar_enlaces = [
 <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-acento focus:px-4 focus:py-2 focus:text-profundo"><?php esc_html_e('Saltar al contenido', 'sar-moderno'); ?></a>
 
 <header class="b-cabecera sticky top-0 z-40" data-cabecera>
-	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+	<div class="b-contenedor n-barra">
 		<a href="<?php echo esc_url(home_url('/')); ?>" class="block shrink-0" aria-label="<?php echo esc_attr(get_bloginfo('name') . ', ' . __('inicio', 'sar-moderno')); ?>">
 			<?php
 			$sar_logo = get_theme_mod('custom_logo');
@@ -40,8 +42,8 @@ $sar_enlaces = [
 			?>
 		</a>
 
-		<nav aria-label="<?php esc_attr_e('Principal', 'sar-moderno'); ?>" class="hidden lg:block">
-			<?php sar_menu('flex gap-5 text-[0.92rem]', 'font-semibold text-profundo/80 transition-colors hover:text-marca', $sar_enlaces); ?>
+		<nav aria-label="<?php esc_attr_e('Principal', 'sar-moderno'); ?>" class="n-nav">
+			<?php sar_menu('n-nav__lista', 'n-nav__enlace', $sar_enlaces); ?>
 		</nav>
 
 		<div class="flex items-center gap-2">
@@ -55,7 +57,7 @@ $sar_enlaces = [
 				<?php esc_html_e('WhatsApp', 'sar-moderno'); ?>
 			</a>
 			<button type="button" data-abrir-menu aria-controls="menu-movil" aria-expanded="false"
-				class="inline-flex size-11 items-center justify-center rounded-full text-profundo hover:bg-marca-claro lg:hidden"
+				class="inline-flex size-11 items-center justify-center rounded-full text-profundo hover:bg-marca-claro n-hamburguesa"
 				aria-label="<?php esc_attr_e('Abrir menú', 'sar-moderno'); ?>">
 				<?php echo sar_icono('menu', 'size-6'); ?>
 			</button>

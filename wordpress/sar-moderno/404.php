@@ -13,8 +13,8 @@ get_header();
 		<h1 class="max-w-[16ch] text-[clamp(2.4rem,6vw,4.4rem)] font-extrabold"><?php esc_html_e('Esta página no existe o cambió de lugar', 'sar-moderno'); ?></h1>
 		<p class="mt-5 max-w-[52ch] text-lg text-white"><?php esc_html_e('Busca el programa que te interesa en el catálogo o escríbenos por WhatsApp.', 'sar-moderno'); ?></p>
 		<div class="mt-8 flex flex-wrap gap-3">
-			<a href="<?php echo esc_url(get_post_type_archive_link('programa')); ?>" class="inline-flex rounded-full bg-acento px-6 py-3.5 font-bold text-profundo"><?php esc_html_e('Ver programas', 'sar-moderno'); ?></a>
-			<a href="<?php echo esc_url(home_url('/')); ?>" class="inline-flex rounded-full border border-white/60 px-6 py-3.5 font-bold"><?php esc_html_e('Ir al inicio', 'sar-moderno'); ?></a>
+			<a href="<?php echo esc_url(get_post_type_archive_link('programa')); ?>" class="b-boton b-boton--sol"><?php esc_html_e('Ver programas', 'sar-moderno'); ?></a>
+			<a href="<?php echo esc_url(home_url('/')); ?>" class="b-boton b-boton--claro"><?php esc_html_e('Ir al inicio', 'sar-moderno'); ?></a>
 		</div>
 	</div>
 </section>

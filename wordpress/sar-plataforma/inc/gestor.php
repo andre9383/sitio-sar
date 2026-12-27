@@ -25,6 +25,7 @@ function sarp_gestor_menu() {
 		'edit.php?post_type=sar_curso'     => 'Cursos',
 		'edit.php?post_type=sar_leccion'   => 'Lecciones',
 		'admin.php?page=sar-cargar-cursos' => 'Cargar cursos',
+		'edit.php?post_type=sar_podcast'   => 'Podcast',
 		'admin.php?page=sar-talleres'      => 'Talleres por revisar',
 		'admin.php?page=sar-certificados'  => 'Certificados',
 		'admin.php?page=sar-carga'         => 'Carga masiva (Excel)',
@@ -134,7 +135,7 @@ add_filter( 'admin_body_class', function ( $c ) {
 } );
 add_action( 'admin_enqueue_scripts', function () {
 	if ( sarp_en_panel() ) {
-		wp_enqueue_style( 'sarp-fuentes', 'https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
+		wp_enqueue_style( 'sarp-fuentes', SARP_URL . 'assets/fuentes.css', array(), SARP_VERSION );
 		wp_enqueue_style( 'sarp-gestor', SARP_URL . 'assets/gestor.css', array(), SARP_VERSION );
 	}
 }, 20 );
