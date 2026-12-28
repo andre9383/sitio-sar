@@ -45,3 +45,6 @@ __pycache__/
 # Fotos con licencia de Adobe Stock: van en los zip de entrega, no en el repositorio publico
 /wordpress/sar-moderno/assets/img/fotos/pro/
 /wordpress/sar-plataforma/assets/portadas/
+
+# Instalador de la app: va en el zip de entrega, no en el repositorio publico
+/wordpress/sar-plataforma/privado/*.bin

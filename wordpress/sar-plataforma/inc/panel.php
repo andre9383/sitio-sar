@@ -64,6 +64,9 @@ function sarp_url_panel( $user = null ) {
 /** Destino pedido antes de ingresar (parámetro «ir»), comprobado. */
 function sarp_panel_destino( $ir ) {
 	$ir = is_string( $ir ) ? $ir : '';
+	if ( 'app' === $ir ) {
+		return sarp_url_campus( array( 'vista' => 'app' ) ); // La página de la app está en el campus, no en el panel.
+	}
 	return sarp_panel_base() && preg_match( '~^(?:[a-z][a-z-]*|post\.php|post-new\.php)(?:\?[A-Za-z0-9_\-=&%.+]*)?$~', $ir ) ? sarp_panel_base() . $ir : '';
 }
 
