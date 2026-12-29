@@ -224,6 +224,34 @@ p { text-wrap: pretty; }
 	.con-js .n-pasos li:not(.visible)::after { transform: scaleX(0); }
 }
 
+/* Barra del podcast, debajo de los accesos rápidos */
+.n-barrapod { --p-negro: var(--b-negro); --p-sol: var(--n-sol); margin-top: 1.75rem; }
+.n-barrapod__caja { display: grid; gap: 1rem; align-items: center; padding: .8rem; border-radius: 30px; background: var(--b-verde); color: #fff; box-shadow: var(--b-sombra); }
+.n-barrapod__txt { padding: 0 .75rem .5rem; min-width: 0; }
+.n-barrapod h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 750; line-height: 1.12; }
+.n-barrapod p { margin-top: .3rem; font-size: 1.05rem; line-height: 1.35; }
+.n-barrapod p a { text-decoration: underline; text-underline-offset: 3px; }
+.n-barrapod p a:hover { text-decoration-thickness: 2px; }
+.n-barrapod .b-boton { width: 100%; justify-content: center; border-radius: 999px; }
+.n-barrapod .sarp-pod__audio { margin: 0; padding: 0; }
+.n-barrapod audio { display: block; width: 100%; }
+.n-barrapod audio:not([controls]) { display: none; }
+.n-barrapod .sarp-rep { padding: .55rem 1.5rem .55rem .6rem; border-radius: 999px; background: #fff; color: var(--b-negro); }
+.n-barrapod .sarp-rep__vel { border-color: var(--b-gris); color: var(--b-negro); }
+.n-barrapod .sarp-rep input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--b-verde) var(--v, 0%), #7d8f85 var(--v, 0%)); }
+.n-barrapod .sarp-rep input[type=range]::-webkit-slider-thumb { background: var(--b-negro); }
+.n-barrapod .sarp-rep input[type=range]::-moz-range-track { background: #7d8f85; }
+.n-barrapod .sarp-rep input[type=range]::-moz-range-progress { background: var(--b-verde); }
+.n-barrapod .sarp-rep input[type=range]::-moz-range-thumb { background: var(--b-negro); }
+.n-barrapod .sarp-rep :focus-visible { outline-color: var(--b-verde); }
+.n-barrapod__ico { display: none; }
+@media (min-width: 48rem) {
+	.n-barrapod__caja { grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.75rem; border-radius: 999px; }
+	.n-barrapod--audio .n-barrapod__caja { grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr) auto; }
+	.n-barrapod__txt { padding: 0; }
+	.n-barrapod__ico { display: block; width: 2.25rem; height: 2.25rem; margin-right: 1.5rem; color: var(--n-sol); }
+}
+
 /* Podcast en la portada */
 .n-podcast__cabeza { display: grid; gap: 2rem; align-items: center; }
 .n-podcast .b-boton { margin-top: 1.75rem; }

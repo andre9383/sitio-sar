@@ -56,6 +56,8 @@ $caminos = [
 	</ul>
 </nav>
 
+<?php get_template_part('template-parts/barra-podcast'); ?>
+
 <div class="n-credenciales">
 	<dl class="b-contenedor">
 		<?php foreach ($credenciales as [$t, $d]) : ?>
