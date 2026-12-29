@@ -225,37 +225,35 @@ p { text-wrap: pretty; }
 }
 
 /* Barra del podcast, debajo de los accesos rápidos: amarillo de seguridad, reproductor oscuro y onda de sonido */
-.n-barrapod { --p-negro: var(--b-negro); --p-sol: var(--n-sol); margin-top: 2rem; }
-.n-barrapod__caja { display: grid; gap: 1.25rem; align-items: center; padding: 1.4rem 1rem 1rem; border-radius: 28px; background: var(--n-sol); color: var(--b-negro); box-shadow: 0 26px 48px -26px rgb(122 84 0 / .75); }
+.n-barrapod { --p-negro: var(--b-negro); --p-sol: var(--n-sol); margin-top: 1.5rem; }
+.n-barrapod__caja { display: grid; gap: .9rem; align-items: center; padding: 1.1rem .8rem .8rem; border-radius: 22px; background: var(--n-sol); color: var(--b-negro); box-shadow: 0 14px 28px -20px rgb(122 84 0 / .7); }
 .n-barrapod__txt { min-width: 0; padding-inline: .4rem; }
-.n-barrapod h2 { font-size: clamp(1.8rem, 2.7vw, 2.35rem); font-weight: 800; line-height: 1.04; }
-.n-barrapod p { margin-top: .4rem; font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
+.n-barrapod h2 { font-size: clamp(1.4rem, 2vw, 1.65rem); font-weight: 800; line-height: 1.1; }
+.n-barrapod p { margin-top: .15rem; font-size: 1rem; font-weight: 600; line-height: 1.35; }
 .n-barrapod p a { text-decoration: underline; text-underline-offset: 3px; }
 .n-barrapod p a:hover { text-decoration-thickness: 2px; }
 .n-barrapod__rep { order: 3; }
-.n-barrapod .b-boton { width: 100%; justify-content: center; border-radius: 999px; padding: 1.35rem 1.9rem; background: var(--b-negro); color: #fff; }
+.n-barrapod .b-boton { width: 100%; justify-content: center; border-radius: 999px; padding: 1.1rem 1.6rem; background: var(--b-negro); color: #fff; }
 .n-barrapod .b-boton .b-ico { color: var(--n-sol); }
 .n-barrapod .b-boton:hover { background: var(--b-verde-osc); }
 .n-barrapod .sarp-pod__audio { margin: 0; padding: 0; }
 .n-barrapod audio { display: block; width: 100%; }
 .n-barrapod audio:not([controls]) { display: none; }
-.n-barrapod .sarp-rep { padding: .8rem 1.5rem .8rem .8rem; border-radius: 999px; gap: .2rem 1.1rem; }
-.n-barrapod .sarp-rep__play { width: 4rem; height: 4rem; }
-.n-barrapod .sarp-rep__play svg { width: 1.7rem; height: 1.7rem; }
+.n-barrapod .sarp-rep { padding: .45rem 1.25rem .45rem .5rem; border-radius: 999px; gap: 0 .9rem; }
 .n-barrapod a:focus-visible { outline-color: var(--b-negro); box-shadow: none; }
-.n-barrapod__onda { display: flex; align-items: center; gap: 4px; height: 3rem; padding-inline: .4rem; overflow: hidden; }
+.n-barrapod__onda { display: flex; align-items: center; gap: 4px; height: 2.25rem; padding-inline: .4rem; overflow: hidden; }
 .n-barrapod__onda i { flex: 1 1 0; max-width: 6px; height: var(--h); border-radius: 6px; background: var(--b-verde); transform-origin: center; }
 @media (min-width: 48rem) {
-	.n-barrapod__caja { grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem 1.75rem; padding: 1.1rem 1.4rem 1.1rem 1.1rem; border-radius: 34px; }
-	.n-barrapod--audio .n-barrapod__caja { grid-template-columns: minmax(19rem, 5fr) minmax(0, 6fr); }
+	.n-barrapod__caja { grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem; padding: .6rem 1.75rem .6rem .6rem; border-radius: 999px; }
+	.n-barrapod--audio .n-barrapod__caja { grid-template-columns: minmax(18rem, 5fr) minmax(0, 6fr); }
 	.n-barrapod__rep { order: 0; }
 	.n-barrapod__txt { padding: 0; }
 	.n-barrapod__onda { display: none; }
 }
 @media (min-width: 64rem) {
-	.n-barrapod__caja { grid-template-columns: auto minmax(0, 1fr) 11rem; border-radius: 999px; padding-right: 2.5rem; }
-	.n-barrapod--audio .n-barrapod__caja { grid-template-columns: minmax(20rem, 4fr) minmax(0, 5fr) 11rem; }
-	.n-barrapod__onda { display: flex; height: 4.25rem; padding: 0; }
+	.n-barrapod__caja { grid-template-columns: auto minmax(0, 1fr) 11rem; padding-right: 2rem; }
+	.n-barrapod--audio .n-barrapod__caja { grid-template-columns: minmax(19rem, 4fr) minmax(0, 6fr) 11rem; }
+	.n-barrapod__onda { display: flex; height: 2.75rem; padding: 0; }
 }
 /* La onda saluda al aparecer (menos de 5 s) y sigue moviéndose solo mientras suena el episodio. */
 @media (prefers-reduced-motion: no-preference) {
