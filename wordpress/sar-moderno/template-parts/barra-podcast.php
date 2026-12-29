@@ -1,6 +1,6 @@
 <?php
 /**
- * Barra del podcast en la portada: reproductor a la izquierda y texto a la derecha.
+ * Barra del podcast en la portada: reproductor, texto y una onda que se mueve mientras suena.
  * Suena el episodio con archivo de audio más reciente. Si ninguno tiene audio propio (YouTube, Spotify), enlaza al
  * más nuevo; sin episodios, anuncia el podcast y lleva a su página.
  */
@@ -35,6 +35,8 @@ $url = $episodio ? add_query_arg('episodio', $episodio->ID, sar_url_podcast()) :
 			<h2 id="t-barrapod"><?php esc_html_e('Escucha nuestro podcast', 'sar-moderno'); ?></h2>
 			<p><?php if ($episodio) : ?><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($episodio->post_title); ?></a><?php else : ?><?php esc_html_e('Muy pronto, el primer episodio', 'sar-moderno'); ?><?php endif; ?></p>
 		</div>
-		<?php echo sar_icono('microfono', 'n-barrapod__ico'); ?>
+		<div class="n-barrapod__onda" aria-hidden="true">
+			<?php foreach ([30, 52, 38, 70, 46, 88, 60, 100, 72, 54, 92, 64, 40, 78, 96, 58, 82, 44, 66, 34, 56, 28, 42, 24] as $i => $alto) : ?><i style="--i:<?php echo (int) $i; ?>;--h:<?php echo (int) $alto; ?>%"></i><?php endforeach; ?>
+		</div>
 	</div>
 </section>

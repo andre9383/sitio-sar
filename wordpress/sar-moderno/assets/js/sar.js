@@ -195,6 +195,13 @@
 		pintar(false);
 	}
 
+	/* ---------- Barra del podcast: la onda se mueve mientras suena ---------- */
+	const barraPod = $(".n-barrapod");
+	const audioPod = barraPod && $("audio", barraPod);
+	if (audioPod) {
+		["play", "pause", "ended", "error"].forEach((ev) => audioPod.addEventListener(ev, () => barraPod.classList.toggle("suena", ev === "play")));
+	}
+
 	/* ---------- Pestañas de minería ---------- */
 	const mineria = $("[data-mineria]");
 	if (mineria) {
