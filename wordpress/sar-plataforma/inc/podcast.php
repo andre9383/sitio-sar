@@ -105,7 +105,7 @@ function sarp_podcast_meta( $id ) {
 		$foto   = is_file( SARP_DIR . $propia ) ? SARP_URL . $propia : '';
 	}
 	return array(
-		'medio'    => $g( 'medio' ),
+		'medio'    => $g( 'medio' ) ? $g( 'medio' ) : sarp_podcast_audio_del_texto( $id ),
 		'numero'   => $g( 'numero' ),
 		'invitado' => $g( 'invitado' ),
 		'duracion' => $g( 'duracion' ),
@@ -113,6 +113,94 @@ function sarp_podcast_meta( $id ) {
 		'foto'     => $foto,
 	);
 }
+
+/* ---------- Audio puesto en la descripción o guardado como .mpeg ---------- */
+/** Si el campo de audio quedó vacío pero en la descripción hay un audio (enlace o [audio]), ese es el del episodio. */
+function sarp_podcast_audio_del_texto( $id ) {
+	if ( ! preg_match_all( '~https?://[^\s"\'<>\[\]]+~i', (string) get_post_field( 'post_content', $id ), $m ) ) {
+		return '';
+	}
+	foreach ( $m[0] as $url ) {
+		$url = html_entity_decode( $url );
+		if ( 'audio' === sarp_podcast_medio( $url )[0] ) {
+			return $url;
+		}
+	}
+	return '';
+}
+
+/** Descripción sin el enlace al audio, que ya está en el reproductor. El texto guardado no se toca. */
+function sarp_podcast_texto( $ep ) {
+	return preg_replace_callback( '~<a\s[^>]*href=(["\'])(.*?)\1[^>]*>.*?</a>\s*~is', function ( $m ) {
+		return 'audio' === sarp_podcast_medio( html_entity_decode( $m[2] ) )[0] ? '' : $m[0];
+	}, strip_shortcodes( $ep->post_content ) );
+}
+
+/** ¿El archivo es un MP3? Mira su contenido, no el nombre. */
+function sarp_podcast_es_mp3( $archivo ) {
+	$b = is_readable( $archivo ) ? (string) file_get_contents( $archivo, false, null, 0, 3 ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	return 'ID3' === $b || ( strlen( $b ) > 1 && "\xFF" === $b[0] && in_array( ord( $b[1] ) & 0xE6, array( 0xE2 ), true ) );
+}
+function sarp_podcast_nombre_mp3( $nombre ) {
+	return preg_replace( '~(?:\.mp3)?\.(?:mpeg|mpga|mpg)$~i', '.mp3', $nombre );
+}
+
+// Algunos equipos guardan los MP3 como .mpeg y el servidor los entrega como video: al subirlos quedan como .mp3.
+add_filter( 'wp_handle_upload_prefilter', function ( $f ) {
+	if ( ! empty( $f['name'] ) && ! empty( $f['tmp_name'] ) && preg_match( '~\.(?:mpeg|mpga|mpg)$~i', $f['name'] ) && sarp_podcast_es_mp3( $f['tmp_name'] ) ) {
+		$f['name'] = sarp_podcast_nombre_mp3( $f['name'] );
+		$f['type'] = 'audio/mpeg';
+	}
+	return $f;
+} );
+
+/** Un MP3 ya subido como .mpeg: deja al lado una copia .mp3 y devuelve su dirección. El original no se borra. */
+function sarp_podcast_url_mp3( $url ) {
+	$up = wp_upload_dir();
+	if ( ! preg_match( '~\.(?:mpeg|mpga|mpg)$~i', $url ) || 0 !== strpos( set_url_scheme( $url, 'https' ), set_url_scheme( $up['baseurl'], 'https' ) . '/' ) ) {
+		return $url;
+	}
+	$rel     = rawurldecode( substr( set_url_scheme( $url, 'https' ), strlen( set_url_scheme( $up['baseurl'], 'https' ) ) ) );
+	$archivo = $up['basedir'] . $rel;
+	if ( validate_file( $rel ) || ! sarp_podcast_es_mp3( $archivo ) ) {
+		return $url;
+	}
+	$nuevo = sarp_podcast_nombre_mp3( $archivo );
+	if ( ! file_exists( $nuevo ) && ! @copy( $archivo, $nuevo ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		return $url;
+	}
+	return filesize( $nuevo ) === filesize( $archivo ) ? sarp_podcast_nombre_mp3( $url ) : $url;
+}
+
+/** Deja el audio en su campo y en .mp3. Corre al guardar un episodio y al actualizar el plugin. */
+function sarp_podcast_ordenar_audio( $id ) {
+	$medio = sarp_podcast_meta( $id )['medio'];
+	$bueno = $medio ? sarp_podcast_url_mp3( $medio ) : '';
+	if ( $bueno && (string) get_post_meta( $id, '_sar_medio', true ) !== $bueno ) {
+		update_post_meta( $id, '_sar_medio', esc_url_raw( $bueno ) );
+	}
+}
+
+/* ---------- Caché ---------- */
+/** La portada, /podcast/ y el campus muestran episodios: se renuevan al cambiar cualquiera (LiteSpeed Cache). */
+function sarp_podcast_renovar_cache() {
+	do_action( 'litespeed_purge_all', 'Podcast SAR' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+}
+add_action( 'transition_post_status', function ( $nuevo, $antes, $post ) {
+	if ( 'sar_podcast' === $post->post_type && ( 'publish' === $nuevo || 'publish' === $antes ) ) {
+		sarp_podcast_renovar_cache();
+	}
+}, 10, 3 );
+add_action( 'init', function () {
+	if ( get_option( 'sarp_podcast_audio_ok' ) === SARP_VERSION ) {
+		return;
+	}
+	update_option( 'sarp_podcast_audio_ok', SARP_VERSION );
+	foreach ( get_posts( array( 'post_type' => 'sar_podcast', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) {
+		sarp_podcast_ordenar_audio( $id );
+	}
+	sarp_podcast_renovar_cache();
+}, 40 );
 
 /** Qué es el enlace del episodio: audio, youtube, spotify, otro o '' (con el dato que necesita el reproductor). */
 function sarp_podcast_medio( $url ) {
@@ -125,7 +213,7 @@ function sarp_podcast_medio( $url ) {
 	if ( preg_match( '~open\.spotify\.com/(?:intl-[a-z]+/)?(?:embed/)?(episode|show)/([A-Za-z0-9]+)~', $url, $m ) ) {
 		return array( 'spotify', 'https://open.spotify.com/embed/' . $m[1] . '/' . $m[2] );
 	}
-	if ( preg_match( '~\.(mp3|m4a|aac|ogg|oga|opus|wav)(\?.*)?$~i', $url ) ) {
+	if ( preg_match( '~\.(mp3|m4a|aac|ogg|oga|opus|wav|mpeg|mpga)(\?.*)?$~i', $url ) ) {
 		return array( 'audio', $url );
 	}
 	return array( 'otro', $url );
@@ -165,7 +253,7 @@ function sarp_podcast_tarjetas( $episodios, $base = '' ) {
 		$m    = sarp_podcast_meta( $ep->ID );
 		$url  = add_query_arg( 'episodio', $ep->ID, $base );
 		$sub  = implode( ' · ', array_filter( array( $m['numero'] ? 'Episodio ' . $m['numero'] : '', get_the_date( '', $ep ), $m['duracion'] ) ) );
-		$txt  = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $ep->post_content ) ), 24 );
+		$txt  = wp_trim_words( wp_strip_all_tags( sarp_podcast_texto( $ep ) ), 24 );
 		$h   .= '<li class="sarp-pod__ep sarc-anim revelar" style="--d:' . (int) ( $i % 3 ) * 80 . 'ms;--retraso:' . (int) ( $i % 3 ) * 80 . 'ms">'
 			. '<a class="sarp-pod__foto" href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true">' . ( $m['foto'] ? '<img src="' . esc_url( $m['foto'] ) . '" alt="" loading="lazy" decoding="async">' : sarp_icono( 'microfono' ) ) . '</a>'
 			. '<div class="sarp-pod__txt"><p class="sarp-pod__sub">' . esc_html( $sub ) . '</p><h3><a href="' . esc_url( $url ) . '">' . esc_html( $ep->post_title ) . '</a></h3>'
@@ -187,7 +275,7 @@ function sarp_podcast_vista( $donde, $base ) {
 			$h   = '<article class="sarp-pod-uno"><p><a class="sarp-pod-uno__volver" href="' . esc_url( $base ) . '">← Todos los episodios</a></p>'
 				. '<div class="sarp-pod-uno__cab">' . ( $m['foto'] ? '<img src="' . esc_url( $m['foto'] ) . '" alt="">' : '' )
 				. '<div><p class="sarp-pod__sub">' . esc_html( $sub ) . '</p><h2>' . esc_html( $ep->post_title ) . '</h2>' . sarp_podcast_reproductor( $ep ) . '</div></div>'
-				. '<div class="sarp-pod-uno__txt">' . wp_kses_post( wpautop( strip_shortcodes( $ep->post_content ) ) ) . '</div></article>';
+				. '<div class="sarp-pod-uno__txt">' . wp_kses_post( wpautop( sarp_podcast_texto( $ep ) ) ) . '</div></article>';
 			$otros = array_slice( array_filter( $eps, function ( $e ) use ( $id ) {
 				return $e->ID !== $id;
 			} ), 0, 3 );
@@ -234,6 +322,9 @@ function sarp_mb_podcast( $post ) {
 	$m   = sarp_podcast_meta( $post->ID );
 	$max = size_format( wp_max_upload_size() );
 	?>
+	<?php if ( ! $m['medio'] && 'publish' === $post->post_status ) : ?>
+		<div class="notice notice-error inline"><p><b>Este episodio está publicado sin audio.</b> Pulse «Subir o elegir audio», elija el archivo y pulse «Actualizar».</p></div>
+	<?php endif; ?>
 	<p><label for="sarp_medio"><b>Audio del episodio</b></label></p>
 	<p class="sarp-pod-campo"><input type="url" class="widefat" id="sarp_medio" name="sarp[medio]" value="<?php echo esc_attr( $m['medio'] ); ?>" placeholder="https://…"> <button type="button" class="button button-primary" data-sarp-audio>Subir o elegir audio</button></p>
 	<p class="description">Suba un archivo de audio (MP3 o M4A, hasta <?php echo esc_html( $max ); ?> en este servidor) o pegue el enlace del episodio en YouTube o Spotify. Si el audio pesa más, use YouTube o Spotify.</p>
@@ -264,6 +355,10 @@ add_action( 'save_post_sar_podcast', function ( $id ) {
 	update_post_meta( $id, '_sar_duracion', sarp_txt( $in['duracion'] ?? '', 40 ) );
 	update_post_meta( $id, '_sar_invitado', sarp_txt( $in['invitado'] ?? '', 150 ) );
 	update_post_meta( $id, '_sar_donde', isset( sarp_podcast_lugares()[ $in['donde'] ?? '' ] ) ? $in['donde'] : 'ambos' );
+	sarp_podcast_ordenar_audio( $id );
+	if ( 'publish' === get_post_status( $id ) ) {
+		sarp_podcast_renovar_cache();
+	}
 } );
 
 /* Lista del panel */

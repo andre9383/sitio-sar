@@ -100,7 +100,7 @@
   let marco = null;
   const oir = () => {
     prueba.replaceChildren();
-    if (!/\.(mp3|m4a|aac|ogg|oga|opus|wav)(\?.*)?$/i.test(campo.value)) return;
+    if (!/\.(mp3|m4a|aac|ogg|oga|opus|wav|mpeg|mpga)(\?.*)?$/i.test(campo.value)) return;
     const a = document.createElement("audio");
     a.controls = true; a.preload = "metadata"; a.src = campo.value; a.style.width = "100%";
     a.addEventListener("loadedmetadata", () => { if (isFinite(a.duration) && a.duration) dur.value = Math.max(1, Math.round(a.duration / 60)) + " min"; });
