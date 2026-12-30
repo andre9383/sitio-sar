@@ -71,6 +71,14 @@ add_filter( 'use_block_editor_for_post_type', function ( $usar, $tipo ) {
 	return in_array( $tipo, array( 'sar_curso', 'sar_leccion' ), true ) ? false : $usar;
 }, 10, 2 );
 
+/* ---------- Caché ---------- */
+// El catálogo y la web guardan copias de sus páginas (LiteSpeed Cache): al cambiar un curso o un programa, por ejemplo su foto, se renuevan.
+add_action( 'wp_after_insert_post', function ( $id, $post, $era, $antes ) {
+	if ( in_array( $post->post_type, array( 'sar_curso', 'programa' ), true ) && ( 'publish' === $post->post_status || ( $antes && 'publish' === $antes->post_status ) ) ) {
+		do_action( 'litespeed_purge_all', 'Curso SAR' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+	}
+}, 10, 4 );
+
 /* ---------- Lectura de datos ---------- */
 function sarp_cursos( $solo_abiertos = false ) {
 	$q = get_posts( array( 'post_type' => 'sar_curso', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) );
@@ -270,7 +278,7 @@ function sarp_mb_leccion( $post ) {
 		printf( '<option value="%s" %s>%s</option>', esc_attr( $k ), selected( $tipo, $k, false ), esc_html( $v ) );
 	}
 	echo '</select></p>';
-	printf( '<p><label for="sarp_l_min"><b>Duración estimada (minutos)</b></label><br><input type="number" min="1" max="600" id="sarp_l_min" name="sarpl[minutos]" value="%s" class="small-text"></p>', esc_attr( get_post_meta( $post->ID, '_sar_minutos', true ) ) );
+	printf( '<p><label for="sarp_l_min"><b>Duración estimada (minutos)</b></label><br><input type="number" min="1" max="600" id="sarp_l_min" name="sarpl[minutos]" value="%s" class="small-text"></p>', esc_attr( (int) get_post_meta( $post->ID, '_sar_minutos', true ) ?: '' ) );
 	echo '</div></div>';
 
 	// Video.
