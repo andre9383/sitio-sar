@@ -34,7 +34,10 @@ function sarp_panel_listas() {
 
 /** De la dirección interna («admin.php?page=sar-estudiantes&ver=3») a la del panel («estudiantes?ver=3»), o '' si no es del campus. */
 function sarp_panel_convertir( $interna ) {
-	$p = explode( '?', ltrim( $interna, '/' ), 2 );
+	// get_edit_post_link() entrega «&amp;action=edit»: sin decodificarlo, «Editar» perdía la acción y WordPress abría «Entradas».
+	$html    = false !== strpos( $interna, '&amp;' );
+	$interna = str_replace( '&amp;', '&', $interna );
+	$p       = explode( '?', ltrim( $interna, '/' ), 2 );
 	$q = array();
 	parse_str( explode( '#', $p[1] ?? '', 2 )[0], $q );
 	$resto = '';
@@ -51,7 +54,7 @@ function sarp_panel_convertir( $interna ) {
 	} else {
 		return '';
 	}
-	$resto = http_build_query( $q );
+	$resto = http_build_query( $q, '', $html ? '&amp;' : '&' );
 	return $ruta . ( $resto ? '?' . $resto : '' );
 }
 
@@ -103,6 +106,10 @@ function sarp_panel_arranque() {
 		$fijos = array( 'page' => 'resumen' === $ruta ? 'sar-campus' : 'sar-' . $ruta );
 	} elseif ( '' !== $ruta ) {
 		return; // no existe: WordPress responde «Página no encontrada»
+	}
+	// Un enlace guardado sin la acción (o con «amp;action») también abre el editor.
+	if ( 'post.php' === $pag && isset( $_GET['post'] ) && ! isset( $_GET['action'] ) && 'GET' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$fijos = array( 'action' => 'edit' );
 	}
 	foreach ( $fijos as $k => $v ) {
 		$_GET[ $k ]     = $v;
@@ -162,6 +169,22 @@ add_action( 'admin_init', function () {
 		exit;
 	}
 }, 2 );
+
+// Viendo un curso o una lección, «Editar» de la barra de WordPress abre ese curso o lección, no la página «Campus Virtual».
+add_action( 'admin_bar_menu', function ( $barra ) {
+	$id = (int) get_option( 'sarp_pagina_campus' );
+	if ( is_admin() || ! $id || ! is_page( $id ) || ! $barra->get_node( 'edit' ) ) {
+		return;
+	}
+	foreach ( array( 'leccion' => 'Editar esta lección', 'curso' => 'Editar este curso' ) as $k => $texto ) {
+		$ver  = absint( $_GET[ $k ] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification
+		$ruta = $ver && 'sar_' . $k === get_post_type( $ver ) ? get_edit_post_link( $ver, 'raw' ) : '';
+		if ( $ruta ) {
+			$barra->add_node( array( 'id' => 'edit', 'title' => $texto, 'href' => $ruta ) );
+			return;
+		}
+	}
+}, 90 );
 
 /* ---------- Ingreso ---------- */
 // Sin sesión, una pantalla del campus pide el ingreso en el campus y no en la pantalla de WordPress.
