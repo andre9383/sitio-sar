@@ -93,7 +93,7 @@ function sarp_p_resumen() {
 	$cert      = $n( 'SELECT COUNT(*) FROM ' . sarp_t( 'diplomas' ) . " WHERE estado='aprobado'" );
 	$talleres  = $n( 'SELECT COUNT(*) FROM ' . sarp_t( 'progreso' ) . " WHERE estado='enviado'" );
 	$cursos    = count( sarp_cursos() );
-	sarp_p_titulo( 'Resumen', '<a class="button button-primary" href="' . esc_url( sarp_url_campus() ) . '" target="_blank">Abrir el campus</a>' );
+	sarp_p_titulo( 'Resumen', ( current_user_can( SARP_CAP_ADMIN ) ? '<a class="button" href="' . esc_url( admin_url( 'admin.php?page=sar-imagenes' ) ) . '">Cambiar imágenes</a> ' : '' ) . '<a class="button button-primary" href="' . esc_url( sarp_url_campus() ) . '" target="_blank">Abrir el campus</a>' );
 	$tarjetas = array(
 		array( $pend_est, 'Solicitudes de acceso por aprobar', 'admin.php?page=sar-estudiantes&estado=pendiente', $pend_est > 0 ),
 		array( $cert_pend, 'Certificados por aprobar', 'admin.php?page=sar-certificados&estado=pendiente', $cert_pend > 0 ),

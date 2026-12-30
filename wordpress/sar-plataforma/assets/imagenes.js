@@ -7,6 +7,9 @@
 	if ( ! dlg ) return;
 	const img = $( 'sarp-rec-img' ), marco = $( 'sarp-rec-marco' ), zoom = $( 'sarp-rec-zoom' ), ok = $( 'sarp-rec-ok' ),
 		archivo = $( 'sarp-rec-archivo' ), alt = $( 'sarp-rec-alt' ), msg = $( 'sarp-rec-msg' ), listo = $( 'sarp-img-listo' );
+	// En el celular el menú se desliza: se deja a la vista la opción actual.
+	const act = document.querySelector( '.sarp-lado a[aria-current]' );
+	if ( act ) act.parentNode.scrollLeft = act.offsetLeft - act.parentNode.offsetLeft - 40;
 	let d = null, tarjeta = null, foto = null, base = 1, x = 0, y = 0, blobUrl = '', bib = null, ocupado = false, tListo = 0;
 
 	const decir = ( t, nota ) => { msg.textContent = t || ''; msg.classList.toggle( 'is-nota', !! nota ); };
