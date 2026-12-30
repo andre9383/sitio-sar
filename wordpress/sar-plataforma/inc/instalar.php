@@ -16,6 +16,7 @@ add_action( 'plugins_loaded', function () {
 		}
 		sarp_tablas();
 		sarp_roles();
+		sarp_carpeta_privada();
 		update_option( 'sarp_db_version', SARP_VERSION );
 		update_option( 'sarp_cert_completar', 1, false ); // crea los certificados de las matrículas que ya estaban activas
 	}
@@ -217,8 +218,10 @@ function sarp_carpeta_privada() {
 	if ( ! is_dir( $dir ) ) {
 		wp_mkdir_p( $dir );
 	}
-	if ( ! file_exists( $dir . '/.htaccess' ) ) {
-		file_put_contents( $dir . '/.htaccess', "Require all denied\nDeny from all\n" ); // phpcs:ignore
+	// LiteSpeed no aplica «Require» ni «Deny» desde .htaccess: ahí cierra la regla de reescritura.
+	$cierre = "<IfModule mod_rewrite.c>\n\tRewriteEngine On\n\tRewriteRule ^ - [F,L]\n</IfModule>\n<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n";
+	if ( ! file_exists( $dir . '/.htaccess' ) || file_get_contents( $dir . '/.htaccess' ) !== $cierre ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+		file_put_contents( $dir . '/.htaccess', $cierre ); // phpcs:ignore
 	}
 	if ( ! file_exists( $dir . '/index.php' ) ) {
 		file_put_contents( $dir . '/index.php', "<?php // Silence.\n" ); // phpcs:ignore
