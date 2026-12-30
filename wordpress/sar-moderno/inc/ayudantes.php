@@ -9,7 +9,7 @@ defined('ABSPATH') || exit;
 function sar_datos(): array {
 	static $datos = null;
 	if ($datos === null) {
-		$datos = require SAR_DIR . '/inc/datos-iniciales.php';
+		$datos = array_merge(require SAR_DIR . '/inc/datos-iniciales.php', require SAR_DIR . '/inc/textos.php');
 	}
 	return $datos;
 }
@@ -27,7 +27,7 @@ function sar_valores_por_defecto(): array {
 		'url_pqrsd'        => $d['contacto']['pqrsd'],
 		'resoluciones'     => implode("\n", $d['resoluciones']),
 		'portada_titulo'   => 'Formación técnica para trabajar seguro',
-		'portada_texto'    => 'Técnicos laborales, certificación en minería autorizada por el Ministerio de Trabajo y {cursos} cursos de seguridad industrial y oficios en Yopal, Ubaté y Duitama.',
+		'portada_texto'    => 'Programas técnicos laborales, certificación en minería autorizada por el Ministerio de Trabajo y {cursos} cursos de seguridad industrial y oficios, en Yopal, Ubaté y Duitama.',
 		'portada_imagen'   => '',
 		'sedes'            => implode("\n", array_map(
 			fn($s) => implode(' | ', [$s['ciudad'], $s['region'], $s['direccion'], $s['principal'] ? 'principal' : '']),
@@ -75,7 +75,7 @@ function sar_sedes(): array {
 		return [
 			'ciudad'    => $partes[0],
 			'region'    => $partes[1],
-			'direccion' => $partes[2] !== '' ? $partes[2] : __('Dirección por confirmar', 'sar-moderno'),
+			'direccion' => !in_array($partes[2], ['', 'Dirección por confirmar'], true) ? $partes[2] : __('Te enviamos la dirección exacta por WhatsApp', 'sar-moderno'),
 			'principal' => strtolower($partes[3]) === 'principal',
 		];
 	}, sar_lineas(sar_opcion('sedes')));
@@ -133,6 +133,56 @@ function sar_foto_adjunto(int $id): ?array {
 	];
 }
 
+/** Foto profesional incluida en el tema (lista en inc/fotos-pro.php), o null si el archivo no está. */
+function sar_foto_pro(string $clave): ?array {
+	static $lista = null;
+	$lista ??= require SAR_DIR . '/inc/fotos-pro.php';
+	$ruta = '/assets/img/fotos/pro/' . $clave . '.webp';
+	if (!isset($lista[$clave]) || !is_file(SAR_DIR . $ruta)) {
+		return null;
+	}
+	return [
+		'url'      => SAR_URI . $ruta,
+		'ancho'    => $clave === 'portada' ? 2400 : (str_starts_with($clave, 'programa-') ? 1200 : 1600),
+		'alt'      => $lista[$clave][0],
+		'autor'    => '',
+		'licencia' => 'Adobe Stock',
+		'fuente'   => 'https://stock.adobe.com/' . $lista[$clave][1],
+	];
+}
+
+/** Atributos src y srcset de una foto: en pantallas o recuadros pequeños se carga la versión liviana. */
+function sar_src(array $foto, string $tamanos = '100vw'): string {
+	$src = 'src="' . esc_url($foto['url']) . '"';
+	$ruta = str_replace(SAR_URI, '', $foto['url']);
+	if (!str_starts_with($ruta, '/assets/img/fotos/pro/')) {
+		return $src;
+	}
+	$chica = str_replace('.webp', '-m.webp', $ruta);
+	return $src . sprintf(' srcset="%s %dw, %s %dw" sizes="%s"', esc_url(SAR_URI . $chica), str_contains($ruta, '/portada') ? 1200 : 760, esc_url($foto['url']), $foto['ancho'], esc_attr($tamanos));
+}
+
+/** Foto propia de un programa: imagen destacada, foto incluida para ese programa o, si no hay, la de su área. */
+function sar_foto_programa($programa): ?array {
+	$post = get_post($programa);
+	if (!$post) {
+		return null;
+	}
+	$foto = has_post_thumbnail($post) ? sar_foto_adjunto((int) get_post_thumbnail_id($post)) : null;
+	return $foto ?? sar_foto_pro('programa-' . $post->post_name) ?? sar_foto_area(sar_area_de($post));
+}
+
+/** Entradas del blog para mostrar, sin la de ejemplo que trae WordPress. */
+function sar_noticias(int $cuantas = 3): array {
+	$ejemplo = array_filter(array_map(fn($s) => get_page_by_path($s, OBJECT, 'post'), ['hola-mundo', 'hello-world']));
+	return get_posts(['numberposts' => $cuantas, 'post__not_in' => wp_list_pluck($ejemplo, 'ID')]);
+}
+
+/** Dirección del podcast (plugin SAR Plataforma), o cadena vacía si no está disponible. */
+function sar_url_podcast(): string {
+	return function_exists('sarp_url_podcast') ? sarp_url_podcast() : '';
+}
+
 /** Foto de un área: la elegida en el panel o, si no hay, la incluida en el tema. */
 function sar_foto_area($termino): ?array {
 	if (!$termino instanceof WP_Term) {
@@ -142,7 +192,7 @@ function sar_foto_area($termino): ?array {
 	if ($id && ($foto = sar_foto_adjunto($id))) {
 		return $foto;
 	}
-	return sar_foto_tema((string) get_term_meta($termino->term_id, '_sar_foto_tema', true));
+	return sar_foto_pro('area-' . $termino->slug) ?? sar_foto_tema((string) get_term_meta($termino->term_id, '_sar_foto_tema', true));
 }
 
 /** Las fotos de 1600 px o más se usan a pantalla completa; las demás, en tamaños donde se ven nítidas. */
@@ -154,6 +204,9 @@ function sar_alta_resolucion(?array $foto): bool {
 function sar_foto_portada(): ?array {
 	$id = (int) sar_opcion('portada_imagen');
 	if ($id && ($foto = sar_foto_adjunto($id))) {
+		return $foto;
+	}
+	if ($foto = sar_foto_pro('portada')) {
 		return $foto;
 	}
 	$portada = sar_datos()['portada'];
@@ -247,6 +300,10 @@ function sar_icono(string $nombre, string $clase = 'size-5'): string {
 		'reloj'      => '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
 		'escudo'     => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
 		'correo'     => '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+		'microfono'  => '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',
+		'edificio'   => '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+		'casco'      => '<path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M14 6a6 6 0 0 1 6 6v3M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/>',
+		'calendario' => '<path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="2"/>',
 		'flecha'     => '<path d="m9 18 6-6-6-6"/>',
 		'mas'        => '<path d="M5 12h14M12 5v14"/>',
 	];

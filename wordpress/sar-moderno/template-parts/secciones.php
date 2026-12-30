@@ -6,33 +6,76 @@
 
 defined('ABSPATH') || exit;
 
-$titulo = 'text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold';
+$titulo = 'n-titulo';
 
 switch ($args['seccion'] ?? '') {
 
-	case 'institucion': ?>
-		<section id="institucion" class="b-inst">
-			<div class="b-contenedor b-inst__rejilla">
-				<div class="revelar">
-					<p class="b-sobretitulo"><?php esc_html_e('Institución', 'sar-moderno'); ?></p>
-					<h2 class="text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold"><?php esc_html_e('Formamos con la práctica, desde Yopal para Colombia', 'sar-moderno'); ?></h2>
-					<p class="mt-3 max-w-[56ch] text-gris"><?php esc_html_e('Institución privada de Educación para el Trabajo y el Desarrollo Humano. Formamos por competencias en oficios de alta demanda, uniendo el aula con la práctica real, con calidad, integridad, responsabilidad, espíritu de servicio y cumplimiento.', 'sar-moderno'); ?></p>
-					<ul class="b-chips mt-5">
+	case 'institucion':
+		$foto = sar_foto_pro('institucion'); ?>
+		<section id="institucion" class="n-seccion">
+			<div class="b-contenedor n-dos">
+				<?php if ($foto) : ?>
+					<figure class="revelar r-foto n-dos__foto"><img <?php echo sar_src($foto, '(min-width: 64rem) 50vw, 100vw'); ?> alt="<?php echo esc_attr($foto['alt']); ?>" loading="lazy" decoding="async"></figure>
+				<?php endif; ?>
+				<div>
+					<h2 class="n-titulo revelar"><?php esc_html_e('Formamos con la práctica, desde Yopal para Colombia', 'sar-moderno'); ?></h2>
+					<p class="n-entrada revelar"><?php esc_html_e('Somos una institución privada de Educación para el Trabajo y el Desarrollo Humano. Formamos por competencias en oficios de alta demanda y unimos el aula con la práctica real, con calidad, integridad, responsabilidad, espíritu de servicio y cumplimiento.', 'sar-moderno'); ?></p>
+					<dl class="n-datos revelar">
+						<div class="n-datos__ancho"><dt><?php esc_html_e('Primeros en Colombia', 'sar-moderno'); ?></dt><dd><?php esc_html_e('autorizados por MinTrabajo para certificar en seguridad y salud en el trabajo para minería subterránea y a cielo abierto', 'sar-moderno'); ?></dd></div>
+						<div><dt>40 h</dt><dd><?php esc_html_e('nivel avanzado, para personal operativo y profesional', 'sar-moderno'); ?></dd></div>
+						<div><dt>16 h</dt><dd><?php esc_html_e('nivel básico, para personal administrativo y operarios', 'sar-moderno'); ?></dd></div>
+					</dl>
+					<ul class="b-chips revelar">
 						<?php foreach (['Autonomía', 'Responsabilidad', 'Ética', 'Equidad', 'Inclusión', 'Calidad', 'Interculturalidad', 'Conciencia ambiental', 'Creatividad e innovación'] as $v) : ?>
 							<li><?php echo esc_html($v); ?></li>
 						<?php endforeach; ?>
 					</ul>
 					<div class="b-acciones">
-						<a class="b-boton b-boton--borde" href="<?php echo esc_url(sar_url_pagina('institucion', '#inicio')); ?>"><?php esc_html_e('Misión, visión y licencias', 'sar-moderno'); ?></a>
-						<a class="b-boton b-boton--verde" href="<?php echo esc_url(sar_url_pagina('contactanos', '#sedes')); ?>"><?php esc_html_e('Contáctanos', 'sar-moderno'); ?></a>
+						<a class="b-boton b-boton--verde" href="<?php echo esc_url(sar_url_pagina('institucion', '#inicio')); ?>"><?php esc_html_e('Misión, visión y licencias', 'sar-moderno'); ?></a>
+						<a class="b-boton b-boton--borde" href="<?php echo esc_url(sar_url_pagina('contactanos', '#sedes')); ?>"><?php esc_html_e('Contáctanos', 'sar-moderno'); ?></a>
 					</div>
 				</div>
-				<dl class="b-inst__datos">
-					<div class="revelar b-dato"><dt><?php esc_html_e('Primeros en Colombia', 'sar-moderno'); ?></dt><dd><?php esc_html_e('autorizados por MinTrabajo para certificar SST en minería subterránea y a cielo abierto', 'sar-moderno'); ?></dd></div>
-					<div class="revelar b-dato" style="--retraso:80ms"><dt>40 h</dt><dd><?php esc_html_e('nivel avanzado · personal operativo y profesional', 'sar-moderno'); ?></dd></div>
-					<div class="revelar b-dato" style="--retraso:160ms"><dt>16 h</dt><dd><?php esc_html_e('nivel básico · personal administrativo y operarios', 'sar-moderno'); ?></dd></div>
-					<div class="revelar b-dato" style="--retraso:240ms"><dt><?php echo esc_html(implode(' · ', sar_resoluciones())); ?></dt><dd><?php esc_html_e('licencia de funcionamiento, Secretaría de Educación de Yopal', 'sar-moderno'); ?></dd></div>
-				</dl>
+			</div>
+		</section>
+		<?php break;
+
+	case 'podcast':
+		if (!function_exists('sarp_podcast_episodios')) {
+			break;
+		}
+		$episodios = sarp_podcast_episodios('web', 3);
+		if (!$episodios && !current_user_can('edit_posts')) {
+			break; // sin episodios, la portada no muestra la sección; la página Podcast sí existe.
+		}
+		$foto = sar_foto_pro('podcast'); ?>
+		<section id="podcast" class="n-seccion n-oscura n-podcast">
+			<div class="b-contenedor">
+				<div class="n-podcast__cabeza">
+					<div>
+						<h2 class="n-titulo revelar"><?php esc_html_e('Podcast SAR', 'sar-moderno'); ?></h2>
+						<p class="n-entrada revelar"><?php esc_html_e('Conversaciones cortas sobre trabajo seguro, oficios y formación, para escuchar camino al turno.', 'sar-moderno'); ?></p>
+						<a class="b-boton b-boton--sol revelar" href="<?php echo esc_url(sar_url_podcast()); ?>"><?php echo sar_icono('microfono', 'b-ico'); ?><?php esc_html_e('Ver todos los episodios', 'sar-moderno'); ?></a>
+					</div>
+					<?php if ($foto) : ?><figure class="revelar r-foto"><img <?php echo sar_src($foto, '(min-width: 64rem) 50vw, 100vw'); ?> alt="<?php echo esc_attr($foto['alt']); ?>" loading="lazy" decoding="async"></figure><?php endif; ?>
+				</div>
+				<?php echo $episodios ? sarp_podcast_tarjetas($episodios) : '<p class="n-aviso">' . esc_html__('Solo tú ves este aviso: cuando publiques el primer episodio desde el panel del campus, aparecerá aquí.', 'sar-moderno') . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			</div>
+		</section>
+		<?php break;
+
+	case 'noticias':
+		$noticias = sar_noticias(3);
+		if (!$noticias) {
+			break;
+		} ?>
+		<section id="noticias" class="n-seccion">
+			<div class="b-contenedor">
+				<h2 class="n-titulo revelar"><?php esc_html_e('Publicaciones', 'sar-moderno'); ?></h2>
+				<ul class="n-posts">
+					<?php foreach ($noticias as $i => $n) : ?>
+						<li class="revelar" style="--retraso:<?php echo (int) $i * 80; ?>ms"><?php get_template_part('template-parts/tarjeta-entrada', null, ['entrada' => $n]); ?></li>
+					<?php endforeach; ?>
+				</ul>
 			</div>
 		</section>
 		<?php break;
@@ -41,9 +84,8 @@ switch ($args['seccion'] ?? '') {
 		<section id="certificados" class="b-cert">
 			<div class="b-contenedor b-cert__rejilla">
 				<div class="revelar">
-					<p class="b-sobretitulo"><?php esc_html_e('Verificación en línea', 'sar-moderno'); ?></p>
-					<h2 class="text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold"><?php esc_html_e('Consulta un certificado', 'sar-moderno'); ?></h2>
-					<p class="mt-3 max-w-[54ch] text-gris"><?php esc_html_e('Empresas, interventorías y entes de control pueden confirmar en segundos que un certificado del Instituto SAR es auténtico y está vigente.', 'sar-moderno'); ?></p>
+										<h2 class="n-titulo"><?php esc_html_e('Consulta un certificado', 'sar-moderno'); ?></h2>
+					<p class="n-entrada"><?php esc_html_e('Empresas, interventorías y entes de control pueden confirmar en segundos que un certificado del Instituto SAR es auténtico y está vigente.', 'sar-moderno'); ?></p>
 					<ol class="b-cert__pasos">
 						<li><span>1</span><?php esc_html_e('Escanea el código QR impreso en el certificado con la cámara del celular.', 'sar-moderno'); ?></li>
 						<li><span>2</span><?php esc_html_e('O escribe aquí el código que aparece junto a «CODIGO:».', 'sar-moderno'); ?></li>
@@ -62,14 +104,14 @@ switch ($args['seccion'] ?? '') {
 		<?php break;
 
 	case 'pasos': ?>
-		<section aria-labelledby="t-pasos" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+		<section aria-labelledby="t-pasos" class="b-contenedor n-seccion">
 			<h2 id="t-pasos" class="<?php echo esc_attr($titulo); ?>"><?php esc_html_e('Cómo inscribirte', 'sar-moderno'); ?></h2>
-			<ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+			<ol class="n-pasos">
 				<?php foreach (sar_datos()['pasos'] as $i => $paso) : ?>
-					<li class="border-t-2 border-profundo pt-5">
-						<span class="font-display text-5xl font-extrabold text-marca tabular-nums"><?php echo (int) $i + 1; ?></span>
-						<h3 class="mt-3 text-xl font-bold"><?php echo esc_html($paso['titulo']); ?></h3>
-						<p class="mt-2 text-gris"><?php echo esc_html($paso['texto']); ?></p>
+					<li class="revelar" style="--retraso:<?php echo (int) $i * 90; ?>ms">
+						<span><?php echo (int) $i + 1; ?></span>
+						<h3><?php echo esc_html($paso['titulo']); ?></h3>
+						<p><?php echo esc_html($paso['texto']); ?></p>
 					</li>
 				<?php endforeach; ?>
 			</ol>
@@ -81,6 +123,7 @@ switch ($args['seccion'] ?? '') {
 		$todos    = $por_area ? array_merge(...array_values($por_area)) : [];
 		// Destacados: primero los cursos que ya tienen lecciones.
 		$destacados = array_slice(array_values(array_filter($todos, fn($c) => function_exists('sarp_lecciones') && sarp_lecciones($c->ID))), 0, 6);
+		$columnas   = count($destacados) % 3 ? 4 : 3;
 		$cursos = sar_cursos_virtuales();
 		if (!$cursos && !$todos) {
 			break;
@@ -91,9 +134,8 @@ switch ($args['seccion'] ?? '') {
 			<div class="b-contenedor">
 				<div class="b-virtual__cabeza">
 					<div class="revelar">
-						<p class="b-sobretitulo"><?php esc_html_e('Campus virtual SAR', 'sar-moderno'); ?></p>
-						<h2 class="<?php echo esc_attr($titulo); ?>"><?php esc_html_e('Cursos virtuales y diplomados', 'sar-moderno'); ?></h2>
-						<p class="mt-3 max-w-[60ch] text-gris"><?php echo esc_html(sprintf(__('%d cursos de seguridad y salud en el trabajo. Estudia a tu ritmo con lecturas, videos, evaluaciones y talleres. Tu usuario lo aprueba el instituto, ves solo los cursos en los que estás matriculado y descargas tu certificado cuando el administrador lo confirma.', 'sar-moderno'), $todos ? count($todos) : count($cursos))); ?></p>
+												<h2 class="<?php echo esc_attr($titulo); ?>"><?php esc_html_e('Cursos virtuales y diplomados', 'sar-moderno'); ?></h2>
+						<p class="n-entrada"><?php echo esc_html(sprintf(__('%d cursos de seguridad y salud en el trabajo para estudiar a tu ritmo, con lecturas, videos, evaluaciones y talleres. El instituto aprueba tu usuario, entras a los cursos en los que estás matriculado y descargas tu certificado cuando queda confirmado.', 'sar-moderno'), $todos ? count($todos) : count($cursos))); ?></p>
 					</div>
 					<div class="revelar b-acciones" style="margin-top:0">
 						<a href="<?php echo esc_url(sar_opcion('url_campus')); ?>" class="b-boton b-boton--verde"><?php echo sar_icono('birrete', 'b-ico'); ?><?php esc_html_e('Entrar al campus', 'sar-moderno'); ?></a>
@@ -102,7 +144,7 @@ switch ($args['seccion'] ?? '') {
 				</div>
 
 				<?php if ($destacados) : ?>
-					<ul class="b-cursos">
+					<ul class="b-cursos" style="--columnas:<?php echo (int) $columnas; ?>">
 						<?php foreach ($destacados as $i => $c) :
 							$m = sarp_curso_meta($c->ID);
 							$n = count(sarp_lecciones($c->ID));
@@ -148,13 +190,30 @@ switch ($args['seccion'] ?? '') {
 		</section>
 		<?php break;
 
+	case 'cierre':
+		$foto = sar_foto_pro('contacto'); ?>
+		<section class="n-cierre"<?php echo $foto ? '' : ' data-sin-foto'; ?>>
+			<?php if ($foto) : ?><img <?php echo sar_src($foto, '(min-width: 64rem) 50vw, 100vw'); ?> alt="<?php echo esc_attr($foto['alt']); ?>" loading="lazy" decoding="async"><?php endif; ?>
+			<div class="b-contenedor">
+				<div>
+					<h2 class="n-titulo revelar"><?php esc_html_e('¿Listo para empezar?', 'sar-moderno'); ?></h2>
+					<p class="n-entrada revelar"><?php esc_html_e('Escríbenos y el mismo día te confirmamos fechas, sede, horario y valor.', 'sar-moderno'); ?></p>
+					<div class="b-acciones revelar">
+						<a class="b-boton b-boton--sol" href="<?php echo esc_url(sar_whatsapp(__('Hola, quiero información sobre los programas del Instituto SAR.', 'sar-moderno'))); ?>" target="_blank" rel="noopener"><?php echo sar_icono('whatsapp', 'b-ico'); ?><?php esc_html_e('Escribir por WhatsApp', 'sar-moderno'); ?></a>
+						<a class="b-boton b-boton--claro" href="<?php echo esc_attr(sar_tel()); ?>"><?php echo sar_icono('telefono', 'b-ico'); ?><?php echo esc_html(sar_opcion('telefono')); ?></a>
+					</div>
+				</div>
+			</div>
+		</section>
+		<?php break;
+
 	case 'sedes': ?>
-		<section id="sedes" class="bg-white">
-			<div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+		<section id="sedes" class="n-seccion n-seccion--suave">
+			<div class="b-contenedor">
 				<h2 class="<?php echo esc_attr($titulo); ?>"><?php esc_html_e('Sedes', 'sar-moderno'); ?></h2>
 				<ul class="mt-10 grid gap-6 md:grid-cols-3">
 					<?php foreach (sar_sedes() as $s) : ?>
-						<li class="rounded-3xl p-7 <?php echo $s['principal'] ? 'bg-profundo text-white' : 'bg-fondo'; ?>">
+						<li class="revelar <?php echo $s['principal'] ? 'n-sede n-sede--principal' : 'n-sede'; ?>">
 							<p class="text-sm <?php echo $s['principal'] ? 'text-acento' : 'text-gris'; ?>"><?php echo esc_html($s['principal'] ? __('Sede principal', 'sar-moderno') : $s['region']); ?></p>
 							<h3 class="mt-2 text-3xl font-extrabold"><?php echo esc_html($s['ciudad']); ?></h3>
 							<?php if ($s['principal']) : ?><p class="text-white/80"><?php echo esc_html($s['region']); ?></p><?php endif; ?>
@@ -177,7 +236,7 @@ switch ($args['seccion'] ?? '') {
 		if (!$preguntas) {
 			break;
 		} ?>
-		<section id="preguntas" class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.6fr]">
+		<section id="preguntas" class="b-contenedor n-seccion n-faq">
 			<h2 class="<?php echo esc_attr($titulo); ?>"><?php esc_html_e('Preguntas frecuentes', 'sar-moderno'); ?></h2>
 			<div class="border-t border-profundo/15">
 				<?php foreach ($preguntas as $q) : ?>

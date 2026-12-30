@@ -74,3 +74,4 @@ input[readonly]{background:#f0f0f1}
 .sarp-res-cursos label,.sarp-res-areas label{display:block;margin:3px 0}
 .sarp-res-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2px 16px}
 .sarp-res td small code{font-size:11px}
+.sarp-pod-campo{display:flex; gap:10px; flex-wrap:wrap} .sarp-pod-campo input{flex:1 1 280px; width:auto}

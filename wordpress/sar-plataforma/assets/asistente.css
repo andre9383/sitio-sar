@@ -3,13 +3,13 @@
 .sar-ia [hidden]{display:none!important}
 .sar-ia button{font:inherit; cursor:pointer}
 .sar-ia button:focus-visible,.sar-ia textarea:focus-visible,.sar-ia__log:focus-visible{outline:3px solid var(--sarc-claro); outline-offset:2px}
-.sar-ia__abrir{display:inline-flex; align-items:center; gap:.55em; padding:.9em 1.25em; border:0; border-radius:999px; background:var(--sarc-verde); color:#fff; font:700 1rem/1 "Barlow",sans-serif!important; box-shadow:0 14px 30px -10px rgba(5,79,72,.65); transition:transform .2s, background .2s}
+.sar-ia__abrir{display:inline-flex; align-items:center; gap:.55em; padding:.9em 1.25em; border:0; border-radius:999px; background:var(--sarc-verde); color:#fff; font:700 1rem/1 "Archivo",sans-serif!important; box-shadow:0 14px 30px -10px rgba(5,79,72,.65); transition:transform .2s, background .2s}
 .sar-ia__abrir:hover{background:#007a2f; transform:translateY(-2px)}
 .sar-ia__abrir svg{width:22px; height:22px}
 .sar-ia__panel{display:flex; flex-direction:column; width:min(390px,calc(100vw - 32px)); height:min(580px,calc(100vh - 44px)); height:min(580px,calc(100dvh - 44px)); background:#fff; border:1px solid var(--sarc-linea); border-radius:var(--sarc-radio); box-shadow:0 30px 70px -24px rgba(5,79,72,.55); overflow:hidden; animation:sarc-sube .28s ease both}
 .sar-ia__cab{display:flex; align-items:center; gap:10px; padding:14px 12px 14px 18px; background:var(--sarc-profundo); color:#fff}
 .sar-ia__cab div{flex:1; min-width:0}
-.sar-ia__cab b{display:block; font:700 1.08rem/1.2 "Barlow",sans-serif}
+.sar-ia__cab b{display:block; font:700 1.08rem/1.2 "Archivo",sans-serif}
 .sar-ia__cab small{display:block; font-size:.82rem; opacity:.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .sar-ia__cab button{min-width:40px; height:40px; padding:0 10px; border:0; border-radius:10px; background:transparent; color:#fff; font-size:.88rem; font-weight:600}
 .sar-ia__cab button:hover{background:rgba(255,255,255,.16)}

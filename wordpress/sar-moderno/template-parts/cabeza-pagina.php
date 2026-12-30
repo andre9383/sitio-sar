@@ -1,16 +1,18 @@
 <?php
 /**
- * Encabezado blanco de las páginas internas: sobretítulo, título y entrada.
- * Uso: get_template_part('template-parts/cabeza-pagina', null, ['sobre' => '…', 'entrada' => '…']);
+ * Encabezado de las páginas internas: título, entrada y, si se indica, una foto.
+ * Uso: get_template_part('template-parts/cabeza-pagina', null, ['entrada' => '…', 'foto' => 'institucion', 'titulo' => '…']);
  */
 
 defined('ABSPATH') || exit;
+
+$foto = empty($args['foto']) ? null : sar_foto_pro($args['foto']);
 ?>
-<header class="b-cabeza">
-	<div class="b-cabeza__curvas" aria-hidden="true"><?php echo sar_curvas('portada', 'b-portada__svg', '0 0 1440 720', 0.3, 0.12, false, '#008d36'); ?></div>
+<header class="n-cabeza<?php echo $foto ? ' n-cabeza--foto' : ''; ?>">
+	<?php if ($foto) : ?><img <?php echo sar_src($foto, '(min-width: 64rem) 52vw, 100vw'); ?> alt="<?php echo esc_attr($foto['alt']); ?>" fetchpriority="high"><?php endif; ?>
+	<div class="n-hero__curvas" aria-hidden="true"><?php echo sar_curvas('portada', '', '0 0 1440 720', 0.4, 0.14, false, '#ffc629'); ?></div>
 	<div class="b-contenedor">
-		<p class="b-sobretitulo aparece"><?php echo esc_html($args['sobre'] ?? 'Instituto SAR'); ?></p>
-		<h1 class="b-cabeza__titulo aparece"><?php the_title(); ?></h1>
-		<?php if (!empty($args['entrada'])) : ?><p class="b-cabeza__entrada aparece"><?php echo esc_html($args['entrada']); ?></p><?php endif; ?>
+		<h1 class="aparece"><?php echo esc_html($args['titulo'] ?? get_the_title()); ?></h1>
+		<?php if (!empty($args['entrada'])) : ?><p class="aparece"><?php echo esc_html($args['entrada']); ?></p><?php endif; ?>
 	</div>
 </header>

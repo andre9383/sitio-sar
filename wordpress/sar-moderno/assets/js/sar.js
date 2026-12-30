@@ -114,7 +114,7 @@
 	/* ---------- Catálogo filtrable ---------- */
 	const catalogo = $("[data-catalogo]");
 	if (catalogo) {
-		const LIMITE = 8;
+		const LIMITE = 9;
 		const lista = $("[data-lista]", catalogo);
 		const filas = $$("li", lista);
 		const buscar = $("[data-buscar]", catalogo);
@@ -193,6 +193,13 @@
 		});
 
 		pintar(false);
+	}
+
+	/* ---------- Barra del podcast: la onda se mueve mientras suena ---------- */
+	const barraPod = $(".n-barrapod");
+	const audioPod = barraPod && $("audio", barraPod);
+	if (audioPod) {
+		["play", "pause", "ended", "error"].forEach((ev) => audioPod.addEventListener(ev, () => barraPod.classList.toggle("suena", ev === "play")));
 	}
 
 	/* ---------- Pestañas de minería ---------- */

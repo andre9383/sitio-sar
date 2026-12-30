@@ -287,7 +287,7 @@ add_action( 'admin_post_sarp_mat_estado', function () {
 	if ( $m && in_array( $pide, array( 'reiniciar', 'borrar' ), true ) ) {
 		$cond = array( 'user_id' => (int) $m->user_id, 'curso_id' => (int) $m->curso_id );
 		foreach ( $wpdb->get_col( $wpdb->prepare( 'SELECT archivo FROM ' . sarp_t( 'progreso' ) . " WHERE user_id=%d AND curso_id=%d AND archivo<>''", $m->user_id, $m->curso_id ) ) as $a ) { // phpcs:ignore
-			wp_delete_file( trailingslashit( sarp_carpeta_privada() ) . basename( $a ) );
+			sarp_privado_borrar( $a );
 		}
 		$wpdb->delete( sarp_t( 'progreso' ), $cond );
 		if ( 'borrar' === $pide ) {

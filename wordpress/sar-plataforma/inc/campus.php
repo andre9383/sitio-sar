@@ -123,7 +123,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	$id = (int) get_option( 'sarp_pagina_campus' );
 	$v  = (int) get_option( 'sarp_pagina_certificados' );
 	if ( ( $id && is_page( $id ) ) || ( $v && is_page( $v ) ) || ( is_singular() && has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'sar_campus' ) ) ) {
-		wp_enqueue_style( 'sarp-fuentes', 'https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Condensed:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap', array(), null );
+		wp_enqueue_style( 'sarp-fuentes', SARP_URL . 'assets/fuentes.css', array(), SARP_VERSION );
 		wp_enqueue_style( 'sarp-campus', SARP_URL . 'assets/campus.css', array(), SARP_VERSION );
 		wp_enqueue_script( 'sarp-campus', SARP_URL . 'assets/campus.js', array(), SARP_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		// Departamentos y municipios para el formulario de registro.
@@ -133,17 +133,17 @@ add_action( 'wp_enqueue_scripts', function () {
 		}
 	}
 } );
-/** Dirección del instalador: siempre la última versión publicada de la app. */
-function sarp_url_apk() {
-	return apply_filters( 'sarp_url_apk', 'https://github.com/andre9383/sitio-sar/releases/latest/download/SAR-Administrador.apk' );
-}
-// Descarga desde la dirección del Instituto: /campus-virtual/?vista=app&descargar=1
+// Descarga: /campus-virtual/?vista=app&descargar=1. Solo administradores; los demás ven el ingreso o el campus.
 add_action( 'template_redirect', function () {
 	$id = (int) get_option( 'sarp_pagina_campus' );
-	if ( $id && is_page( $id ) && isset( $_GET['vista'], $_GET['descargar'] ) && 'app' === $_GET['vista'] ) { // phpcs:ignore WordPress.Security.NonceVerification
-		wp_redirect( sarp_url_apk() ); // phpcs:ignore WordPress.Security.SafeRedirect -- dirección fija, no viene del visitante
-		exit;
+	if ( ! $id || ! is_page( $id ) || ! isset( $_GET['vista'], $_GET['descargar'] ) || 'app' !== $_GET['vista'] || ! current_user_can( SARP_CAP_ADMIN ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return;
 	}
+	$apk = sarp_apk_leer();
+	if ( false === $apk ) {
+		return; // La página de la app explica que falta el instalador.
+	}
+	sarp_privado_entregar( $apk, 'application/vnd.android.package-archive', SARP_PRIVADO_APK );
 } );
 function sarp_cargar_generador_certificado() {
 	wp_enqueue_script( 'sarp-jspdf', SARP_URL . 'assets/vendor/jspdf.umd.min.js', array(), '2.5.1', true );
@@ -169,8 +169,8 @@ function sarp_campus() {
 	if ( ! is_user_logged_in() ) {
 		if ( 'catalogo' === $vista ) {
 			sarp_v_catalogo();
-		} elseif ( 'app' === $vista ) {
-			sarp_v_app();
+		} elseif ( 'podcast' === $vista ) {
+			sarp_v_podcast();
 		} elseif ( 'registro' === $vista && sarp_ajustes()['registro_abierto'] ) {
 			sarp_v_registro();
 		} elseif ( 'enviado' === $vista ) {
@@ -190,6 +190,8 @@ function sarp_campus() {
 			sarp_v_certificados();
 		} elseif ( 'catalogo' === $vista ) {
 			sarp_v_catalogo();
+		} elseif ( 'podcast' === $vista ) {
+			sarp_v_podcast();
 		} elseif ( 'app' === $vista && current_user_can( SARP_CAP_ADMIN ) ) {
 			sarp_v_app();
 		} else {
@@ -215,6 +217,8 @@ function sarp_icono( $n ) {
 		'flecha'     => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 		'reloj'      => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 		'candado'    => '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+		'play'       => '<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',
+		'microfono'  => '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',
 		'usuario'    => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 	);
 	return '<svg class="sarc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ( $i[ $n ] ?? '' ) . '</svg>';
@@ -228,9 +232,8 @@ function sarp_v_catalogo() {
 	?>
 	<section class="sarc-catalogo">
 		<div class="sarc-head sarc-anim">
-			<span class="sarc-eyebrow">Catálogo · <?php echo (int) $total; ?> cursos</span>
 			<h1>Cursos virtuales y diplomados</h1>
-			<p>Todos los cursos del Instituto SAR, por área. Para estudiar, solicite acceso: el instituto aprueba su cuenta y lo matricula en el curso, de forma individual o por su empresa.</p>
+			<p><?php echo (int) $total; ?> cursos del Instituto SAR, organizados por área. Para estudiar, solicite acceso: el instituto aprueba su cuenta y lo matricula en el curso, de forma individual o por su empresa.</p>
 			<nav class="sarc-areas" aria-label="Áreas">
 				<?php foreach ( array_keys( $areas ) as $i => $a ) : ?><a href="#area-<?php echo (int) $i; ?>"><?php echo esc_html( $a ); ?> <small><?php echo (int) count( $areas[ $a ] ); ?></small></a><?php endforeach; ?>
 			</nav>
@@ -244,7 +247,7 @@ function sarp_v_catalogo() {
 					$meta = sarp_curso_meta( $c->ID );
 					?>
 					<li class="sarc-cat__item sarc-anim">
-						<span class="sarc-cat__img" style="--img:url('<?php echo esc_url( $meta['portada'] ); ?>')"></span>
+						<span class="sarc-cat__img"><img src="<?php echo esc_url( $meta['portada'] ); ?>" alt="" loading="lazy" decoding="async"></span>
 						<span class="sarc-cat__txt">
 							<b><?php echo esc_html( $c->post_title ); ?></b>
 							<small><?php echo $n ? esc_html( $n . ' lecciones' . ( $meta['horas'] ? ' · ' . $meta['horas'] . ' h' : '' ) ) : 'Contenido en preparación'; ?></small>
@@ -265,13 +268,23 @@ function sarp_v_catalogo() {
 	<?php
 }
 
+/** Podcast dentro del campus: con sesión se ven también los episodios que son solo para estudiantes. */
+function sarp_v_podcast() {
+	echo '<div class="sarc-head sarc-anim"><h1>Podcast SAR</h1><p>Conversaciones cortas sobre trabajo seguro, oficios y formación, para escuchar camino al turno.</p>';
+	if ( current_user_can( 'edit_sar_cursos' ) ) {
+		echo '<p><a class="sarc-btn sarc-btn--primario sarc-btn--peq" href="' . esc_url( admin_url( 'post-new.php?post_type=sar_podcast' ) ) . '">Nuevo episodio</a> <a class="sarc-btn sarc-btn--suave sarc-btn--peq" href="' . esc_url( admin_url( 'edit.php?post_type=sar_podcast' ) ) . '">Administrar episodios</a></p>';
+	}
+	echo '</div>' . sarp_podcast_vista( is_user_logged_in() ? 'campus' : 'web', sarp_url_campus( array( 'vista' => 'podcast' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+}
+
 /* ---------- Vistas sin sesión ---------- */
 function sarp_v_ingreso() {
 	$reg = sarp_ajustes()['registro_abierto'];
 	?>
-	<section class="sarc-acceso">
+	<?php $foto = is_file( SARP_DIR . 'assets/portadas/campus.webp' ) ? SARP_URL . 'assets/portadas/campus.webp' : ''; ?>
+	<section class="sarc-acceso<?php echo $foto ? ' sarc-acceso--foto' : ''; ?>">
+		<?php if ( $foto ) : ?><img class="sarc-acceso__foto" src="<?php echo esc_url( $foto ); ?>" alt="Estudiante con audífonos toma apuntes frente al computador" fetchpriority="high"><?php endif; ?>
 		<div class="sarc-acceso__intro sarc-anim">
-			<span class="sarc-eyebrow">Campus Virtual · Instituto SAR</span>
 			<h1>Aprenda a trabajar seguro, a su ritmo</h1>
 			<p>Ingrese con su número de documento y la contraseña aprobada por el Instituto SAR. Solo verá los cursos en los que está inscrito, de forma individual o por su empresa.</p>
 			<ul class="sarc-checks">
@@ -284,8 +297,9 @@ function sarp_v_ingreso() {
 			<h2>Ingresar</h2>
 			<input type="hidden" name="action" value="sarp_ingreso">
 			<?php wp_nonce_field( 'sarp_ingreso', '_sarp' ); ?>
-			<?php if ( isset( $_GET['ir'] ) && is_string( $_GET['ir'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
-				<input type="hidden" name="ir" value="<?php echo esc_attr( wp_unslash( $_GET['ir'] ) ); // phpcs:ignore WordPress.Security ?>">
+			<?php $ir = isset( $_GET['vista'] ) && 'app' === $_GET['vista'] ? 'app' : wp_unslash( $_GET['ir'] ?? '' ); // phpcs:ignore WordPress.Security -- se comprueba en sarp_panel_destino() ?>
+			<?php if ( $ir && is_string( $ir ) ) : ?>
+				<input type="hidden" name="ir" value="<?php echo esc_attr( $ir ); ?>">
 			<?php endif; ?>
 			<label for="sarc-u">Número de documento o correo</label>
 			<input id="sarc-u" name="usuario" autocomplete="username" required maxlength="100">
@@ -300,7 +314,7 @@ function sarp_v_ingreso() {
 			<p class="sarc-mini"><a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'catalogo' ) ) ); ?>">Ver todos los cursos (<?php echo (int) count( sarp_cursos() ); ?>)</a></p>
 			<div class="sarc-admin-acceso">
 				<?php echo sarp_icono( 'candado' ); // phpcs:ignore ?>
-				<span><b>Administradores e instructores</b> Ingresan en este mismo formulario con su usuario de administrador para gestionar cursos, estudiantes y certificados. <a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'app' ) ) ); ?>" class="sarc-btn sarc-btn--suave sarc-btn--peq" data-abrir-app>App para administradores</a></span>
+				<span><b>Administradores e instructores</b> Ingresan en este mismo formulario con su usuario de administrador para gestionar cursos, estudiantes y certificados.</span>
 			</div>
 		</form>
 	</section>
@@ -322,6 +336,9 @@ function sarp_v_app() {
 		<?php if ( isset( $_GET['instalar'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="sarc-aviso sarc-aviso--info">La app no está instalada en este celular, o es una versión anterior. Descárguela aquí.</div>
 		<?php endif; ?>
+		<?php if ( ! sarp_apk_hay() ) : ?>
+			<div class="sarc-aviso sarc-aviso--error">Este paquete del plugin no trae el instalador de la app. Vuelva a subir el zip completo del plugin.</div>
+		<?php endif; ?>
 		<div class="sarc-app__grid">
 			<div class="sarc-card sarc-anim">
 				<p class="sarc-acciones"><a class="sarc-btn sarc-btn--primario" href="<?php echo esc_url( $url ); ?>" data-abrir-app hidden>Abrir la app</a> <a class="sarc-btn sarc-btn--suave" href="<?php echo esc_url( $descarga ); ?>">Descargar la app</a></p>
@@ -333,7 +350,7 @@ function sarp_v_app() {
 				</ol>
 				<p class="sarc-mini">Es solo para administradores. Los estudiantes y los instructores ingresan al campus desde el navegador.</p>
 			</div>
-			<div class="sarc-card sarc-app__qr sarc-anim"><b>¿Está en un computador?</b><div data-qr="<?php echo esc_attr( $url ); ?>"></div><small>Escanee este código con la cámara del celular.</small></div>
+			<div class="sarc-card sarc-app__qr sarc-anim"><b>¿Está en un computador?</b><div data-qr="<?php echo esc_attr( $url ); ?>"></div><small>Escanee este código con la cámara del celular e ingrese con su usuario de administrador.</small></div>
 		</div>
 		<p><a href="<?php echo esc_url( sarp_url_campus() ); ?>">← Volver al campus</a></p>
 	</section>
@@ -398,10 +415,14 @@ function sarp_v_barra() {
 			<a href="<?php echo esc_url( sarp_url_campus() ); ?>">Mis cursos</a>
 			<a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'certificados' ) ) ); ?>">Mis certificados</a>
 			<a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'catalogo' ) ) ); ?>">Catálogo</a>
+			<a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'podcast' ) ) ); ?>">Podcast</a>
 			<a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'perfil' ) ) ); ?>"><?php echo sarp_icono( 'usuario' ); // phpcs:ignore ?> <?php echo esc_html( $u->first_name ? $u->first_name : $u->display_name ); ?></a>
 			<?php if ( current_user_can( SARP_CAP ) ) : ?>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=sar-certificados' ) ); ?>">Administrar certificados</a>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=sar-campus' ) ); ?>">Panel del campus</a>
+			<?php endif; ?>
+			<?php if ( current_user_can( SARP_CAP_ADMIN ) ) : ?>
+				<a href="<?php echo esc_url( sarp_url_campus( array( 'vista' => 'app' ) ) ); ?>">App para celular</a>
 			<?php endif; ?>
 			<a class="sarc-salir" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_salir' ), 'sarp_salir' ) ); ?>"><?php echo sarp_icono( 'salir' ); // phpcs:ignore ?> Salir</a>
 		</div>
@@ -415,7 +436,7 @@ function sarp_tarjeta_curso( $c, $m = null ) {
 	$url  = sarp_url_campus( array( 'curso' => $c->ID ) );
 	$est  = $m && 'completada' === $m->estado ? '<span class="sarc-chip sarc-chip--ok">Completado</span>' : '';
 	printf(
-		'<article class="sarc-curso sarc-anim"><a href="%1$s" class="sarc-curso__img"><img src="%2$s" alt="" loading="lazy"></a><div class="sarc-curso__cuerpo"><div class="sarc-curso__meta"><span>%3$s</span>%4$s%5$s</div><h3><a href="%1$s">%6$s</a></h3><p>%7$s</p>%8$s<a class="sarc-btn sarc-btn--primario sarc-btn--peq" href="%1$s">%9$s %10$s</a></div></article>',
+		'<article class="sarc-curso sarc-anim"><a href="%1$s" class="sarc-curso__img" tabindex="-1" aria-hidden="true"><img src="%2$s" alt="" loading="lazy"></a><div class="sarc-curso__cuerpo"><div class="sarc-curso__meta"><span>%3$s</span>%4$s%5$s</div><h3><a href="%1$s">%6$s</a></h3><p>%7$s</p>%8$s<a class="sarc-btn sarc-btn--primario sarc-btn--peq" href="%1$s">%9$s %10$s</a></div></article>',
 		esc_url( $url ), esc_url( $meta['portada'] ), esc_html( $meta['nivel'] ), $meta['horas'] ? '<span>' . esc_html( $meta['horas'] ) . ' horas</span>' : '', $est, // phpcs:ignore
 		esc_html( $c->post_title ), esc_html( wp_trim_words( $c->post_excerpt ? $c->post_excerpt : wp_strip_all_tags( $c->post_content ), 22 ) ),
 		$m ? '<div class="sarc-progreso" role="progressbar" aria-valuenow="' . $pct . '" aria-valuemin="0" aria-valuemax="100" aria-label="Avance"><span style="--p:' . $pct . '%"></span></div><p class="sarc-mini">' . $pct . ' % completado</p>' : '', // phpcs:ignore
@@ -427,7 +448,7 @@ function sarp_v_inicio() {
 	$u     = wp_get_current_user();
 	$mats  = sarp_matriculas_usuario( $u->ID );
 	$admin = current_user_can( SARP_CAP );
-	echo '<header class="sarc-head sarc-anim"><span class="sarc-eyebrow">Bienvenido</span><h1>Hola, ' . esc_html( $u->first_name ? $u->first_name : $u->display_name ) . '</h1>';
+	echo '<header class="sarc-head sarc-anim"><h1>Hola, ' . esc_html( $u->first_name ? $u->first_name : $u->display_name ) . '</h1>';
 	if ( $mats ) {
 		$hechos = count( array_filter( $mats, function ( $m ) {
 			return 'completada' === $m->estado;
@@ -614,7 +635,7 @@ function sarp_v_leccion( $leccion_id ) {
 			} else {
 				$contenido = sarp_ocultar_revision( $contenido );
 			}
-			$html = apply_filters( 'the_content', $contenido );
+			$html = sarp_fotos_leccion( apply_filters( 'the_content', $contenido ) );
 			// Los cursos cargados desde PowerPoint traen los renglones de la diapositiva como párrafos sueltos.
 			if ( get_post_meta( $l->ID, '_sar_clave', true ) ) {
 				$html = sarp_ordenar_texto( $html );
@@ -818,7 +839,7 @@ add_action( 'admin_post_sarp_taller', function () {
 			sarp_volver( $volver );
 		}
 		if ( $archivo ) {
-			wp_delete_file( trailingslashit( sarp_carpeta_privada() ) . basename( $archivo ) );
+			sarp_privado_borrar( $archivo );
 		}
 		$archivo = $nuevo;
 	}
@@ -832,7 +853,7 @@ add_action( 'admin_post_sarp_taller', function () {
 	sarp_volver( $volver );
 } );
 
-/** Guarda un archivo de taller en la carpeta privada, con nombre aleatorio y tipo verificado. */
+/** Guarda un archivo de taller en la carpeta privada, cifrado, con nombre aleatorio y tipo verificado. */
 function sarp_subir_archivo( $f ) {
 	if ( ! is_array( $f ) || ! empty( $f['error'] ) || empty( $f['tmp_name'] ) || ! is_uploaded_file( $f['tmp_name'] ) ) {
 		return new WP_Error( 'up', 'No se pudo recibir el archivo.' );
@@ -855,7 +876,13 @@ function sarp_subir_archivo( $f ) {
 		return new WP_Error( 'up', 'Tipo de archivo no permitido. Use PDF, Word, Excel, JPG o PNG.' );
 	}
 	$nombre = get_current_user_id() . '-' . wp_generate_password( 24, false ) . '.' . $chk['ext'];
-	$dest   = trailingslashit( sarp_carpeta_privada() ) . $nombre;
+	if ( sarp_privado_guardar( $f['tmp_name'], $nombre ) ) {
+		return $nombre;
+	}
+	if ( sarp_privado_puede() ) {
+		return new WP_Error( 'up', 'No se pudo guardar el archivo.' );
+	}
+	$dest = sarp_privado_ruta_vieja( $nombre ); // servidor sin cifrado
 	if ( ! move_uploaded_file( $f['tmp_name'], $dest ) ) {
 		return new WP_Error( 'up', 'No se pudo guardar el archivo.' );
 	}
@@ -872,18 +899,12 @@ add_action( 'admin_post_sarp_archivo', function () {
 	if ( ! $r || ! $r->archivo || ( (int) $r->user_id !== get_current_user_id() && ! current_user_can( SARP_CAP ) ) ) {
 		wp_die( 'No autorizado.', 403 );
 	}
-	$ruta = trailingslashit( sarp_carpeta_privada() ) . basename( $r->archivo );
-	if ( ! is_file( $ruta ) ) {
+	$datos = sarp_privado_leer( $r->archivo );
+	if ( false === $datos ) {
 		wp_die( 'El archivo ya no existe.', 404 );
 	}
-	$ext = strtolower( pathinfo( $ruta, PATHINFO_EXTENSION ) );
-	nocache_headers();
-	header( 'Content-Type: application/octet-stream' );
-	header( 'X-Content-Type-Options: nosniff' );
-	header( 'Content-Disposition: attachment; filename="taller-' . (int) $r->user_id . '-' . (int) $r->leccion_id . '.' . $ext . '"' );
-	header( 'Content-Length: ' . filesize( $ruta ) );
-	readfile( $ruta ); // phpcs:ignore
-	exit;
+	$ext = sanitize_key( pathinfo( $r->archivo, PATHINFO_EXTENSION ) );
+	sarp_privado_entregar( $datos, 'application/octet-stream', 'taller-' . (int) $r->user_id . '-' . (int) $r->leccion_id . '.' . $ext );
 } );
 
 /* ---------- Certificados y perfil del estudiante ---------- */
