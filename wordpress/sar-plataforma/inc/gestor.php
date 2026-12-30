@@ -189,7 +189,7 @@ function sarp_eliminar_estudiante( $uid ) {
 		return new WP_Error( 'bd', 'No se pudo eliminar la cuenta.' );
 	}
 	foreach ( $archivos as $a ) {
-		wp_delete_file( trailingslashit( sarp_carpeta_privada() ) . basename( $a ) );
+		sarp_privado_borrar( $a );
 	}
 	$wpdb->delete( sarp_t( 'progreso' ), array( 'user_id' => $uid ) );
 	$wpdb->delete( sarp_t( 'matriculas' ), array( 'user_id' => $uid ) );

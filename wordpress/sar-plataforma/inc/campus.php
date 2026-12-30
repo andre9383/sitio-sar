@@ -133,34 +133,17 @@ add_action( 'wp_enqueue_scripts', function () {
 		}
 	}
 } );
-/**
- * Instalador de la app: viaja dentro del plugin, en una carpeta cerrada y con un nombre al azar.
- * No está en el repositorio (es público): se agrega al armar el zip de entrega.
- */
-function sarp_archivo_apk() {
-	$f = glob( SARP_DIR . 'privado/sar-administrador-*.bin' );
-	return $f ? end( $f ) : '';
-}
 // Descarga: /campus-virtual/?vista=app&descargar=1. Solo administradores; los demás ven el ingreso o el campus.
 add_action( 'template_redirect', function () {
 	$id = (int) get_option( 'sarp_pagina_campus' );
 	if ( ! $id || ! is_page( $id ) || ! isset( $_GET['vista'], $_GET['descargar'] ) || 'app' !== $_GET['vista'] || ! current_user_can( SARP_CAP_ADMIN ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return;
 	}
-	$apk = sarp_archivo_apk();
-	if ( ! $apk ) {
+	$apk = sarp_apk_leer();
+	if ( false === $apk ) {
 		return; // La página de la app explica que falta el instalador.
 	}
-	while ( ob_get_level() ) {
-		ob_end_clean();
-	}
-	nocache_headers();
-	header( 'Content-Type: application/vnd.android.package-archive' );
-	header( 'Content-Disposition: attachment; filename="SAR-Administrador.apk"' );
-	header( 'Content-Length: ' . filesize( $apk ) );
-	header( 'X-Content-Type-Options: nosniff' );
-	readfile( $apk ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-	exit;
+	sarp_privado_entregar( $apk, 'application/vnd.android.package-archive', SARP_PRIVADO_APK );
 } );
 function sarp_cargar_generador_certificado() {
 	wp_enqueue_script( 'sarp-jspdf', SARP_URL . 'assets/vendor/jspdf.umd.min.js', array(), '2.5.1', true );
@@ -353,7 +336,7 @@ function sarp_v_app() {
 		<?php if ( isset( $_GET['instalar'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="sarc-aviso sarc-aviso--info">La app no está instalada en este celular, o es una versión anterior. Descárguela aquí.</div>
 		<?php endif; ?>
-		<?php if ( ! sarp_archivo_apk() ) : ?>
+		<?php if ( ! sarp_apk_hay() ) : ?>
 			<div class="sarc-aviso sarc-aviso--error">Este paquete del plugin no trae el instalador de la app. Vuelva a subir el zip completo del plugin.</div>
 		<?php endif; ?>
 		<div class="sarc-app__grid">
@@ -856,7 +839,7 @@ add_action( 'admin_post_sarp_taller', function () {
 			sarp_volver( $volver );
 		}
 		if ( $archivo ) {
-			wp_delete_file( trailingslashit( sarp_carpeta_privada() ) . basename( $archivo ) );
+			sarp_privado_borrar( $archivo );
 		}
 		$archivo = $nuevo;
 	}
@@ -870,7 +853,7 @@ add_action( 'admin_post_sarp_taller', function () {
 	sarp_volver( $volver );
 } );
 
-/** Guarda un archivo de taller en la carpeta privada, con nombre aleatorio y tipo verificado. */
+/** Guarda un archivo de taller en la carpeta privada, cifrado, con nombre aleatorio y tipo verificado. */
 function sarp_subir_archivo( $f ) {
 	if ( ! is_array( $f ) || ! empty( $f['error'] ) || empty( $f['tmp_name'] ) || ! is_uploaded_file( $f['tmp_name'] ) ) {
 		return new WP_Error( 'up', 'No se pudo recibir el archivo.' );
@@ -893,7 +876,13 @@ function sarp_subir_archivo( $f ) {
 		return new WP_Error( 'up', 'Tipo de archivo no permitido. Use PDF, Word, Excel, JPG o PNG.' );
 	}
 	$nombre = get_current_user_id() . '-' . wp_generate_password( 24, false ) . '.' . $chk['ext'];
-	$dest   = trailingslashit( sarp_carpeta_privada() ) . $nombre;
+	if ( sarp_privado_guardar( $f['tmp_name'], $nombre ) ) {
+		return $nombre;
+	}
+	if ( sarp_privado_puede() ) {
+		return new WP_Error( 'up', 'No se pudo guardar el archivo.' );
+	}
+	$dest = sarp_privado_ruta_vieja( $nombre ); // servidor sin cifrado
 	if ( ! move_uploaded_file( $f['tmp_name'], $dest ) ) {
 		return new WP_Error( 'up', 'No se pudo guardar el archivo.' );
 	}
@@ -910,18 +899,12 @@ add_action( 'admin_post_sarp_archivo', function () {
 	if ( ! $r || ! $r->archivo || ( (int) $r->user_id !== get_current_user_id() && ! current_user_can( SARP_CAP ) ) ) {
 		wp_die( 'No autorizado.', 403 );
 	}
-	$ruta = trailingslashit( sarp_carpeta_privada() ) . basename( $r->archivo );
-	if ( ! is_file( $ruta ) ) {
+	$datos = sarp_privado_leer( $r->archivo );
+	if ( false === $datos ) {
 		wp_die( 'El archivo ya no existe.', 404 );
 	}
-	$ext = strtolower( pathinfo( $ruta, PATHINFO_EXTENSION ) );
-	nocache_headers();
-	header( 'Content-Type: application/octet-stream' );
-	header( 'X-Content-Type-Options: nosniff' );
-	header( 'Content-Disposition: attachment; filename="taller-' . (int) $r->user_id . '-' . (int) $r->leccion_id . '.' . $ext . '"' );
-	header( 'Content-Length: ' . filesize( $ruta ) );
-	readfile( $ruta ); // phpcs:ignore
-	exit;
+	$ext = sanitize_key( pathinfo( $r->archivo, PATHINFO_EXTENSION ) );
+	sarp_privado_entregar( $datos, 'application/octet-stream', 'taller-' . (int) $r->user_id . '-' . (int) $r->leccion_id . '.' . $ext );
 } );
 
 /* ---------- Certificados y perfil del estudiante ---------- */
