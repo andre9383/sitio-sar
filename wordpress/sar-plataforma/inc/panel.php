@@ -213,7 +213,7 @@ add_action( 'template_redirect', function () {
 add_action( 'login_enqueue_scripts', function () {
 	wp_enqueue_style( 'sarp-fuentes', SARP_URL . 'assets/fuentes.css', array(), SARP_VERSION );
 	wp_enqueue_style( 'sarp-ingreso', SARP_URL . 'assets/ingreso.css', array( 'login' ), SARP_VERSION );
-	wp_add_inline_style( 'sarp-ingreso', '.login h1 a{background-image:url(' . esc_url( SARP_URL . 'assets/logo-sar.png' ) . ')!important}' );
+	wp_add_inline_style( 'sarp-ingreso', '.login h1 a{background-image:url(' . esc_url( sarp_url_logo() ) . ')!important}' );
 } );
 add_filter( 'login_headerurl', function () {
 	return sarp_url_campus();

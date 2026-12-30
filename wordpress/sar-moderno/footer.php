@@ -12,7 +12,7 @@ $sar_creditos = get_page_by_path('creditos');
 <footer class="bg-profundo pb-24 text-white/80 sm:pb-0">
 	<div class="mx-auto grid n-ancho gap-10 px-4 py-16 sm:px-6 md:grid-cols-3">
 		<div>
-			<img src="<?php echo esc_url(SAR_URI . '/assets/img/logo-sar-blanco.png'); ?>" alt="<?php esc_attr_e('Ingeniería & Servicios SAR', 'sar-moderno'); ?>" width="342" height="147" class="h-11 w-auto" loading="lazy">
+			<img src="<?php echo esc_url(sar_foto_elegida('logo_blanco')['url'] ?? SAR_URI . '/assets/img/logo-sar-blanco.png'); ?>" alt="<?php esc_attr_e('Ingeniería & Servicios SAR', 'sar-moderno'); ?>" width="342" height="147" class="h-11 w-auto" loading="lazy">
 			<p class="mt-4 max-w-[36ch] text-sm">
 				<?php
 				printf(
