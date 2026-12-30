@@ -444,3 +444,6 @@
   .sarc-acceso--foto::before{background:rgba(6,40,26,.88)}
 }
 @media (max-width:640px){.sarc{padding:12px 16px 56px} .sarc-acceso--foto{border-radius:16px; margin-inline:-6px}}
+
+/* Foto vertical puesta en una lección desde Panel › Imágenes: se ve completa sin ocupar más de una pantalla */
+.sarc-contenido img.sar-foto-alta{display:block; width:auto; max-width:100%; height:auto; max-height:70vh; margin-inline:auto}

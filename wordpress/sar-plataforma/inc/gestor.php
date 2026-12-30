@@ -23,6 +23,7 @@ function sarp_gestor_menu() {
 		'admin.php?page=sar-estudiantes'   => 'Estudiantes',
 		'admin.php?page=sar-empresas'      => 'Empresas',
 		'edit.php?post_type=sar_curso'     => 'Cursos',
+		'admin.php?page=sar-imagenes'      => 'Imágenes',
 		'edit.php?post_type=sar_leccion'   => 'Lecciones',
 		'admin.php?page=sar-cargar-cursos' => 'Cargar cursos',
 		'edit.php?post_type=sar_podcast'   => 'Podcast',
@@ -151,7 +152,7 @@ add_action( 'in_admin_header', function () {
 	$actual = sarp_gestor_pantalla();
 	$pend   = sarp_panel_pendientes();
 	$ver    = sarp_url_campus( array( 'vista' => 'cursos' ) );
-	echo '<nav class="sarp-nav" aria-label="Cuenta"><a class="sarp-nav__marca" href="' . esc_url( sarp_url_panel() ) . '"><img src="' . esc_url( SARP_URL . 'assets/logo-sar.png' ) . '" alt="Instituto SAR" height="40"><b><span>Panel</span> Campus SAR</b></a><div class="sarp-nav__cuenta">'
+	echo '<nav class="sarp-nav" aria-label="Cuenta"><a class="sarp-nav__marca" href="' . esc_url( sarp_url_panel() ) . '"><img src="' . esc_url( sarp_url_logo() ) . '" alt="Instituto SAR" height="40"><b><span>Panel</span> Campus SAR</b></a><div class="sarp-nav__cuenta">'
 		. '<a href="' . esc_url( $ver ) . '">Campus</a><a href="' . esc_url( sarp_url_verificar() ) . '" target="_blank" rel="noopener">Verificador público</a>'
 		. '<a href="' . esc_url( sarp_url_campus( array( 'vista' => 'perfil' ) ) ) . '">' . sarp_icono( 'usuario' ) . ' ' . esc_html( wp_get_current_user()->display_name ) . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput
 		. '<a class="sarp-nav__salir" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sarp_salir' ), 'sarp_salir' ) ) . '">' . sarp_icono( 'salir' ) . ' Salir</a></div></nav>'; // phpcs:ignore WordPress.Security.EscapeOutput

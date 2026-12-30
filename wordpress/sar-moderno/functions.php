@@ -15,7 +15,7 @@
 
 defined('ABSPATH') || exit;
 
-define('SAR_VERSION', '3.2.1');
+define('SAR_VERSION', '3.3.0');
 define('SAR_DIR', get_template_directory());
 define('SAR_URI', get_template_directory_uri());
 

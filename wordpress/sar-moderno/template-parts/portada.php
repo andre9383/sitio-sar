@@ -7,7 +7,8 @@
 defined('ABSPATH') || exit;
 
 $foto  = sar_foto_portada();
-$fondo = sar_alta_resolucion($foto) ? $foto : null;
+// La elegida en el panel se muestra siempre: si fuera pequeña, es preferible a una portada sin foto.
+$fondo = !empty($foto['id']) || sar_alta_resolucion($foto) ? $foto : null;
 
 $credenciales = [
 	[__('Autorizados por MinTrabajo', 'sar-moderno'), __('Minería subterránea y a cielo abierto', 'sar-moderno')],

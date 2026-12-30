@@ -180,7 +180,7 @@ function sarp_mb_curso( $post ) {
 	echo '</div></div>';
 	printf( '<p><label for="sarp_aprenderas"><b>Lo que aprenderá</b> (una idea por línea)</label><textarea class="widefat" rows="4" id="sarp_aprenderas" name="sarp[aprenderas]">%s</textarea></p>', esc_textarea( implode( "\n", $m['aprenderas'] ) ) );
 	printf( '<p><label><input type="checkbox" name="sarp[inscripcion]" value="abierta" %s> Aparece en el formulario de registro (los estudiantes pueden solicitar este curso)</label></p>', checked( 'abierta', $m['inscripcion'], false ) );
-	echo '<p class="description">La imagen del curso ya viene con una foto profesional; para cambiarla, elija otra en «Imagen destacada». La descripción larga se escribe en el editor de arriba.</p>';
+	echo '<p class="description">La imagen del curso ya viene con una foto profesional; para cambiarla, elija otra en «Imagen destacada»' . ( current_user_can( SARP_CAP_ADMIN ) ? ' o en <a href="' . esc_url( admin_url( 'admin.php?page=sar-imagenes&curso=' . (int) $post->ID ) ) . '">Imágenes de este curso</a>, donde también están las de sus lecciones' : '' ) . '. La descripción larga se escribe en el editor de arriba.</p>';
 }
 
 function sarp_mb_curso_lecciones( $post ) {

@@ -281,9 +281,9 @@ function sarp_v_podcast() {
 function sarp_v_ingreso() {
 	$reg = sarp_ajustes()['registro_abierto'];
 	?>
-	<?php $foto = is_file( SARP_DIR . 'assets/portadas/campus.webp' ) ? SARP_URL . 'assets/portadas/campus.webp' : ''; ?>
+	<?php $foto = sarp_foto_ingreso(); ?>
 	<section class="sarc-acceso<?php echo $foto ? ' sarc-acceso--foto' : ''; ?>">
-		<?php if ( $foto ) : ?><img class="sarc-acceso__foto" src="<?php echo esc_url( $foto ); ?>" alt="Estudiante con audífonos toma apuntes frente al computador" fetchpriority="high"><?php endif; ?>
+		<?php if ( $foto ) : ?><img class="sarc-acceso__foto" src="<?php echo esc_url( $foto[0] ); ?>" alt="<?php echo esc_attr( $foto[1] ); ?>" fetchpriority="high"><?php endif; ?>
 		<div class="sarc-acceso__intro sarc-anim">
 			<h1>Aprenda a trabajar seguro, a su ritmo</h1>
 			<p>Ingrese con su número de documento y la contraseña aprobada por el Instituto SAR. Solo verá los cursos en los que está inscrito, de forma individual o por su empresa.</p>

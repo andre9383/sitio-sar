@@ -52,7 +52,7 @@ function sar_opcion(string $clave): string {
 	}
 	$defecto = sar_valores_por_defecto()[$clave] ?? '';
 	$valor   = get_theme_mod("sar_{$clave}", $defecto);
-	return is_string($valor) ? trim($valor) : $defecto;
+	return is_scalar($valor) ? trim((string) $valor) : $defecto; // la foto de la portada se guarda como número
 }
 
 /** Divide un campo de varias líneas en una lista sin líneas vacías. */
@@ -133,8 +133,17 @@ function sar_foto_adjunto(int $id): ?array {
 	];
 }
 
+/** Foto elegida en el panel (Imágenes, plugin SAR Plataforma) para un espacio que trae una foto fija, o null. */
+function sar_foto_elegida(string $clave): ?array {
+	$id = (int) apply_filters('sar_foto_elegida', 0, $clave);
+	return $id ? sar_foto_adjunto($id) : null;
+}
+
 /** Foto profesional incluida en el tema (lista en inc/fotos-pro.php), o null si el archivo no está. */
 function sar_foto_pro(string $clave): ?array {
+	if ($elegida = sar_foto_elegida($clave)) {
+		return $elegida;
+	}
 	static $lista = null;
 	$lista ??= require SAR_DIR . '/inc/fotos-pro.php';
 	$ruta = '/assets/img/fotos/pro/' . $clave . '.webp';
@@ -154,6 +163,10 @@ function sar_foto_pro(string $clave): ?array {
 /** Atributos src y srcset de una foto: en pantallas o recuadros pequeños se carga la versión liviana. */
 function sar_src(array $foto, string $tamanos = '100vw'): string {
 	$src = 'src="' . esc_url($foto['url']) . '"';
+	if (!empty($foto['id'])) {
+		$juego = wp_get_attachment_image_srcset((int) $foto['id'], 'full');
+		return $src . ($juego ? sprintf(' srcset="%s" sizes="%s"', esc_attr($juego), esc_attr($tamanos)) : '');
+	}
 	$ruta = str_replace(SAR_URI, '', $foto['url']);
 	if (!str_starts_with($ruta, '/assets/img/fotos/pro/')) {
 		return $src;
